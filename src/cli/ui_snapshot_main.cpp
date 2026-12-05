@@ -53,6 +53,41 @@ int main (int argc, char** argv)
     gk::GlitchKnightProcessor processor;
     processor.prepareToPlay (44100.0, 512);
 
+    if (argc > 2 && juce::String (argv[2]) == "--undo-test")
+    {
+        auto& apvts = processor.getApvts();
+        auto& um = processor.getUndoManager();
+        auto* wrath = apvts.getParameter ("CORE_WRATH");
+        um.clearUndoHistory();
+
+        juce::ParameterAttachment attachment (*wrath, [] (float) {}, &um);
+        const float start = wrath->convertFrom0to1 (wrath->getValue());
+
+        attachment.beginGesture();
+        attachment.setValueAsPartOfGesture (0.20f);
+        attachment.endGesture();
+        apvts.copyState();
+
+        attachment.beginGesture();
+        attachment.setValueAsPartOfGesture (0.80f);
+        attachment.endGesture();
+        apvts.copyState();
+
+        um.undo();
+        const float afterOne = wrath->convertFrom0to1 (wrath->getValue());
+        um.undo();
+        const float afterTwo = wrath->convertFrom0to1 (wrath->getValue());
+
+        const bool pass = std::abs (afterOne - 0.20f) < 1e-3f
+                          && std::abs (afterTwo - start) < 1e-3f;
+        std::cout << "UNDO_TEST steps=" << 2
+                  << " start=" << start
+                  << " after_one=" << afterOne
+                  << " after_two=" << afterTwo
+                  << " pass=" << (pass ? "true" : "false") << "\n";
+        return pass ? 0 : 3;
+    }
+
     std::unique_ptr<juce::AudioProcessorEditor> base (processor.createEditor());
     auto* editor = dynamic_cast<gk::GlitchKnightEditor*> (base.get());
     if (editor == nullptr)

@@ -40,7 +40,8 @@ OrderRotarySwitch::OrderRotarySwitch (juce::AudioProcessorValueTreeState& state,
                           updateTooltip();
                       }
                       repaint();
-                  })
+                  },
+                  state.undoManager)
 {
     param = apvts.getParameter (control.id);
     setMouseCursor (juce::MouseCursor::PointingHandCursor);
@@ -220,6 +221,7 @@ void OrderRotarySwitch::mouseUp (const juce::MouseEvent&)
         setPosition (clampPosition (position + 1), false);   // centre click steps clockwise
 
     attachment.endGesture();
+    apvts.copyState();
     gestureOpen = false;
     dragged = false;
     mouseDownInCentre = false;
@@ -233,5 +235,6 @@ void OrderRotarySwitch::mouseWheelMove (const juce::MouseEvent&,
     attachment.beginGesture();
     setPosition (clampPosition (position + (wheel.deltaY > 0.0f ? 1 : -1)), false);
     attachment.endGesture();
+    apvts.copyState();
 }
 } // namespace gk

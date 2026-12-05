@@ -55,6 +55,7 @@ private:
     bool mouseHeld = false;
     bool snapshotPressed = false;
     bool useSnapshotState = false;
+    bool gestureOpen = false;
     float press = 0.0f;          // 0 released .. 1 pressed
     float targetPress = 0.0f;
     double lastMs = 0.0;

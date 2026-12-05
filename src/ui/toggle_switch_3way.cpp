@@ -13,7 +13,8 @@ ToggleSwitch3Way::ToggleSwitch3Way (juce::AudioProcessorValueTreeState& state,
                       // ParameterAttachment delivers the DENORMALISED index.
                       index = juce::jlimit (0, 2, juce::roundToInt (v));
                       repaint();
-                  }),
+                  },
+                  state.undoManager),
       mips (cache),
       control (spec)
 {
@@ -79,6 +80,7 @@ void ToggleSwitch3Way::mouseDown (const juce::MouseEvent& e)
     attachment.beginGesture();
     setIndex (zone, false);
     attachment.endGesture();
+    apvts.copyState();
 
     juce::ignoreUnused (extraHitWidth);
 }

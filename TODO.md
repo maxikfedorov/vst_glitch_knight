@@ -191,8 +191,15 @@
 - [x] `validate_iter_4c.py`: 6/6 гейтов PASS, 5 ORDER + 3 knob probes
       (err `< 1.6°`), 0 чёрных пикселей под шляпкой футсвича.
 - [x] Windows x64 VST3/Standalone, 0 MinGW DLL, 3 экспорта; MD5
-      `b9bd8103…`; system-deploy выполнен, MD5 источника и цели совпал.
+      `bb8c1052…`; system-deploy выполнен, MD5 источника и цели совпал.
 - [x] Отчёт `docs/reports/iter_4C_report.md` и коммит.
+
+### 4C.2 — Undo/Redo по одному действию
+- [x] `state.undoManager` передан во все `ParameterAttachment`
+      (крутилки, ORDER, INSTINCT, футсвичи, MIX/OUT).
+- [x] `apvts.copyState()` после каждого `endGesture()` — быстрый клик тоже
+      становится отдельной транзакцией.
+- [x] Исправлен незакрытый жест у футсвича; `--undo-test`: `0.8 → 0.2 → 0.5`.
 
 ### 4C.1 — Микроисправления после ревью
 - [x] Elision имени пресета: первые символы + `…`, звезда и шеврон не

@@ -5,6 +5,7 @@
     "rotation_order_knobs": true,
     "footswitch_pressed_gap": true,
     "top_bar_meters_about": true,
+    "undo_transactions": true,
     "assets_budget": true,
     "dsp_regression": true
   },
@@ -141,6 +142,11 @@
       },
       "pass": true
     },
+    "undo_transactions": {
+      "returncode": 0,
+      "output": "UNDO_TEST steps=2 start=0.5 after_one=0.2 after_two=0.5 pass=true",
+      "pass": true
+    },
     "assets_budget": {
       "bytes": 3365449,
       "mb": 3.21,
@@ -164,7 +170,7 @@
           "pass": true
         },
         "cpu_rtf_96k": {
-          "rtf": 0.02055,
+          "rtf": 0.02042,
           "pass": true
         }
       },

@@ -26,13 +26,14 @@
 | `rotation_order_knobs` | **PASS** | ORDER err `0.11…1.52°`; knob err `0.03…0.49°` |
 | `footswitch_pressed_gap` | **PASS** | 0 новых пикселей `lum < 18` под верхней дугой |
 | `top_bar_meters_about` | **PASS** | A>B `+1/-1`, lock `39→105`, meter ratio `0.914`, подписи `0.0/-0.5 px` |
+| `undo_transactions` | **PASS** | 2 жеста → 2 независимых шага: `0.8 → 0.2 → 0.5` |
 | `assets_budget` | **PASS** | **`3.210 MB`** ≤ `3.5 MB` |
 | `dsp_regression` | **PASS** | Null `0.0`; Silence `−200 dBFS`; Phase `0.003 dB`; RTF `0.0198` |
 
-**Итого: 6/6 гейтов PASS.** DSP-математика `src/dsp/` не менялась.
-Windows: VST3 `11 695 577 B`, Standalone `11 647 498 B`, 0 MinGW DLL,
-3 экспорта, MD5 `b9bd81030fce5aae5a479a33f264f355`; system-deploy выполнен
-после закрытия Ableton Live 11, MD5 источника и цели совпал.
+**Итого: 7/7 гейтов PASS.** DSP-математика `src/dsp/` не менялась.
+Windows: VST3 `11 696 089 B`, Standalone `11 648 522 B`, 0 MinGW DLL,
+3 экспорта, MD5 `bb8c10529de75a96e2ae9b7dc75cd4fc`; system-deploy выполнен,
+MD5 источника и цели совпал.
 
 ---
 
@@ -174,11 +175,11 @@ Windows: VST3 `11 695 577 B`, Standalone `11 647 498 B`, 0 MinGW DLL,
 | Silence Sweep | `−200.0 dBFS` |
 | 50/50 Phase Comb | `0.003 dB` |
 | CPU RTF @ 96 kHz | `0.0198` |
-| VST3 / Standalone | `11 695 577 B` / `11 647 498 B` |
+| VST3 / Standalone | `11 696 089 B` / `11 648 522 B` |
 | MinGW DLL | `0` |
 | Экспорты | `InitDll`, `ExitDll`, `GetPluginFactory` |
 | Deploy | `C:\Program Files\Common Files\VST3\GlitchKnight.vst3` (MD5 OK) |
-| MD5 | `b9bd81030fce5aae5a479a33f264f355` |
+| MD5 | `bb8c10529de75a96e2ae9b7dc75cd4fc` |
 
 ### 3.6 Артефакты
 
@@ -192,7 +193,28 @@ Windows: VST3 `11 695 577 B`, Standalone `11 647 498 B`, 0 MinGW DLL,
 
 ---
 
-### 3.7 Микроисправления после ревью (`4C.1`)
+### 3.7 Undo/Redo: по одному действию (`4C.2`)
+
+Причина «отменяется всё разом»: все кастомные контролы создавали
+`juce::ParameterAttachment` **без** `UndoManager` (конструктор по умолчанию
+`nullptr`). Поэтому `beginGesture()` не вызывал
+`undoManager->beginNewTransaction()`, и записи `ValueTree::setProperty(...,
+undoManager)` из таймера APVTS попадали в одну незакрытую транзакцию.
+
+Исправление:
+- `state.undoManager` передан во все 5 мест создания attachment:
+  `CalibratedKnob`, `OrderRotarySwitch`, `ToggleSwitch3Way`,
+  `FootswitchButton`, `MiniKnob` (`MIX`/`OUT`);
+- после `endGesture()` каждый контрол вызывает `apvts.copyState()` —
+  это принудительно сбрасывает значение в только что закрытую транзакцию
+  (не ждём 100-мс таймер APVTS, поэтому быстрые клики тоже группируются);
+- у футсвича исправлен баланс жеста (раньше `setValueAsCompleteGesture`
+  в `mouseUp` открывал вложенный жест, а внешний оставался незакрытым).
+
+Проверка `gk_ui_snapshot --undo-test`: два отдельных жеста `0.20` и `0.80`;
+первый Undo → `0.2`, второй → `0.5` (исходное), `pass=true`.
+
+### 3.8 Микроисправления после ревью (`4C.1`)
 
 - **Elision имени пресета.** `MedievalLookAndFeel` больше не рисует внутренний
   `Label` ComboBox; `TopSystemBar` сам рисует имя с многоточием `…` в зоне

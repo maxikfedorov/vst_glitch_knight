@@ -59,14 +59,16 @@ void drawFloppy (juce::Graphics& g, juce::Rectangle<float> r, juce::Colour colou
 MiniKnob::MiniKnob (juce::AudioProcessorValueTreeState& state, const juce::String& paramId,
                     const juce::String& labelText, int decimalsToShow,
                     const juce::String& suffixText, bool sign)
-    : label (labelText), suffix (suffixText), decimals (decimalsToShow), showSign (sign),
+    : apvts (state), label (labelText), suffix (suffixText),
+      decimals (decimalsToShow), showSign (sign),
       attachment (*state.getParameter (paramId),
                   [this] (float v)
                   {
                       value = v;   // denormalised
                       norm = param != nullptr ? param->convertTo0to1 (v) : v;
                       repaint();
-                  })
+                  },
+                  state.undoManager)
 {
     param = state.getParameter (paramId);
     setMouseCursor (juce::MouseCursor::PointingHandCursor);
@@ -151,6 +153,7 @@ void MiniKnob::mouseUp (const juce::MouseEvent&)
     {
         dragging = false;
         attachment.endGesture();
+        apvts.copyState();
         repaint();
     }
 }
@@ -158,7 +161,10 @@ void MiniKnob::mouseUp (const juce::MouseEvent&)
 void MiniKnob::mouseDoubleClick (const juce::MouseEvent&)
 {
     if (param != nullptr)
+    {
         attachment.setValueAsCompleteGesture (param->getDefaultValue());
+        apvts.copyState();
+    }
 }
 
 void MiniKnob::mouseEnter (const juce::MouseEvent&) { hover = true; repaint(); }

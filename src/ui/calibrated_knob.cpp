@@ -34,7 +34,8 @@ CalibratedKnob::CalibratedKnob (juce::AudioProcessorValueTreeState& state,
                       value = v;
                       norm = param != nullptr ? param->convertTo0to1 (v) : v;
                       repaint();
-                  })
+                  },
+                  state.undoManager)
 {
     param = apvts.getParameter (control.id);
     setTooltip (control.label);
@@ -207,6 +208,7 @@ void CalibratedKnob::mouseUp (const juce::MouseEvent&)
     {
         dragging = false;
         attachment.endGesture();
+        apvts.copyState();   // flush into the just-finished transaction
         repaint();
     }
 }
@@ -214,7 +216,10 @@ void CalibratedKnob::mouseUp (const juce::MouseEvent&)
 void CalibratedKnob::mouseDoubleClick (const juce::MouseEvent&)
 {
     if (param != nullptr)
+    {
         attachment.setValueAsCompleteGesture (param->getDefaultValue());
+        apvts.copyState();
+    }
 }
 
 void CalibratedKnob::mouseWheelMove (const juce::MouseEvent&,
@@ -223,6 +228,7 @@ void CalibratedKnob::mouseWheelMove (const juce::MouseEvent&,
     attachment.beginGesture();
     setNorm (norm + wheel.deltaY * 0.35f, true);
     attachment.endGesture();
+    apvts.copyState();
 }
 
 void CalibratedKnob::mouseEnter (const juce::MouseEvent&) { hover = true; repaint(); }

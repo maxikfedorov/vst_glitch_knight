@@ -16,7 +16,8 @@ FootswitchButton::FootswitchButton (juce::AudioProcessorValueTreeState& state,
                       paramOn = v > 0.5f;
                       updateTarget();
                       repaint();
-                  }),
+                  },
+                  state.undoManager),
       mips (cache),
       control (spec),
       alwaysLatch (latchAlways)
@@ -169,7 +170,11 @@ void FootswitchButton::mouseDown (const juce::MouseEvent&)
 {
     useSnapshotState = false;
     mouseHeld = true;
-    attachment.beginGesture();
+    if (! gestureOpen)
+    {
+        attachment.beginGesture();
+        gestureOpen = true;
+    }
     if (! isLatchMode() && ! paramOn)
         setParam (true, false);
     updateTarget();
@@ -177,11 +182,21 @@ void FootswitchButton::mouseDown (const juce::MouseEvent&)
 
 void FootswitchButton::mouseUp (const juce::MouseEvent&)
 {
+    if (! mouseHeld)
+        return;
+
     mouseHeld = false;
     if (isLatchMode())
-        setParam (! paramOn, true);
+        setParam (! paramOn, false);
     else
-        setParam (false, true);
+        setParam (false, false);
+
+    if (gestureOpen)
+    {
+        attachment.endGesture();
+        apvts.copyState();
+        gestureOpen = false;
+    }
     updateTarget();
     repaint();
 }
@@ -192,7 +207,13 @@ void FootswitchButton::mouseExit (const juce::MouseEvent&)
     {
         mouseHeld = false;
         if (! isLatchMode())
-            setParam (false, true);
+            setParam (false, false);
+        if (gestureOpen)
+        {
+            attachment.endGesture();
+            apvts.copyState();
+            gestureOpen = false;
+        }
         updateTarget();
     }
 }

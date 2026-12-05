@@ -34,6 +34,7 @@ public:
 private:
     void setNorm (float newNorm, bool partOfGesture);
 
+    juce::AudioProcessorValueTreeState& apvts;
     juce::RangedAudioParameter* param = nullptr;
     juce::ParameterAttachment attachment;
     juce::String label, suffix;

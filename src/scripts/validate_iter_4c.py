@@ -368,6 +368,19 @@ def gate_topbar_about() -> dict:
 
 
 # ---------------------------------------------------------------------------
+# 4b. undo transaction granularity
+# ---------------------------------------------------------------------------
+def gate_undo() -> dict:
+    import subprocess
+    tool = ROOT / "build_linux" / "gk_ui_snapshot_artefacts" / "Release" / "gk_ui_snapshot"
+    proc = subprocess.run([str(tool), str(TMP), "--undo-test"],
+                          capture_output=True, text=True, timeout=120)
+    line = proc.stdout.strip().splitlines()[-1] if proc.stdout.strip() else ""
+    ok = proc.returncode == 0 and "pass=true" in line
+    return {"returncode": proc.returncode, "output": line, "pass": bool(ok)}
+
+
+# ---------------------------------------------------------------------------
 # 5. assets budget
 # ---------------------------------------------------------------------------
 def gate_assets() -> dict:
@@ -503,6 +516,7 @@ def main() -> int:
         "rotation_order_knobs": gate_rotation(),
         "footswitch_pressed_gap": gate_footswitch_gap(),
         "top_bar_meters_about": gate_topbar_about(),
+        "undo_transactions": gate_undo(),
         "assets_budget": gate_assets(),
         "dsp_regression": gate_dsp(),
     }
