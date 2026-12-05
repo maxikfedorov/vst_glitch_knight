@@ -518,10 +518,10 @@
       ],
       "recess_radius_src": 32.645,
       "sprite": "knob_black.png",
-      "visual_diameter_canvas": 56.0,
+      "visual_diameter_canvas": 47.6,
       "sprite_fraction": 0.9,
-      "sprite_size_canvas": 62.22,
-      "hit_radius_canvas": 28.0,
+      "sprite_size_canvas": 52.89,
+      "hit_radius_canvas": 23.8,
       "type": "rotary5",
       "positions": [
         "I",
@@ -530,7 +530,7 @@
         "IV",
         "V"
       ],
-      "visual_diameter_canvas_target": 56.0
+      "visual_diameter_canvas_target": 47.6
     },
     {
       "id": "CORE_ENGAGE",

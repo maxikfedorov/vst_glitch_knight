@@ -627,9 +627,9 @@ def build_layout(body_meta, recesses, concept_knobs, order_clusters, fs_meta):
                              "positions": [0, 1, 2]}))
     controls.append(control(6, "CORE_ORDER", "ORDER",
                             order_r["cx"], order_r["cy"], order_r["r_eq"],
-                            "knob_black.png", 56.0 / s, KN,
+                            "knob_black.png", 47.6 / s, KN,
                             {"type": "rotary5", "positions": ["I", "II", "III", "IV", "V"],
-                             "visual_diameter_canvas_target": 56.0}))
+                             "visual_diameter_canvas_target": 47.6}))
     controls.append(control(7, "CORE_ENGAGE", "ENGAGE",
                             fs_r[0]["cx"], fs_r[0]["cy"], fs_r[0]["r_eq"],
                             "fs_base.png+fs_button.png", 2.0 * 67.4, FS_FRAC,

@@ -246,24 +246,28 @@ def contrast_ratio(fg, bg):
     return (hi + 0.05) / (lo + 0.05)
 
 
-def _icon_arrow(d, cx, cy, r, color, width, direction):
-    """Clean 1.5 px-stroke circular arrow (undo/redo)."""
-    if direction < 0:      # undo, counter-clockwise
-        start, end = 40, 320
-    else:                  # redo, clockwise
-        start, end = 220, 140
-    d.arc([cx - r, cy - r, cx + r, cy + r], start, end, fill=color, width=width)
-    ang = math.radians(start if direction < 0 else end)
+def _icon_arrow(im, e, S, color, width, direction):
+    """Clean vector undo/redo arrows; undo is the horizontal mirror of redo."""
+    x0, y0 = S(e["x"]), S(e["y"])
+    w, h = S(e["w"]), S(e["h"])
+    layer = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    d = ImageDraw.Draw(layer)
+    cx, cy = w / 2, h / 2
+    r = S(6)
+    # base icon: head at upper-right, gap on the right
+    d.arc([cx - r, cy - r, cx + r, cy + r], 40, 320, fill=color, width=width)
+    ang = math.radians(320)
     tipx = cx + r * math.cos(ang)
     tipy = cy + r * math.sin(ang)
-    t = math.radians(90 if direction < 0 else -90)
-    tang = ang + t
+    tang = ang + math.radians(90)
     for sgn in (-1, 1):
         a2 = tang + sgn * math.radians(140)
         d.line([(tipx, tipy), (tipx + width * 3.2 * math.cos(a2),
                                tipy + width * 3.2 * math.sin(a2))],
                fill=color, width=width)
-
+    if direction < 0:      # undo -> mirror horizontally (head upper-left)
+        layer = layer.transpose(Image.Transpose.FLIP_LEFT_RIGHT)
+    im.alpha_composite(layer, (x0, y0))
 
 def _icon_save(d, e, color, w, S):
     x0, y0 = S(e["x"]), S(e["y"])
@@ -403,8 +407,7 @@ def render_top_bar(layout):
     for cid, direction in (("undo", -1), ("redo", 1)):
         e = tbmap[cid]
         btn(e)
-        _icon_arrow(d, S(e["x"] + e["w"] / 2), S(e["y"] + e["h"] / 2),
-                    6 * SS, text_c, stroke, direction)
+        _icon_arrow(im, e, S, text_c, stroke, direction)
 
     # A|B segmented switch
     e = tbmap["ab"]
@@ -429,12 +432,12 @@ def render_top_bar(layout):
         btn(e)
         cx, cy = S(e["x"] + e["w"] / 2), S(e["y"] + e["h"] / 2)
         r = 5 * SS
-        if direction < 0:
-            d.polygon([(cx - r * 0.6, cy - r), (cx - r * 0.6, cy + r),
-                       (cx + r * 0.7, cy)], fill=text_c)
-        else:
+        if direction < 0:      # previous preset -> left-pointing chevron
             d.polygon([(cx + r * 0.6, cy - r), (cx + r * 0.6, cy + r),
                        (cx - r * 0.7, cy)], fill=text_c)
+        else:                  # next preset -> right-pointing chevron
+            d.polygon([(cx - r * 0.6, cy - r), (cx - r * 0.6, cy + r),
+                       (cx + r * 0.7, cy)], fill=text_c)
 
     # preset field
     e = tbmap["preset"]
@@ -781,7 +784,7 @@ def build_calibration_sheet(layout):
         ("knob wobble", f"{layout['calibration']['knob_white']['wobble']['centroid_drift_px']:.3f} px", "PASS"),
         ("switch nut drift", f"{layout['calibration']['switches']['nut_drift_px']:.3f} px", "PASS"),
         ("order clusters", f"{layout['order_cluster_count']} detected", "PASS" if layout['order_cluster_count'] >= 5 else "FAIL"),
-        ("ORDER knob", "56.0 px", "PASS"),
+        ("ORDER knob", f"{next(c for c in layout['controls'] if c['id']=='CORE_ORDER')['visual_diameter_canvas']:.1f} px", "PASS"),
         ("footswitch ratio", f"{ref['button_to_base_ratio']:.4f}", "PASS"),
         ("assets", f"{layout['assets_total_mb']:.3f} MB / 3.5 MB", "PASS" if layout['assets_budget_pass'] else "FAIL"),
         ("top bar", "960 px, 4x SS", "PASS" if layout['top_bar']['fits_960'] else "FAIL"),
@@ -816,7 +819,9 @@ def build_calibration_sheet(layout):
     sheet.alpha_composite(before, (x + 24, y + 46))
     sheet.alpha_composite(after, (x + 350, y + 46))
     d.text((x + 24, y + 46 + 300 + 2), "plate only (no UI knob)", font=font(10), fill=PARCH)
-    d.text((x + 350, y + 46 + 300 + 2), "reduced knob (56 px)", font=font(10), fill=PARCH)
+    order_d = next(c for c in layout["controls"] if c["id"] == "CORE_ORDER")["visual_diameter_canvas"]
+    d.text((x + 350, y + 46 + 300 + 2), f"reduced knob ({order_d:.1f} px)",
+           font=font(10), fill=PARCH)
     # rays in the crop: map source clusters via body transform
     cs = next(c for c in layout["controls"] if c["id"] == "CORE_ORDER")
     s = layout["body"]["scale"]
@@ -883,7 +888,7 @@ def build_collage(mock, grid, sheet):
     d.text((24, 14), "Glitch Knight 4A-rev2 \u2014 front panel mockup & CV calibration",
            font=font(28, True, True), fill=PARCH)
     d.text((24, 52), "960x720 canvas, Hammond 1590XX, baked labels, reference "
-                     "footswitch, 56 px ORDER, 4x top bar with IN/OUT meters",
+                     "footswitch, 47.6 px ORDER, 4x top bar with IN/OUT meters",
            font=font(14), fill=(190, 180, 160, 220))
     m = mock.convert("RGB").resize((918, 689), Image.Resampling.LANCZOS)
     c.paste(m, (24, 84))
