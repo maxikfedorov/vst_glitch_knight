@@ -1,6 +1,6 @@
 # ITERATION 1B REPORT — Сквозной каркас, APVTS, CLI/UI-стенды, Amp-in-the-Loop и Windows VST3
 
-**Проект:** Glitch Knight by Fedorov — Pre-Amp DI Signal Mutator
+**Проект:** Glitch Knight by FEDOROV — Pre-Amp DI Signal Mutator
 **Фаза:** `1B` (инженерный конвейер; DSP-математика стадий 1–3 намеренно не писалась)
 **Дата:** 2026-12-05
 **Коммит реализации:** `3ad7a277e06d4ac909955028b43faa2faa6c4ecd`

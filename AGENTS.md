@@ -40,6 +40,7 @@
 │   └── mingw-case-shim/Windows.h
 ├── docs/
 │   ├── MANIFEST.md           # Продуктовая и DSP/UI спецификация (источник истины)
+│   ├── DEPLOY_VST3.md        # Проверенная схема деплоя VST3 в Windows/Ableton
 │   └── iterations/           # Промпты и RFC-заметки итераций (при необходимости)
 ├── user/                     # READ-ONLY исходники Заказчика (assets/, samples/)
 ├── assets/                   # Очищенные, откалиброванные ассеты (строго латиница) + layout.json

@@ -70,7 +70,7 @@ if(CMAKE_CROSSCOMPILING OR WIN32)
     juce_add_plugin(GlitchKnight
         FORMATS VST3 Standalone
         PRODUCT_NAME "Glitch Knight"
-        COMPANY_NAME "Fedorov"
+        COMPANY_NAME "FEDOROV"
         BUNDLE_ID "com.fedorov.glitchknight"
         PLUGIN_MANUFACTURER_CODE Fdor
         PLUGIN_CODE Gkni

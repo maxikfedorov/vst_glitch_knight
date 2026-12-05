@@ -41,21 +41,41 @@ DEST="$DEST_BASE/GlitchKnight.vst3"
 echo "Deploying: $SRC"
 echo "        -> $DEST"
 
-rm -rf "$DEST"
-mkdir -p "$DEST/Contents/x86_64-win"
-cp "$SRC/Contents/x86_64-win/Glitch Knight.vst3" "$DEST/Contents/x86_64-win/GlitchKnight.vst3"
-
-# Optional moduleinfo.json via Wine helper with safe fallback.
-HELPER=$(find "$ROOT/build_win" -name 'juce_vst3_helper.exe' -type f 2>/dev/null | head -1 || true)
-if [[ -n "$HELPER" ]] && command -v wine >/dev/null 2>&1; then
-  if wine "$HELPER" -create -version 1 -path "$DEST" -output "$DEST/Contents/moduleinfo.json" \
-       >/dev/null 2>&1; then
-    echo "moduleinfo.json generated via Wine"
-  else
-    echo "moduleinfo.json generation failed; continuing without it (safe fallback)"
-  fi
+if [[ "$MODE" == "system" ]]; then
+  # Program Files requires an elevated Windows process (WSL root is not enough).
+  WIN_SRC=$(wslpath -w "$SRC")
+  PS1="/mnt/c/Users/$WIN_USER/AppData/Local/Temp/deploy_gk_system.ps1"
+  cat > "$PS1" <<EOF
+\$ErrorActionPreference = 'Stop'
+\$src  = '$WIN_SRC'
+\$dest = 'C:\\Program Files\\Common Files\\VST3\\GlitchKnight.vst3'
+if (Test-Path \$dest) { Remove-Item -Recurse -Force \$dest }
+New-Item -ItemType Directory -Path "\$dest\\Contents\\x86_64-win" -Force | Out-Null
+Copy-Item "\$src\\Contents\\x86_64-win\\Glitch Knight.vst3" "\$dest\\Contents\\x86_64-win\\GlitchKnight.vst3" -Force
+Write-Host 'DEPLOY_OK'
+EOF
+  echo "Requesting UAC elevation (confirm the Windows prompt)..."
+  powershell.exe -NoProfile -Command \
+    "Start-Process powershell -Verb RunAs -Wait -ArgumentList '-NoProfile','-ExecutionPolicy','Bypass','-File','C:\\Users\\$WIN_USER\\AppData\\Local\\Temp\\deploy_gk_system.ps1'"
+  rm -f "$PS1"
+  echo "moduleinfo.json skipped for system deploy (safe fallback)"
 else
-  echo "juce_vst3_helper.exe not found; continuing without moduleinfo.json (safe fallback)"
+  rm -rf "$DEST"
+  mkdir -p "$DEST/Contents/x86_64-win"
+  cp "$SRC/Contents/x86_64-win/Glitch Knight.vst3" "$DEST/Contents/x86_64-win/GlitchKnight.vst3"
+
+  # Optional moduleinfo.json via Wine helper with safe fallback.
+  HELPER=$(find "$ROOT/build_win" -name 'juce_vst3_helper.exe' -type f 2>/dev/null | head -1 || true)
+  if [[ -n "$HELPER" ]] && command -v wine >/dev/null 2>&1; then
+    if wine "$HELPER" -create -version 1 -path "$DEST" -output "$DEST/Contents/moduleinfo.json" \
+         >/dev/null 2>&1; then
+      echo "moduleinfo.json generated via Wine"
+    else
+      echo "moduleinfo.json generation failed; continuing without it (safe fallback)"
+    fi
+  else
+    echo "juce_vst3_helper.exe not found; continuing without moduleinfo.json (safe fallback)"
+  fi
 fi
 
 SRC_MD5=$(md5sum "$SRC/Contents/x86_64-win/Glitch Knight.vst3" | awk '{print $1}')

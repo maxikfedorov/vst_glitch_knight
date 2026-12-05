@@ -1,6 +1,6 @@
 # ITERATION 1A REPORT — RFC, окружение, EDA ассетов и DI-сэмплов
 
-**Проект:** Glitch Knight by Fedorov — Pre-Amp DI Signal Mutator
+**Проект:** Glitch Knight by FEDOROV — Pre-Amp DI Signal Mutator
 **Фаза:** `1A` (RFC / EDA / калибровка), боевой C++ DSP/UI не писался
 **Дата:** 2026-12-05
 **Источники истины:** `docs/MANIFEST.md`, `AGENTS.md`, `docs/PLUGIN_PLAYBOOK.md`
