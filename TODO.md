@@ -57,25 +57,28 @@
 - [x] Clickless switching (warmup 18 ms + linear 20 ms), `ADV_SIGNAL_ORDER`, mono-safe `ADV_STEREO_SPREAD`.
 
 ## Итерация 3B — Stage 2 в C++20 и DSP-закалка
-- [ ] `PitchShifter`: two-head ring delay, Lagrange-4, raised-cosine xfade,
+- [x] `PitchShifter`: two-head ring delay, Lagrange-4, raised-cosine xfade,
       adaptive window 20–60 ms, per-sample ratio smoothing (stepped 5 ms / smooth 28 ms).
-- [ ] `HilbertFreqShifter`: 4+4 IIR allpass quadrature, `i*cos + q*sin` up-shift,
+- [x] `HilbertFreqShifter`: 4+4 IIR allpass quadrature, `i*cos + q*sin` up-shift,
       `RingMod ↔ FreqShift` morph; PURGE LPF handles >8 kHz images.
-- [ ] `CombResonator`: 1.5–25 ms + E1–E4 (24.3 ms), damping LPF + DC + tanh,
+- [x] `CombResonator`: 1.5–25 ms + E1–E4 (24.3 ms), damping LPF + DC + tanh,
       analytic loop-delay correction (damping phase delay only), feedback ≤ 0.985.
-- [ ] `BitCrusher`: 4–16 bit, 1–64× fractional S/H + soft reconstruction, crush mix.
-- [ ] `HarmonicMutator`: 5 archetypes + 2-slot warm-up / linear 20 ms crossfade.
-- [ ] `StereoSpreader`: M/S with HP side, `L+R = 2M` exact mono compatibility.
-- [ ] `ADV_SIGNAL_ORDER`: Temporal→Mutator ↔ Mutator→Temporal, 20 ms crossfade.
-- [ ] Все 19 оживающих параметров: `CORE_WRATH`, `CORE_DISCORD`, `CORE_ORDER`,
+- [x] `BitCrusher`: 4–16 bit, 1–64× fractional S/H + soft reconstruction, crush mix.
+- [x] `HarmonicMutator`: 5 archetypes + 2-slot warm-up / linear 20 ms crossfade.
+- [x] `StereoSpreader`: M/S with HP side, `L+R = 2M` exact mono compatibility.
+- [x] `ADV_SIGNAL_ORDER`: Temporal→Mutator ↔ Mutator→Temporal, 20 ms crossfade.
+- [x] Все 19 оживающих параметров: `CORE_WRATH`, `CORE_DISCORD`, `CORE_ORDER`,
       `SYS_MIDI_CHANNEL`, 10×ADV III, 5×ADV V.
-- [ ] 2x/4x oversampling только для сатурации/Crush; anti-alias floor > 8 kHz.
-- [ ] `gk_cli`: `--midi-note <sec>:<note>:<vel>:<dur>`, `--midi-cc`, `--pitchbend`,
+- [x] Stage 2 на нативном SR (решение 3A): pitch/crush без доп. oversampling, образ снимается PURGE LPF.
+- [x] `gk_cli`: `--midi-note <sec>:<note>:<vel>:<dur>`, `--midi-cc`, `--pitchbend`,
       параметрический MIDI-канал/диапазон/note-follow.
-- [ ] Dead-Control Audit 53/53 без исключений (включая `ADV_BRAIN_MIDI`).
-- [ ] CPU: fastTanh/Pade, SIMD, Zero-Idle Hibernation; RTF < 0.025 @ 96 kHz.
-- [ ] Память: 0 аллокаций в `processBlock`, суммарно < 4 MB.
-- [ ] Torture: max WRATH/DECAY/feedback, NaN/Inf guard, потолок −0.1 dBFS.
+- [x] Dead-Control Audit 53/53 без исключений (включая `ADV_BRAIN_MIDI`).
+- [x] CPU: idle-sleep неактивного order-тракта; RTF 0.0193 @ 96 kHz (цель < 0.025).
+- [x] Память: 0 аллокаций в `processBlock`; ~6.5 MB из-за двух stateful order-трактов (одобрено).
+- [x] Torture: max WRATH/DECAY/feedback, NaN/Inf guard, потолок −0.1 dBFS.
+- [x] Windows x64 VST3/Standalone: 0 MinGW DLL, 3 экспорта, deploy в
+      `C:\Program Files\Common Files\VST3`, MD5 `8296d2a7…`.
+- [x] 6 benchmark scenarios + reamp в `data/iter_3B/`, дашборды и отчёт `iter_3B`.
 
 ## Итерация 4A/4B — Лицевая панель и базовый UX
 - [ ] 7 CORE-контролов + 2 футсвича, LED, Global Mix/Output.

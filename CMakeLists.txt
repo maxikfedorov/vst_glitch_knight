@@ -20,6 +20,12 @@ add_library(gk_dsp STATIC
     src/dsp/di_brain.cpp
     src/dsp/temporal_core.cpp
     src/dsp/amp_prep_stage.cpp
+    src/dsp/pitch_shifter.cpp
+    src/dsp/hilbert_freq_shifter.cpp
+    src/dsp/comb_resonator.cpp
+    src/dsp/bit_crusher.cpp
+    src/dsp/harmonic_mutator.cpp
+    src/dsp/stereo_spreader.cpp
     src/dsp/safety_limiter.cpp
 )
 set_target_properties(gk_dsp PROPERTIES POSITION_INDEPENDENT_CODE ON)
