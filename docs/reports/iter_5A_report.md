@@ -375,5 +375,5 @@ Note Follow, пресеты, валидатор, Windows, отчёт).
 
 ---
 
-**Коммит:** `chore(iter-5a): add advanced drawer contract and vector mockups`
-(хэш фиксируется в `TODO.md`/истории после создания).
+**Коммит артефактов:** `35f2597` (`chore(iter-5a): add advanced drawer contract
+and vector mockups`); финальная фиксация хэша — отдельным docs-коммитом.

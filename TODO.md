@@ -231,7 +231,7 @@
       scroll distinctness `max IoU 0.055 / max corr 0.096`,
       assets **`3.265 MB`** (`0` новых растров), base preserved
       (Top Bar diff `0.0`, related knobs diff `0.0`).
-- [x] Отчёт `docs/reports/iter_5A_report.md` и коммит.
+- [x] Отчёт `docs/reports/iter_5A_report.md`; коммит артефактов `35f2597`.
 
 ### 5B — Боевая реализация Advanced + MIDI CC Learn
 - [ ] `AdvancedDrawer` (QWidget без QWidget в JUCE: `Component`):
