@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "source": "user/assets/bg_gk_v2.png",
+  "body": "pedal_body.png",
+  "canvas": [1214, 1296],
+  "body_bbox": [150, 73, 1064, 1223],
+  "title_bar": { "height": 64 },
+  "controls": {
+    "knob_row": [
+      { "id": "CORE_WRATH", "cx": 0.22, "cy": 0.20 },
+      { "id": "CORE_DISCORD", "cx": 0.39, "cy": 0.20 },
+      { "id": "CORE_CLEAVE", "cx": 0.56, "cy": 0.20 },
+      { "id": "CORE_DECAY", "cx": 0.73, "cy": 0.20 },
+      { "id": "CORE_PURGE", "cx": 0.86, "cy": 0.28 }
+    ],
+    "lever": { "id": "CORE_INSTINCT", "cx": 0.12, "cy": 0.46 },
+    "rotary": { "id": "CORE_ORDER", "cx": 0.88, "cy": 0.46 },
+    "footswitches": [
+      { "id": "CORE_ENGAGE", "cx": 0.27, "cy": 0.86 },
+      { "id": "CORE_SIEGE", "cx": 0.73, "cy": 0.86 }
+    ]
+  }
+}

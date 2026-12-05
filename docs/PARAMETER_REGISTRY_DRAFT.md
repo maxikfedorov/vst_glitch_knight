@@ -1,3 +1,6 @@
+> **УСТАРЕЛО (Iteration 1A).** Актуальный реестр: `docs/PARAMETER_REGISTRY.md`.
+> Этот файл сохранён только как история ревью.
+
 # DRAFT PARAMETER REGISTRY — Iteration 1B (APVTS)
 
 Черновой реестр для `ParameterLayout`. Цель — заложить все ID один раз и больше не

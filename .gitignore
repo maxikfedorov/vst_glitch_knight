@@ -31,3 +31,6 @@ external/JUCE/
 # Local rendered test outputs (keep reports/, ignore heavy renders)
 data/iter_*/
 !data/test_inputs/.gitkeep
+
+# Generated test inputs (recreate via src/scripts/make_test_inputs.py)
+data/test_inputs/*.wav

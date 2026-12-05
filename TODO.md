@@ -17,14 +17,14 @@
 - [x] Отчёт `reports/iter_1A_report.md`.
 
 ## Итерация 1B — Каркас, APVTS, цифровой ноль, сборка VST3
-- [ ] Инициализировать `external/JUCE` (тег `7.0.12`), toolchain MinGW posix.
-- [ ] CMake-таргеты: `gk_dsp`, `GlitchKnightAssets`, `gk_ui`, `GlitchKnight_VST3`, `GlitchKnight_Standalone`, `gk_cli`, `gk_ui_snapshot`.
-- [ ] Завести полный `ParameterLayout` (CORE/ADV/SYS) и POD `ParameterSnapshot`.
-- [ ] Реализовать `processBlock` как прозрачный pass-through (байпас = цифровой ноль).
-- [ ] `gk_cli`: WAV I/O, `--param`, `--bypass`, JSON-метрики; `Null Test` = PASS.
-- [ ] `gk_ui_snapshot`: offscreen-рендер состояний (front/advanced) без DAW.
-- [ ] Linux-сборка CLI/snapshot; кросс-сборка Windows VST3/Standalone (`-static`, strip, exports).
-- [ ] Проверить отсутствие зависимостей от MinGW DLL через `objdump -p`.
+- [x] Инициализировать `external/JUCE` (тег `7.0.12`), toolchain MinGW posix.
+- [x] CMake-таргеты: `gk_dsp`, `GlitchKnightAssets`, `gk_ui`, `GlitchKnight_VST3`, `GlitchKnight_Standalone`, `gk_cli`, `gk_ui_snapshot`.
+- [x] Завести полный `ParameterLayout` (CORE/ADV/SYS) и POD `ParameterSnapshot`.
+- [x] Реализовать `processBlock` как прозрачный pass-through (байпас = цифровой ноль).
+- [x] `gk_cli`: WAV I/O, `--param`, `--bypass`, JSON-метрики; `Null Test` = PASS.
+- [x] `gk_ui_snapshot`: offscreen-рендер состояний (front/advanced) без DAW.
+- [x] Linux-сборка CLI/snapshot; кросс-сборка Windows VST3/Standalone (`-static`, strip, exports).
+- [x] Проверить отсутствие зависимостей от MinGW DLL через `objdump -p`.
 
 ## Итерация 2 — MVP звука: все органы лицевой панели
 - [ ] Stage 0: DC-blocker, Input Trim, Input Gate, DI-Brain (BPF 150 Hz–4 kHz, Fast/Slow env).

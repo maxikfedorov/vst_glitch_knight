@@ -1,0 +1,122 @@
+cmake_minimum_required(VERSION 3.22)
+project(GlitchKnight VERSION 0.1.0 LANGUAGES C CXX)
+
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+
+if(CMAKE_CROSSCOMPILING)
+    include_directories(BEFORE "${CMAKE_CURRENT_SOURCE_DIR}/cmake/mingw-case-shim")
+endif()
+
+add_subdirectory(external/JUCE)
+
+# ---------------------------------------------------------------------------
+# 1. gk_dsp — pure DSP, no GUI/APVTS
+# ---------------------------------------------------------------------------
+add_library(gk_dsp STATIC
+    src/dsp/glitch_knight_engine.cpp
+)
+set_target_properties(gk_dsp PROPERTIES POSITION_INDEPENDENT_CODE ON)
+target_include_directories(gk_dsp PUBLIC
+    "${CMAKE_CURRENT_SOURCE_DIR}/src/dsp"
+)
+target_link_libraries(gk_dsp PUBLIC
+    juce::juce_core
+    juce::juce_audio_basics
+    juce::juce_dsp
+)
+target_compile_features(gk_dsp PUBLIC cxx_std_20)
+target_compile_definitions(gk_dsp PUBLIC
+    JUCE_WEB_BROWSER=0
+    JUCE_USE_CURL=0
+)
+
+# ---------------------------------------------------------------------------
+# 2. GlitchKnightAssets — embedded PNG + layout.json
+# ---------------------------------------------------------------------------
+juce_add_binary_data(GlitchKnightAssets
+    SOURCES
+        assets/pedal_body.png
+        assets/layout.json
+)
+set_target_properties(GlitchKnightAssets PROPERTIES POSITION_INDEPENDENT_CODE ON)
+
+# ---------------------------------------------------------------------------
+# 3. gk_ui — AudioProcessor, Editor, ParameterLayout, snapshot
+# ---------------------------------------------------------------------------
+add_library(gk_ui STATIC
+    src/processor/parameter_layout.cpp
+    src/processor/plugin_processor.cpp
+    src/processor/plugin_editor.cpp
+)
+set_target_properties(gk_ui PROPERTIES POSITION_INDEPENDENT_CODE ON)
+target_include_directories(gk_ui PUBLIC
+    "${CMAKE_CURRENT_SOURCE_DIR}/src/dsp"
+    "${CMAKE_CURRENT_SOURCE_DIR}/src/processor"
+    "${CMAKE_CURRENT_SOURCE_DIR}/src/ui"
+)
+target_link_libraries(gk_ui PUBLIC
+    gk_dsp
+    GlitchKnightAssets
+    juce::juce_audio_processors
+    juce::juce_gui_basics
+)
+
+# ---------------------------------------------------------------------------
+# 4. Plugin targets (Windows cross-build; also native when on Windows)
+# ---------------------------------------------------------------------------
+if(CMAKE_CROSSCOMPILING OR WIN32)
+    juce_add_plugin(GlitchKnight
+        FORMATS VST3 Standalone
+        PRODUCT_NAME "Glitch Knight"
+        COMPANY_NAME "Fedorov"
+        BUNDLE_ID "com.fedorov.glitchknight"
+        PLUGIN_MANUFACTURER_CODE Fdor
+        PLUGIN_CODE Gkni
+        IS_SYNTH FALSE
+        NEEDS_MIDI_INPUT TRUE
+        NEEDS_MIDI_OUTPUT FALSE
+        IS_MIDI_EFFECT FALSE
+        EDITOR_WANTS_KEYBOARD_FOCUS FALSE
+        COPY_PLUGIN_AFTER_BUILD FALSE
+        VST3_CATEGORIES "Fx"
+        VST3_AUTO_MANIFEST FALSE
+    )
+
+    target_link_libraries(GlitchKnight PRIVATE gk_ui juce::juce_audio_utils)
+    target_compile_definitions(GlitchKnight PRIVATE
+        JUCE_VST3_CAN_REPLACE_VST2=0
+        JUCE_WEB_BROWSER=0
+        JUCE_USE_CURL=0
+    )
+
+    if(CMAKE_CROSSCOMPILING)
+        find_program(MINGW_STRIP x86_64-w64-mingw32-strip REQUIRED)
+        add_custom_command(TARGET GlitchKnight_VST3 POST_BUILD
+            COMMAND ${MINGW_STRIP} --strip-unneeded "$<TARGET_FILE:GlitchKnight_VST3>"
+            COMMENT "Stripping GlitchKnight VST3")
+        add_custom_command(TARGET GlitchKnight_Standalone POST_BUILD
+            COMMAND ${MINGW_STRIP} --strip-unneeded "$<TARGET_FILE:GlitchKnight_Standalone>"
+            COMMENT "Stripping GlitchKnight Standalone")
+    endif()
+endif()
+
+# ---------------------------------------------------------------------------
+# 5. Linux native validation tools
+# ---------------------------------------------------------------------------
+if(NOT CMAKE_CROSSCOMPILING)
+    juce_add_console_app(gk_cli PRODUCT_NAME "gk_cli")
+    target_sources(gk_cli PRIVATE src/cli/main.cpp)
+    target_link_libraries(gk_cli PRIVATE
+        gk_dsp
+        juce::juce_audio_formats
+        juce::juce_audio_basics
+    )
+
+    juce_add_console_app(gk_ui_snapshot PRODUCT_NAME "gk_ui_snapshot")
+    target_sources(gk_ui_snapshot PRIVATE src/cli/ui_snapshot_main.cpp)
+    target_link_libraries(gk_ui_snapshot PRIVATE
+        gk_ui
+    )
+endif()
