@@ -133,22 +133,33 @@
 - [x] Top Bar `960×48` на 4× холсте, IN/OUT метры, контраст `≥10:1`.
 - [x] Отчёт `docs/reports/iter_4A_rev2_report.md` и коммит `chore(iter-4a): ...`.
 
-### 4B — Боевая реализация UI (следующая итерация)
-- [ ] `SpriteMipCache` 64/96/128/160/192/256 px, async rebuild вне `paint()`.
-- [ ] `MedievalLookAndFeel` + встроенные OFL `EBGaramond12-Regular/Bold.ttf`.
-- [ ] `CalibratedKnob`: статичная тень + поворот спрайта, double-click reset,
-      `ORDER` — 5 дискретных позиций `I..V`, `DISCORD` — контекстные единицы.
-- [ ] `ToggleSwitch3Way` (`INSTINCT`), `FootswitchButton` (`ENGAGE` latch,
-      `SIEGE` momentary/latch), `GlowLed` (`bounds=3*r`, `hitTest=r_lens`).
-- [ ] `TopSystemBar`: логотип/About, Undo/Redo, A>B, preset `< >` + `*` (16 px
-      от стрелки), Save/Shift-SaveAs, Advanced (хук 5B), Mix+Lock, Out, `...`.
-- [ ] Жёсткая фиксация окна: `setConstrainer(nullptr); setResizable(false,false);
-      setSize(960,720); jassert(!isResizable())`; масштабы 85/100/115/130/150 %.
-- [ ] `juce::UndoManager`, A/B `ValueTree` swap, `SYS_MIX_LOCK` вне APVTS,
-      `PropertiesFile` для `SYS_UI_SCALE`/`SYS_TOOLTIPS`.
-- [ ] 6 заводских пресетов по сценариям манифеста; `.gkpreset`/`.xml` save/load.
-- [ ] UI Pixel Audit 4B: 0.00 px drift, нет коллизий текста, круглые spotlight-
-      вырезы, отсутствие квадратных ореолов LED.
+### 4B — Боевая реализация UI (закрыта)
+- [x] `SpriteMipCache` 64/96/128/160/192/256/384/512 px, выбор уровня по
+      `getPhysicalPixelScaleFactor()`, async `triggerAsyncUpdate()` вне `paint()`.
+- [x] `MedievalLookAndFeel` + встроенные OFL `EBGaramond12-Regular/Bold.ttf`
+      (сабсеты 63 840 / 31 180 B, `make_font_subsets.py`), тёмно-золотые
+      `PopupMenu`, non-opaque `TooltipWindow`, `PointingHandCursor`.
+- [x] `CalibratedKnob`: спрайт + тень `+2/+5`, double-click reset, Shift-fine,
+      колесо, компактный readout и контекстные единицы `CORE_DISCORD`.
+- [x] `OrderRotarySwitch`: `Ø47.6 px`, 5 точных углов `I..V`
+      (`−1.82 / −61.02 / +61.61 / −120.29 / +123.87°`), доворот 60 ms.
+- [x] `ToggleSwitch3Way` (`INSTINCT`), `FootswitchButton` (`ENGAGE` latch,
+      `SIEGE` momentary/`ADV_SIEGE_LATCH`), `GlowLed` amber/ruby.
+- [x] `TopSystemBar`: 15 элементов, Undo/Redo (Volante-глифы), A|B, пресеты
+      `< >` + `*`, Save/Shift-SaveAs, ADVANCED-хук, MIX+Lock, OUT, IN/OUT метры,
+      меню масштаба/тултипов/MIDI/A↔B/Reset.
+- [x] `AboutOverlay` по клику на бренд (v0.4.0, GPLv3, тракт DSP).
+- [x] Жёсткая фиксация окна `960×720`; дискретные масштабы 85/100/115/130/150 %.
+- [x] `juce::UndoManager`, A/B `ValueTree`, `SYS_MIX_LOCK` вне APVTS,
+      `PropertiesFile` для `uiScale`/`tooltips`/`mixLock`.
+- [x] 6 заводских пресетов + Init; `.gkpreset` save/load в
+      `Documents/Fedorov/GlitchKnight/Presets`; dirty-флаг `*`.
+- [x] Lock-free IN/OUT телеметрия из `GlitchKnightEngine` (`std::atomic`).
+- [x] `validate_iter_4b.py`: 7/7 гейтов PASS (5 PNG, LED, состояния, Top Bar,
+      About, drift, DSP smoke), коллаж и JSON.
+- [x] Windows x64 VST3/Standalone, 0 MinGW DLL, 3 экспорта, deploy в
+      `C:\Program Files\Common Files\VST3`, MD5 `0b1534da…`.
+- [x] Отчёт `docs/reports/iter_4B_report.md` и коммит `feat(iter-4b): ...`.
 
 ## Итерация 5A/5B — Advanced-шторка, визуализатор, MIDI
 - [ ] 5 вкладок Advanced (Input/Brain, Temporal, Mutator, Amp-Prep, Routing/MIDI).

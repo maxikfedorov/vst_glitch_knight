@@ -3,16 +3,19 @@
 #include <juce_audio_processors/juce_audio_processors.h>
 #include "glitch_knight_engine.h"
 #include "parameter_layout.h"
+#include <memory>
 
 namespace gk
 {
 class GlitchKnightEditor;
+class PresetManager;
 
-class GlitchKnightProcessor : public juce::AudioProcessor
+class GlitchKnightProcessor : public juce::AudioProcessor,
+                              private juce::ValueTree::Listener
 {
 public:
     GlitchKnightProcessor();
-    ~GlitchKnightProcessor() override = default;
+    ~GlitchKnightProcessor() override;
 
     void prepareToPlay (double sampleRate, int samplesPerBlock) override;
     void releaseResources() override {}
@@ -42,16 +45,60 @@ public:
 
     gk::GlitchKnightEngine& getEngine() noexcept { return engine; }
 
-    bool isMixLocked() const noexcept { return mixLocked; }
-    void setMixLocked (bool shouldLock) noexcept { mixLocked = shouldLock; }
+    juce::UndoManager& getUndoManager() noexcept { return undoManager; }
 
-    static constexpr const char* pluginVersion = "0.1.0-skeleton";
+    bool isMixLocked() const noexcept { return mixLocked; }
+    void setMixLocked (bool shouldLock) noexcept;
+
+    PresetManager& getPresets() noexcept { return *presets; }
+
+    bool isPresetDirty() const noexcept { return presetDirty.load(); }
+    void markPresetDirty() noexcept { presetDirty.store (true); }
+    void markPresetClean() noexcept { presetDirty.store (false); }
+
+    /** A/B snapshot slots (outside the undo history by design). */
+    void toggleAB();
+    void copyAToB();
+    void copyBToA();
+    bool isShowingB() const noexcept { return showingB; }
+    void setShowingBForSnapshot (bool b) noexcept { showingB = b; }
+
+    /** UI settings (PropertiesFile, never APVTS). */
+    juce::PropertiesFile* getSettings() noexcept { return settings.get(); }
+    int getUiScalePercent() const;
+    void setUiScalePercent (int percent);
+    bool areTooltipsEnabled() const;
+    void setTooltipsEnabled (bool shouldShow);
+
+    /** IN/OUT meter telemetry (lock-free atomics). */
+    float getMeterInDb() const noexcept  { return meterInDb.load (std::memory_order_relaxed); }
+    float getMeterOutDb() const noexcept { return meterOutDb.load (std::memory_order_relaxed); }
+    void setMeterOverrideForSnapshot (float inDb, float outDb);
+    void clearMeterOverride() noexcept { meterOverride = false; }
+
+    static constexpr const char* pluginVersion = "0.4.0";
+    static constexpr const char* pluginCodename = "Glitch Knight";
 
 private:
+    void valueTreePropertyChanged (juce::ValueTree&, const juce::Identifier&) override;
+
+    juce::UndoManager undoManager;
     gk::GlitchKnightEngine engine;
     juce::AudioProcessorValueTreeState apvts;
     gk::ParameterSnapshot snapshot;
+    std::unique_ptr<PresetManager> presets;
+    std::unique_ptr<juce::PropertiesFile> settings;
+
+    juce::ValueTree slotA, slotB;
+    bool showingB = false;
+
     bool mixLocked = false;
+    std::atomic<bool> presetDirty { false };
+
+    std::atomic<float> meterInDb { -100.0f };
+    std::atomic<float> meterOutDb { -100.0f };
+    std::atomic<bool> meterOverride { false };
+    float overrideInDb = -10.0f, overrideOutDb = -6.0f;
 
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (GlitchKnightProcessor)
 };

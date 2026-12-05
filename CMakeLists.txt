@@ -48,8 +48,20 @@ target_compile_definitions(gk_dsp PUBLIC
 # ---------------------------------------------------------------------------
 juce_add_binary_data(GlitchKnightAssets
     SOURCES
+        assets/backdrop_4x3.jpg
         assets/pedal_body.png
+        assets/knob_white.png
+        assets/knob_black.png
+        assets/sw_up.png
+        assets/sw_center.png
+        assets/sw_down.png
+        assets/fs_base.png
+        assets/fs_button.png
+        assets/icon_undo.png
+        assets/icon_redo.png
         assets/layout.json
+        assets/EBGaramond12-Regular.ttf
+        assets/EBGaramond12-Bold.ttf
 )
 set_target_properties(GlitchKnightAssets PROPERTIES POSITION_INDEPENDENT_CODE ON)
 
@@ -59,7 +71,20 @@ set_target_properties(GlitchKnightAssets PROPERTIES POSITION_INDEPENDENT_CODE ON
 add_library(gk_ui STATIC
     src/processor/parameter_layout.cpp
     src/processor/plugin_processor.cpp
+    src/processor/preset_manager.cpp
     src/processor/plugin_editor.cpp
+    src/ui/ui_theme.cpp
+    src/ui/ui_drawing.cpp
+    src/ui/layout_data.cpp
+    src/ui/sprite_mip_cache.cpp
+    src/ui/medieval_look_and_feel.cpp
+    src/ui/calibrated_knob.cpp
+    src/ui/order_rotary_switch.cpp
+    src/ui/toggle_switch_3way.cpp
+    src/ui/footswitch_button.cpp
+    src/ui/glow_led.cpp
+    src/ui/top_system_bar.cpp
+    src/ui/about_overlay.cpp
 )
 set_target_properties(gk_ui PROPERTIES POSITION_INDEPENDENT_CODE ON)
 target_include_directories(gk_ui PUBLIC
@@ -72,6 +97,8 @@ target_link_libraries(gk_ui PUBLIC
     GlitchKnightAssets
     juce::juce_audio_processors
     juce::juce_gui_basics
+    juce::juce_gui_extra
+    juce::juce_data_structures
 )
 
 # ---------------------------------------------------------------------------

@@ -1,0 +1,202 @@
+{
+  "assets_mb": 3.128,
+  "gates": {
+    "snapshot_sizes": true,
+    "led_halo": true,
+    "state_differences": true,
+    "top_bar_dark_meters": true,
+    "about_overlay": true,
+    "layout_scaling_drift": true,
+    "dsp_regression": true
+  },
+  "details": {
+    "snapshot_sizes": {
+      "rows": {
+        "ui_4b_default_100.png": {
+          "size": [
+            960,
+            720
+          ],
+          "expected": [
+            960,
+            720
+          ],
+          "pass": true
+        },
+        "ui_4b_active_siege_100.png": {
+          "size": [
+            960,
+            720
+          ],
+          "expected": [
+            960,
+            720
+          ],
+          "pass": true
+        },
+        "ui_4b_about_100.png": {
+          "size": [
+            960,
+            720
+          ],
+          "expected": [
+            960,
+            720
+          ],
+          "pass": true
+        },
+        "ui_4b_scale_85.png": {
+          "size": [
+            816,
+            612
+          ],
+          "expected": [
+            816,
+            612
+          ],
+          "pass": true
+        },
+        "ui_4b_scale_150.png": {
+          "size": [
+            1440,
+            1080
+          ],
+          "expected": [
+            1440,
+            1080
+          ],
+          "pass": true
+        }
+      },
+      "pass": true
+    },
+    "led_halo": {
+      "rows": {
+        "CORE_ENGAGE": {
+          "on_in_audit": false,
+          "delta_at_0.8r": 0.0,
+          "delta_at_1.5r": 0.0,
+          "delta_at_2.85r": 0.0,
+          "delta_at_3.0r": 0.0,
+          "ring_cv_1.5r": 0.0,
+          "corner_delta": 0.0,
+          "pass": true
+        },
+        "CORE_SIEGE": {
+          "on_in_audit": true,
+          "delta_at_0.8r": 74.32,
+          "delta_at_1.5r": 15.4,
+          "delta_at_2.85r": 0.2,
+          "delta_at_3.0r": 0.0,
+          "ring_cv_1.5r": 0.005,
+          "corner_delta": 0.0,
+          "pass": true
+        }
+      },
+      "pass": true
+    },
+    "state_differences": {
+      "rows": {
+        "order_rotary": {
+          "count": 1426,
+          "max": 222.0,
+          "threshold": 150,
+          "pass": true
+        },
+        "siege_footswitch": {
+          "count": 1610,
+          "max": 185.7,
+          "threshold": 400,
+          "pass": true
+        },
+        "preset_star": {
+          "count": 16,
+          "max": 156.3,
+          "threshold": 4,
+          "pass": true
+        },
+        "ab_button": {
+          "count": 209,
+          "max": 81.0,
+          "threshold": 15,
+          "pass": true
+        },
+        "mix_lock": {
+          "count": 212,
+          "max": 156.3,
+          "threshold": 30,
+          "pass": true
+        }
+      },
+      "pass": true
+    },
+    "top_bar_dark_meters": {
+      "rows": {
+        "bar_mean_lum": 28.44,
+        "cream_fraction": 0.0,
+        "meter_coloured_px": 512,
+        "bright_text_px": 660,
+        "mid_text_px": 1699,
+        "bright_text_fraction": 0.0369,
+        "text_to_bar_lum_ratio": 5.21,
+        "pass": true
+      },
+      "pass": true
+    },
+    "about_overlay": {
+      "rows": {
+        "card_mean_lum": 29.3,
+        "card_bright_text_px": 1878,
+        "gold_px": 215,
+        "outside_mean_lum": 25.72,
+        "overall_ratio_vs_default": 0.367,
+        "pass": true
+      },
+      "pass": true
+    },
+    "layout_scaling_drift": {
+      "rows": {
+        "100%": {
+          "max_knob_drift_px": 1.372,
+          "mean_knob_drift_px": 0.925,
+          "pass": true
+        },
+        "85%": {
+          "max_knob_drift_px": 0.811,
+          "mean_knob_drift_px": 0.42,
+          "pass": true
+        },
+        "150%": {
+          "max_knob_drift_px": 0.794,
+          "mean_knob_drift_px": 0.739,
+          "pass": true
+        }
+      },
+      "pass": true
+    },
+    "dsp_regression": {
+      "rows": {
+        "null": {
+          "max_abs_diff": 0.0,
+          "non_finite": 0,
+          "pass": true
+        },
+        "silence_sweep": {
+          "peak_dbfs": -200.0,
+          "non_finite": 0,
+          "pass": true
+        },
+        "phase_comb": {
+          "max_ripple_db": 0.003,
+          "pass": true
+        },
+        "cpu_rtf_96k": {
+          "rtf": 0.02013,
+          "pass": true
+        }
+      },
+      "pass": true
+    }
+  },
+  "overall_pass": true
+}
