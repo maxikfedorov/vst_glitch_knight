@@ -25,9 +25,9 @@ DRAWER = {
     "x": 14, "y": 348, "w": 932, "h": 360, "radius": 10,
     "header_y": 348, "header_h": 30,
     "content_y": 386, "content_bottom": 700,
-    "left": {"x": 22, "y": 386, "w": 148, "tab_h": 58, "gap": 4},
+    "left": {"x": 22, "y": 386, "w": 148, "tab_h": 60, "gap": 3.5},
     "center": {"x": 184, "y": 386, "w": 434},
-    "right": {"x": 634, "y": 384, "w": 304, "h": 316},
+    "right": {"x": 634, "y": 386, "w": 304, "h": 314},
     "padding_bottom": 12,
 }
 
@@ -312,7 +312,7 @@ TABS.append({
 SCROLLS = [
     {
         "tab": "input_brain", "mode": "strike_tail_gate",
-        "frame": [642, 418, 930, 692],
+        "frame": [642, 420, 930, 692],
         "layers": ["grid", "gate_zone", "di_wave", "gate_threshold",
                     "strike_burst", "tail_flame", "bpf_bracket"],
         "labels": ["STRIKE", "TAIL", "GATE −60 dBFS", "BPF 150 Hz – 4 kHz"],
@@ -328,7 +328,7 @@ SCROLLS = [
     },
     {
         "tab": "temporal", "mode": "loop_runic_time",
-        "frame": [642, 418, 930, 692],
+        "frame": [642, 420, 930, 692],
         "layers": ["grid", "duck_shadow", "feedback_echoes", "thread",
                     "rune_ticks", "hann_arcs", "drift_curve"],
         "labels": ["CLEAVE 60 ms", "XFADE 3.0 ms", "TAPE-STOP", "FB 0 %"],
@@ -345,7 +345,7 @@ SCROLLS = [
     },
     {
         "tab": "mutator", "mode": "adaptive_order_sigil",
-        "frame": [642, 418, 930, 692],
+        "frame": [642, 420, 930, 692],
         "layers": ["grid", "order_glyphs", "main_sigil", "echo_arcs",
                     "legend", "note_badge"],
         "labels": ["I SCREAM", "II CYBER", "III SHARD", "IV FORGE", "V VEIL"],
@@ -363,7 +363,7 @@ SCROLLS = [
     },
     {
         "tab": "ampprep", "mode": "spectral_shields",
-        "frame": [642, 418, 930, 692],
+        "frame": [642, 420, 930, 692],
         "layers": ["grid", "log_axis", "sub_hatch", "aliasing_hatch",
                     "response_curve", "shields", "presat_inset", "pick_tap"],
         "labels": ["20 Hz", "2.2 kHz", "20 kHz", "HPF 30", "LPF 20k",
@@ -382,7 +382,7 @@ SCROLLS = [
     },
     {
         "tab": "routing_midi", "mode": "chambers_compass_notes",
-        "frame": [642, 418, 930, 692],
+        "frame": [642, 420, 930, 692],
         "layers": ["grid", "chambers", "direction_arrow", "compass_rose",
                     "spread_diamond", "note_tape"],
         "labels": ["TEMPORAL", "MUTATOR", "TEMPORAL → MUTATOR",
@@ -397,6 +397,19 @@ SCROLLS = [
         },
     },
 ]
+
+# Vertical grid: the first/last card edges align with the left tab strip and
+# the right Scroll panel (both 386..700).
+for _tab in TABS:
+    for _g in _tab["groups"]:
+        if _g["y"] == 490:
+            _g["y"] = 498
+    for _c in _tab["controls"]:
+        if _c["y"] == 506:
+            _c["y"] = 514
+        elif _c["y"] == 588:
+            _c["y"] = 610
+        _c["h"] = 90 if _c["y"] == 610 else 88
 
 for _tab in TABS:
     _tab["adv_param_count"] = sum(1 for _c in _tab["controls"]

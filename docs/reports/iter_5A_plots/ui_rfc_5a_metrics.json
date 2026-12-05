@@ -18,8 +18,8 @@
       "x": 22,
       "y": 386,
       "w": 148,
-      "tab_h": 58,
-      "gap": 4
+      "tab_h": 60,
+      "gap": 3.5
     },
     "center": {
       "x": 184,
@@ -28,9 +28,9 @@
     },
     "right": {
       "x": 634,
-      "y": 384,
+      "y": 386,
       "w": 304,
-      "h": 316
+      "h": 314
     },
     "padding_bottom": 12
   },
@@ -149,92 +149,92 @@
       {
         "a": "input_brain",
         "b": "temporal",
-        "mean_abs_diff": 6.53,
-        "ink_iou": 0.051,
-        "ink_xor_fraction": 0.949,
-        "corr": 0.075
+        "mean_abs_diff": 6.58,
+        "ink_iou": 0.057,
+        "ink_xor_fraction": 0.943,
+        "corr": 0.088
       },
       {
         "a": "input_brain",
         "b": "mutator",
-        "mean_abs_diff": 6.99,
-        "ink_iou": 0.041,
-        "ink_xor_fraction": 0.959,
-        "corr": 0.067
+        "mean_abs_diff": 7.0,
+        "ink_iou": 0.051,
+        "ink_xor_fraction": 0.949,
+        "corr": 0.087
       },
       {
         "a": "input_brain",
         "b": "ampprep",
-        "mean_abs_diff": 7.69,
-        "ink_iou": 0.039,
-        "ink_xor_fraction": 0.961,
-        "corr": 0.08
-      },
-      {
-        "a": "input_brain",
-        "b": "routing_midi",
-        "mean_abs_diff": 10.16,
-        "ink_iou": 0.049,
-        "ink_xor_fraction": 0.951,
-        "corr": 0.005
-      },
-      {
-        "a": "temporal",
-        "b": "mutator",
-        "mean_abs_diff": 5.62,
-        "ink_iou": 0.055,
-        "ink_xor_fraction": 0.945,
+        "mean_abs_diff": 7.73,
+        "ink_iou": 0.037,
+        "ink_xor_fraction": 0.963,
         "corr": 0.096
       },
       {
+        "a": "input_brain",
+        "b": "routing_midi",
+        "mean_abs_diff": 9.85,
+        "ink_iou": 0.039,
+        "ink_xor_fraction": 0.961,
+        "corr": 0.013
+      },
+      {
+        "a": "temporal",
+        "b": "mutator",
+        "mean_abs_diff": 5.7,
+        "ink_iou": 0.079,
+        "ink_xor_fraction": 0.921,
+        "corr": 0.117
+      },
+      {
         "a": "temporal",
         "b": "ampprep",
-        "mean_abs_diff": 6.86,
-        "ink_iou": 0.014,
-        "ink_xor_fraction": 0.986,
-        "corr": 0.016
+        "mean_abs_diff": 6.99,
+        "ink_iou": 0.008,
+        "ink_xor_fraction": 0.992,
+        "corr": 0.027
       },
       {
         "a": "temporal",
         "b": "routing_midi",
-        "mean_abs_diff": 9.51,
-        "ink_iou": 0.02,
-        "ink_xor_fraction": 0.98,
-        "corr": -0.038
+        "mean_abs_diff": 9.14,
+        "ink_iou": 0.038,
+        "ink_xor_fraction": 0.962,
+        "corr": -0.019
       },
       {
         "a": "mutator",
         "b": "ampprep",
-        "mean_abs_diff": 6.94,
-        "ink_iou": 0.027,
-        "ink_xor_fraction": 0.973,
-        "corr": 0.058
+        "mean_abs_diff": 7.13,
+        "ink_iou": 0.025,
+        "ink_xor_fraction": 0.975,
+        "corr": 0.065
       },
       {
         "a": "mutator",
         "b": "routing_midi",
-        "mean_abs_diff": 9.41,
-        "ink_iou": 0.034,
-        "ink_xor_fraction": 0.966,
-        "corr": -0.001
+        "mean_abs_diff": 9.23,
+        "ink_iou": 0.042,
+        "ink_xor_fraction": 0.958,
+        "corr": 0.009
       },
       {
         "a": "ampprep",
         "b": "routing_midi",
-        "mean_abs_diff": 9.3,
-        "ink_iou": 0.039,
-        "ink_xor_fraction": 0.961,
-        "corr": 0.089
+        "mean_abs_diff": 9.13,
+        "ink_iou": 0.018,
+        "ink_xor_fraction": 0.982,
+        "corr": 0.095
       }
     ],
-    "min_mean_abs_diff": 5.62,
-    "max_corr": 0.096,
-    "max_ink_iou": 0.055,
-    "min_ink_xor_fraction": 0.945,
+    "min_mean_abs_diff": 5.7,
+    "max_corr": 0.117,
+    "max_ink_iou": 0.079,
+    "min_ink_xor_fraction": 0.921,
     "pass": true
   },
   "assets_budget": {
-    "bytes": 3423358,
+    "bytes": 3423360,
     "mb": 3.265,
     "budget_mb": 3.5,
     "raster_count": 14,
@@ -246,49 +246,91 @@
     "per_tab": {
       "input_brain": {
         "ink_w": 304,
-        "ink_h": 316,
+        "ink_h": 314,
         "panel": [
           304,
-          316
+          314
         ]
       },
       "temporal": {
         "ink_w": 304,
-        "ink_h": 316,
+        "ink_h": 314,
         "panel": [
           304,
-          316
+          314
         ]
       },
       "mutator": {
         "ink_w": 304,
-        "ink_h": 316,
+        "ink_h": 314,
         "panel": [
           304,
-          316
+          314
         ]
       },
       "ampprep": {
         "ink_w": 304,
-        "ink_h": 316,
+        "ink_h": 314,
         "panel": [
           304,
-          316
+          314
         ]
       },
       "routing_midi": {
         "ink_w": 304,
-        "ink_h": 316,
+        "ink_h": 314,
         "panel": [
           304,
-          316
+          314
         ]
       }
     },
     "min_ink_w": 304,
-    "min_ink_h": 316,
+    "min_ink_h": 314,
     "required_w": 296,
-    "required_h": 308,
+    "required_h": 306,
+    "pass": true
+  },
+  "column_alignment": {
+    "left": [
+      386,
+      700.0
+    ],
+    "center": [
+      386,
+      700
+    ],
+    "right": [
+      386,
+      700
+    ],
+    "per_tab": {
+      "input_brain": {
+        "top": 386,
+        "bottom": 700,
+        "pass": true
+      },
+      "temporal": {
+        "top": 386,
+        "bottom": 700,
+        "pass": true
+      },
+      "mutator": {
+        "top": 386,
+        "bottom": 700,
+        "pass": true
+      },
+      "ampprep": {
+        "top": 386,
+        "bottom": 700,
+        "pass": true
+      },
+      "routing_midi": {
+        "top": 386,
+        "bottom": 700,
+        "pass": true
+      }
+    },
     "pass": true
   },
   "base_preserved": {

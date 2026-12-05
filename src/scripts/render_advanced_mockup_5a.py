@@ -35,7 +35,7 @@ BASE_RENDER = ROOT / "docs" / "reports" / "iter_4C_plots" / "ui_4c_default_100.p
 LAYOUT_PATH = ASSETS / "advanced_layout.json"
 REGISTRY = ROOT / "docs" / "PARAMETER_REGISTRY.md"
 
-S = 4                       # supersample factor
+S = 6                       # supersample factor (preview quality)
 W, H = 960, 720
 
 FONT_FILES = {
@@ -203,7 +203,11 @@ def draw_header(img, tab, theme):
     line(d, [(24, 377.5), (936, 377.5)], alpha_color(col(theme["gold"]), 0.22), 0.7)
 
     text(d, (34, 352), tab["title"], "serif_b", 15.5, col(theme["gold_bright"]))
-    text(d, (34, 369), tab["subtitle"], "sans", 7.0, col(theme["secondary"]))
+    tw = font("serif_b", 15.5).getlength(tab["title"]) / S
+    dx = 34 + tw + 8
+    line(d, [(dx, 356), (dx, 373)], alpha_color(col(theme["gold"]), 0.28), 0.7)
+    text(d, (dx + 8, 365), tab["subtitle"], "sans", 7.0,
+         col(theme["secondary"]), anchor="lm")
 
     # Reset Tab button
     rrect(d, (776, 353, 866, 373), 4, fill=col(theme["drawer_panel_alt"]),
@@ -232,19 +236,12 @@ def draw_tabs(img, layout, active_idx, theme):
             d.rectangle([sc(L["x"]), sc(y + 7), sc(L["x"] + 3), sc(y + L["tab_h"] - 7)],
                         fill=col(theme["gold_bright"]))
         num = tab["number"]
-        text(d, (L["x"] + 12, y + 11), num, "serif_b", 15.0,
-             col(theme["gold_bright"] if on else theme["muted"]))
+        text(d, (L["x"] + 13, y + L["tab_h"] / 2), num, "serif_b", 15.0,
+             col(theme["gold_bright"] if on else theme["muted"]), anchor="lm")
         tname = tab["title"].split(". ", 1)[1]
-        f, sz = fit("sans_b", 8.3, tname, L["w"] - 46)
-        text(d, (L["x"] + 34, y + 11), tname, "sans_b", sz,
-             col(theme["gold"] if on else theme["parchment"]))
-        sub = ", ".join(tab["subtitle"].split(",")[:2])
-        f2, sz2 = fit("sans", 6.7, sub, L["w"] - 46)
-        text(d, (L["x"] + 34, y + 25), sub, "sans", sz2, col(theme["muted"]))
-        n_par = sum(1 for cc in tab["controls"] if cc["id"].startswith("ADV_"))
-        n_par += sum(1 for cc in tab["controls"] if cc["id"] == "SYS_MIDI_CHANNEL")
-        text(d, (L["x"] + 12, y + 34), f"{n_par} PARAMS", "sans", 6.0,
-             alpha_color(col(theme["gold"]), 0.75 if on else 0.28))
+        f, sz = fit("sans_b", 9.6, tname, L["w"] - 44)
+        text(d, (L["x"] + 35, y + L["tab_h"] / 2), tname, "sans_b", sz,
+             col(theme["gold"] if on else theme["parchment"]), anchor="lm")
 
 
 def draw_heading(img, hd, theme):
@@ -266,7 +263,7 @@ def draw_knob_card(img, c, theme, active_order=0):
     d = ImageDraw.Draw(img)
     x, y, w, h = c["x"], c["y"], c["w"], c["h"]
     draw_card_bg(d, c, theme)
-    cx, cy, r = x + w / 2, y + 25, 17.0
+    cx, cy, r = x + w / 2, y + 26, 17.0
     dim = c.get("dim_when") is not None
     linked = c.get("linked")
     if dim:
@@ -323,19 +320,19 @@ def draw_knob_card(img, c, theme, active_order=0):
 
     lab = c["label"]
     f, sz = fit("sans_b", 7.6, lab, w - 8)
-    text(d, (cx, y + 46), lab, "sans_b", sz,
+    text(d, (cx, y + h - 36), lab, "sans_b", sz,
          col(theme["muted"] if dim else theme["parchment"]), anchor="ma")
     vt = linked_value(c["id"]) if (dim and linked) else value_text(c)
     vf, vs = fit("sans", 8.8, vt, w - 8)
-    text(d, (cx, y + 58), vt, "sans", vs,
+    text(d, (cx, y + h - 24), vt, "sans", vs,
          col(theme["gold"] if not dim else theme["secondary"]), anchor="ma")
     if dim and not linked:
         note = "GATE OFF" if c["id"].startswith("ADV_GATE") else ""
         if note:
-            text(d, (cx, y + 69), note, "sans_b", 5.4,
+            text(d, (cx, y + h - 12), note, "sans_b", 5.4,
                  alpha_color(col(theme["muted"]), 0.9), anchor="ma")
     if linked and c.get("dim_when"):
-        text(d, (cx, y + 69), "LINKED TO PURGE", "sans_b", 5.4,
+        text(d, (cx, y + h - 12), "LINKED TO PURGE", "sans_b", 5.4,
              alpha_color(col(theme["gold_bright"]), 0.7), anchor="ma")
 
 
@@ -346,7 +343,7 @@ def draw_toggle_card(img, c, theme):
     on = bool(c["default"])
     pw = min(w - 24, 72)
     bx0, bx1 = x + (w - pw) / 2, x + (w + pw) / 2
-    by0, by1 = y + 13, y + 35
+    by0, by1 = y + 14, y + 36
     rrect(d, (bx0, by0, bx1, by1), 11,
           fill=col("#2C2418" if on else "#1D1913"),
           outline=alpha_color(col(theme["gold"]), 0.55 if on else 0.22), width=0.8)
@@ -360,9 +357,9 @@ def draw_toggle_card(img, c, theme):
          "sans_b", sz, col(theme["drawer_bg"] if on else theme["secondary"]),
          anchor="mm")
     f, sz = fit("sans_b", 7.6, c["label"], w - 8)
-    text(d, (x + w / 2, y + 46), c["label"], "sans_b", sz, col(theme["parchment"]),
-         anchor="ma")
-    text(d, (x + w / 2, y + 58), "ACTIVE" if on else "BYPASS", "sans", 7.6,
+    text(d, (x + w / 2, y + h - 36), c["label"], "sans_b", sz,
+         col(theme["parchment"]), anchor="ma")
+    text(d, (x + w / 2, y + h - 24), "ACTIVE" if on else "BYPASS", "sans", 7.6,
          col(theme["gold"] if on else theme["muted"]), anchor="ma")
 
 
@@ -373,7 +370,7 @@ def draw_choice_card(img, c, theme, kind="dropdown"):
     dim = c.get("dim_when") is not None
     if kind == "segmented":
         bx0, bx1 = x + 9, x + w - 9
-        by0, by1 = y + 13, y + 39
+        by0, by1 = y + 14, y + 40
         mid = (bx0 + bx1) / 2
         rrect(d, (bx0, by0, bx1, by1), 4, fill=col("#1D1913"),
               outline=alpha_color(col(theme["gold"]), 0.35), width=0.8)
@@ -388,7 +385,7 @@ def draw_choice_card(img, c, theme, kind="dropdown"):
              col(theme["secondary"]), anchor="mm")
     else:
         bx0, bx1 = x + 9, x + w - 9
-        by0, by1 = y + 13, y + 38
+        by0, by1 = y + 14, y + 39
         rrect(d, (bx0, by0, bx1, by1), 4, fill=col("#1D1913"),
               outline=alpha_color(col(theme["gold"]), 0.30), width=0.8)
         label = str(c["default"])
@@ -400,13 +397,13 @@ def draw_choice_card(img, c, theme, kind="dropdown"):
                 (bx1 - 5, (by0 + by1) / 2 - 2.5)]
         line(d, chev, alpha_color(col(theme["gold"]), 0.55), 0.9)
     f, sz = fit("sans_b", 7.6, c["label"], w - 8)
-    text(d, (x + w / 2, y + 46), c["label"], "sans_b", sz,
+    text(d, (x + w / 2, y + h - 36), c["label"], "sans_b", sz,
          col(theme["muted"] if dim else theme["parchment"]), anchor="ma")
     status = "SYNC OFF · BPM REQUIRED" if dim and c["id"] == "ADV_CLEAVE_DIV" else (
         "GLOBAL CHANNEL" if c["id"] == "SYS_MIDI_CHANNEL" else
         ("SIGNAL FLOW" if c["id"] == "ADV_SIGNAL_ORDER" else "KINETIC CURVE"))
     f, sz = fit("sans", 6.6, status, w - 8)
-    text(d, (x + w / 2, y + 58), status, "sans", sz,
+    text(d, (x + w / 2, y + h - 24), status, "sans", sz,
          col(theme["muted"]), anchor="ma")
 
 
@@ -419,7 +416,7 @@ def draw_info_card(img, c, theme):
     text(d, (x + 10, y + 9), c["title"], "sans_b", 6.8, col(theme["gold_bright"]))
     lines = wrap("sans", 7.0, c["body"], w - 20)
     for i, ln in enumerate(lines[:4]):
-        text(d, (x + 10, y + 23 + i * 10.0), ln, "sans", 7.0,
+        text(d, (x + 10, y + 25 + i * 10.0), ln, "sans", 7.0,
              col(theme["secondary"]))
 
 
@@ -440,8 +437,8 @@ def draw_control(img, c, theme, active_order=0):
 # ---------------------------------------------------------------------------
 # Alchemical Signal Scroll
 # ---------------------------------------------------------------------------
-PANEL_W, PANEL_H = 304, 316
-ART = (8, 34, 296, 308)          # local art rect inside the scroll panel
+PANEL_W, PANEL_H = 304, 314
+ART = (8, 34, 296, 306)          # local art rect inside the scroll panel
 ART_W, ART_H = ART[2] - ART[0], ART[3] - ART[1]
 
 
@@ -884,16 +881,18 @@ def gate_coverage(layout):
 def gate_collisions(layout):
     per_tab = {}
     total = 0
-    header = [
-        ("title", (34, 350, 264, 368)),
-        ("subtitle", (34, 368, 470, 377)),
-        ("reset", (776, 353, 866, 373)),
-        ("close", (900, 353, 924, 373)),
-    ]
     left = layout["drawer"]["left"]
     right = layout["drawer"]["right"]
     scroll_box = (right["x"], right["y"], right["x"] + right["w"], right["y"] + right["h"])
     for tab in layout["tabs"]:
+        tw = font("serif_b", 15.5).getlength(tab["title"]) / S
+        sub_x = 34 + tw + 14
+        header = [
+            ("title", (34, 350, 34 + tw + 4, 369)),
+            ("subtitle", (sub_x, 354, 760, 376)),
+            ("reset", (776, 353, 866, 373)),
+            ("close", (900, 353, 924, 373)),
+        ]
         els = list(header)
         for i, t in enumerate(layout["tabs"]):
             y = left["y"] + i * (left["tab_h"] + left["gap"])
@@ -1020,6 +1019,34 @@ def gate_base_preserved(layout, tabs_imgs):
         "veil_probe_ratio": veil_ratios,
         "pass": top_max == 0.0 and related_max <= 3.0
                 and 0.50 <= min(veil_ratios.values()) <= 0.80,
+    }
+
+
+def gate_alignment(layout):
+    left = layout["drawer"]["left"]
+    right = layout["drawer"]["right"]
+    left_top = left["y"]
+    left_bottom = left["y"] + 5 * left["tab_h"] + 4 * left["gap"]
+    right_top = right["y"]
+    right_bottom = right["y"] + right["h"]
+    per_tab = {}
+    ok = True
+    for tab in layout["tabs"]:
+        center_top = min(g["y"] for g in tab["groups"])
+        center_bottom = max(c["y"] + c["h"] for c in tab["controls"])
+        tab_ok = (abs(center_top - left_top) < 0.01
+                  and abs(center_top - right_top) < 0.01
+                  and abs(center_bottom - left_bottom) < 0.01
+                  and abs(center_bottom - right_bottom) < 0.01)
+        per_tab[tab["id"]] = {"top": center_top, "bottom": center_bottom,
+                              "pass": tab_ok}
+        ok = ok and tab_ok
+    return {
+        "left": [left_top, left_bottom],
+        "center": [layout["drawer"]["content_y"], layout["drawer"]["content_bottom"]],
+        "right": [right_top, right_bottom],
+        "per_tab": per_tab,
+        "pass": ok,
     }
 
 
@@ -1186,6 +1213,7 @@ def main():
         "scroll_distinctness": gate_distinct(layout, scroll_imgs),
         "assets_budget": gate_assets(layout),
         "right_panel_fill": gate_panel_fill(layout, tabs_imgs),
+        "column_alignment": gate_alignment(layout),
         "base_preserved": gate_base_preserved(layout, tabs_imgs),
         "spotlight": {
             "veil": [layout["spotlight"]["veil_top"],
@@ -1203,6 +1231,7 @@ def main():
         metrics["scroll_distinctness"]["pass"],
         metrics["assets_budget"]["pass"],
         metrics["right_panel_fill"]["pass"],
+        metrics["column_alignment"]["pass"],
         metrics["base_preserved"]["pass"],
     ])
     (OUT / "ui_rfc_5a_metrics.json").write_text(

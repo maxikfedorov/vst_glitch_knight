@@ -222,14 +222,15 @@
       (`addEllipse`/even-odd) вокруг `CLEAVE/DECAY`, `WRATH/DISCORD/DECAY`,
       `PURGE`; клики по ручкам не блокируются.
 - [x] `build_advanced_layout_5a.py` + `render_advanced_mockup_5a.py`:
-      5 мокапов `960×720` (4× supersampling), `scroll_sheet_2x.png`,
+      5 мокапов `960×720` (6× supersampling), `scroll_sheet_2x.png`,
       `visual_summary_collage.png`, `ui_rfc_5a_metrics.json`.
 - [x] 5 режимов `Alchemical Signal Scroll`: `STRIKE/TAIL/GATE`,
       `RUNIC SEAMS + HANN`, `ORDER SIGIL`, `SPECTRAL SHIELDS`, `CHAMBERS/COMPASS`.
-- [x] 9 числовых гейтов PASS: coverage `41/41`, clearance `14 px`,
+- [x] 10 числовых гейтов PASS: coverage `41/41`, clearance `14 px`,
       collisions `0`, label overflow `0`, contrast `8.34…13.02`,
-      scroll distinctness `max IoU 0.055 / max corr 0.096`,
-      right-panel fill `304×316`, assets **`3.265 MB`** (`0` новых растров),
+      scroll distinctness `max IoU 0.079 / max corr 0.117`,
+      right-panel fill `304×314`, vertical align `386…700` (все колонки),
+      assets **`3.265 MB`** (`0` новых растров),
       base preserved (Top Bar diff `0.0`, related knobs diff `0.0`).
 - [x] Отчёт `docs/reports/iter_5A_report.md`; коммит артефактов `35f2597`.
 
