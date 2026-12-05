@@ -163,8 +163,8 @@ case-shim `Windows.h`, `-O3 -fno-math-errno -ffp-contract=fast` без `-mavx2`/
 Дополнительно: `concept_gk.jpg` имеет расширение `.jpg`, но реальный формат — **PNG RGBA**;
 рекомендуется `concept_gk.png` либо честный re-encode в JPEG.
 
-Артефакты: `reports/iter_1A_plots/assets_inspection_sheet.png` (1440×1030),
-`reports/iter_1A_plots/assets_eda.json`.
+Артефакты: `docs/reports/iter_1A_plots/assets_inspection_sheet.png` (1440×1030),
+`docs/reports/iter_1A_plots/assets_eda.json`.
 
 ### 3.3. DI-сэмплы (`user/samples/`, 4 файла)
 
@@ -201,8 +201,8 @@ case-shim `Windows.h`, `-O3 -fno-math-errno -ffp-contract=fast` без `-mavx2`/
 > (`chug`, `scrapes`) он ближе к реальному шуму (−72…−80 дБ). Для калибровки Gate в 1B
 > использовать синтетическую тишину/паузы, а не этот показатель напрямую.
 
-Артефакты: `reports/iter_1A_plots/samples_eda_dashboard.png` (2090×1892),
-`reports/iter_1A_plots/samples_eda.json`.
+Артефакты: `docs/reports/iter_1A_plots/samples_eda_dashboard.png` (2090×1892),
+`docs/reports/iter_1A_plots/samples_eda.json`.
 
 ### 3.4. Размеры артефактов
 
@@ -210,7 +210,7 @@ case-shim `Windows.h`, `-O3 -fno-math-errno -ffp-contract=fast` без `-mavx2`/
 | :--- | ---: |
 | `.venv` | 334 MB (в `.gitignore`) |
 | `user/` | 48 MB |
-| `reports/iter_1A_plots/` | 1.7 MB |
+| `docs/reports/iter_1A_plots/` | 1.7 MB |
 | Inspection sheet PNG | 0.64 MB |
 | Samples dashboard PNG | 1.01 MB |
 

@@ -14,7 +14,7 @@
 - [x] Числовой CV-аудит `user/assets/` + inspection sheet + JSON.
 - [x] Числовой аудио-аудит `user/samples/` + dashboard + JSON.
 - [x] Черновой реестр APVTS-параметров и RFC для 1B.
-- [x] Отчёт `reports/iter_1A_report.md`.
+- [x] Отчёт `docs/reports/iter_1A_report.md`.
 
 ## Итерация 1B — Каркас, APVTS, цифровой ноль, сборка VST3
 - [x] Инициализировать `external/JUCE` (тег `7.0.12`), toolchain MinGW posix.

@@ -28,7 +28,7 @@ int main (int argc, char** argv)
     juce::ScopedJuceInitialiser_GUI init;
 
     auto outDir = juce::File::getCurrentWorkingDirectory().getChildFile (
-        argc > 1 ? juce::String (argv[1]) : juce::String ("reports/iter_1B_plots"));
+        argc > 1 ? juce::String (argv[1]) : juce::String ("docs/reports/iter_1B_plots"));
     outDir.createDirectory();
 
     gk::GlitchKnightProcessor processor;

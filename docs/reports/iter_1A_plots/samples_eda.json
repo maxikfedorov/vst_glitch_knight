@@ -2,7 +2,7 @@
   "generated_by": "src/scripts/eda_samples.py",
   "samples_dir": "/home/maxim/projects/sandbox/vst_glitch_knight/user/samples",
   "count": 4,
-  "dashboard": "reports/iter_1A_plots/samples_eda_dashboard.png",
+  "dashboard": "docs/reports/iter_1A_plots/samples_eda_dashboard.png",
   "records": [
     {
       "filename": "di_chug_dropE.wav",

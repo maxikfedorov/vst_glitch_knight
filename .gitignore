@@ -28,7 +28,7 @@ Thumbs.db
 # External dependencies (JUCE pulled via submodule/script, not committed raw here)
 external/JUCE/
 
-# Local rendered test outputs (keep reports/, ignore heavy renders)
+# Local rendered test outputs (keep docs/reports/, ignore heavy renders)
 data/iter_*/
 !data/test_inputs/.gitkeep
 

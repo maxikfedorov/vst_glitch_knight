@@ -2,7 +2,7 @@
   "generated_by": "src/scripts/eda_assets.py",
   "assets_dir": "/home/maxim/projects/sandbox/vst_glitch_knight/user/assets",
   "count": 12,
-  "sheet": "reports/iter_1A_plots/assets_inspection_sheet.png",
+  "sheet": "docs/reports/iter_1A_plots/assets_inspection_sheet.png",
   "records": [
     {
       "filename": "background_v1(4:3).jpg",

@@ -2,8 +2,8 @@
 """Numerical audio audit of reference DI samples for Glitch Knight (Iteration 1A).
 
 Strictly numeric (numpy/scipy/soundfile). Produces:
-  reports/iter_1A_plots/samples_eda.json
-  reports/iter_1A_plots/samples_eda_dashboard.png
+  docs/reports/iter_1A_plots/samples_eda.json
+  docs/reports/iter_1A_plots/samples_eda_dashboard.png
 """
 from __future__ import annotations
 
@@ -19,7 +19,7 @@ import matplotlib.pyplot as plt
 
 ROOT = Path(__file__).resolve().parents[2]
 SAMPLES = ROOT / "user" / "samples"
-OUT = ROOT / "reports" / "iter_1A_plots"
+OUT = ROOT / "docs" / "reports" / "iter_1A_plots"
 OUT.mkdir(parents=True, exist_ok=True)
 
 EPS = 1e-12

@@ -5,8 +5,8 @@ Runs: Null Test, Silence Sweep, Multi-SR x Multi-Block, Windows binary audit,
 UI pixel audit, and builds the human visual collage. Strictly numeric (PIL/numpy).
 
 Outputs:
-  reports/iter_1B_plots/validation_iter_1b.json
-  reports/iter_1B_plots/visual_summary_collage.png
+  docs/reports/iter_1B_plots/validation_iter_1b.json
+  docs/reports/iter_1B_plots/visual_summary_collage.png
 """
 from __future__ import annotations
 
@@ -21,7 +21,7 @@ ROOT = Path(__file__).resolve().parents[2]
 CLI = ROOT / "build_linux" / "gk_cli_artefacts" / "Release" / "gk_cli"
 TESTS = ROOT / "data" / "test_inputs"
 TMP = ROOT / ".temp" / "validate_1b"
-PLOTS = ROOT / "reports" / "iter_1B_plots"
+PLOTS = ROOT / "docs" / "reports" / "iter_1B_plots"
 TMP.mkdir(parents=True, exist_ok=True)
 PLOTS.mkdir(parents=True, exist_ok=True)
 

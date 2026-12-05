@@ -2,8 +2,8 @@
 """Numerical CV audit of user/assets for Glitch Knight (Iteration 1A).
 
 Strictly numeric inspection (no vision LLM). Produces:
-  reports/iter_1A_plots/assets_eda.json
-  reports/iter_1A_plots/assets_inspection_sheet.png
+  docs/reports/iter_1A_plots/assets_eda.json
+  docs/reports/iter_1A_plots/assets_inspection_sheet.png
 
 All measurements are deterministic and reproducible.
 """
@@ -19,7 +19,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parents[2]
 ASSETS = ROOT / "user" / "assets"
-OUT = ROOT / "reports" / "iter_1A_plots"
+OUT = ROOT / "docs" / "reports" / "iter_1A_plots"
 OUT.mkdir(parents=True, exist_ok=True)
 
 SNAKE_RE = re.compile(r"^[a-z0-9_.-]+$")

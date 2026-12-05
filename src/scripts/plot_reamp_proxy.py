@@ -13,7 +13,7 @@ import soundfile as sf
 from scipy import signal
 
 ROOT = Path(__file__).resolve().parents[2]
-OUT = ROOT / "reports" / "iter_1B_plots"
+OUT = ROOT / "docs" / "reports" / "iter_1B_plots"
 DATA = ROOT / "data" / "iter_1B"
 EPS = 1e-12
 

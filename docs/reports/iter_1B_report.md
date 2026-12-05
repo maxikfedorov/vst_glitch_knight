@@ -207,10 +207,10 @@ WININET, WINMM, WS2_32, WSOCK32, comdlg32, dxgi, msvcrt, ole32`.
 
 | Артефакт | Путь |
 | :--- | :--- |
-| Валидация JSON | `reports/iter_1B_plots/validation_iter_1b.json` |
-| UI 100/125/150 % | `reports/iter_1B_plots/ui_skeleton_{100,125,150}.png` |
-| Amp proxy график | `reports/iter_1B_plots/reamp_proxy_check.png` |
-| Сводный коллаж | `reports/iter_1B_plots/visual_summary_collage.png` |
+| Валидация JSON | `docs/reports/iter_1B_plots/validation_iter_1b.json` |
+| UI 100/125/150 % | `docs/reports/iter_1B_plots/ui_skeleton_{100,125,150}.png` |
+| Amp proxy график | `docs/reports/iter_1B_plots/reamp_proxy_check.png` |
+| Сводный коллаж | `docs/reports/iter_1B_plots/visual_summary_collage.png` |
 | Synthetic IR | `data/test_inputs/ir_4x12_synthetic.wav` |
 | Wet + reamped | `data/iter_1B/wet_*.wav`, `data/iter_1B/reamped_*.wav` |
 
