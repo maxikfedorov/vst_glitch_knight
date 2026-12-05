@@ -210,11 +210,61 @@
       (420 ms), кадры `p = 0.25` для A→B и B→A.
 
 ## Итерация 5A/5B — Advanced-шторка, визуализатор, MIDI
-- [ ] 5 вкладок Advanced (Input/Brain, Temporal, Mutator, Amp-Prep, Routing/MIDI).
-- [ ] `Alchemical Signal Scroll` (векторный визуализатор, минимальный CPU).
-- [ ] MIDI: CC-learn, Note Follow для FORGE, канал/диапазон.
-- [ ] Lock-free телеметрия (`std::atomic`) для LED/визуализатора.
-- [ ] Tooltips, About, PointingHandCursor, hover, double-click reset.
+
+### 5A — RFC, layout и Python-мокапы (закрыта)
+- [x] `assets/advanced_layout.json`: 5 вкладок, **41/41** `ADV_*` +
+      `SYS_MIDI_CHANNEL` = 42 отображаемых контрола, 0 дублей/пропусков.
+- [x] Геометрия: шторка `x=14, y=348, 932×360`; шапка `30 px`;
+      левая колонка `148 px`, центр `434 px`, правая `304 px`; нижний отступ `12 px`.
+- [x] Замер запечённых подписей: нижняя кромка `y=334`; зазор до шторки
+      **`14 px`** (требование `>= 10`), Top Bar и все 5 ручек вне шторки.
+- [x] Spotlight: вуаль `#0D0B09 @ 0.42` на `y=48..348`, круги `r=35`
+      (`addEllipse`/even-odd) вокруг `CLEAVE/DECAY`, `WRATH/DISCORD/DECAY`,
+      `PURGE`; клики по ручкам не блокируются.
+- [x] `build_advanced_layout_5a.py` + `render_advanced_mockup_5a.py`:
+      5 мокапов `960×720` (4× supersampling), `scroll_sheet_2x.png`,
+      `visual_summary_collage.png`, `ui_rfc_5a_metrics.json`.
+- [x] 5 режимов `Alchemical Signal Scroll`: `STRIKE/TAIL/GATE`,
+      `RUNIC SEAMS + HANN`, `ORDER SIGIL`, `SPECTRAL SHIELDS`, `CHAMBERS/COMPASS`.
+- [x] 8 числовых гейтов PASS: coverage `41/41`, clearance `14 px`,
+      collisions `0`, label overflow `0`, contrast `8.34…13.02`,
+      scroll distinctness `max IoU 0.055 / max corr 0.096`,
+      assets **`3.265 MB`** (`0` новых растров), base preserved
+      (Top Bar diff `0.0`, related knobs diff `0.0`).
+- [x] Отчёт `docs/reports/iter_5A_report.md` и коммит.
+
+### 5B — Боевая реализация Advanced + MIDI CC Learn
+- [ ] `AdvancedDrawer` (QWidget без QWidget в JUCE: `Component`):
+      выезд `220 ms` ease-out-cubic, `Esc`, повторный клик `ADVANCED`,
+      `Reset Tab`, `×`, clip по скруглённой панели, repaint только региона.
+- [ ] `SpotlightOverlay`: `Path` + `setUsingNonZeroWinding(false)`,
+      круги `addEllipse` `r=35` по `CORE_*`, прозрачность `0.42`, hit-test
+      верхних ручек сохраняется (`setInterceptsMouseClicks(false, false)`).
+- [ ] `AdvMiniKnob` `Ø36`: золотая дуга `−135…+135°`, live readout,
+      double-click reset, `Shift`-fine, wheel, `UndoManager` +
+      `apvts.copyState()` после `endGesture()`, right-click → `Learn CC`.
+- [ ] `AdvTogglePill`, `AdvDropdown`, `AdvSegmented`, `AdvInfoCard`:
+      linked/dim статусы для `ADV_PURGE_LINK` и `ADV_GATE_ENABLE`,
+      золотая дуга эффективного значения из `CORE_PURGE`.
+- [ ] `AlchemicalScroll` (5 режимов): `30–60 Hz` таймер, только
+      `std::atomic<float/bool/int>` (`brainStrike`, `brainTail`, `brainEnv`,
+      `siegeActive`, `midiNote`, `inPeak`), 0 аллокаций в `paint`,
+      предвычисленные `Path`, цель `< 0.5 %` CPU на открытой шторке.
+- [ ] `MidiCcRouter`: `std::array<std::atomic<int>, 128>` (индекс `0..52`
+      или `-1`), `armMidiLearn(paramIndex)`, фильтр `SYS_MIDI_CHANNEL`,
+      обработка CC в `processBlock` без блокировок, `AsyncUpdater` в GUI,
+      сериализация карты в `ValueTree` (`midiCcMap`) без ломки `.gkpreset`.
+- [ ] MIDI CC UI: статус-блок `V. ROUTING & MIDI` (счётчик, `Clear All CC`,
+      подсветка обученного контрола, отмена по `Esc`/правому клику).
+- [ ] Note Follow для FORGE: `ADV_MIDI_NOTE_MIN/MAX` как choice-степперы
+      с readout `C1…C7`, `ADV_PITCHBEND_RANGE 1..24 st`,
+      `ADV_MIDI_PITCH_FOLLOW` и `ADV_BRAIN_MIDI`.
+- [ ] Расширить пресет-пак до **14** заводских: сохранить `00..06`,
+      добавить `07..13` (см. отчёт 5A §2.6).
+- [ ] `validate_iter_5b.py`: 41 контрол живой (min/max влияет на звук),
+      drawer geometry, spotlight, CC learn/map persistence, scroll CPU,
+      `.gkpreset` совместимость, 0 аллокаций в `processBlock`.
+- [ ] Windows VST3/Standalone, `objdump`, system-deploy и отчёт `iter_5B`.
 
 ## Итерация 6 — Релиз и упаковка
 - [ ] NSIS installer (x64), Standalone + ярлык, uninstaller, per-user/system deploy.

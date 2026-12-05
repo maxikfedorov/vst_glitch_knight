@@ -1,0 +1,1463 @@
+{
+  "schema": 1,
+  "iteration": "5A",
+  "canvas": [
+    960,
+    720
+  ],
+  "total_adv_params": 41,
+  "total_display_params": 42,
+  "drawer": {
+    "x": 14,
+    "y": 348,
+    "w": 932,
+    "h": 360,
+    "radius": 10,
+    "header_y": 348,
+    "header_h": 30,
+    "content_y": 386,
+    "content_bottom": 700,
+    "left": {
+      "x": 22,
+      "y": 386,
+      "w": 148,
+      "tab_h": 58,
+      "gap": 4
+    },
+    "center": {
+      "x": 184,
+      "y": 386,
+      "w": 434
+    },
+    "right": {
+      "x": 634,
+      "y": 384,
+      "w": 304,
+      "h": 316
+    },
+    "padding_bottom": 12
+  },
+  "measurements": {
+    "drawer_top_y": 348,
+    "baked_label_bottom_y": 335,
+    "clearance_px": 13,
+    "base_render": "docs/reports/iter_4C_plots/ui_4c_default_100.png",
+    "method": "grayscale row profile (>95) in +-55 px columns under the 5 top knobs"
+  },
+  "spotlight": {
+    "veil_top": 48,
+    "veil_bottom": 348,
+    "color": "#0D0B09",
+    "alpha": 0.42,
+    "hole_radius": 35.0,
+    "note": "Even-odd mask: circles are punched with addEllipse around the linked top macro knobs. Radius 35 px ends at y=307.6, leaving the baked labels at y>=310 untouched. Click-through stays enabled for all 5 knobs."
+  },
+  "top_knobs": {
+    "CORE_WRATH": [
+      301.862,
+      272.646
+    ],
+    "CORE_DISCORD": [
+      391.175,
+      272.695
+    ],
+    "CORE_CLEAVE": [
+      480.488,
+      272.795
+    ],
+    "CORE_DECAY": [
+      569.801,
+      272.712
+    ],
+    "CORE_PURGE": [
+      659.114,
+      272.724
+    ]
+  },
+  "tabs": [
+    {
+      "index": 0,
+      "number": "I",
+      "id": "input_brain",
+      "title": "I. INPUT & BRAIN",
+      "subtitle": "Trim, input gate and the DI-Brain detector",
+      "scroll_title": "SCROLL I · VOX PRIMA",
+      "scroll_caption": "The strike, the tail and the gate",
+      "groups": [
+        {
+          "id": "g_input",
+          "title": "INPUT CONDITIONING",
+          "x": 184,
+          "y": 386,
+          "w": 434,
+          "h": 13
+        },
+        {
+          "id": "g_brain",
+          "title": "DI-BRAIN · SPL-DET",
+          "x": 184,
+          "y": 490,
+          "w": 434,
+          "h": 13
+        }
+      ],
+      "controls": [
+        {
+          "id": "ADV_INPUT_TRIM",
+          "type": "knob",
+          "label": "TRIM",
+          "group": "g_input",
+          "x": 184,
+          "y": 402,
+          "w": 104,
+          "h": 78,
+          "range": [
+            -12,
+            12
+          ],
+          "default": 0.0,
+          "unit": "dB",
+          "decimals": 1,
+          "hint": "Input trim ±12 dB",
+          "dim_when": null,
+          "relevance": [],
+          "linked": null
+        },
+        {
+          "id": "ADV_GATE_ENABLE",
+          "type": "toggle",
+          "label": "GATE",
+          "group": "g_input",
+          "x": 294,
+          "y": 402,
+          "w": 104,
+          "h": 78,
+          "default": false,
+          "on_text": "ON",
+          "off_text": "OFF",
+          "hint": "",
+          "dim_when": null,
+          "relevance": []
+        },
+        {
+          "id": "ADV_GATE_THRESHOLD",
+          "type": "knob",
+          "label": "THRESHOLD",
+          "group": "g_input",
+          "x": 404,
+          "y": 402,
+          "w": 104,
+          "h": 78,
+          "range": [
+            -80,
+            -20
+          ],
+          "default": -60.0,
+          "unit": "dBFS",
+          "decimals": 1,
+          "hint": "",
+          "dim_when": {
+            "param": "ADV_GATE_ENABLE",
+            "equals": false
+          },
+          "relevance": [],
+          "linked": null
+        },
+        {
+          "id": "ADV_GATE_RELEASE",
+          "type": "knob",
+          "label": "RELEASE",
+          "group": "g_input",
+          "x": 514,
+          "y": 402,
+          "w": 104,
+          "h": 78,
+          "range": [
+            5,
+            500
+          ],
+          "default": 80.0,
+          "unit": "ms",
+          "decimals": 1,
+          "hint": "",
+          "dim_when": {
+            "param": "ADV_GATE_ENABLE",
+            "equals": false
+          },
+          "relevance": [],
+          "linked": null
+        },
+        {
+          "id": "ADV_BRAIN_SENS",
+          "type": "knob",
+          "label": "SENS",
+          "group": "g_brain",
+          "x": 184,
+          "y": 506,
+          "w": 104,
+          "h": 78,
+          "range": [
+            0,
+            100
+          ],
+          "default": 50.0,
+          "unit": "%",
+          "decimals": 0,
+          "hint": "",
+          "dim_when": null,
+          "relevance": [],
+          "linked": null
+        },
+        {
+          "id": "ADV_BRAIN_ATTACK",
+          "type": "knob",
+          "label": "ATTACK",
+          "group": "g_brain",
+          "x": 294,
+          "y": 506,
+          "w": 104,
+          "h": 78,
+          "range": [
+            1,
+            50
+          ],
+          "default": 5.0,
+          "unit": "ms",
+          "decimals": 1,
+          "hint": "",
+          "dim_when": null,
+          "relevance": [],
+          "linked": null
+        },
+        {
+          "id": "ADV_BRAIN_RELEASE",
+          "type": "knob",
+          "label": "RELEASE",
+          "group": "g_brain",
+          "x": 404,
+          "y": 506,
+          "w": 104,
+          "h": 78,
+          "range": [
+            20,
+            500
+          ],
+          "default": 100.0,
+          "unit": "ms",
+          "decimals": 1,
+          "hint": "",
+          "dim_when": null,
+          "relevance": [],
+          "linked": null
+        },
+        {
+          "id": "ADV_BRAIN_BPF_LO",
+          "type": "knob",
+          "label": "BPF LO",
+          "group": "g_brain",
+          "x": 514,
+          "y": 506,
+          "w": 104,
+          "h": 78,
+          "range": [
+            80,
+            400
+          ],
+          "default": 150.0,
+          "unit": "Hz",
+          "decimals": 0,
+          "hint": "",
+          "dim_when": null,
+          "relevance": [],
+          "linked": null
+        },
+        {
+          "id": "ADV_BRAIN_BPF_HI",
+          "type": "knob",
+          "label": "BPF HI",
+          "group": "g_brain",
+          "x": 184,
+          "y": 588,
+          "w": 104,
+          "h": 78,
+          "range": [
+            2000,
+            8000
+          ],
+          "default": 4000.0,
+          "unit": "Hz",
+          "decimals": 0,
+          "hint": "",
+          "dim_when": null,
+          "relevance": [],
+          "linked": null
+        },
+        {
+          "id": "ADV_BRAIN_MIDI",
+          "type": "toggle",
+          "label": "MIDI MOD",
+          "group": "g_brain",
+          "x": 294,
+          "y": 588,
+          "w": 104,
+          "h": 78,
+          "default": false,
+          "on_text": "ON",
+          "off_text": "OFF",
+          "hint": "",
+          "dim_when": null,
+          "relevance": []
+        },
+        {
+          "id": "info_bpf",
+          "type": "info",
+          "title": "BPF BAND",
+          "body": "150 Hz – 4 kHz analysis window",
+          "x": 404,
+          "y": 588,
+          "w": 214,
+          "h": 78,
+          "icon": "bracket"
+        }
+      ],
+      "spotlight": [],
+      "adv_param_count": 10,
+      "display_param_count": 10
+    },
+    {
+      "index": 1,
+      "number": "II",
+      "id": "temporal",
+      "title": "II. TEMPORAL",
+      "subtitle": "SIEGE loop, drift kinetics and feedback",
+      "scroll_title": "SCROLL II · FILUM TEMPORIS",
+      "scroll_caption": "The thread cut into runes",
+      "groups": [
+        {
+          "id": "g_loop",
+          "title": "LOOP & SYNC",
+          "x": 184,
+          "y": 386,
+          "w": 434,
+          "h": 13
+        },
+        {
+          "id": "g_kinetics",
+          "title": "KINETICS & FEEDBACK",
+          "x": 184,
+          "y": 490,
+          "w": 434,
+          "h": 13
+        }
+      ],
+      "controls": [
+        {
+          "id": "ADV_SIEGE_LATCH",
+          "type": "toggle",
+          "label": "SIEGE MODE",
+          "group": "g_loop",
+          "x": 184,
+          "y": 402,
+          "w": 104,
+          "h": 78,
+          "default": false,
+          "on_text": "LATCH",
+          "off_text": "MOMENT.",
+          "hint": "",
+          "dim_when": null,
+          "relevance": []
+        },
+        {
+          "id": "ADV_BPM_SYNC",
+          "type": "toggle",
+          "label": "BPM SYNC",
+          "group": "g_loop",
+          "x": 294,
+          "y": 402,
+          "w": 104,
+          "h": 78,
+          "default": false,
+          "on_text": "SYNC",
+          "off_text": "FREE",
+          "hint": "",
+          "dim_when": null,
+          "relevance": []
+        },
+        {
+          "id": "ADV_CLEAVE_DIV",
+          "type": "dropdown",
+          "label": "CLEAVE DIV",
+          "group": "g_loop",
+          "x": 404,
+          "y": 402,
+          "w": 214,
+          "h": 78,
+          "choices": [
+            "1/64",
+            "1/32",
+            "1/32T",
+            "1/16",
+            "1/16T",
+            "1/8",
+            "1/4"
+          ],
+          "default": "1/16",
+          "hint": "",
+          "dim_when": {
+            "param": "ADV_BPM_SYNC",
+            "equals": false
+          },
+          "relevance": []
+        },
+        {
+          "id": "ADV_XFADE_MS",
+          "type": "knob",
+          "label": "XFADE",
+          "group": "g_kinetics",
+          "x": 184,
+          "y": 506,
+          "w": 104,
+          "h": 78,
+          "range": [
+            1,
+            8
+          ],
+          "default": 3.0,
+          "unit": "ms",
+          "decimals": 1,
+          "hint": "",
+          "dim_when": null,
+          "relevance": [],
+          "linked": null
+        },
+        {
+          "id": "ADV_ZC_SNAP",
+          "type": "toggle",
+          "label": "ZC SNAP",
+          "group": "g_kinetics",
+          "x": 294,
+          "y": 506,
+          "w": 104,
+          "h": 78,
+          "default": false,
+          "on_text": "ON",
+          "off_text": "OFF",
+          "hint": "",
+          "dim_when": null,
+          "relevance": []
+        },
+        {
+          "id": "ADV_DRIFT_SHAPE",
+          "type": "dropdown",
+          "label": "DRIFT SHAPE",
+          "group": "g_kinetics",
+          "x": 404,
+          "y": 506,
+          "w": 214,
+          "h": 78,
+          "choices": [
+            "Tape-Stop",
+            "Pitch-Up",
+            "Random-Chop",
+            "Reverse"
+          ],
+          "default": "Tape-Stop",
+          "hint": "",
+          "dim_when": null,
+          "relevance": []
+        },
+        {
+          "id": "ADV_THRU_DUCK",
+          "type": "knob",
+          "label": "THRU / DUCK",
+          "group": "g_kinetics",
+          "x": 184,
+          "y": 588,
+          "w": 104,
+          "h": 78,
+          "range": [
+            0,
+            100
+          ],
+          "default": 50.0,
+          "unit": "%",
+          "decimals": 0,
+          "hint": "",
+          "dim_when": null,
+          "relevance": [],
+          "linked": null
+        },
+        {
+          "id": "ADV_TEMPORAL_FB",
+          "type": "knob",
+          "label": "FEEDBACK",
+          "group": "g_kinetics",
+          "x": 294,
+          "y": 588,
+          "w": 104,
+          "h": 78,
+          "range": [
+            0,
+            96
+          ],
+          "default": 0.0,
+          "unit": "%",
+          "decimals": 0,
+          "hint": "",
+          "dim_when": null,
+          "relevance": [],
+          "linked": null
+        },
+        {
+          "id": "ADV_DRIFT_CENTS",
+          "type": "knob",
+          "label": "DRIFT",
+          "group": "g_kinetics",
+          "x": 404,
+          "y": 588,
+          "w": 104,
+          "h": 78,
+          "range": [
+            -50,
+            50
+          ],
+          "default": 0.0,
+          "unit": "c",
+          "decimals": 0,
+          "hint": "",
+          "dim_when": null,
+          "relevance": [],
+          "linked": null
+        },
+        {
+          "id": "info_fb",
+          "type": "info",
+          "title": "FB CAP",
+          "body": "≤ 0.96 · tanh in loop",
+          "x": 514,
+          "y": 588,
+          "w": 104,
+          "h": 78,
+          "icon": "shield"
+        }
+      ],
+      "spotlight": [
+        "CORE_CLEAVE",
+        "CORE_DECAY"
+      ],
+      "adv_param_count": 9,
+      "display_param_count": 9
+    },
+    {
+      "index": 2,
+      "number": "III",
+      "id": "mutator",
+      "title": "III. MUTATOR",
+      "subtitle": "Pitch, comb, cyber texture and crush",
+      "scroll_title": "SCROLL III · SIGILLUM MUTATIONIS",
+      "scroll_caption": "A sigil that follows the active Order",
+      "groups": [
+        {
+          "id": "g_pitch",
+          "title": "PITCH & COMB",
+          "x": 184,
+          "y": 386,
+          "w": 434,
+          "h": 13
+        },
+        {
+          "id": "g_cyber",
+          "title": "CYBER & CRUSH",
+          "x": 184,
+          "y": 490,
+          "w": 434,
+          "h": 13
+        }
+      ],
+      "controls": [
+        {
+          "id": "ADV_PITCH_MIX",
+          "type": "knob",
+          "label": "PITCH MIX",
+          "group": "g_pitch",
+          "x": 184,
+          "y": 402,
+          "w": 104,
+          "h": 78,
+          "range": [
+            0,
+            100
+          ],
+          "default": 100.0,
+          "unit": "%",
+          "decimals": 0,
+          "hint": "",
+          "dim_when": null,
+          "relevance": [],
+          "linked": null
+        },
+        {
+          "id": "ADV_PITCH_SMOOTH",
+          "type": "toggle",
+          "label": "PITCH MODE",
+          "group": "g_pitch",
+          "x": 294,
+          "y": 402,
+          "w": 104,
+          "h": 78,
+          "default": true,
+          "on_text": "SMOOTH",
+          "off_text": "STEPPED",
+          "hint": "",
+          "dim_when": null,
+          "relevance": []
+        },
+        {
+          "id": "ADV_PITCH_MICRO",
+          "type": "knob",
+          "label": "MICRO",
+          "group": "g_pitch",
+          "x": 404,
+          "y": 402,
+          "w": 104,
+          "h": 78,
+          "range": [
+            -50,
+            50
+          ],
+          "default": 0.0,
+          "unit": "c",
+          "decimals": 0,
+          "hint": "",
+          "dim_when": null,
+          "relevance": [],
+          "linked": null
+        },
+        {
+          "id": "ADV_COMB_DELAY",
+          "type": "knob",
+          "label": "COMB",
+          "group": "g_pitch",
+          "x": 514,
+          "y": 402,
+          "w": 104,
+          "h": 78,
+          "range": [
+            1.5,
+            25
+          ],
+          "default": 8.0,
+          "unit": "ms",
+          "decimals": 1,
+          "hint": "",
+          "dim_when": null,
+          "relevance": [],
+          "linked": null
+        },
+        {
+          "id": "ADV_COMB_FEEDBACK",
+          "type": "knob",
+          "label": "COMB FB",
+          "group": "g_cyber",
+          "x": 184,
+          "y": 506,
+          "w": 104,
+          "h": 78,
+          "range": [
+            0,
+            98.5
+          ],
+          "default": 40.0,
+          "unit": "%",
+          "decimals": 1,
+          "hint": "",
+          "dim_when": null,
+          "relevance": [],
+          "linked": null
+        },
+        {
+          "id": "ADV_RING_FS_MORPH",
+          "type": "knob",
+          "label": "RING ↔ FS",
+          "group": "g_cyber",
+          "x": 294,
+          "y": 506,
+          "w": 104,
+          "h": 78,
+          "range": [
+            0,
+            100
+          ],
+          "default": 50.0,
+          "unit": "%",
+          "decimals": 0,
+          "hint": "",
+          "dim_when": null,
+          "relevance": [],
+          "linked": null
+        },
+        {
+          "id": "ADV_BIT_DEPTH",
+          "type": "knob",
+          "label": "BITS",
+          "group": "g_cyber",
+          "x": 404,
+          "y": 506,
+          "w": 104,
+          "h": 78,
+          "range": [
+            4,
+            16
+          ],
+          "default": 16.0,
+          "unit": "bit",
+          "decimals": 0,
+          "hint": "",
+          "dim_when": null,
+          "relevance": [],
+          "linked": null
+        },
+        {
+          "id": "ADV_SR_REDUCE",
+          "type": "knob",
+          "label": "SR REDUCE",
+          "group": "g_cyber",
+          "x": 514,
+          "y": 506,
+          "w": 104,
+          "h": 78,
+          "range": [
+            1,
+            64
+          ],
+          "default": 1.0,
+          "unit": "×",
+          "decimals": 0,
+          "hint": "",
+          "dim_when": null,
+          "relevance": [],
+          "linked": null
+        },
+        {
+          "id": "ADV_CRUSH_MIX",
+          "type": "knob",
+          "label": "CRUSH MIX",
+          "group": "g_cyber",
+          "x": 184,
+          "y": 588,
+          "w": 104,
+          "h": 78,
+          "range": [
+            0,
+            100
+          ],
+          "default": 0.0,
+          "unit": "%",
+          "decimals": 0,
+          "hint": "",
+          "dim_when": null,
+          "relevance": [],
+          "linked": null
+        },
+        {
+          "id": "ADV_MIDI_PITCH_FOLLOW",
+          "type": "toggle",
+          "label": "MIDI FOLLOW",
+          "group": "g_cyber",
+          "x": 294,
+          "y": 588,
+          "w": 104,
+          "h": 78,
+          "default": false,
+          "on_text": "ON",
+          "off_text": "OFF",
+          "hint": "",
+          "dim_when": null,
+          "relevance": []
+        },
+        {
+          "id": "info_order",
+          "type": "info",
+          "title": "ORDER AWARENESS",
+          "body": "Gold dot marks the controls used by the active Order · all remain editable",
+          "x": 404,
+          "y": 588,
+          "w": 214,
+          "h": 78,
+          "icon": "dot"
+        }
+      ],
+      "spotlight": [
+        "CORE_WRATH",
+        "CORE_DISCORD",
+        "CORE_DECAY"
+      ],
+      "adv_param_count": 10,
+      "display_param_count": 10
+    },
+    {
+      "index": 3,
+      "number": "IV",
+      "id": "ampprep",
+      "title": "IV. AMP-PREP",
+      "subtitle": "PURGE macro, manual EQ and pick attack",
+      "scroll_title": "SCROLL IV · CLYPEUS PURGATIONIS",
+      "scroll_caption": "Two heraldic shields close on the spectrum",
+      "groups": [
+        {
+          "id": "g_purge",
+          "title": "PURGE MACRO & MANUAL EQ",
+          "x": 184,
+          "y": 386,
+          "w": 434,
+          "h": 13
+        },
+        {
+          "id": "g_drive",
+          "title": "ATTACK & DRIVE",
+          "x": 184,
+          "y": 490,
+          "w": 434,
+          "h": 13
+        }
+      ],
+      "controls": [
+        {
+          "id": "ADV_PURGE_LINK",
+          "type": "toggle",
+          "label": "PURGE LINK",
+          "group": "g_purge",
+          "x": 184,
+          "y": 402,
+          "w": 214,
+          "h": 78,
+          "default": true,
+          "on_text": "LINKED",
+          "off_text": "MANUAL",
+          "hint": "",
+          "dim_when": null,
+          "relevance": []
+        },
+        {
+          "id": "ADV_HPF_MANUAL",
+          "type": "knob",
+          "label": "HPF",
+          "group": "g_purge",
+          "x": 404,
+          "y": 402,
+          "w": 104,
+          "h": 78,
+          "range": [
+            20,
+            400
+          ],
+          "default": 30.0,
+          "unit": "Hz",
+          "decimals": 0,
+          "hint": "",
+          "dim_when": {
+            "param": "ADV_PURGE_LINK",
+            "equals": true
+          },
+          "relevance": [],
+          "linked": {
+            "source": "CORE_PURGE",
+            "curve": "hpf 30→280 Hz"
+          }
+        },
+        {
+          "id": "ADV_LPF_MANUAL",
+          "type": "knob",
+          "label": "LPF",
+          "group": "g_purge",
+          "x": 514,
+          "y": 402,
+          "w": 104,
+          "h": 78,
+          "range": [
+            3000,
+            20000
+          ],
+          "default": 20000.0,
+          "unit": "Hz",
+          "decimals": 0,
+          "hint": "",
+          "dim_when": {
+            "param": "ADV_PURGE_LINK",
+            "equals": true
+          },
+          "relevance": [],
+          "linked": {
+            "source": "CORE_PURGE",
+            "curve": "lpf 18→5.2 kHz"
+          }
+        },
+        {
+          "id": "ADV_MID_FREQ",
+          "type": "knob",
+          "label": "MID FREQ",
+          "group": "g_drive",
+          "x": 184,
+          "y": 506,
+          "w": 104,
+          "h": 78,
+          "range": [
+            800,
+            5000
+          ],
+          "default": 2200.0,
+          "unit": "Hz",
+          "decimals": 0,
+          "hint": "",
+          "dim_when": null,
+          "relevance": [],
+          "linked": null
+        },
+        {
+          "id": "ADV_MID_GAIN",
+          "type": "knob",
+          "label": "MID GAIN",
+          "group": "g_drive",
+          "x": 294,
+          "y": 506,
+          "w": 104,
+          "h": 78,
+          "range": [
+            0,
+            6
+          ],
+          "default": 0.0,
+          "unit": "dB",
+          "decimals": 1,
+          "hint": "",
+          "dim_when": {
+            "param": "ADV_PURGE_LINK",
+            "equals": true
+          },
+          "relevance": [],
+          "linked": {
+            "source": "CORE_PURGE",
+            "curve": "bell 0→+4.5 dB"
+          }
+        },
+        {
+          "id": "ADV_PICK_BLEND",
+          "type": "knob",
+          "label": "PICK BLEND",
+          "group": "g_drive",
+          "x": 404,
+          "y": 506,
+          "w": 104,
+          "h": 78,
+          "range": [
+            0,
+            100
+          ],
+          "default": 50.0,
+          "unit": "%",
+          "decimals": 0,
+          "hint": "",
+          "dim_when": null,
+          "relevance": [],
+          "linked": null
+        },
+        {
+          "id": "ADV_PRE_SAT_DRIVE",
+          "type": "knob",
+          "label": "PRE-SAT",
+          "group": "g_drive",
+          "x": 514,
+          "y": 506,
+          "w": 104,
+          "h": 78,
+          "range": [
+            0,
+            100
+          ],
+          "default": 0.0,
+          "unit": "%",
+          "decimals": 0,
+          "hint": "",
+          "dim_when": null,
+          "relevance": [],
+          "linked": null
+        },
+        {
+          "id": "info_link",
+          "type": "info",
+          "title": "PURGE LINK ACTIVE",
+          "body": "HPF · LPF · MID GAIN follow CORE_PURGE; the gold arc shows the effective value",
+          "x": 184,
+          "y": 588,
+          "w": 434,
+          "h": 78,
+          "icon": "link"
+        }
+      ],
+      "spotlight": [
+        "CORE_PURGE"
+      ],
+      "adv_param_count": 7,
+      "display_param_count": 7
+    },
+    {
+      "index": 4,
+      "number": "V",
+      "id": "routing_midi",
+      "title": "V. ROUTING & MIDI",
+      "subtitle": "Signal order, stereo spread, note range and CC learn",
+      "scroll_title": "SCROLL V · ROSA VIARUM",
+      "scroll_caption": "Two chambers, one compass",
+      "groups": [
+        {
+          "id": "g_route",
+          "title": "SIGNAL PATH",
+          "x": 184,
+          "y": 386,
+          "w": 434,
+          "h": 13
+        },
+        {
+          "id": "g_midi",
+          "title": "MIDI & TRACKING",
+          "x": 184,
+          "y": 490,
+          "w": 434,
+          "h": 13
+        }
+      ],
+      "controls": [
+        {
+          "id": "ADV_SIGNAL_ORDER",
+          "type": "segmented",
+          "label": "SIGNAL ORDER",
+          "group": "g_route",
+          "x": 184,
+          "y": 402,
+          "w": 214,
+          "h": 78,
+          "choices": [
+            "Temporal → Mutator",
+            "Mutator → Temporal"
+          ],
+          "default": "Temporal → Mutator",
+          "hint": "",
+          "dim_when": null,
+          "relevance": []
+        },
+        {
+          "id": "ADV_STEREO_SPREAD",
+          "type": "knob",
+          "label": "SPREAD",
+          "group": "g_route",
+          "x": 404,
+          "y": 402,
+          "w": 104,
+          "h": 78,
+          "range": [
+            0,
+            100
+          ],
+          "default": 0.0,
+          "unit": "%",
+          "decimals": 0,
+          "hint": "",
+          "dim_when": null,
+          "relevance": [],
+          "linked": null
+        },
+        {
+          "id": "SYS_MIDI_CHANNEL",
+          "type": "dropdown",
+          "label": "MIDI CH",
+          "group": "g_route",
+          "x": 514,
+          "y": 402,
+          "w": 104,
+          "h": 78,
+          "choices": [
+            "Omni",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10",
+            "11",
+            "12",
+            "13",
+            "14",
+            "15",
+            "16"
+          ],
+          "default": "Omni",
+          "hint": "",
+          "dim_when": null,
+          "relevance": []
+        },
+        {
+          "id": "ADV_MIDI_NOTE_MIN",
+          "type": "knob",
+          "label": "NOTE MIN",
+          "group": "g_midi",
+          "x": 184,
+          "y": 506,
+          "w": 104,
+          "h": 78,
+          "range": [
+            0,
+            127
+          ],
+          "default": 24.0,
+          "unit": "",
+          "decimals": 0,
+          "hint": "C1 (MIDI 24)",
+          "dim_when": null,
+          "relevance": [],
+          "linked": null
+        },
+        {
+          "id": "ADV_MIDI_NOTE_MAX",
+          "type": "knob",
+          "label": "NOTE MAX",
+          "group": "g_midi",
+          "x": 294,
+          "y": 506,
+          "w": 104,
+          "h": 78,
+          "range": [
+            0,
+            127
+          ],
+          "default": 96.0,
+          "unit": "",
+          "decimals": 0,
+          "hint": "C7 (MIDI 96)",
+          "dim_when": null,
+          "relevance": [],
+          "linked": null
+        },
+        {
+          "id": "ADV_PITCHBEND_RANGE",
+          "type": "knob",
+          "label": "BEND RANGE",
+          "group": "g_midi",
+          "x": 404,
+          "y": 506,
+          "w": 104,
+          "h": 78,
+          "range": [
+            1,
+            24
+          ],
+          "default": 12.0,
+          "unit": "st",
+          "decimals": 0,
+          "hint": "",
+          "dim_when": null,
+          "relevance": [],
+          "linked": null
+        },
+        {
+          "id": "info_notes",
+          "type": "info",
+          "title": "PICKUP RANGE",
+          "body": "C1 – C7 · 24…96",
+          "x": 514,
+          "y": 506,
+          "w": 104,
+          "h": 78,
+          "icon": "note"
+        },
+        {
+          "id": "info_cc",
+          "type": "info",
+          "title": "MIDI CC MAP",
+          "body": "Right-click any control to Learn CC · 0 mapped · Clear All CC",
+          "x": 184,
+          "y": 588,
+          "w": 434,
+          "h": 78,
+          "icon": "midi"
+        }
+      ],
+      "spotlight": [],
+      "adv_param_count": 5,
+      "display_param_count": 6
+    }
+  ],
+  "scrolls": [
+    {
+      "tab": "input_brain",
+      "mode": "strike_tail_gate",
+      "frame": [
+        642,
+        418,
+        930,
+        692
+      ],
+      "layers": [
+        "grid",
+        "gate_zone",
+        "di_wave",
+        "gate_threshold",
+        "strike_burst",
+        "tail_flame",
+        "bpf_bracket"
+      ],
+      "labels": [
+        "STRIKE",
+        "TAIL",
+        "GATE −60 dBFS",
+        "BPF 150 Hz – 4 kHz"
+      ],
+      "palette": {
+        "bg": "#15120E",
+        "grid": "#292218",
+        "thread": "#E5BE67",
+        "danger": "#C84333",
+        "attack": "#F2B544",
+        "parchment": "#E8DCC4"
+      },
+      "math": {
+        "wave": "x(t)=pick(t)*exp(-t/0.33)+0.16*sin(2π*3.1t)*exp(-t/0.9)",
+        "pick": "gaussian at t=0.07, sigma=0.012",
+        "gate": "horizontal line at -60 dBFS; zone below is hatched",
+        "bpf": "bracket from 150 Hz to 4 kHz on a decorative log axis"
+      }
+    },
+    {
+      "tab": "temporal",
+      "mode": "loop_runic_time",
+      "frame": [
+        642,
+        418,
+        930,
+        692
+      ],
+      "layers": [
+        "grid",
+        "duck_shadow",
+        "feedback_echoes",
+        "thread",
+        "rune_ticks",
+        "hann_arcs",
+        "drift_curve"
+      ],
+      "labels": [
+        "CLEAVE 60 ms",
+        "XFADE 3.0 ms",
+        "TAPE-STOP",
+        "FB 0 %"
+      ],
+      "palette": {
+        "bg": "#15120E",
+        "grid": "#292218",
+        "thread": "#E5BE67",
+        "danger": "#C84333",
+        "attack": "#F2B544",
+        "parchment": "#E8DCC4"
+      },
+      "math": {
+        "cleave_px": "clamp(14, 2.6*cleave_ms, 62)",
+        "hann": "seam arc h(x)=sin²(πx/w) over ±xfade_px",
+        "drift": "Tape-Stop: y=0.5+0.42*t^1.7; Pitch-Up: 1-t^1.7; Random-Chop: quantised pseudo-random steps; Reverse: mirrored ramp",
+        "duck": "lower envelope alpha = 0.10 + 0.45*duck"
+      }
+    },
+    {
+      "tab": "mutator",
+      "mode": "adaptive_order_sigil",
+      "frame": [
+        642,
+        418,
+        930,
+        692
+      ],
+      "layers": [
+        "grid",
+        "order_glyphs",
+        "main_sigil",
+        "echo_arcs",
+        "legend",
+        "note_badge"
+      ],
+      "labels": [
+        "I SCREAM",
+        "II CYBER",
+        "III SHARD",
+        "IV FORGE",
+        "V VEIL"
+      ],
+      "palette": {
+        "bg": "#15120E",
+        "grid": "#292218",
+        "thread": "#E5BE67",
+        "danger": "#C84333",
+        "attack": "#F2B544",
+        "parchment": "#E8DCC4"
+      },
+      "math": {
+        "scream": "thread splits into two antipodal cinnabar lightning paths; echo arcs at +-18/36 px",
+        "cyber": "two quadrature phase rings + sidebands + bit staircase",
+        "shard": "jagged packet crystals with quantisation grid",
+        "forge": "standing string wave with harmonic nodes + note badge",
+        "veil": "wavy ribbon with dark memory gaps"
+      }
+    },
+    {
+      "tab": "ampprep",
+      "mode": "spectral_shields",
+      "frame": [
+        642,
+        418,
+        930,
+        692
+      ],
+      "layers": [
+        "grid",
+        "log_axis",
+        "sub_hatch",
+        "aliasing_hatch",
+        "response_curve",
+        "shields",
+        "presat_inset",
+        "pick_tap"
+      ],
+      "labels": [
+        "20 Hz",
+        "2.2 kHz",
+        "20 kHz",
+        "HPF 30",
+        "LPF 20k",
+        "PICK 2.5 kHz"
+      ],
+      "palette": {
+        "bg": "#15120E",
+        "grid": "#292218",
+        "thread": "#E5BE67",
+        "danger": "#C84333",
+        "attack": "#F2B544",
+        "parchment": "#E8DCC4"
+      },
+      "math": {
+        "x": "x(f)=x0+(x1-x0)*log10(f/20)/log10(1000)",
+        "hpf": "6 dB/oct high-pass at 30 Hz",
+        "lpf": "12 dB/oct low-pass at 20 kHz",
+        "bell": "peaking +0 dB at 2.2 kHz (default), up to +4.5 dB",
+        "pick": "dynamic +3 dB spike at 2.5 kHz",
+        "presat": "soft tanh knee inset in the lower-right corner"
+      }
+    },
+    {
+      "tab": "routing_midi",
+      "mode": "chambers_compass_notes",
+      "frame": [
+        642,
+        418,
+        930,
+        692
+      ],
+      "layers": [
+        "grid",
+        "chambers",
+        "direction_arrow",
+        "compass_rose",
+        "spread_diamond",
+        "note_tape"
+      ],
+      "labels": [
+        "TEMPORAL",
+        "MUTATOR",
+        "TEMPORAL → MUTATOR",
+        "SPREAD 0 %",
+        "C1 … C7"
+      ],
+      "palette": {
+        "bg": "#15120E",
+        "grid": "#292218",
+        "thread": "#E5BE67",
+        "danger": "#C84333",
+        "attack": "#F2B544",
+        "parchment": "#E8DCC4"
+      },
+      "math": {
+        "chambers": "two rounded alchemical chambers with arched doors",
+        "compass": "vertical mono needle at 0 %; diamond half-width = 4+0.42*spread",
+        "notes": "tape from C1 to C7, active band 24..96 highlighted"
+      }
+    }
+  ],
+  "theme": {
+    "drawer_bg": "#14110D",
+    "drawer_panel": "#1A1611",
+    "drawer_panel_alt": "#201C16",
+    "gold": "#E8D5AA",
+    "gold_bright": "#F0C76E",
+    "parchment": "#D8C8A8",
+    "secondary": "#C4B498",
+    "muted": "#8E8068",
+    "divider": "#2E271C",
+    "danger": "#C84333",
+    "attack": "#F2B544",
+    "grid": "#292218",
+    "scroll_bg": "#15120E"
+  },
+  "contrast_pairs": [
+    {
+      "fg": "#E8D5AA",
+      "bg": "#14110D",
+      "role": "drawer header title"
+    },
+    {
+      "fg": "#C4B498",
+      "bg": "#14110D",
+      "role": "drawer header subtitle"
+    },
+    {
+      "fg": "#F0C76E",
+      "bg": "#241F18",
+      "role": "active tab"
+    },
+    {
+      "fg": "#C4B498",
+      "bg": "#1A1611",
+      "role": "inactive tab"
+    },
+    {
+      "fg": "#D8C8A8",
+      "bg": "#1A1611",
+      "role": "control label"
+    },
+    {
+      "fg": "#E8D5AA",
+      "bg": "#1A1611",
+      "role": "control value"
+    },
+    {
+      "fg": "#E8D5AA",
+      "bg": "#15120E",
+      "role": "scroll title"
+    },
+    {
+      "fg": "#C4B498",
+      "bg": "#201C16",
+      "role": "info hint"
+    }
+  ],
+  "assets_policy": {
+    "new_raster_bytes": 0,
+    "budget_mb": 3.5,
+    "note": "The drawer, controls and all 5 scrolls are 100% vector Path draws in 5B."
+  },
+  "radius_contract": {
+    "top_bar_bottom": 48,
+    "top_knob_label_top": 310,
+    "spotlight_hole_radius": 35.0,
+    "spotlight_hole_bottom": 307.795
+  }
+}
