@@ -1,19 +1,32 @@
 #!/usr/bin/env python3
-"""Glitch Knight — media asset pipeline (Iteration M1).
+"""Glitch Knight — media asset pipeline (Iteration M2).
 
 Idempotent converter that turns the raw art in ``user/media/`` into the
 release-ready web images and Windows NSIS bitmaps used by the repository.
 
+Iteration M2 additions
+----------------------
+* Five medieval schematic plates (Plates I–V) are converted to TrueColor RGB
+  WebP at a fixed 1600 px width with the native aspect ratio preserved.
+* The four M1 photo banners and the GitHub social preview are promoted from
+  indexed 8-bit PNG to TrueColor RGB WebP / JPEG.  The obsolete ``.png``
+  duplicates are deleted so no dead paths survive.
+* ``brand_crest`` and ``app_icon_256`` stay TrueColor RGBA PNG.
+
 Design rules
 ------------
 * ``user/media/`` is strictly read-only; nothing is ever written there.
+* The real source format is detected from the file signature (Pillow), never
+  from the misleading ``.jpg`` extension.
 * Every output is deterministic: re-running the script with unchanged sources
   produces byte-identical web images / BMPs and an equivalent ICO.
 * If a source slot is missing (or empty), an on-brand medieval placeholder is
   rendered at the exact target resolution and flagged ``PLACEHOLDER`` in JSON.
-* Every generated artifact is verified after writing: exact pixel dimensions,
-  24-bit uncompressed RGB for NSIS BMPs, all 7 ICO layers, and web weight
-  budgets.  The machine-readable result is dumped to JSON (``PASS``/``FAIL``).
+* Every generated artifact is verified after writing: exact pixel dimensions
+  (or exact width for aspect-preserving plates), TrueColor ``RGB`` for all
+  photographs and plates, 24-bit uncompressed RGB for NSIS BMPs, all 7 ICO
+  layers, and web weight budgets.  The machine-readable result is dumped to
+  JSON (``PASS``/``FAIL``).
 
 Usage
 -----
@@ -29,10 +42,10 @@ from __future__ import annotations
 
 import argparse
 import json
-import math
+import re
 import struct
 import sys
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Iterable
@@ -59,6 +72,15 @@ FONT_SANS_BOLD = FONT_DIR / "DejaVuSans-Bold.ttf"
 
 SOURCE_EXTENSIONS = (".png", ".jpg", ".jpeg", ".webp", ".bmp", ".tif", ".tiff")
 
+# M1 indexed PNG artifacts that must not survive the M2 TrueColor upgrade.
+STALE_M1_PNGS = (
+    "hero_banner.png",
+    "github_social_preview.png",
+    "pedal_showcase.png",
+    "promo_studio_rig.png",
+    "promo_alchemical_signal.png",
+)
+
 
 # ---------------------------------------------------------------------------
 # Slot definitions
@@ -72,6 +94,24 @@ class WebSpec:
     max_kb: int
     keep_alpha: bool = False
     mode: str = "cover"  # cover = center-crop, fill = resize whole frame
+    fmt: str = "PNG"     # PNG | WEBP | JPEG
+    quality: int = 90
+    # Exact source filename when the slot name does not match the file stem.
+    source_name: str | None = None
+    stale: tuple[str, ...] = ()
+
+
+@dataclass(frozen=True)
+class PlateSpec:
+    """Medieval schematic plate: fixed width, native aspect ratio preserved."""
+
+    slot: str
+    out: str
+    width: int
+    max_kb: int = 550
+    quality_ladder: tuple[int, ...] = (92, 88, 85)
+    source_name: str | None = None
+    placeholder_size: tuple[int, int] = (1600, 893)
 
 
 @dataclass(frozen=True)
@@ -92,12 +132,50 @@ class BmpSpec:
 
 
 WEB_SPECS: tuple[WebSpec, ...] = (
-    WebSpec("hero_banner", "docs/images/hero_banner.png", 1920, 823, 500),
-    WebSpec("github_social_preview", "docs/images/github_social_preview.png", 1280, 640, 500),
-    WebSpec("pedal_showcase", "docs/images/pedal_showcase.png", 1600, 900, 450),
-    WebSpec("promo_studio_rig", "docs/images/promo_studio_rig.png", 1600, 900, 450),
-    WebSpec("promo_alchemical_signal", "docs/images/promo_alchemical_signal.png", 1600, 900, 450),
+    WebSpec(
+        "hero_banner", "docs/images/hero_banner.webp", 1920, 823, 500,
+        fmt="WEBP", quality=90, stale=("docs/images/hero_banner.png",),
+    ),
+    WebSpec(
+        "github_social_preview", "docs/images/github_social_preview.jpg", 1280, 640, 500,
+        fmt="JPEG", quality=92, stale=("docs/images/github_social_preview.png",),
+    ),
+    WebSpec(
+        "pedal_showcase", "docs/images/pedal_showcase.webp", 1600, 900, 450,
+        fmt="WEBP", quality=90, stale=("docs/images/pedal_showcase.png",),
+    ),
+    WebSpec(
+        "promo_studio_rig", "docs/images/promo_studio_rig.webp", 1600, 900, 450,
+        fmt="WEBP", quality=90, stale=("docs/images/promo_studio_rig.png",),
+    ),
+    WebSpec(
+        "promo_alchemical_signal", "docs/images/promo_alchemical_signal.webp", 1600, 900, 450,
+        fmt="WEBP", quality=90, stale=("docs/images/promo_alchemical_signal.png",),
+    ),
     WebSpec("brand_crest", "docs/images/brand_crest.png", 512, 512, 0, keep_alpha=True),
+)
+
+PLATE_SPECS: tuple[PlateSpec, ...] = (
+    PlateSpec(
+        "plate_1_signal_flow", "docs/images/plate_1_signal_flow.webp", 1600,
+        source_name="plate_1_signal_flow.jpg",
+    ),
+    PlateSpec(
+        "plate_2_preamp_alchemy", "docs/images/plate_2_preamp_alchemy.webp", 1600,
+        source_name="Plate II. Alchemy of Pre-Amp.jpg",
+    ),
+    PlateSpec(
+        "plate_3_five_orders", "docs/images/plate_3_five_orders.webp", 1600,
+        source_name="Plate_3_codex.jpg",
+    ),
+    PlateSpec(
+        "plate_4_anatomy_relic", "docs/images/plate_4_anatomy_relic.webp", 1600,
+        source_name="Plate IV. Anatomy of the Relic.jpg",
+    ),
+    PlateSpec(
+        "plate_5_dynamics_kinetics", "docs/images/plate_5_dynamics_kinetics.webp", 1600,
+        source_name="Plate V. DI-Brain, SIEGE & PURGE.jpg",
+    ),
 )
 
 ICON_SPEC = IconSpec(
@@ -117,6 +195,11 @@ SLOT_LABELS = {
     "pedal_showcase": "THE PEDAL",
     "promo_studio_rig": "PRE-AMP SIGNAL CHAIN",
     "promo_alchemical_signal": "ALCHEMICAL SIGNAL SCROLL",
+    "plate_1_signal_flow": "SIGNAL FLOW",
+    "plate_2_preamp_alchemy": "ALCHEMY OF PRE-AMP",
+    "plate_3_five_orders": "CODEX OF THE FIVE ORDERS",
+    "plate_4_anatomy_relic": "ANATOMY OF THE RELIC",
+    "plate_5_dynamics_kinetics": "DI-BRAIN · SIEGE · PURGE",
     "brand_crest": "HOUSE FEDOROV",
     "app_icon_src": "GLITCH KNIGHT",
     "nsis_wizard_src": "GLITCH KNIGHT",
@@ -178,9 +261,12 @@ def _centered_text(
     )
 
 
-def _find_source(media_dir: Path, slot: str) -> Path | None:
+def _find_source(media_dir: Path, slot: str, source_name: str | None = None) -> Path | None:
     if not media_dir.is_dir():
         return None
+    if source_name is not None:
+        candidate = media_dir / source_name
+        return candidate if candidate.is_file() else None
     matches = sorted(
         p for p in media_dir.iterdir()
         if p.is_file()
@@ -194,6 +280,11 @@ def _load_rgba(path: Path) -> Image.Image:
     with Image.open(path) as im:
         im = ImageOps.exif_transpose(im)
         return im.convert("RGBA")
+
+
+def _inspect(path: Path) -> dict:
+    with Image.open(path) as im:
+        return {"format": im.format, "size": list(im.size), "mode": im.mode}
 
 
 def _composite(img: Image.Image, background: tuple[int, int, int] = OBSIDIAN) -> Image.Image:
@@ -219,6 +310,12 @@ def _center_cover(img: Image.Image, size: tuple[int, int]) -> Image.Image:
         top = (sh - new_h) // 2
         img = img.crop((0, top, sw, top + new_h))
     return img.resize((tw, th), Image.Resampling.LANCZOS)
+
+
+def _resize_to_width(img: Image.Image, width: int) -> Image.Image:
+    sw, sh = img.size
+    height = max(1, int(round(width * sh / sw)))
+    return img.resize((width, height), Image.Resampling.LANCZOS)
 
 
 # ---------------------------------------------------------------------------
@@ -386,38 +483,46 @@ def _render_crest(size: int, slot: str) -> Image.Image:
 def _save_png_limited(img: Image.Image, path: Path, max_kb: int) -> None:
     """Save an optimised PNG, staying under ``max_kb``.
 
-    Photographic sources do not fit a 450-500 KB budget as true-colour PNG, so
-    the pipeline falls back to a denoised indexed palette.  Among the candidate
-    preprocessing/palette combinations that fit, it keeps the one with the most
-    colours (i.e. the least destructive that still satisfies the budget).
+    Only used for the TrueColor RGBA crest/icon slots; photographic banners and
+    plates use WebP/JPEG.  Source images for those slots are already TrueColor,
+    so no palette quantisation is applied here.
     """
     path.parent.mkdir(parents=True, exist_ok=True)
     img.save(path, format="PNG", optimize=True)
     if max_kb <= 0 or path.stat().st_size <= max_kb * 1024:
         return
 
-    rgb = _composite(img) if img.mode != "RGB" else img
-    prefilters = (
-        ("identity", rgb),
-        ("median3", rgb.filter(ImageFilter.MedianFilter(3))),
-        ("smooth", rgb.filter(ImageFilter.SMOOTH_MORE)),
-        ("gauss0.8", rgb.filter(ImageFilter.GaussianBlur(0.8))),
-    )
-    colors_ladder = (256, 192, 128, 96, 64, 48, 32, 24, 16)
-    best: tuple[int, int] | None = None  # (colours, prefilter_index)
-    for p_idx, (_name, work) in enumerate(prefilters):
-        for colors in colors_ladder:
-            q = work.quantize(colors=colors, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE)
-            q.save(path, format="PNG", optimize=True)
-            if path.stat().st_size <= max_kb * 1024:
-                if best is None or colors > best[0]:
-                    best = (colors, p_idx)
-                break
-    if best is not None:
-        q = prefilters[best[1]][1].quantize(
-            colors=best[0], method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE
-        )
+    # Last-resort size reduction for alpha assets: light denoise + palette.
+    # This branch is not expected for the M2 crest/icon slots.
+    rgb = img.convert("RGBA")
+    for colors in (256, 192, 128, 96, 64):
+        q = rgb.quantize(colors=colors, method=Image.Quantize.FASTOCTREE)
         q.save(path, format="PNG", optimize=True)
+        if path.stat().st_size <= max_kb * 1024:
+            return
+
+
+def _save_webp_limited(
+    img: Image.Image,
+    path: Path,
+    max_kb: int,
+    quality_ladder: tuple[int, ...] = (90,),
+) -> int:
+    """Save a TrueColor RGB WebP, stepping quality down until it fits."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    rgb = img.convert("RGB")
+    chosen = quality_ladder[-1]
+    for quality in quality_ladder:
+        rgb.save(path, format="WEBP", quality=quality, method=6)
+        chosen = quality
+        if max_kb <= 0 or path.stat().st_size <= max_kb * 1024:
+            break
+    return chosen
+
+
+def _save_jpeg(img: Image.Image, path: Path, quality: int) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    img.convert("RGB").save(path, format="JPEG", quality=quality, optimize=True, progressive=True)
 
 
 def _save_ico(src: Image.Image, path: Path, sizes: Iterable[int]) -> None:
@@ -491,6 +596,7 @@ def verify_web(spec: WebSpec, path: Path) -> list[dict]:
     with Image.open(path) as im:
         size = im.size
         mode = im.mode
+        fmt = im.format
     checks.append({
         "name": "dimensions",
         "expected": [spec.width, spec.height],
@@ -500,9 +606,22 @@ def verify_web(spec: WebSpec, path: Path) -> list[dict]:
     if spec.keep_alpha:
         checks.append({
             "name": "rgba",
-            "expected": True,
-            "actual": mode in ("RGBA", "LA", "P"),
-            "pass": mode in ("RGBA", "LA", "P"),
+            "expected": "RGBA",
+            "actual": mode,
+            "pass": mode in ("RGBA", "LA"),
+        })
+    else:
+        checks.append({
+            "name": "truecolor_rgb",
+            "expected": "RGB",
+            "actual": mode,
+            "pass": mode == "RGB",
+        })
+        checks.append({
+            "name": "format",
+            "expected": spec.fmt,
+            "actual": fmt,
+            "pass": fmt == spec.fmt,
         })
     kb = path.stat().st_size / 1024
     if spec.max_kb:
@@ -512,6 +631,46 @@ def verify_web(spec: WebSpec, path: Path) -> list[dict]:
             "actual": round(kb, 1),
             "pass": kb <= spec.max_kb,
         })
+    return checks
+
+
+def verify_plate(spec: PlateSpec, path: Path, expected_height: int) -> list[dict]:
+    checks: list[dict] = []
+    with Image.open(path) as im:
+        size = im.size
+        mode = im.mode
+        fmt = im.format
+    checks.append({
+        "name": "width",
+        "expected": spec.width,
+        "actual": size[0],
+        "pass": size[0] == spec.width,
+    })
+    checks.append({
+        "name": "aspect_height",
+        "expected": expected_height,
+        "actual": size[1],
+        "pass": abs(size[1] - expected_height) <= 1,
+    })
+    checks.append({
+        "name": "truecolor_rgb",
+        "expected": "RGB",
+        "actual": mode,
+        "pass": mode == "RGB",
+    })
+    checks.append({
+        "name": "format",
+        "expected": "WEBP",
+        "actual": fmt,
+        "pass": fmt == "WEBP",
+    })
+    kb = path.stat().st_size / 1024
+    checks.append({
+        "name": "weight_kb",
+        "expected_max": spec.max_kb,
+        "actual": round(kb, 1),
+        "pass": kb <= spec.max_kb,
+    })
     return checks
 
 
@@ -571,7 +730,6 @@ def check_markdown_links(readme: Path) -> list[dict]:
     """Verify that every relative image/link target in README exists."""
     if not readme.is_file():
         return []
-    import re
 
     text = readme.read_text(encoding="utf-8")
     targets = set()
@@ -598,84 +756,176 @@ def check_markdown_links(readme: Path) -> list[dict]:
     return results
 
 
+def check_readme_hygiene(readme: Path) -> dict:
+    """M2 guards: no Mermaid block, no reference to the M1 indexed PNGs."""
+    result = {
+        "readme_exists": readme.is_file(),
+        "mermaid_block_present": False,
+        "stale_png_references": [],
+        "pass": True,
+    }
+    if not readme.is_file():
+        result["pass"] = False
+        return result
+    text = readme.read_text(encoding="utf-8")
+    result["mermaid_block_present"] = bool(re.search(r"^\s*```mermaid\b", text, re.MULTILINE))
+    stale = sorted(
+        name for name in STALE_M1_PNGS
+        if re.search(r"docs/images/" + re.escape(name), text)
+    )
+    result["stale_png_references"] = stale
+    result["pass"] = not result["mermaid_block_present"] and not stale
+    return result
+
+
+def check_stale_pngs(images_dir: Path) -> list[str]:
+    if not images_dir.is_dir():
+        return []
+    return sorted(name for name in STALE_M1_PNGS if (images_dir / name).exists())
+
+
 # ---------------------------------------------------------------------------
 # Main pipeline
 # ---------------------------------------------------------------------------
 def run(root: Path, only: set[str] | None, force_placeholder: bool) -> dict:
     media_dir = root / "user" / "media"
+    images_dir = root / "docs" / "images"
     report: dict = {
-        "iteration": "M1",
+        "iteration": "M2",
         "generated_at_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "root": str(root),
         "media_source_dir": str(media_dir),
         "assets": [],
+        "plates": [],
         "link_check": [],
+        "hygiene": {},
+        "stale_png_remaining": [],
         "summary": {},
     }
 
     any_failed = False
-    source_real = 0
-    placeholders = 0
 
     def wanted(slot: str) -> bool:
         return only is None or slot in only
 
-    def produce(slot: str, size: tuple[int, int] | None, keep_alpha: bool, crest: bool = False) -> tuple[Image.Image, str, str | None]:
-        nonlocal source_real, placeholders
-        src = None if force_placeholder else _find_source(media_dir, slot)
+    def produce(
+        slot: str,
+        size: tuple[int, int] | None,
+        keep_alpha: bool = False,
+        crest: bool = False,
+        source_name: str | None = None,
+    ) -> tuple[Image.Image, str, Path | None]:
+        src = None if force_placeholder else _find_source(media_dir, slot, source_name)
         if src is not None:
-            img = _load_rgba(src)
-            source_real += 1
-            status = "SOURCE_REAL"
-            src_info = str(src.relative_to(root))
-        else:
-            if crest and size:
-                img = _render_crest(max(size), slot).convert("RGBA")
-            elif size:
-                img = _render_placeholder(size[0], size[1], slot).convert("RGBA")
-            else:
-                raise ValueError(f"slot {slot} has no default size")
-            placeholders += 1
-            status = "PLACEHOLDER"
-            src_info = None
-        return img, status, src_info
+            return _load_rgba(src), "SOURCE_REAL", src
+        if crest and size:
+            return _render_crest(max(size), slot).convert("RGBA"), "PLACEHOLDER", None
+        if size:
+            return _render_placeholder(size[0], size[1], slot).convert("RGBA"), "PLACEHOLDER", None
+        raise ValueError(f"slot {slot} has no default size")
 
-    # ---- Web slots -------------------------------------------------------
+    def entry_base(slot: str, status: str, src: Path | None) -> dict:
+        source_meta = _inspect(src) if src is not None else None
+        return {
+            "slot": slot,
+            "status": status,
+            "source": str(src.relative_to(root)) if src is not None else None,
+            "source_format": source_meta["format"] if source_meta else None,
+            "source_size": source_meta["size"] if source_meta else None,
+            "source_mode": source_meta["mode"] if source_meta else None,
+        }
+
+    # ---- Web slots (TrueColor WebP / JPEG / RGBA PNG) ---------------------
     for spec in WEB_SPECS:
         if not wanted(spec.slot):
             continue
-        img, status, src_info = produce(
+        img, status, src = produce(
             spec.slot,
             (spec.width, spec.height),
             keep_alpha=spec.keep_alpha,
             crest=(spec.slot == "brand_crest"),
+            source_name=spec.source_name,
         )
         if status == "SOURCE_REAL":
             prepared = _center_cover(img, (spec.width, spec.height))
         else:
             prepared = img.resize((spec.width, spec.height), Image.Resampling.LANCZOS)
-        if not spec.keep_alpha:
-            prepared = _composite(prepared)
-        else:
+        if spec.keep_alpha:
             prepared = prepared.convert("RGBA")
+        else:
+            prepared = _composite(prepared)
         out = root / spec.out
-        _save_png_limited(prepared, out, spec.max_kb)
+        if spec.fmt == "WEBP":
+            _save_webp_limited(prepared, out, spec.max_kb, (spec.quality,))
+        elif spec.fmt == "JPEG":
+            _save_jpeg(prepared, out, spec.quality)
+        else:
+            _save_png_limited(prepared, out, spec.max_kb)
         checks = verify_web(spec, out)
         ok = all(c["pass"] for c in checks)
         any_failed = any_failed or not ok
-        report["assets"].append({
-            "slot": spec.slot,
-            "status": status,
-            "source": src_info,
+        # Remove obsolete M1 PNG duplicates only after a successful write.
+        removed: list[str] = []
+        for stale in spec.stale:
+            stale_path = root / stale
+            if stale_path.exists():
+                stale_path.unlink()
+                removed.append(stale)
+        entry = entry_base(spec.slot, status, src)
+        entry.update({
             "target": spec.out,
-            "bytes": out.stat().st_size,
+            "target_format": _inspect(out)["format"],
+            "target_size": _inspect(out)["size"],
+            "target_mode": _inspect(out)["mode"],
+            "kb": round(out.stat().st_size / 1024, 1),
+            "removed": removed,
             "checks": checks,
             "pass": ok,
         })
+        report["assets"].append(entry)
+
+    # ---- Medieval schematic plates (Plates I–V) --------------------------
+    for spec in PLATE_SPECS:
+        if not wanted(spec.slot):
+            continue
+        img, status, src = produce(
+            spec.slot,
+            spec.placeholder_size,
+            source_name=spec.source_name,
+        )
+        if status == "SOURCE_REAL":
+            prepared = _resize_to_width(img, spec.width)
+            expected_height = prepared.size[1]
+        else:
+            prepared = img.resize(spec.placeholder_size, Image.Resampling.LANCZOS)
+            expected_height = spec.placeholder_size[1]
+        prepared = _composite(prepared)
+        out = root / spec.out
+        chosen_quality = _save_webp_limited(
+            prepared, out, spec.max_kb, spec.quality_ladder
+        )
+        checks = verify_plate(spec, out, expected_height)
+        ok = all(c["pass"] for c in checks)
+        any_failed = any_failed or not ok
+        meta = _inspect(out)
+        entry = entry_base(spec.slot, status, src)
+        entry.update({
+            "target": spec.out,
+            "target_format": meta["format"],
+            "target_size": meta["size"],
+            "target_mode": meta["mode"],
+            "webp_quality": chosen_quality,
+            "kb": round(out.stat().st_size / 1024, 1),
+            "checks": checks,
+            "pass": ok,
+        })
+        report["plates"].append(entry)
 
     # ---- App icon --------------------------------------------------------
     if wanted(ICON_SPEC.slot):
-        img, status, src_info = produce(ICON_SPEC.slot, (ICON_SPEC.png_size, ICON_SPEC.png_size), True, crest=True)
+        img, status, src = produce(
+            ICON_SPEC.slot, (ICON_SPEC.png_size, ICON_SPEC.png_size), keep_alpha=True, crest=True
+        )
         if status == "SOURCE_REAL":
             icon_src = _center_cover(img, (max(ICON_SPEC.ico_sizes),) * 2)
         else:
@@ -687,21 +937,23 @@ def run(root: Path, only: set[str] | None, force_placeholder: bool) -> dict:
         checks = verify_ico(ICON_SPEC, ico_out)
         ok = all(c["pass"] for c in checks)
         any_failed = any_failed or not ok
-        report["assets"].append({
-            "slot": ICON_SPEC.slot,
-            "status": status,
-            "source": src_info,
+        entry = entry_base(ICON_SPEC.slot, status, src)
+        entry.update({
             "target": ICON_SPEC.ico_out,
-            "bytes": ico_out.stat().st_size,
+            "target_format": _inspect(ico_out)["format"],
+            "target_size": _inspect(ico_out)["size"],
+            "target_mode": _inspect(ico_out)["mode"],
+            "kb": round(ico_out.stat().st_size / 1024, 1),
             "checks": checks,
             "pass": ok,
         })
+        report["assets"].append(entry)
 
     # ---- NSIS bitmaps ----------------------------------------------------
     for spec in BMP_SPECS:
         if not wanted(spec.slot):
             continue
-        img, status, src_info = produce(spec.slot, (spec.width, spec.height), False)
+        img, status, src = produce(spec.slot, (spec.width, spec.height))
         if status == "SOURCE_REAL":
             prepared = _center_cover(img, (spec.width, spec.height))
         else:
@@ -711,28 +963,42 @@ def run(root: Path, only: set[str] | None, force_placeholder: bool) -> dict:
         checks = verify_bmp(spec, out)
         ok = all(c["pass"] for c in checks)
         any_failed = any_failed or not ok
-        report["assets"].append({
-            "slot": spec.slot,
-            "status": status,
-            "source": src_info,
+        entry = entry_base(spec.slot, status, src)
+        entry.update({
             "target": spec.out,
-            "bytes": out.stat().st_size,
+            "target_format": _inspect(out)["format"],
+            "target_size": _inspect(out)["size"],
+            "target_mode": _inspect(out)["mode"],
+            "kb": round(out.stat().st_size / 1024, 1),
             "checks": checks,
             "pass": ok,
         })
+        report["assets"].append(entry)
 
-    # ---- README relative link audit -------------------------------------
-    report["link_check"] = check_markdown_links(root / "README.md")
+    # ---- README audits ---------------------------------------------------
+    readme = root / "README.md"
+    report["link_check"] = check_markdown_links(readme)
     links_ok = all(item["exists"] for item in report["link_check"])
+    report["hygiene"] = check_readme_hygiene(readme)
+    report["stale_png_remaining"] = check_stale_pngs(images_dir)
+    stale_ok = not report["stale_png_remaining"]
 
+    all_entries = report["assets"] + report["plates"]
+    plates_ok = all(p["status"] == "SOURCE_REAL" and p["pass"] for p in report["plates"])
     report["summary"] = {
-        "assets_total": len(report["assets"]),
-        "source_real": sum(1 for a in report["assets"] if a["status"] == "SOURCE_REAL"),
-        "placeholders": sum(1 for a in report["assets"] if a["status"] == "PLACEHOLDER"),
-        "assets_failed": sum(1 for a in report["assets"] if not a["pass"]),
+        "assets_total": len(all_entries),
+        "source_real": sum(1 for a in all_entries if a["status"] == "SOURCE_REAL"),
+        "placeholders": sum(1 for a in all_entries if a["status"] == "PLACEHOLDER"),
+        "assets_failed": sum(1 for a in all_entries if not a["pass"]),
+        "plates_total": len(report["plates"]),
+        "plates_source_real": sum(1 for p in report["plates"] if p["status"] == "SOURCE_REAL"),
+        "plates_pass": plates_ok,
         "readme_links_total": len(report["link_check"]),
         "readme_links_missing": sum(1 for item in report["link_check"] if not item["exists"]),
-        "pass": not any_failed and links_ok,
+        "mermaid_block_present": report["hygiene"].get("mermaid_block_present", False),
+        "hygiene_pass": report["hygiene"].get("pass", False),
+        "stale_png_remaining": len(report["stale_png_remaining"]),
+        "pass": not any_failed and links_ok and plates_ok and report["hygiene"].get("pass", False) and stale_ok,
     }
     return report
 
@@ -751,7 +1017,7 @@ def main(argv: list[str] | None = None) -> int:
         "--json-out",
         type=Path,
         default=None,
-        help="JSON report path (default: <root>/docs/reports/media_M1_assets.json).",
+        help="JSON report path (default: <root>/docs/reports/media_M2_assets.json).",
     )
     args = parser.parse_args(argv)
 
@@ -759,14 +1025,14 @@ def main(argv: list[str] | None = None) -> int:
     only = set(args.only) if args.only else None
     report = run(root, only, args.force_placeholder)
 
-    json_out = args.json_out or (root / "docs/reports/media_M1_assets.json")
+    json_out = args.json_out or (root / "docs/reports/media_M2_assets.json")
     json_out.parent.mkdir(parents=True, exist_ok=True)
     json_out.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
-    for asset in report["assets"]:
+    for asset in report["assets"] + report["plates"]:
         state = "PASS" if asset["pass"] else "FAIL"
-        print(f"[{state}] {asset['slot']:<24} {asset['status']:<13} -> {asset['target']} "
-              f"({asset['bytes'] / 1024:.1f} KB)")
+        print(f"[{state}] {asset['slot']:<26} {asset['status']:<13} -> {asset['target']} "
+              f"({asset['kb']:.1f} KB, {asset['target_mode']})")
         for check in asset["checks"]:
             if not check["pass"]:
                 print(f"        ! {check['name']}: expected={check.get('expected', check.get('expected_max'))} actual={check.get('actual')}")
@@ -779,10 +1045,20 @@ def main(argv: list[str] | None = None) -> int:
     elif report["link_check"]:
         print(f"[PASS] README relative links: {len(report['link_check'])}")
 
+    hygiene = report["hygiene"]
+    print(f"[{'PASS' if hygiene.get('pass') else 'FAIL'}] README Mermaid block present: "
+          f"{hygiene.get('mermaid_block_present')}")
+    stale = report["stale_png_remaining"]
+    print(f"[{'PASS' if not stale else 'FAIL'}] Dead M1 PNGs in docs/images: {len(stale)}")
+    if stale:
+        for name in stale:
+            print(f"        ! {name}")
+
     summary = report["summary"]
     print(
         f"\nSummary: {summary['assets_total']} assets | "
         f"SOURCE_REAL={summary['source_real']} PLACEHOLDER={summary['placeholders']} | "
+        f"plates={summary['plates_source_real']}/{summary['plates_total']} | "
         f"failed={summary['assets_failed']} | JSON={json_out}"
     )
     print(f"Overall: {'PASS' if summary['pass'] else 'FAIL'}")

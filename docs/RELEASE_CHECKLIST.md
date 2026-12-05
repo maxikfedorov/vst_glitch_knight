@@ -14,8 +14,10 @@ admin rights; the rest can be scripted from WSL2.
       by the Architect for this tag.
 - [ ] `docs/reports/iter_3*_report.md`, `iter_4*`, `iter_5*` and the final
       `iter_6_report.md` exist with green gates.
-- [ ] No `PLACEHOLDER` assets remain in `docs/reports/media_M1_assets.json`
+- [ ] No `PLACEHOLDER` assets remain in `docs/reports/media_M2_assets.json`
       (`summary.placeholders == 0`) or every remaining slot is intentionally accepted.
+- [ ] All five plates are green in `docs/reports/media_M2_assets.json`
+      (`summary.plates_source_real == 5`, `summary.plates_pass == true`).
 
 ---
 
@@ -31,7 +33,8 @@ admin rights; the rest can be scripted from WSL2.
 - [ ] **License detection:** GitHub shows `GNU General Public License v3.0`
       from the root `LICENSE`.
 - [ ] Issue templates and PR template visible under **New issue / New pull request**.
-- [ ] `README.md` renders images, Mermaid diagram and all anchors correctly.
+- [ ] `README.md` renders the hero banner, all five plates, both showcase images
+      and every anchor correctly; no Mermaid block remains.
 
 ---
 
@@ -41,9 +44,16 @@ admin rights; the rest can be scripted from WSL2.
 
   ```bash
   .venv/bin/python src/scripts/prepare_media_assets.py
-  # -> docs/reports/media_M1_assets.json, overall PASS
+  # -> docs/reports/media_M2_assets.json, overall PASS
   ```
 
+- [ ] **Release manual `Glitch_Knight_Codex_Manual.pdf`.** Once the final UI
+      screenshots exist, typeset the printed codex from the five medieval plates
+      (`docs/images/plate_1_signal_flow.webp` … `plate_5_dynamics_kinetics.webp`)
+      plus `ui_front_panel.png`, `ui_advanced_drawer.png` and
+      `ui_alchemical_visualizer.png`. Ship the PDF inside the NSIS
+      `Setup.exe` (Start-menu shortcut) and in the Portable ZIP (`docs/` folder).
+      Archive the build script and source layout under `docs/manual/`.
 - [ ] Replace the commented UI slot in `README.md` (search for
       `SLOT: Real Plugin UI & Alchemical Visualizer screenshots`):
 
