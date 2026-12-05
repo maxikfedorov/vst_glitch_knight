@@ -27,7 +27,7 @@ LANCZOS-даунскейлом.
 | `top_bar_fit` | **PASS** | `948 px ≤ 960`, 0 наложений, preset `184 px` |
 | `led_bounds` | **PASS** | alpha на `3.0·r_lens` = `0` |
 | Knob / switch gates | **PASS** | wobble `0.323 / 0.580 px`, nut drift `0.000 px` |
-| Assets budget | **PASS** | **`3.030 MB`** ≤ 3.5 MB |
+| Assets budget | **PASS** | **`3.038 MB`** ≤ 3.5 MB |
 
 **Итого: 14/14 гейтов PASS.** Файлы `src/dsp/`, `src/processor/`, `src/ui/`,
 `src/cli/` не изменялись.
@@ -172,7 +172,7 @@ active `#2B1F13` / `#F0C76E`, разделители `#3A3020`.
 | Metrics JSON | `docs/reports/iter_4A_plots/ui_rfc_4a_metrics.json` |
 | Layout contract | `assets/layout.json` |
 
-`assets/` = **`3.030 MB`** (бинарные спрайты, без `layout.json`) при бюджете
+`assets/` = **`3.038 MB`** (бинарные спрайты, без `layout.json`) при бюджете
 `3.5 MB`. Свободно `~0.47 MB` — достаточно для сабсета `EB Garamond`
 (Regular+Bold ≈ `80–120 KB` через `pyftsubset`).
 
@@ -198,8 +198,9 @@ active `#2B1F13` / `#F0C76E`, разделители `#3A3020`.
 2. Утверждаем `ORDER Ø47.6 px` и отказ от UI-меток `I..V`?
 
 ### 4A-rev2.1 — правки по просмотру Заказчика
-- **Undo/Redo:** иконки заменены на чистые зеркальные векторные стрелки;
-  `undo` — горизонтальное зеркало `redo` (кончик влево/вправо соответственно).
+- **Undo/Redo:** взяты готовые глифы из `vst_volante/assets/arrow_undo.png`
+  и `arrow_redo.png`, перекрашены в пергаментное золото `#E8D5AA`
+  (`assets/icon_undo.png`, `assets/icon_redo.png`, 256×256, alpha сохранён).
 - **Пресеты:** стрелки `<` / `>` исправлены — `prev` теперь указывает влево,
   `next` вправо (ранее были перепутаны).
 - **ORDER:** уменьшен ещё на `15 %` — `56.0 → 47.6 px` (hit `23.8 px`),

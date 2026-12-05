@@ -246,28 +246,20 @@ def contrast_ratio(fg, bg):
     return (hi + 0.05) / (lo + 0.05)
 
 
-def _icon_arrow(im, e, S, color, width, direction):
-    """Clean vector undo/redo arrows; undo is the horizontal mirror of redo."""
-    x0, y0 = S(e["x"]), S(e["y"])
-    w, h = S(e["w"]), S(e["h"])
-    layer = Image.new("RGBA", (w, h), (0, 0, 0, 0))
-    d = ImageDraw.Draw(layer)
-    cx, cy = w / 2, h / 2
-    r = S(6)
-    # base icon: head at upper-right, gap on the right
-    d.arc([cx - r, cy - r, cx + r, cy + r], 40, 320, fill=color, width=width)
-    ang = math.radians(320)
-    tipx = cx + r * math.cos(ang)
-    tipy = cy + r * math.sin(ang)
-    tang = ang + math.radians(90)
-    for sgn in (-1, 1):
-        a2 = tang + sgn * math.radians(140)
-        d.line([(tipx, tipy), (tipx + width * 3.2 * math.cos(a2),
-                               tipy + width * 3.2 * math.sin(a2))],
-               fill=color, width=width)
-    if direction < 0:      # undo -> mirror horizontally (head upper-left)
-        layer = layer.transpose(Image.Transpose.FLIP_LEFT_RIGHT)
-    im.alpha_composite(layer, (x0, y0))
+def load_toolbar_icon(name, target_w):
+    """Crop a 256 px toolbar glyph to its alpha bbox and scale to target width."""
+    im = load(name)
+    a = np.asarray(im)[:, :, 3]
+    ys, xs = np.nonzero(a > 8)
+    if len(xs) == 0:
+        return im
+    pad = 6
+    x0, y0 = max(0, xs.min() - pad), max(0, ys.min() - pad)
+    x1, y1 = min(im.width, xs.max() + pad + 1), min(im.height, ys.max() + pad + 1)
+    im = im.crop((x0, y0, x1, y1))
+    h = max(1, int(round(target_w * im.height / im.width)))
+    return im.resize((max(1, int(round(target_w))), h), Image.Resampling.LANCZOS)
+
 
 def _icon_save(d, e, color, w, S):
     x0, y0 = S(e["x"]), S(e["y"])
@@ -403,11 +395,19 @@ def render_top_bar(layout):
     d.text((S(e["x"]), S(e["y"] + 12)), "GLITCH KNIGHT", font=f2,
            fill=_rgb("#EFE0BC"), anchor="la")
 
-    # history
-    for cid, direction in (("undo", -1), ("redo", 1)):
+    # history: Volante glyphs, recoloured to parchment gold
+    for cid in ("undo", "redo"):
         e = tbmap[cid]
         btn(e)
-        _icon_arrow(im, e, S, text_c, stroke, direction)
+        icon_file = f"icon_{cid}.png"
+        target_w = S(18)
+        if (ASSETS / icon_file).exists():
+            ic = load_toolbar_icon(icon_file, target_w)
+            im.alpha_composite(ic, (S(e["x"]) + (S(e["w"]) - ic.width) // 2,
+                                    S(e["y"]) + (S(e["h"]) - ic.height) // 2))
+        else:
+            cx, cy = S(e["x"] + e["w"] / 2), S(e["y"] + e["h"] / 2)
+            d.line([(cx - S(5), cy), (cx + S(5), cy)], fill=text_c, width=stroke)
 
     # A|B segmented switch
     e = tbmap["ab"]

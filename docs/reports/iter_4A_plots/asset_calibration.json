@@ -317,6 +317,40 @@
       "ratio_method": "cap area-equivalent diameter / base RANSAC outer diameter"
     }
   },
+  "icons": {
+    "undo": {
+      "source": "vst_volante/assets/arrow_undo.png",
+      "file": "icon_undo.png",
+      "size": [
+        256,
+        256
+      ],
+      "bbox": [
+        45,
+        57,
+        215,
+        181
+      ],
+      "color": "#E8D5AA",
+      "bytes": 4207
+    },
+    "redo": {
+      "source": "vst_volante/assets/arrow_redo.png",
+      "file": "icon_redo.png",
+      "size": [
+        256,
+        256
+      ],
+      "bbox": [
+        40,
+        57,
+        210,
+        181
+      ],
+      "color": "#E8D5AA",
+      "bytes": 4181
+    }
+  },
   "order_clusters": [
     {
       "area": 274,
@@ -426,7 +460,7 @@
     "half_spacing_src": 297.307,
     "symmetry_residual_px": 0.0
   },
-  "assets_total_mb": 3.03,
+  "assets_total_mb": 3.038,
   "assets_budget_pass": true,
   "top_bar": {
     "fits_960": true,

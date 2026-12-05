@@ -139,6 +139,46 @@ def compress_highlights(rgb: np.ndarray, cap: float = HL_CAP, knee: float = 238.
 # ---------------------------------------------------------------------------
 # 1. backdrop
 # ---------------------------------------------------------------------------
+def build_icons():
+    """Recolour the Volante undo/redo glyphs to the top-bar parchment gold.
+
+    Source priority:
+      1. sibling project ``../vst_volante/assets/arrow_{undo,redo}.png``
+      2. ``user/assets/arrow_{undo,redo}.png`` (if the artist drops them there)
+    If neither is present the committed ``assets/icon_*.png`` are kept.
+    """
+    target = "#E8D5AA"
+    out = {}
+    for name in ("undo", "redo"):
+        cands = [
+            ROOT.parent / "vst_volante" / "assets" / f"arrow_{name}.png",
+            SRC / f"arrow_{name}.png",
+        ]
+        src = next((p for p in cands if p.exists()), None)
+        dst = OUT / f"icon_{name}.png"
+        if src is None:
+            out[name] = {"source": None, "file": dst.name if dst.exists() else None,
+                         "bytes": dst.stat().st_size if dst.exists() else 0}
+            continue
+        a = arr(Image.open(src).convert("RGBA"))
+        rgb = np.array([int(target[i:i + 2], 16) for i in (1, 3, 5)],
+                       dtype=np.float64)
+        a[..., :3] = rgb[None, None, :]
+        im = to_img(a)
+        im.save(dst, optimize=True)
+        ys, xs = np.nonzero(a[..., 3] > 8)
+        out[name] = {
+            "source": str(src.relative_to(ROOT.parent)) if src.is_relative_to(ROOT.parent)
+                      else str(src),
+            "file": dst.name,
+            "size": list(im.size),
+            "bbox": [int(xs.min()), int(ys.min()), int(xs.max()), int(ys.max())],
+            "color": target,
+            "bytes": dst.stat().st_size,
+        }
+    return out
+
+
 def build_backdrop():
     im = Image.open(SRC / "background_v1(4:3).jpg").convert("RGB")
     im = im.resize((1440, 1080), Image.Resampling.LANCZOS)
@@ -822,6 +862,8 @@ def build_layout(body_meta, recesses, concept_knobs, order_clusters, fs_meta):
 # main
 # ---------------------------------------------------------------------------
 def main():
+    print("[0] toolbar icons")
+    icons = build_icons()
     print("[1] backdrop")
     backdrop = build_backdrop()
     bg = load_rgba(BODY)
@@ -862,6 +904,12 @@ def main():
 
     print("[8] layout")
     layout = build_layout(body_meta, recesses, concept_knobs, order_clusters, fs)
+    layout["icons"] = icons
+    layout["top_bar"]["icons"] = {
+        "undo": "icon_undo.png", "redo": "icon_redo.png",
+        "source": "vst_volante/assets/arrow_undo.png / arrow_redo.png",
+        "color": "#E8D5AA",
+    }
     layout["calibration"]["knob_white"] = kw
     layout["calibration"]["knob_white"]["wobble"] = kw_wobble
     layout["calibration"]["knob_black"] = kb
@@ -890,6 +938,7 @@ def main():
         "knob_white": kw, "knob_white_wobble": kw_wobble,
         "knob_black": kb, "knob_black_wobble": kb_wobble,
         "switches": sw, "footswitch": fs,
+        "icons": icons,
         "order_clusters": order_clusters,
         "order_cluster_count": len(order_clusters),
         "layout_axis_x_src": layout["axis_x_src"],

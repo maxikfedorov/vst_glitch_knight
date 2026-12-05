@@ -210,6 +210,12 @@
         "#B8322A"
       ],
       "peak_hold_px": 2
+    },
+    "icons": {
+      "undo": "icon_undo.png",
+      "redo": "icon_redo.png",
+      "source": "vst_volante/assets/arrow_undo.png / arrow_redo.png",
+      "color": "#E8D5AA"
     }
   },
   "body": {
@@ -1117,8 +1123,42 @@
       "vignette_strength": 0.2
     }
   },
-  "assets_total_bytes": 3176895,
-  "assets_total_mb": 3.03,
+  "icons": {
+    "undo": {
+      "source": "vst_volante/assets/arrow_undo.png",
+      "file": "icon_undo.png",
+      "size": [
+        256,
+        256
+      ],
+      "bbox": [
+        45,
+        57,
+        215,
+        181
+      ],
+      "color": "#E8D5AA",
+      "bytes": 4207
+    },
+    "redo": {
+      "source": "vst_volante/assets/arrow_redo.png",
+      "file": "icon_redo.png",
+      "size": [
+        256,
+        256
+      ],
+      "bbox": [
+        40,
+        57,
+        210,
+        181
+      ],
+      "color": "#E8D5AA",
+      "bytes": 4181
+    }
+  },
+  "assets_total_bytes": 3185283,
+  "assets_total_mb": 3.038,
   "assets_budget_mb": 3.5,
   "assets_budget_pass": true
 }
