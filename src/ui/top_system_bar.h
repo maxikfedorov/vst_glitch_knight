@@ -52,7 +52,8 @@ private:
 
 /** 960 x 48 top system bar: brand/About, Undo/Redo, A > B cluster, presets,
     Save, ADVANCED, MIX+Lock, OUT, IN/OUT meters and the settings menu. */
-class TopSystemBar : public juce::Component
+class TopSystemBar : public juce::Component,
+                     private juce::Timer
 {
 public:
     TopSystemBar (GlitchKnightProcessor&, const LayoutData&, SpriteMipCache&,
@@ -77,6 +78,8 @@ public:
 
     void setAboutOpen (bool isOpen) { aboutOpen = isOpen; repaint(); }
     void setLogoHoverForSnapshot (bool on) { logoHover = on; repaint(); }
+    void setPresetTextOverrideForSnapshot (const juce::String& text);
+    void setCopyFlashForSnapshot (float progress, bool toB);
 
 private:
     class BarButton;
@@ -86,6 +89,11 @@ private:
     void drawMeters (juce::Graphics&);
     void drawStar (juce::Graphics&);
     void drawMiniReadouts (juce::Graphics&);
+    void drawPresetText (juce::Graphics&);
+    void drawCopyFlash (juce::Graphics&);
+    void startCopyFlash (bool toB);
+    void timerCallback() override;
+    juce::String elidePreset (const juce::String& text, float maxWidth) const;
     void showSettingsMenu();
 
     GlitchKnightProcessor& processor;
@@ -113,6 +121,12 @@ private:
     double holdInMs = 0.0, holdOutMs = 0.0;
     double lastMeterMs = 0.0;
     double clipInUntil = 0.0, clipOutUntil = 0.0;
+
+    juce::String presetOverride;
+    double copyFlashStart = 0.0;
+    bool copyFlashToB = false;
+    bool copyFlashSnapshot = false;
+    float copyFlashSnapshotProgress = 0.0f;
 
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (TopSystemBar)
 };

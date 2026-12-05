@@ -371,10 +371,12 @@ TopSystemBar::TopSystemBar (GlitchKnightProcessor& p, const LayoutData& l,
     };
     copyAB->onClick = [this]
     {
-        if (processor.isShowingB())
-            processor.copyBToA();
-        else
+        const bool toB = ! processor.isShowingB();
+        if (toB)
             processor.copyAToB();
+        else
+            processor.copyBToA();
+        startCopyFlash (toB);
         refreshState();
     };
     prevBtn->onClick = [this] { processor.getPresets().loadPrevious(); refreshState(); };
@@ -710,8 +712,10 @@ void TopSystemBar::drawMiniReadouts (juce::Graphics& g)
 
 void TopSystemBar::paintOverChildren (juce::Graphics& g)
 {
+    drawPresetText (g);
     drawStar (g);
     drawMiniReadouts (g);
+    drawCopyFlash (g);
 }
 
 void TopSystemBar::drawStar (juce::Graphics& g)
@@ -759,6 +763,119 @@ void TopSystemBar::mouseExit (const juce::MouseEvent&)
         setMouseCursor (juce::MouseCursor::NormalCursor);
         repaint();
     }
+}
+
+juce::String TopSystemBar::elidePreset (const juce::String& text, float maxWidth) const
+{
+    auto font = theme::bodyFont (juce::jmax (10.0f, 14.0f * designScale));
+    if (font.getStringWidthFloat (text) <= maxWidth)
+        return text;
+
+    const auto ellipsis = juce::String::fromUTF8 ("\xe2\x80\xa6");
+    juce::String out = text;
+    while (out.isNotEmpty()
+           && font.getStringWidthFloat (out + ellipsis) > maxWidth)
+        out = out.dropLastCharacters (1);
+    return out + ellipsis;
+}
+
+void TopSystemBar::drawPresetText (juce::Graphics& g)
+{
+    const auto r = scaled ("preset");
+    if (r.isEmpty())
+        return;
+
+    const float s = designScale;
+    // Keep a 34 px reservation for the dropdown chevron + dirty star.
+    const float maxW = r.getWidth() - 8.0f * s - 34.0f * s;
+    const auto full = presetOverride.isNotEmpty()
+                          ? presetOverride
+                          : processor.getPresets().getCurrentName();
+    const auto shown = elidePreset (full, maxW);
+
+    auto font = theme::bodyFont (juce::jmax (10.0f, 14.0f * s));
+    g.setFont (font);
+    g.setColour (theme::parchmentGold());
+    g.drawText (shown,
+                juce::Rectangle<float> (r.getX() + 8.0f * s, r.getY(),
+                                        maxW, r.getHeight()),
+                juce::Justification::centredLeft, false);
+}
+
+void TopSystemBar::startCopyFlash (bool toB)
+{
+    copyFlashToB = toB;
+    copyFlashSnapshot = false;
+    copyFlashStart = juce::Time::getMillisecondCounterHiRes();
+    if (! isTimerRunning())
+        startTimerHz (60);
+    repaint();
+}
+
+void TopSystemBar::setPresetTextOverrideForSnapshot (const juce::String& text)
+{
+    presetOverride = text;
+    repaint();
+}
+
+void TopSystemBar::setCopyFlashForSnapshot (float progress, bool toB)
+{
+    copyFlashSnapshot = true;
+    copyFlashSnapshotProgress = juce::jlimit (0.0f, 1.0f, progress);
+    copyFlashToB = toB;
+    repaint();
+}
+
+void TopSystemBar::timerCallback()
+{
+    if (copyFlashSnapshot
+        || juce::Time::getMillisecondCounterHiRes() - copyFlashStart > 420.0)
+    {
+        copyFlashStart = 0.0;
+        stopTimer();
+    }
+    repaint();
+}
+
+void TopSystemBar::drawCopyFlash (juce::Graphics& g)
+{
+    float p = 0.0f;
+    if (copyFlashSnapshot)
+        p = copyFlashSnapshotProgress;
+    else if (copyFlashStart > 0.0)
+        p = (float) juce::jlimit (0.0, 1.0,
+                                  (juce::Time::getMillisecondCounterHiRes() - copyFlashStart) / 420.0);
+    if (p <= 0.0f || p >= 1.0f)
+        return;
+
+    const auto ab = scaled ("ab");
+    const float s = designScale;
+    const float aW = 16.0f * s;
+    const float bW = ab.getWidth() - aW - 10.0f * s;
+    const float ax = ab.getX() + aW * 0.5f;
+    const float bx = ab.getRight() - bW * 0.5f;
+
+    const float eased = p * p * (3.0f - 2.0f * p);
+    const float x = copyFlashToB ? ax + (bx - ax) * eased : bx + (ax - bx) * eased;
+    const float alpha = std::sin (juce::MathConstants<float>::pi * p);
+
+    // Moving alchemical spark + vertical sweep.
+    juce::ColourGradient glow (juce::Colour (0xfff6d98e).withAlpha (0.55f * alpha),
+                               x, ab.getCentreY(), juce::Colour (0xfff6d98e).withAlpha (0.0f),
+                               x + 14.0f * s, ab.getCentreY(), true);
+    g.setGradientFill (glow);
+    g.fillEllipse (juce::Rectangle<float> (28.0f * s, 28.0f * s)
+                       .withCentre ({ x, ab.getCentreY() }));
+    g.setColour (juce::Colour (0xfff6d98e).withAlpha (0.45f * alpha));
+    g.fillRect (juce::Rectangle<float> (1.0f * s, ab.getHeight() * 0.7f)
+                    .withCentre ({ x, ab.getCentreY() }));
+
+    // Source and target slot pulse.
+    const auto slotA = juce::Rectangle<float> (ab.getX(), ab.getY(), aW, ab.getHeight());
+    const auto slotB = juce::Rectangle<float> (ab.getRight() - bW, ab.getY(), bW, ab.getHeight());
+    g.setColour (theme::activeText().withAlpha (0.28f * alpha));
+    g.fillRoundedRectangle (slotA.reduced (1.0f), 2.0f);
+    g.fillRoundedRectangle (slotB.reduced (1.0f), 2.0f);
 }
 
 void TopSystemBar::showSettingsMenu()

@@ -15,9 +15,9 @@ float shortestDelta (float from, float to)
     return delta;
 }
 
-int wrapPosition (int p)
+int clampPosition (int p)
 {
-    return ((p % 5) + 5) % 5;
+    return juce::jlimit (0, 4, p);
 }
 } // namespace
 
@@ -62,6 +62,11 @@ void OrderRotarySwitch::updateTooltip()
     static const char* names[5] = { "I. SCREAM", "II. CYBER", "III. SHARD",
                                     "IV. FORGE", "V. VEIL" };
     setTooltip (juce::String ("ORDER: ") + names[juce::jlimit (0, 4, index)]);
+}
+
+void OrderRotarySwitch::stepPositionBy (int delta)
+{
+    setPosition (clampPosition (position + delta), true);
 }
 
 void OrderRotarySwitch::snapAnimationToTarget()
@@ -121,7 +126,7 @@ void OrderRotarySwitch::setApvtsIndex (int newIndex, bool completeGesture)
 
 void OrderRotarySwitch::setPosition (int newPosition, bool completeGesture)
 {
-    setApvtsIndex (plateOrder[wrapPosition (newPosition)], completeGesture);
+    setApvtsIndex (plateOrder[clampPosition (newPosition)], completeGesture);
 }
 
 void OrderRotarySwitch::startAnimation (float target)
@@ -139,7 +144,7 @@ void OrderRotarySwitch::timerCallback()
     const double elapsed = juce::Time::getMillisecondCounterHiRes() - animStartMs;
     const float t = juce::jlimit (0.0f, 1.0f, (float) (elapsed / 60.0));
     const float eased = t * t * (3.0f - 2.0f * t);   // smoothstep
-    currentAngle = animStartAngle + shortestDelta (animStartAngle, targetAngle) * eased;
+    currentAngle = animStartAngle + (targetAngle - animStartAngle) * eased;
     repaint();
 
     if (t >= 1.0f)
@@ -201,7 +206,7 @@ void OrderRotarySwitch::mouseDrag (const juce::MouseEvent& e)
         return;
 
     const int steps = juce::roundToInt (dy / (26.0f * juce::jmax (0.6f, designScale)));
-    const int candidate = wrapPosition (dragStartPos + steps);   // up = clockwise
+    const int candidate = clampPosition (dragStartPos + steps);   // up = clockwise
     if (candidate != position)
         setPosition (candidate, false);
 }
@@ -212,7 +217,7 @@ void OrderRotarySwitch::mouseUp (const juce::MouseEvent&)
         return;
 
     if (! dragged && mouseDownInCentre)
-        setPosition (position + 1, false);   // centre click steps clockwise
+        setPosition (clampPosition (position + 1), false);   // centre click steps clockwise
 
     attachment.endGesture();
     gestureOpen = false;
@@ -226,7 +231,7 @@ void OrderRotarySwitch::mouseWheelMove (const juce::MouseEvent&,
     if (wheel.deltaY == 0.0f)
         return;
     attachment.beginGesture();
-    setPosition (position + (wheel.deltaY > 0.0f ? 1 : -1), false);
+    setPosition (clampPosition (position + (wheel.deltaY > 0.0f ? 1 : -1)), false);
     attachment.endGesture();
 }
 } // namespace gk

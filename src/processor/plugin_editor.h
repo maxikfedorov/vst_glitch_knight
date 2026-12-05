@@ -56,6 +56,10 @@ public:
     void setPresetListOpenForSnapshot (bool open);
     bool saveControlProbe (const juce::File& file, const juce::String& controlId,
                            float scaleFactor);
+    void setPresetDirtyForSnapshot (bool dirty);
+    void setPresetTextOverrideForSnapshot (const juce::String& text);
+    void setCopyFlashForSnapshot (float progress, bool toB);
+    void stepOrderForSnapshot (int delta);
 
 private:
     void timerCallback() override;

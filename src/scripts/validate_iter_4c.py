@@ -164,14 +164,27 @@ def gate_rotation() -> dict:
                           "pass": bool(err < 3.0)})
         knob_ok = knob_ok and err < 3.0
 
+    barrier_rows = []
+    barrier_ok = True
+    for tag, idx in (("lo", 3), ("hi", 4)):
+        img = load(PLOTS / f"probe_order_barrier_{tag}.png").mean(axis=2)
+        got = tick_angle(img, img.shape[1] / 2.0, img.shape[0] / 2.0, R_order, 0.35, 0.88, 1.0)
+        expected = (order_target[idx] + black_base) % 360.0
+        err = angular_error(got, expected)
+        barrier_rows.append({"barrier": tag, "apvts_index": idx,
+                             "measured_deg": round(got, 2),
+                             "expected_deg": round(expected, 2),
+                             "err_deg": round(err, 2), "pass": bool(err < 3.0)})
+        barrier_ok = barrier_ok and err < 3.0
+
     header = (ROOT / "src" / "ui" / "order_rotary_switch.h").read_text()
     plate_ok = "plateOrder[5] = { 3, 1, 0, 2, 4 }" in header
 
     return {"black_base_deg": round(black_base, 2),
             "white_base_deg": round(white_base, 2),
-            "order": order_rows, "knobs": knob_rows,
+            "order": order_rows, "knobs": knob_rows, "barriers": barrier_rows,
             "plate_order": "3,1,0,2,4", "plate_order_ok": bool(plate_ok),
-            "pass": bool(order_ok and knob_ok and plate_ok)}
+            "pass": bool(order_ok and knob_ok and barrier_ok and plate_ok)}
 
 
 # ---------------------------------------------------------------------------
@@ -281,6 +294,32 @@ def gate_topbar_about() -> dict:
         label_offsets[name] = round(float(rr.mean() - 2.5), 2) if rr.size else 99.0
     fill_ratio = rows["IN"] / max(1, rows["OUT"])
 
+    # preset elision: text must stop well before the star / chevron
+    elide_img = lum(load(PLOTS / "ui_4c_preset_elide.png"))
+    pre = elide_img[10:38, 322:506]
+    text_cols = [x for x in range(0, 145) if np.any(pre[:, x] > 110.0)]
+    gap_cols = [x for x in range(147, 153) if np.any(pre[:, x] > 110.0)]
+    star_px = int((pre[:, 148:165] > 110.0).sum())
+    elide_text_px = int((pre[:, :145] > 110.0).sum())
+
+    # copy flash: moving spark between A and B
+    base_ab = load(PLOTS / "ui_4c_ab_a.png")
+    flash_ab = load(PLOTS / "ui_4c_copy_flash_ab.png")
+    flash_ba = load(PLOTS / "ui_4c_copy_flash_ba.png")
+    d_ab = np.abs(flash_ab - base_ab).mean(axis=2)[10:38, 238:282]
+    d_ba = np.abs(flash_ba - base_ab).mean(axis=2)[10:38, 238:282]
+
+    def centroid_x(m: np.ndarray) -> float:
+        w = np.clip(m - 40.0, 0, None)
+        if w.sum() <= 0:
+            return 0.0
+        yy, xx = np.mgrid[0:m.shape[0], 0:m.shape[1]]
+        return float((xx * w).sum() / w.sum()) + 238.0
+
+    flash_count = int((d_ab > 10.0).sum())
+    flash_x_ab = centroid_x(d_ab)
+    flash_x_ba = centroid_x(d_ba)
+
     # About banner and content
     card = q[int(q.shape[0] * 0.5) - 220:int(q.shape[0] * 0.5) + 220,
              int(q.shape[1] * 0.5) - 330:int(q.shape[1] * 0.5) + 330]
@@ -305,6 +344,13 @@ def gate_topbar_about() -> dict:
         "about_banner_variance": round(banner_var, 1),
         "about_text_px": about_text,
         "about_brightness_ratio": round(about_ratio, 3),
+        "elide_text_px": elide_text_px,
+        "elide_text_max_x": (322 + text_cols[-1]) if text_cols else 0,
+        "elide_gap_cols": len(gap_cols),
+        "elide_star_px": star_px,
+        "copy_flash_px": flash_count,
+        "copy_flash_x_ab": round(flash_x_ab, 1),
+        "copy_flash_x_ba": round(flash_x_ba, 1),
     }
 
     ok = (logo_diff > 8.0 and hover_lum > base_lum + 5.0
@@ -314,7 +360,10 @@ def gate_topbar_about() -> dict:
           and abs(lock_active - lock_default) > 6.0
           and 0.75 < fill_ratio < 0.98
           and abs(label_offsets["IN"]) <= 1.0 and abs(label_offsets["OUT"]) <= 1.0
-          and banner_var > 20.0 and about_text > 1200 and about_ratio < 0.55)
+          and banner_var > 20.0 and about_text > 1200 and about_ratio < 0.55
+          and elide_text_px > 150 and text_cols and (322 + text_cols[-1]) <= 466
+          and len(gap_cols) == 0 and star_px > 3
+          and flash_count > 300 and flash_x_ba > flash_x_ab + 5.0)
     return {"rows": checks, "pass": bool(ok)}
 
 
@@ -377,6 +426,9 @@ def build_collage() -> None:
     q = Image.open(ABOUT).convert("RGB")
     rel = Image.open(FOOT_REL).convert("RGB")
     prs = Image.open(FOOT_PRS).convert("RGB")
+    elide = Image.open(PLOTS / "ui_4c_preset_elide.png").convert("RGB")
+    flash_ab = Image.open(PLOTS / "ui_4c_copy_flash_ab.png").convert("RGB")
+    flash_ba = Image.open(PLOTS / "ui_4c_copy_flash_ba.png").convert("RGB")
     siege = control("CORE_SIEGE")
 
     def crop(img, cx, cy, half):
@@ -384,7 +436,7 @@ def build_collage() -> None:
 
     W = 1920
     margin = 14
-    canvas_h = 1400
+    canvas_h = 1660
     collage = Image.new("RGB", (W, canvas_h), (24, 22, 19))
     draw = ImageDraw.Draw(collage)
     try:
@@ -410,25 +462,33 @@ def build_collage() -> None:
         probe = Image.open(PLOTS / f"probe_knob_{pct}.png").convert("RGB").resize((120, 120), Image.LANCZOS)
         collage.paste(probe, (margin + 800 + i * 126, oy + 150))
 
-    y += 590
+    y = 620
     label("Top bar 2x: logo hover + preset dropdown (new sans, no mojibake)", margin, y)
     y += 24
-    top = t.crop((0, 0, 960, 190)).resize((1920, 380), Image.LANCZOS)
-    top = top.resize((1280, 253), Image.LANCZOS)
-    collage.paste(top, (margin, y))
+    collage.paste(t.crop((0, 0, 960, 190)).resize((1280, 253), Image.LANCZOS), (margin, y))
 
-    y += 268
+    y = 905
     label("SIEGE RELEASED (3x)", margin, y)
-    label("SIEGE PRESSED (3x)", margin + 380, y)
+    label("SIEGE PRESSED (3x)", margin + 320, y)
+    label("About overlay: banner, lore, tech block", margin + 680, y)
     y += 24
-    r1 = crop(rel, siege["canvas"][0], siege["canvas"][1], 48).resize((300, 300), Image.LANCZOS)
-    r2 = crop(prs, siege["canvas"][0], siege["canvas"][1], 48).resize((300, 300), Image.LANCZOS)
-    collage.paste(r1, (margin, y))
-    collage.paste(r2, (margin + 320, y))
-
-    label("About overlay: banner, lore, tech block", margin + 680, y - 24)
+    collage.paste(crop(rel, siege["canvas"][0], siege["canvas"][1], 48).resize((300, 300), Image.LANCZOS),
+                  (margin, y))
+    collage.paste(crop(prs, siege["canvas"][0], siege["canvas"][1], 48).resize((300, 300), Image.LANCZOS),
+                  (margin + 320, y))
     collage.paste(q.crop((150, 120, 810, 600)).resize((660, 480), Image.LANCZOS),
                   (margin + 680, y))
+
+    y = 1417
+    label("Preset elision: first chars + ellipsis, star untouched", margin, y)
+    label("A->B copy spark (4x)", margin + 700, y)
+    label("B->A copy spark (4x)", margin + 900, y)
+    y += 24
+    collage.paste(elide.crop((300, 0, 580, 60)).resize((560, 120), Image.LANCZOS), (margin, y))
+    collage.paste(flash_ab.crop((238, 0, 282, 48)).resize((176, 192), Image.LANCZOS),
+                  (margin + 700, y))
+    collage.paste(flash_ba.crop((238, 0, 282, 48)).resize((176, 192), Image.LANCZOS),
+                  (margin + 900, y))
 
     collage.save(PLOTS / "visual_summary_collage.png")
 

@@ -490,6 +490,35 @@ bool GlitchKnightEditor::saveControlProbe (const juce::File& file,
     return png.writeImageToStream (img, *stream);
 }
 
+void GlitchKnightEditor::setPresetDirtyForSnapshot (bool dirty)
+{
+    if (dirty)
+        processor.markPresetDirty();
+    else
+        processor.markPresetClean();
+    bar.refreshState();
+}
+
+void GlitchKnightEditor::setPresetTextOverrideForSnapshot (const juce::String& text)
+{
+    bar.setPresetTextOverrideForSnapshot (text);
+}
+
+void GlitchKnightEditor::setCopyFlashForSnapshot (float progress, bool toB)
+{
+    bar.setCopyFlashForSnapshot (progress, toB);
+}
+
+void GlitchKnightEditor::stepOrderForSnapshot (int delta)
+{
+    if (orderSwitch != nullptr)
+    {
+        orderSwitch->stepPositionBy (delta);
+        orderSwitch->snapAnimationToTarget();
+    }
+    bar.refreshState();
+}
+
 void GlitchKnightEditor::setPresetListOpenForSnapshot (bool open)
 {
     presetPreview->setVisible (open);

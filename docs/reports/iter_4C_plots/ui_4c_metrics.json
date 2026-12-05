@@ -77,6 +77,24 @@
           "pass": true
         }
       ],
+      "barriers": [
+        {
+          "barrier": "lo",
+          "apvts_index": 3,
+          "measured_deg": 239.44,
+          "expected_deg": 237.92,
+          "err_deg": 1.52,
+          "pass": true
+        },
+        {
+          "barrier": "hi",
+          "apvts_index": 4,
+          "measured_deg": 122.25,
+          "expected_deg": 122.08,
+          "err_deg": 0.17,
+          "pass": true
+        }
+      ],
       "plate_order": "3,1,0,2,4",
       "plate_order_ok": true,
       "pass": true
@@ -112,7 +130,14 @@
         "meter_label_offset_out": -0.5,
         "about_banner_variance": 33.9,
         "about_text_px": 6889,
-        "about_brightness_ratio": 0.318
+        "about_brightness_ratio": 0.318,
+        "elide_text_px": 318,
+        "elide_text_max_x": 464,
+        "elide_gap_cols": 0,
+        "elide_star_px": 16,
+        "copy_flash_px": 901,
+        "copy_flash_x_ab": 248.7,
+        "copy_flash_x_ba": 269.3
       },
       "pass": true
     },
@@ -139,7 +164,7 @@
           "pass": true
         },
         "cpu_rtf_96k": {
-          "rtf": 0.02281,
+          "rtf": 0.02055,
           "pass": true
         }
       },

@@ -95,8 +95,11 @@ void MedievalLookAndFeel::drawComboBox (juce::Graphics& g, int width, int height
 
 void MedievalLookAndFeel::positionComboBoxText (juce::ComboBox& box, juce::Label& label)
 {
-    label.setBounds (8, 0, box.getWidth() - 26, box.getHeight());
-    label.setFont (getComboBoxFont (box));
+    // TopSystemBar paints the preset name itself so it can elide with an
+    // ellipsis and never collide with the dirty star or the chevron.
+    label.setBounds (0, 0, 0, 0);
+    label.setVisible (false);
+    juce::ignoreUnused (box);
 }
 
 void MedievalLookAndFeel::drawPopupMenuBackground (juce::Graphics& g, int width, int height)

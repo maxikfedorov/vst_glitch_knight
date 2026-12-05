@@ -98,6 +98,21 @@ int main (int argc, char** argv)
                                        "CORE_ORDER", 6.0f))
             return 2;
     }
+    // ORDER barriers: stepping past the ends must not wrap 360 degrees.
+    editor->setOrderForSnapshot (3);
+    editor->stepOrderForSnapshot (-5);
+    if (! render (*editor, outDir.getChildFile ("ui_4c_order_barrier_lo.png")))
+        return 2;
+    if (! editor->saveControlProbe (outDir.getChildFile ("probe_order_barrier_lo.png"),
+                                   "CORE_ORDER", 6.0f))
+        return 2;
+    editor->setOrderForSnapshot (4);
+    editor->stepOrderForSnapshot (5);
+    if (! render (*editor, outDir.getChildFile ("ui_4c_order_barrier_hi.png")))
+        return 2;
+    if (! editor->saveControlProbe (outDir.getChildFile ("probe_order_barrier_hi.png"),
+                                   "CORE_ORDER", 6.0f))
+        return 2;
     editor->setOrderForSnapshot (0);
 
     // ---------------- white knob: 0.0 / 0.5 / 1.0 -------------------------
@@ -153,6 +168,27 @@ int main (int argc, char** argv)
     editor->updateIndicatorsForSnapshot();
     if (! render (*editor, outDir.getChildFile ("ui_4c_ab_b.png")))
         return 2;
+
+    // ---------------- preset elision + dirty star -------------------------
+    resetDefaultState();
+    editor->setPresetTextOverrideForSnapshot (juce::String::fromUTF8 ("03  \xc2\xb7  III. SHARD \xe2\x80\x94 Raptio Kinetic Breakdown (Live Version)"));
+    editor->setPresetDirtyForSnapshot (true);
+    editor->updateIndicatorsForSnapshot();
+    if (! render (*editor, outDir.getChildFile ("ui_4c_preset_elide.png")))
+        return 2;
+    editor->setPresetTextOverrideForSnapshot ({});
+    editor->setPresetDirtyForSnapshot (false);
+
+    // ---------------- A->B copy flash animation ---------------------------
+    resetDefaultState();
+    editor->setCopyFlashForSnapshot (0.25f, true);
+    editor->updateIndicatorsForSnapshot();
+    if (! render (*editor, outDir.getChildFile ("ui_4c_copy_flash_ab.png")))
+        return 2;
+    editor->setCopyFlashForSnapshot (0.25f, false);
+    if (! render (*editor, outDir.getChildFile ("ui_4c_copy_flash_ba.png")))
+        return 2;
+    editor->setCopyFlashForSnapshot (0.0f, true);
 
     // ---------------- top bar: logo hover + preset list open --------------
     resetDefaultState();

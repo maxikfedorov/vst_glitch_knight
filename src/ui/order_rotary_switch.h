@@ -10,8 +10,9 @@ namespace gk
 
     APVTS indices keep their registry meaning (0 = I. SCREAM ... 4 = V. VEIL),
     while the physical pointer order follows the baked numerals left-to-right
-    clockwise: IV, II, I, III, V. A pointer always lands on the exact plate
-    angle of the selected numeral with a ~60 ms eased settle.
+    clockwise: IV, II, I, III, V. The arc is bounded: IV and V are mechanical
+    barriers (no 360-degree wrap), and direct moves sweep along the real arc.
+    A pointer always lands on the exact plate angle with a ~60 ms ease.
 */
 class OrderRotarySwitch : public juce::Component,
                           public juce::SettableTooltipClient,
@@ -33,6 +34,7 @@ public:
     int getIndex() const noexcept { return index; }
     int getPosition() const noexcept { return position; }
     void snapAnimationToTarget();
+    void stepPositionBy (int delta);
 
     /** Physical order (plate, clockwise): APVTS indices 3,1,0,2,4. */
     static constexpr int plateOrder[5] = { 3, 1, 0, 2, 4 };

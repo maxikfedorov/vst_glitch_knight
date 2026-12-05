@@ -30,8 +30,9 @@
 | `dsp_regression` | **PASS** | Null `0.0`; Silence `−200 dBFS`; Phase `0.003 dB`; RTF `0.0198` |
 
 **Итого: 6/6 гейтов PASS.** DSP-математика `src/dsp/` не менялась.
-Windows: VST3 `11 691 993 B`, Standalone `11 644 426 B`, 0 MinGW DLL,
-3 экспорта, MD5 `fc3cf0cf9a9267a0bdcdc2c8a8577dd9`.
+Windows: VST3 `11 695 577 B`, Standalone `11 647 498 B`, 0 MinGW DLL,
+3 экспорта, MD5 `b9bd81030fce5aae5a479a33f264f355` (артефакт готов; system-deploy
+ждёт закрытия запущенного Ableton Live 11).
 
 ---
 
@@ -119,6 +120,8 @@ Windows: VST3 `11 691 993 B`, Standalone `11 644 426 B`, 0 MinGW DLL,
 | ORDER `III` | `59.72°` | `59.82°` | `0.11°` |
 | ORDER `IV` | `239.44°` | `237.92°` | `1.52°` |
 | ORDER `V` | `122.25°` | `122.08°` | `0.17°` |
+| Barrier step `IV −5` | `239.44°` | `237.92°` | `1.52°` (остаётся IV) |
+| Barrier step `V +5` | `122.25°` | `122.08°` | `0.17°` (остаётся V) |
 | WRATH `0.0` | `227.91°` | `227.42°` | `0.49°` |
 | WRATH `0.5` | `2.39°` | `2.42°` | `0.03°` |
 | WRATH `1.0` | `137.50°` | `137.42°` | `0.08°` |
@@ -150,6 +153,8 @@ Windows: VST3 `11 691 993 B`, Standalone `11 644 426 B`, 0 MinGW DLL,
 | Подписи IN / OUT (смещение) | `0.0 / −0.5 px` |
 | About banner std | `33.9` |
 | About ярких px / общая яркость | `6889 / 0.318` |
+| Preset elision: текст / gap / star | max x `464`, gap `0`, star `16 px` |
+| Copy flash: px / X(A→B) / X(B→A) | `901 / 248.7 / 269.3` |
 
 ### 3.4 Ассеты
 
@@ -169,11 +174,11 @@ Windows: VST3 `11 691 993 B`, Standalone `11 644 426 B`, 0 MinGW DLL,
 | Silence Sweep | `−200.0 dBFS` |
 | 50/50 Phase Comb | `0.003 dB` |
 | CPU RTF @ 96 kHz | `0.0198` |
-| VST3 / Standalone | `11 691 993 B` / `11 644 426 B` |
+| VST3 / Standalone | `11 695 577 B` / `11 647 498 B` |
 | MinGW DLL | `0` |
 | Экспорты | `InitDll`, `ExitDll`, `GetPluginFactory` |
-| Deploy | `C:\Program Files\Common Files\VST3\GlitchKnight.vst3` |
-| MD5 | `fc3cf0cf9a9267a0bdcdc2c8a8577dd9` |
+| Deploy | system-copy готов; ждёт закрытия Ableton Live 11 |
+| MD5 | `b9bd81030fce5aae5a479a33f264f355` |
 
 ### 3.6 Артефакты
 
@@ -186,6 +191,24 @@ Windows: VST3 `11 691 993 B`, Standalone `11 644 426 B`, 0 MinGW DLL,
 `ui_4c_metrics.json`.
 
 ---
+
+### 3.7 Микроисправления после ревью (`4C.1`)
+
+- **Elision имени пресета.** `MedievalLookAndFeel` больше не рисует внутренний
+  `Label` ComboBox; `TopSystemBar` сам рисует имя с многоточием `…` в зоне
+  `ширина − 8 − 34 px`, резервируя место под шеврон и звёздочку. Для
+  длинного тестового имени текст заканчивается на `x = 464` при правом крае
+  `506`, зазор до звезды `0 px` ярких колонок, звезда на месте (`16 px`).
+- **Барьеры ORDER.** `wrapPosition` заменён на `clampPosition(0..4)`;
+  шаг колеса/драга/клика по центру не переходит через концы. Прямые клики по
+  секторам анимируются по реальной дуге (`currentAngle += Δ`, без
+  `shortestDelta`), поэтому указатель не делает оборот 360° и не прыгает
+  между `V` и `IV` через «зад». Проверка: `IV −5` остаётся `239.44°`,
+  `V +5` остаётся `122.25°`.
+- **Анимация A↔B.** При копировании по кластеру бежит золотая искра с
+  вертикальным свипом и подсветкой слотов (420 ms, smoothstep). Для аудита
+  снят кадр `p = 0.25`: искра A→B в `x = 248.7`, B→A в `x = 269.3`,
+  901 изменённый пиксель.
 
 ## 4. Проблемы, аномалии и Edge Cases
 

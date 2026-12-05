@@ -190,8 +190,17 @@
       `[ CLOSE ]`, hover-лого с золотым свечением; основной текст крупнее.
 - [x] `validate_iter_4c.py`: 6/6 гейтов PASS, 5 ORDER + 3 knob probes
       (err `< 1.6°`), 0 чёрных пикселей под шляпкой футсвича.
-- [x] Windows x64 VST3/Standalone, 0 MinGW DLL, 3 экспорта, system deploy,
-      MD5 сверен; отчёт `docs/reports/iter_4C_report.md` и коммит.
+- [x] Windows x64 VST3/Standalone, 0 MinGW DLL, 3 экспорта; MD5
+      `b9bd8103…`. System-deploy ждёт закрытия Ableton Live 11.
+- [x] Отчёт `docs/reports/iter_4C_report.md` и коммит.
+
+### 4C.1 — Микроисправления после ревью
+- [x] Elision имени пресета: первые символы + `…`, звезда и шеврон не
+      перекрываются (текст ≤ `x 464`, зазор `0 px`).
+- [x] ORDER: механические барьеры `IV`/`V` без оборота 360°, прямая
+      анимация по дуге; тесты `IV −5` и `V +5`.
+- [x] Анимация копирования A↔B: золотая искра + свип + подсветка слотов
+      (420 ms), кадры `p = 0.25` для A→B и B→A.
 
 ## Итерация 5A/5B — Advanced-шторка, визуализатор, MIDI
 - [ ] 5 вкладок Advanced (Input/Brain, Temporal, Mutator, Amp-Prep, Routing/MIDI).
