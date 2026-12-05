@@ -1,0 +1,1464 @@
+{
+  "generated_by": "src/scripts/eda_assets.py",
+  "assets_dir": "/home/maxim/projects/sandbox/vst_glitch_knight/user/assets",
+  "count": 12,
+  "sheet": "reports/iter_1A_plots/assets_inspection_sheet.png",
+  "records": [
+    {
+      "filename": "background_v1(4:3).jpg",
+      "snake_case_valid": false,
+      "proposed_name": "background_v1_4_3.jpg",
+      "bytes": 724369,
+      "bytes_human": "0.69 MB",
+      "format": "JPEG",
+      "mode": "RGB",
+      "width": 1944,
+      "height": 1458,
+      "megapixels": 2.834,
+      "aspect_ratio": 1.3333,
+      "aspect_label": "4:3",
+      "has_alpha_channel": false,
+      "alpha": {
+        "min": 255,
+        "max": 255,
+        "transparent_frac": 0.0,
+        "translucent_frac": 0.0,
+        "opaque_frac": 1.0,
+        "has_real_transparency": false
+      },
+      "corners": {
+        "rgb_tl_tr_bl_br": [
+          [
+            253,
+            237,
+            222
+          ],
+          [
+            50,
+            33,
+            25
+          ],
+          [
+            131,
+            111,
+            100
+          ],
+          [
+            28,
+            23,
+            19
+          ]
+        ],
+        "alpha_tl_tr_bl_br": [
+          255,
+          255,
+          255,
+          255
+        ],
+        "uniform_solid_bg": false,
+        "corner_spread": 88.166
+      },
+      "background_verdict": "opaque_or_complex_bg",
+      "content_pixels_frac": 0.97857,
+      "bbox": {
+        "x0": 0,
+        "y0": 0,
+        "x1": 1943,
+        "y1": 1457,
+        "width": 1944,
+        "height": 1458,
+        "fill_frac_of_canvas": 1.0
+      },
+      "geometry": {
+        "canvas_center": [
+          972.0,
+          729.0
+        ],
+        "bbox_center": [
+          971.5,
+          728.5
+        ],
+        "bbox_center_offset_px": [
+          -0.5,
+          -0.5
+        ],
+        "bbox_center_offset_norm": [
+          -0.00026,
+          -0.00034
+        ],
+        "alpha_centroid": [
+          973.82,
+          727.04
+        ],
+        "centroid_offset_from_bbox_center_px": [
+          2.32,
+          -1.46
+        ],
+        "bbox_aspect_ratio": 1.3333,
+        "asymmetry_score": 0.00141,
+        "built_in_shadow_hint": false
+      },
+      "luminance": {
+        "mean": 201.49,
+        "p05": 58.88,
+        "p95": 241.26,
+        "std": 53.23
+      }
+    },
+    {
+      "filename": "bg_gk_v1.png",
+      "snake_case_valid": true,
+      "proposed_name": "bg_gk_v1.png",
+      "bytes": 2232729,
+      "bytes_human": "2.13 MB",
+      "format": "PNG",
+      "mode": "RGBA",
+      "width": 1215,
+      "height": 1295,
+      "megapixels": 1.573,
+      "aspect_ratio": 0.9382,
+      "aspect_label": "0.938:1",
+      "has_alpha_channel": true,
+      "alpha": {
+        "min": 0,
+        "max": 255,
+        "transparent_frac": 0.32801,
+        "translucent_frac": 0.67072,
+        "opaque_frac": 0.00127,
+        "has_real_transparency": true
+      },
+      "corners": {
+        "rgb_tl_tr_bl_br": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "alpha_tl_tr_bl_br": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "uniform_solid_bg": true,
+        "corner_spread": 0.0
+      },
+      "background_verdict": "genuine_transparency",
+      "content_pixels_frac": 0.66308,
+      "bbox": {
+        "x0": 141,
+        "y0": 26,
+        "x1": 1075,
+        "y1": 1201,
+        "width": 935,
+        "height": 1176,
+        "fill_frac_of_canvas": 0.69883
+      },
+      "geometry": {
+        "canvas_center": [
+          607.5,
+          647.5
+        ],
+        "bbox_center": [
+          608.0,
+          613.5
+        ],
+        "bbox_center_offset_px": [
+          0.5,
+          -34.0
+        ],
+        "bbox_center_offset_norm": [
+          0.00041,
+          -0.02625
+        ],
+        "alpha_centroid": [
+          607.52,
+          617.56
+        ],
+        "centroid_offset_from_bbox_center_px": [
+          -0.48,
+          4.06
+        ],
+        "bbox_aspect_ratio": 0.7951,
+        "asymmetry_score": 0.00347,
+        "built_in_shadow_hint": false
+      },
+      "luminance": {
+        "mean": 70.69,
+        "p05": 33.09,
+        "p95": 239.54,
+        "std": 61.8
+      }
+    },
+    {
+      "filename": "bg_gk_v2.png",
+      "snake_case_valid": true,
+      "proposed_name": "bg_gk_v2.png",
+      "bytes": 2215770,
+      "bytes_human": "2.11 MB",
+      "format": "PNG",
+      "mode": "RGBA",
+      "width": 1214,
+      "height": 1296,
+      "megapixels": 1.573,
+      "aspect_ratio": 0.9367,
+      "aspect_label": "0.937:1",
+      "has_alpha_channel": true,
+      "alpha": {
+        "min": 0,
+        "max": 255,
+        "transparent_frac": 0.33771,
+        "translucent_frac": 0.66227,
+        "opaque_frac": 2e-05,
+        "has_real_transparency": true
+      },
+      "corners": {
+        "rgb_tl_tr_bl_br": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "alpha_tl_tr_bl_br": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "uniform_solid_bg": true,
+        "corner_spread": 0.0
+      },
+      "background_verdict": "genuine_transparency",
+      "content_pixels_frac": 0.65451,
+      "bbox": {
+        "x0": 150,
+        "y0": 26,
+        "x1": 1064,
+        "y1": 1176,
+        "width": 915,
+        "height": 1151,
+        "fill_frac_of_canvas": 0.66938
+      },
+      "geometry": {
+        "canvas_center": [
+          607.0,
+          648.0
+        ],
+        "bbox_center": [
+          607.0,
+          601.0
+        ],
+        "bbox_center_offset_px": [
+          0.0,
+          -47.0
+        ],
+        "bbox_center_offset_norm": [
+          0.0,
+          -0.03627
+        ],
+        "alpha_centroid": [
+          606.79,
+          611.15
+        ],
+        "centroid_offset_from_bbox_center_px": [
+          -0.21,
+          10.15
+        ],
+        "bbox_aspect_ratio": 0.795,
+        "asymmetry_score": 0.00882,
+        "built_in_shadow_hint": false
+      },
+      "luminance": {
+        "mean": 66.57,
+        "p05": 19.05,
+        "p95": 231.18,
+        "std": 60.61
+      }
+    },
+    {
+      "filename": "concept_gk.jpg",
+      "snake_case_valid": true,
+      "proposed_name": "concept_gk.jpg",
+      "bytes": 7533732,
+      "bytes_human": "7.18 MB",
+      "format": "PNG",
+      "mode": "RGBA",
+      "width": 1696,
+      "height": 2528,
+      "megapixels": 4.287,
+      "aspect_ratio": 0.6709,
+      "aspect_label": "0.671:1",
+      "has_alpha_channel": true,
+      "alpha": {
+        "min": 255,
+        "max": 255,
+        "transparent_frac": 0.0,
+        "translucent_frac": 0.0,
+        "opaque_frac": 1.0,
+        "has_real_transparency": false
+      },
+      "corners": {
+        "rgb_tl_tr_bl_br": [
+          [
+            208,
+            206,
+            185
+          ],
+          [
+            56,
+            56,
+            66
+          ],
+          [
+            0,
+            2,
+            1
+          ],
+          [
+            221,
+            222,
+            226
+          ]
+        ],
+        "alpha_tl_tr_bl_br": [
+          255,
+          255,
+          255,
+          255
+        ],
+        "uniform_solid_bg": false,
+        "corner_spread": 95.439
+      },
+      "background_verdict": "opaque_or_complex_bg",
+      "content_pixels_frac": 0.99133,
+      "bbox": {
+        "x0": 0,
+        "y0": 0,
+        "x1": 1695,
+        "y1": 2527,
+        "width": 1696,
+        "height": 2528,
+        "fill_frac_of_canvas": 1.0
+      },
+      "geometry": {
+        "canvas_center": [
+          848.0,
+          1264.0
+        ],
+        "bbox_center": [
+          847.5,
+          1263.5
+        ],
+        "bbox_center_offset_px": [
+          -0.5,
+          -0.5
+        ],
+        "bbox_center_offset_norm": [
+          -0.00029,
+          -0.0002
+        ],
+        "alpha_centroid": [
+          848.11,
+          1265.29
+        ],
+        "centroid_offset_from_bbox_center_px": [
+          0.61,
+          1.79
+        ],
+        "bbox_aspect_ratio": 0.6709,
+        "asymmetry_score": 0.00075,
+        "built_in_shadow_hint": false
+      },
+      "luminance": {
+        "mean": 105.83,
+        "p05": 11.93,
+        "p95": 231.57,
+        "std": 72.01
+      }
+    },
+    {
+      "filename": "fs_base.png",
+      "snake_case_valid": true,
+      "proposed_name": "fs_base.png",
+      "bytes": 1127629,
+      "bytes_human": "1.08 MB",
+      "format": "PNG",
+      "mode": "RGBA",
+      "width": 1105,
+      "height": 1105,
+      "megapixels": 1.221,
+      "aspect_ratio": 1.0,
+      "aspect_label": "1:1",
+      "has_alpha_channel": true,
+      "alpha": {
+        "min": 0,
+        "max": 255,
+        "transparent_frac": 0.40104,
+        "translucent_frac": 0.01319,
+        "opaque_frac": 0.58578,
+        "has_real_transparency": true
+      },
+      "corners": {
+        "rgb_tl_tr_bl_br": [
+          [
+            255,
+            255,
+            255
+          ],
+          [
+            255,
+            255,
+            255
+          ],
+          [
+            255,
+            255,
+            255
+          ],
+          [
+            255,
+            255,
+            255
+          ]
+        ],
+        "alpha_tl_tr_bl_br": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "uniform_solid_bg": true,
+        "corner_spread": 0.0
+      },
+      "background_verdict": "genuine_transparency",
+      "content_pixels_frac": 0.59755,
+      "bbox": {
+        "x0": 77,
+        "y0": 68,
+        "x1": 1031,
+        "y1": 1045,
+        "width": 955,
+        "height": 978,
+        "fill_frac_of_canvas": 0.76492
+      },
+      "geometry": {
+        "canvas_center": [
+          552.5,
+          552.5
+        ],
+        "bbox_center": [
+          554.0,
+          556.5
+        ],
+        "bbox_center_offset_px": [
+          1.5,
+          4.0
+        ],
+        "bbox_center_offset_norm": [
+          0.00136,
+          0.00362
+        ],
+        "alpha_centroid": [
+          553.96,
+          556.58
+        ],
+        "centroid_offset_from_bbox_center_px": [
+          -0.04,
+          0.08
+        ],
+        "bbox_aspect_ratio": 0.9765,
+        "asymmetry_score": 9e-05,
+        "built_in_shadow_hint": false
+      },
+      "luminance": {
+        "mean": 116.96,
+        "p05": 31.07,
+        "p95": 241.91,
+        "std": 63.19
+      }
+    },
+    {
+      "filename": "fs_button.png",
+      "snake_case_valid": true,
+      "proposed_name": "fs_button.png",
+      "bytes": 416984,
+      "bytes_human": "0.40 MB",
+      "format": "PNG",
+      "mode": "RGBA",
+      "width": 645,
+      "height": 645,
+      "megapixels": 0.416,
+      "aspect_ratio": 1.0,
+      "aspect_label": "1:1",
+      "has_alpha_channel": true,
+      "alpha": {
+        "min": 0,
+        "max": 255,
+        "transparent_frac": 0.48279,
+        "translucent_frac": 0.01106,
+        "opaque_frac": 0.50615,
+        "has_real_transparency": true
+      },
+      "corners": {
+        "rgb_tl_tr_bl_br": [
+          [
+            255,
+            255,
+            255
+          ],
+          [
+            255,
+            255,
+            255
+          ],
+          [
+            255,
+            255,
+            255
+          ],
+          [
+            255,
+            255,
+            255
+          ]
+        ],
+        "alpha_tl_tr_bl_br": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "uniform_solid_bg": true,
+        "corner_spread": 0.0
+      },
+      "background_verdict": "genuine_transparency",
+      "content_pixels_frac": 0.51614,
+      "bbox": {
+        "x0": 59,
+        "y0": 69,
+        "x1": 579,
+        "y1": 590,
+        "width": 521,
+        "height": 522,
+        "fill_frac_of_canvas": 0.65372
+      },
+      "geometry": {
+        "canvas_center": [
+          322.5,
+          322.5
+        ],
+        "bbox_center": [
+          319.0,
+          329.5
+        ],
+        "bbox_center_offset_px": [
+          -3.5,
+          7.0
+        ],
+        "bbox_center_offset_norm": [
+          -0.00543,
+          0.01085
+        ],
+        "alpha_centroid": [
+          319.75,
+          330.93
+        ],
+        "centroid_offset_from_bbox_center_px": [
+          0.75,
+          1.43
+        ],
+        "bbox_aspect_ratio": 0.9981,
+        "asymmetry_score": 0.0031,
+        "built_in_shadow_hint": false
+      },
+      "luminance": {
+        "mean": 149.87,
+        "p05": 72.85,
+        "p95": 234.43,
+        "std": 49.44
+      }
+    },
+    {
+      "filename": "full_pedal_gk.png",
+      "snake_case_valid": true,
+      "proposed_name": "full_pedal_gk.png",
+      "bytes": 2614332,
+      "bytes_human": "2.49 MB",
+      "format": "PNG",
+      "mode": "RGBA",
+      "width": 1214,
+      "height": 1296,
+      "megapixels": 1.573,
+      "aspect_ratio": 0.9367,
+      "aspect_label": "0.937:1",
+      "has_alpha_channel": true,
+      "alpha": {
+        "min": 0,
+        "max": 255,
+        "transparent_frac": 0.33914,
+        "translucent_frac": 0.66054,
+        "opaque_frac": 0.00033,
+        "has_real_transparency": true
+      },
+      "corners": {
+        "rgb_tl_tr_bl_br": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "alpha_tl_tr_bl_br": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "uniform_solid_bg": true,
+        "corner_spread": 0.0
+      },
+      "background_verdict": "genuine_transparency",
+      "content_pixels_frac": 0.65381,
+      "bbox": {
+        "x0": 153,
+        "y0": 44,
+        "x1": 1063,
+        "y1": 1194,
+        "width": 911,
+        "height": 1151,
+        "fill_frac_of_canvas": 0.66645
+      },
+      "geometry": {
+        "canvas_center": [
+          607.0,
+          648.0
+        ],
+        "bbox_center": [
+          608.0,
+          619.0
+        ],
+        "bbox_center_offset_px": [
+          1.0,
+          -29.0
+        ],
+        "bbox_center_offset_norm": [
+          0.00082,
+          -0.02238
+        ],
+        "alpha_centroid": [
+          607.36,
+          628.2
+        ],
+        "centroid_offset_from_bbox_center_px": [
+          -0.64,
+          9.2
+        ],
+        "bbox_aspect_ratio": 0.7915,
+        "asymmetry_score": 0.00801,
+        "built_in_shadow_hint": false
+      },
+      "luminance": {
+        "mean": 84.76,
+        "p05": 30.57,
+        "p95": 236.41,
+        "std": 68.8
+      }
+    },
+    {
+      "filename": "knob_black.png",
+      "snake_case_valid": true,
+      "proposed_name": "knob_black.png",
+      "bytes": 4682403,
+      "bytes_human": "4.47 MB",
+      "format": "PNG",
+      "mode": "RGBA",
+      "width": 2048,
+      "height": 2048,
+      "megapixels": 4.194,
+      "aspect_ratio": 1.0,
+      "aspect_label": "1:1",
+      "has_alpha_channel": true,
+      "alpha": {
+        "min": 0,
+        "max": 255,
+        "transparent_frac": 0.50446,
+        "translucent_frac": 0.01356,
+        "opaque_frac": 0.48198,
+        "has_real_transparency": true
+      },
+      "corners": {
+        "rgb_tl_tr_bl_br": [
+          [
+            255,
+            255,
+            255
+          ],
+          [
+            255,
+            255,
+            255
+          ],
+          [
+            254,
+            254,
+            254
+          ],
+          [
+            255,
+            255,
+            255
+          ]
+        ],
+        "alpha_tl_tr_bl_br": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "uniform_solid_bg": true,
+        "corner_spread": 0.433
+      },
+      "background_verdict": "genuine_transparency",
+      "content_pixels_frac": 0.4941,
+      "bbox": {
+        "x0": 210,
+        "y0": 211,
+        "x1": 1841,
+        "y1": 1829,
+        "width": 1632,
+        "height": 1619,
+        "fill_frac_of_canvas": 0.62995
+      },
+      "geometry": {
+        "canvas_center": [
+          1024.0,
+          1024.0
+        ],
+        "bbox_center": [
+          1025.5,
+          1020.0
+        ],
+        "bbox_center_offset_px": [
+          1.5,
+          -4.0
+        ],
+        "bbox_center_offset_norm": [
+          0.00073,
+          -0.00195
+        ],
+        "alpha_centroid": [
+          1025.19,
+          1021.06
+        ],
+        "centroid_offset_from_bbox_center_px": [
+          -0.31,
+          1.06
+        ],
+        "bbox_aspect_ratio": 1.008,
+        "asymmetry_score": 0.00068,
+        "built_in_shadow_hint": false
+      },
+      "luminance": {
+        "mean": 55.0,
+        "p05": 21.86,
+        "p95": 119.14,
+        "std": 36.11
+      }
+    },
+    {
+      "filename": "knob_white.png",
+      "snake_case_valid": true,
+      "proposed_name": "knob_white.png",
+      "bytes": 2636469,
+      "bytes_human": "2.51 MB",
+      "format": "PNG",
+      "mode": "RGBA",
+      "width": 1984,
+      "height": 2118,
+      "megapixels": 4.202,
+      "aspect_ratio": 0.9367,
+      "aspect_label": "0.937:1",
+      "has_alpha_channel": true,
+      "alpha": {
+        "min": 0,
+        "max": 255,
+        "transparent_frac": 0.51609,
+        "translucent_frac": 0.09607,
+        "opaque_frac": 0.38784,
+        "has_real_transparency": true
+      },
+      "corners": {
+        "rgb_tl_tr_bl_br": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            4,
+            2
+          ],
+          [
+            0,
+            2,
+            0
+          ]
+        ],
+        "alpha_tl_tr_bl_br": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "uniform_solid_bg": true,
+        "corner_spread": 1.658
+      },
+      "background_verdict": "genuine_transparency",
+      "content_pixels_frac": 0.43919,
+      "bbox": {
+        "x0": 231,
+        "y0": 325,
+        "x1": 1716,
+        "y1": 1925,
+        "width": 1486,
+        "height": 1601,
+        "fill_frac_of_canvas": 0.56616
+      },
+      "geometry": {
+        "canvas_center": [
+          992.0,
+          1059.0
+        ],
+        "bbox_center": [
+          973.5,
+          1125.0
+        ],
+        "bbox_center_offset_px": [
+          -18.5,
+          66.0
+        ],
+        "bbox_center_offset_norm": [
+          -0.00932,
+          0.03116
+        ],
+        "alpha_centroid": [
+          989.08,
+          1069.33
+        ],
+        "centroid_offset_from_bbox_center_px": [
+          15.58,
+          -55.67
+        ],
+        "bbox_aspect_ratio": 0.9282,
+        "asymmetry_score": 0.03611,
+        "built_in_shadow_hint": true
+      },
+      "luminance": {
+        "mean": 217.53,
+        "p05": 145.37,
+        "p95": 240.96,
+        "std": 32.78
+      }
+    },
+    {
+      "filename": "sw_center.png",
+      "snake_case_valid": true,
+      "proposed_name": "sw_center.png",
+      "bytes": 558856,
+      "bytes_human": "0.53 MB",
+      "format": "PNG",
+      "mode": "RGBA",
+      "width": 580,
+      "height": 580,
+      "megapixels": 0.336,
+      "aspect_ratio": 1.0,
+      "aspect_label": "1:1",
+      "has_alpha_channel": true,
+      "alpha": {
+        "min": 0,
+        "max": 255,
+        "transparent_frac": 0.34359,
+        "translucent_frac": 0.05706,
+        "opaque_frac": 0.59935,
+        "has_real_transparency": true
+      },
+      "corners": {
+        "rgb_tl_tr_bl_br": [
+          [
+            249,
+            249,
+            247
+          ],
+          [
+            248,
+            248,
+            248
+          ],
+          [
+            247,
+            247,
+            247
+          ],
+          [
+            246,
+            248,
+            247
+          ]
+        ],
+        "alpha_tl_tr_bl_br": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "uniform_solid_bg": true,
+        "corner_spread": 1.118
+      },
+      "background_verdict": "genuine_transparency",
+      "content_pixels_frac": 0.64967,
+      "bbox": {
+        "x0": 32,
+        "y0": 40,
+        "x1": 560,
+        "y1": 561,
+        "width": 529,
+        "height": 522,
+        "fill_frac_of_canvas": 0.82086
+      },
+      "geometry": {
+        "canvas_center": [
+          290.0,
+          290.0
+        ],
+        "bbox_center": [
+          296.0,
+          300.5
+        ],
+        "bbox_center_offset_px": [
+          6.0,
+          10.5
+        ],
+        "bbox_center_offset_norm": [
+          0.01034,
+          0.0181
+        ],
+        "alpha_centroid": [
+          296.83,
+          301.23
+        ],
+        "centroid_offset_from_bbox_center_px": [
+          0.83,
+          0.73
+        ],
+        "bbox_aspect_ratio": 1.0134,
+        "asymmetry_score": 0.00208,
+        "built_in_shadow_hint": false
+      },
+      "luminance": {
+        "mean": 122.42,
+        "p05": 34.56,
+        "p95": 243.63,
+        "std": 60.43
+      }
+    },
+    {
+      "filename": "sw_down.png",
+      "snake_case_valid": true,
+      "proposed_name": "sw_down.png",
+      "bytes": 1020096,
+      "bytes_human": "0.97 MB",
+      "format": "PNG",
+      "mode": "RGBA",
+      "width": 869,
+      "height": 869,
+      "megapixels": 0.755,
+      "aspect_ratio": 1.0,
+      "aspect_label": "1:1",
+      "has_alpha_channel": true,
+      "alpha": {
+        "min": 0,
+        "max": 255,
+        "transparent_frac": 0.67912,
+        "translucent_frac": 0.03066,
+        "opaque_frac": 0.29022,
+        "has_real_transparency": true
+      },
+      "corners": {
+        "rgb_tl_tr_bl_br": [
+          [
+            249,
+            249,
+            249
+          ],
+          [
+            248,
+            248,
+            248
+          ],
+          [
+            245,
+            245,
+            245
+          ],
+          [
+            250,
+            249,
+            250
+          ]
+        ],
+        "alpha_tl_tr_bl_br": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "uniform_solid_bg": true,
+        "corner_spread": 1.871
+      },
+      "background_verdict": "genuine_transparency",
+      "content_pixels_frac": 0.31722,
+      "bbox": {
+        "x0": 178,
+        "y0": 162,
+        "x1": 705,
+        "y1": 843,
+        "width": 528,
+        "height": 682,
+        "fill_frac_of_canvas": 0.47685
+      },
+      "geometry": {
+        "canvas_center": [
+          434.5,
+          434.5
+        ],
+        "bbox_center": [
+          441.5,
+          502.5
+        ],
+        "bbox_center_offset_px": [
+          7.0,
+          68.0
+        ],
+        "bbox_center_offset_norm": [
+          0.00806,
+          0.07825
+        ],
+        "alpha_centroid": [
+          443.38,
+          449.74
+        ],
+        "centroid_offset_from_bbox_center_px": [
+          1.88,
+          -52.76
+        ],
+        "bbox_aspect_ratio": 0.7742,
+        "asymmetry_score": 0.07741,
+        "built_in_shadow_hint": true
+      },
+      "luminance": {
+        "mean": 137.76,
+        "p05": 44.98,
+        "p95": 242.43,
+        "std": 59.67
+      }
+    },
+    {
+      "filename": "sw_up.png",
+      "snake_case_valid": true,
+      "proposed_name": "sw_up.png",
+      "bytes": 1015946,
+      "bytes_human": "0.97 MB",
+      "format": "PNG",
+      "mode": "RGBA",
+      "width": 869,
+      "height": 869,
+      "megapixels": 0.755,
+      "aspect_ratio": 1.0,
+      "aspect_label": "1:1",
+      "has_alpha_channel": true,
+      "alpha": {
+        "min": 0,
+        "max": 255,
+        "transparent_frac": 0.67912,
+        "translucent_frac": 0.03066,
+        "opaque_frac": 0.29022,
+        "has_real_transparency": true
+      },
+      "corners": {
+        "rgb_tl_tr_bl_br": [
+          [
+            245,
+            245,
+            245
+          ],
+          [
+            250,
+            249,
+            250
+          ],
+          [
+            249,
+            249,
+            249
+          ],
+          [
+            248,
+            248,
+            248
+          ]
+        ],
+        "alpha_tl_tr_bl_br": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "uniform_solid_bg": true,
+        "corner_spread": 1.871
+      },
+      "background_verdict": "genuine_transparency",
+      "content_pixels_frac": 0.31722,
+      "bbox": {
+        "x0": 178,
+        "y0": 25,
+        "x1": 705,
+        "y1": 706,
+        "width": 528,
+        "height": 682,
+        "fill_frac_of_canvas": 0.47685
+      },
+      "geometry": {
+        "canvas_center": [
+          434.5,
+          434.5
+        ],
+        "bbox_center": [
+          441.5,
+          365.5
+        ],
+        "bbox_center_offset_px": [
+          7.0,
+          -69.0
+        ],
+        "bbox_center_offset_norm": [
+          0.00806,
+          -0.0794
+        ],
+        "alpha_centroid": [
+          443.38,
+          418.26
+        ],
+        "centroid_offset_from_bbox_center_px": [
+          1.88,
+          52.76
+        ],
+        "bbox_aspect_ratio": 0.7742,
+        "asymmetry_score": 0.07741,
+        "built_in_shadow_hint": true
+      },
+      "luminance": {
+        "mean": 137.76,
+        "p05": 44.98,
+        "p95": 242.43,
+        "std": 59.67
+      }
+    }
+  ],
+  "comparison": {
+    "body_candidates": [
+      {
+        "filename": "bg_gk_v1.png",
+        "size": [
+          1215,
+          1295
+        ],
+        "mode": "RGBA",
+        "background_verdict": "genuine_transparency",
+        "transparent_frac": 0.32801,
+        "bbox": {
+          "x0": 141,
+          "y0": 26,
+          "x1": 1075,
+          "y1": 1201,
+          "width": 935,
+          "height": 1176,
+          "fill_frac_of_canvas": 0.69883
+        },
+        "bbox_center_offset_px": [
+          0.5,
+          -34.0
+        ],
+        "asymmetry_score": 0.00347
+      },
+      {
+        "filename": "bg_gk_v2.png",
+        "size": [
+          1214,
+          1296
+        ],
+        "mode": "RGBA",
+        "background_verdict": "genuine_transparency",
+        "transparent_frac": 0.33771,
+        "bbox": {
+          "x0": 150,
+          "y0": 26,
+          "x1": 1064,
+          "y1": 1176,
+          "width": 915,
+          "height": 1151,
+          "fill_frac_of_canvas": 0.66938
+        },
+        "bbox_center_offset_px": [
+          0.0,
+          -47.0
+        ],
+        "asymmetry_score": 0.00882
+      },
+      {
+        "filename": "full_pedal_gk.png",
+        "size": [
+          1214,
+          1296
+        ],
+        "mode": "RGBA",
+        "background_verdict": "genuine_transparency",
+        "transparent_frac": 0.33914,
+        "bbox": {
+          "x0": 153,
+          "y0": 44,
+          "x1": 1063,
+          "y1": 1194,
+          "width": 911,
+          "height": 1151,
+          "fill_frac_of_canvas": 0.66645
+        },
+        "bbox_center_offset_px": [
+          1.0,
+          -29.0
+        ],
+        "asymmetry_score": 0.00801
+      },
+      {
+        "filename": "concept_gk.jpg",
+        "size": [
+          1696,
+          2528
+        ],
+        "mode": "RGBA",
+        "background_verdict": "opaque_or_complex_bg",
+        "transparent_frac": 0.0,
+        "bbox": {
+          "x0": 0,
+          "y0": 0,
+          "x1": 1695,
+          "y1": 2527,
+          "width": 1696,
+          "height": 2528,
+          "fill_frac_of_canvas": 1.0
+        },
+        "bbox_center_offset_px": [
+          -0.5,
+          -0.5
+        ],
+        "asymmetry_score": 0.00075
+      }
+    ],
+    "knob_candidates": [
+      {
+        "filename": "knob_black.png",
+        "size": [
+          2048,
+          2048
+        ],
+        "mode": "RGBA",
+        "background_verdict": "genuine_transparency",
+        "transparent_frac": 0.50446,
+        "bbox": {
+          "x0": 210,
+          "y0": 211,
+          "x1": 1841,
+          "y1": 1829,
+          "width": 1632,
+          "height": 1619,
+          "fill_frac_of_canvas": 0.62995
+        },
+        "bbox_center_offset_px": [
+          1.5,
+          -4.0
+        ],
+        "asymmetry_score": 0.00068
+      },
+      {
+        "filename": "knob_white.png",
+        "size": [
+          1984,
+          2118
+        ],
+        "mode": "RGBA",
+        "background_verdict": "genuine_transparency",
+        "transparent_frac": 0.51609,
+        "bbox": {
+          "x0": 231,
+          "y0": 325,
+          "x1": 1716,
+          "y1": 1925,
+          "width": 1486,
+          "height": 1601,
+          "fill_frac_of_canvas": 0.56616
+        },
+        "bbox_center_offset_px": [
+          -18.5,
+          66.0
+        ],
+        "asymmetry_score": 0.03611
+      }
+    ],
+    "switch_candidates": [
+      {
+        "filename": "sw_up.png",
+        "size": [
+          869,
+          869
+        ],
+        "mode": "RGBA",
+        "background_verdict": "genuine_transparency",
+        "transparent_frac": 0.67912,
+        "bbox": {
+          "x0": 178,
+          "y0": 25,
+          "x1": 705,
+          "y1": 706,
+          "width": 528,
+          "height": 682,
+          "fill_frac_of_canvas": 0.47685
+        },
+        "bbox_center_offset_px": [
+          7.0,
+          -69.0
+        ],
+        "asymmetry_score": 0.07741
+      },
+      {
+        "filename": "sw_center.png",
+        "size": [
+          580,
+          580
+        ],
+        "mode": "RGBA",
+        "background_verdict": "genuine_transparency",
+        "transparent_frac": 0.34359,
+        "bbox": {
+          "x0": 32,
+          "y0": 40,
+          "x1": 560,
+          "y1": 561,
+          "width": 529,
+          "height": 522,
+          "fill_frac_of_canvas": 0.82086
+        },
+        "bbox_center_offset_px": [
+          6.0,
+          10.5
+        ],
+        "asymmetry_score": 0.00208
+      },
+      {
+        "filename": "sw_down.png",
+        "size": [
+          869,
+          869
+        ],
+        "mode": "RGBA",
+        "background_verdict": "genuine_transparency",
+        "transparent_frac": 0.67912,
+        "bbox": {
+          "x0": 178,
+          "y0": 162,
+          "x1": 705,
+          "y1": 843,
+          "width": 528,
+          "height": 682,
+          "fill_frac_of_canvas": 0.47685
+        },
+        "bbox_center_offset_px": [
+          7.0,
+          68.0
+        ],
+        "asymmetry_score": 0.07741
+      }
+    ],
+    "switch_alpha_centroids": {
+      "sw_up.png": [
+        443.38,
+        418.26
+      ],
+      "sw_center.png": [
+        296.83,
+        301.23
+      ],
+      "sw_down.png": [
+        443.38,
+        449.74
+      ]
+    },
+    "dirty_names": [
+      {
+        "filename": "background_v1(4:3).jpg",
+        "proposed_name": "background_v1_4_3.jpg"
+      }
+    ]
+  }
+}

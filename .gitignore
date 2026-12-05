@@ -1,0 +1,33 @@
+# Builds / release artifacts
+build_linux/
+build_win/
+build/
+dist/
+backups/
+
+# Python isolated environment and caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+
+# Temp / scratch
+.temp/
+*.log
+*.tmp
+
+# Editor / OS noise
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# External dependencies (JUCE pulled via submodule/script, not committed raw here)
+external/JUCE/
+
+# Local rendered test outputs (keep reports/, ignore heavy renders)
+data/iter_*/
+!data/test_inputs/.gitkeep

@@ -1,0 +1,180 @@
+{
+  "generated_by": "src/scripts/eda_samples.py",
+  "samples_dir": "/home/maxim/projects/sandbox/vst_glitch_knight/user/samples",
+  "count": 4,
+  "dashboard": "reports/iter_1A_plots/samples_eda_dashboard.png",
+  "records": [
+    {
+      "filename": "di_chug_dropE.wav",
+      "sample_rate": 44100,
+      "channels": 2,
+      "subtype": "PCM_24",
+      "format": "WAV",
+      "frames": 970200,
+      "duration_s": 22.0,
+      "file_bytes": 5821244,
+      "nan_or_inf": false,
+      "peak_dbfs": -3.216,
+      "rms_dbfs": -28.536,
+      "crest_factor_db": 25.32,
+      "dc_offset_dbfs": -100.444,
+      "clipped_frac_ge_0_999": 0.0,
+      "denormal_frac": 5.927e-05,
+      "noise_floor_db": -72.353,
+      "min_1s_rms_db": -34.003,
+      "spectral_centroid_hz": 271.69,
+      "band_energy_fraction": {
+        "sub_lt80": 0.0562,
+        "low_80_250": 0.53849,
+        "mid_250_1500": 0.3778,
+        "high_1500_4000": 0.00344,
+        "air_gt4000": 4e-05
+      },
+      "transient_delta_peak_db": 19.321,
+      "transient_delta_p99_db": 15.537,
+      "mains_hum_rel_db": {
+        "50.0Hz": -65.66,
+        "100.0Hz": -65.66,
+        "150.0Hz": -65.66
+      },
+      "mains_hum_suspect": false,
+      "stereo_correlation": 1.0,
+      "dual_mono": false,
+      "max_channel_diff": 2.38e-07,
+      "channel_peak_dbfs": [
+        -3.216,
+        -3.216
+      ]
+    },
+    {
+      "filename": "di_clean_arpeggio.wav",
+      "sample_rate": 44100,
+      "channels": 2,
+      "subtype": "PCM_24",
+      "format": "WAV",
+      "frames": 970200,
+      "duration_s": 22.0,
+      "file_bytes": 5821244,
+      "nan_or_inf": false,
+      "peak_dbfs": -7.147,
+      "rms_dbfs": -22.921,
+      "crest_factor_db": 15.775,
+      "dc_offset_dbfs": -89.857,
+      "clipped_frac_ge_0_999": 0.0,
+      "denormal_frac": 9.79e-06,
+      "noise_floor_db": -37.267,
+      "min_1s_rms_db": -25.697,
+      "spectral_centroid_hz": 299.53,
+      "band_energy_fraction": {
+        "sub_lt80": 0.02647,
+        "low_80_250": 0.45895,
+        "mid_250_1500": 0.46436,
+        "high_1500_4000": 0.00247,
+        "air_gt4000": 2e-05
+      },
+      "transient_delta_peak_db": 17.432,
+      "transient_delta_p99_db": 10.017,
+      "mains_hum_rel_db": {
+        "50.0Hz": -69.12,
+        "100.0Hz": -69.12,
+        "150.0Hz": -69.12
+      },
+      "mains_hum_suspect": false,
+      "stereo_correlation": 1.0,
+      "dual_mono": false,
+      "max_channel_diff": 2.38e-07,
+      "channel_peak_dbfs": [
+        -7.147,
+        -7.147
+      ]
+    },
+    {
+      "filename": "di_lead_plus24.wav",
+      "sample_rate": 44100,
+      "channels": 2,
+      "subtype": "PCM_24",
+      "format": "WAV",
+      "frames": 970200,
+      "duration_s": 22.0,
+      "file_bytes": 5821244,
+      "nan_or_inf": false,
+      "peak_dbfs": -5.709,
+      "rms_dbfs": -29.083,
+      "crest_factor_db": 23.374,
+      "dc_offset_dbfs": -93.929,
+      "clipped_frac_ge_0_999": 0.0,
+      "denormal_frac": 1.288e-05,
+      "noise_floor_db": -51.228,
+      "min_1s_rms_db": -68.286,
+      "spectral_centroid_hz": 1592.47,
+      "band_energy_fraction": {
+        "sub_lt80": 0.0004,
+        "low_80_250": 0.00035,
+        "mid_250_1500": 0.60232,
+        "high_1500_4000": 0.37437,
+        "air_gt4000": 0.02241
+      },
+      "transient_delta_peak_db": 18.292,
+      "transient_delta_p99_db": 11.299,
+      "mains_hum_rel_db": {
+        "50.0Hz": -35.36,
+        "100.0Hz": -35.36,
+        "150.0Hz": -35.36
+      },
+      "mains_hum_suspect": false,
+      "stereo_correlation": 1.0,
+      "dual_mono": false,
+      "max_channel_diff": 2.38e-07,
+      "channel_peak_dbfs": [
+        -5.709,
+        -5.709
+      ]
+    },
+    {
+      "filename": "di_scrapes_dead.wav",
+      "sample_rate": 44100,
+      "channels": 2,
+      "subtype": "PCM_24",
+      "format": "WAV",
+      "frames": 970200,
+      "duration_s": 22.0,
+      "file_bytes": 5821244,
+      "nan_or_inf": false,
+      "peak_dbfs": -6.604,
+      "rms_dbfs": -36.71,
+      "crest_factor_db": 30.106,
+      "dc_offset_dbfs": -104.206,
+      "clipped_frac_ge_0_999": 0.0,
+      "denormal_frac": 0.00010101,
+      "noise_floor_db": -79.922,
+      "min_1s_rms_db": -53.781,
+      "spectral_centroid_hz": 370.66,
+      "band_energy_fraction": {
+        "sub_lt80": 0.11436,
+        "low_80_250": 0.33601,
+        "mid_250_1500": 0.51701,
+        "high_1500_4000": 0.0169,
+        "air_gt4000": 0.00036
+      },
+      "transient_delta_peak_db": 19.636,
+      "transient_delta_p99_db": 15.159,
+      "mains_hum_rel_db": {
+        "50.0Hz": -56.7,
+        "100.0Hz": -56.7,
+        "150.0Hz": -56.7
+      },
+      "mains_hum_suspect": false,
+      "stereo_correlation": 1.0,
+      "dual_mono": false,
+      "max_channel_diff": 2.38e-07,
+      "channel_peak_dbfs": [
+        -6.604,
+        -6.604
+      ]
+    }
+  ],
+  "impulse_response_files": [],
+  "ir_available": false,
+  "ir_note": "No user .wav IR found in user/samples; a synthetic 4x12 IR must be generated for the Amp-in-the-Loop stand in 1B.",
+  "all_finite": true
+}
