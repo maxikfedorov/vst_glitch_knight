@@ -48,19 +48,33 @@
 - [x] Обновить Windows VST3/Standalone и передеплоить в `C:\Program Files\Common Files\VST3`.
 
 ## Итерация 3A — RFC и Python-прототип Stage 2 (Harmonic Mutator)
-- [ ] SCREAM: двухголовый pitch shifter 18–25 ms, cosine xfade, 7 ступеней + micro cents.
-- [ ] CYBER: RingMod + квадратурный FreqShift + Bit/SR Reducer, MIDI-трекинг.
-- [ ] SHARD: комб/резонатор 1.5–25 ms с демпфированием.
-- [ ] FORGE: Karplus-Strong `T = 1/f_note`, E1–E4, tanh + DC внутри петли.
-- [ ] VEIL: расстроенный tape-comb, мягкий лоу-фай, микро-выпадения.
-- [ ] Python-калибровка на 4 DI + reamp_proxy, дашборды и JSON.
+- [x] SCREAM: двухголовый pitch shifter, адаптивное окно 20–60 ms, cosine xfade, 7 ступеней + micro cents.
+- [x] CYBER: RingMod + квадратурный FreqShift (4+4 IIR allpass) + Bit/SR Reducer.
+- [x] SHARD: комб/резонатор 1.5–25 ms, random packets + 2 ms smoothing.
+- [x] FORGE: Karplus-Strong `T = 1/f_note`, E1–E4, tanh + DC внутри петли; аналитическая калибровка ≤5.8 цента.
+- [x] VEIL: расстроенный tape-comb, мягкий лоу-фай, микро-выпадения.
+- [x] Python-калибровка на 4 DI + reamp_proxy, дашборды и JSON (9/9 гейтов PASS).
+- [x] Clickless switching (warmup 18 ms + linear 20 ms), `ADV_SIGNAL_ORDER`, mono-safe `ADV_STEREO_SPREAD`.
 
 ## Итерация 3B — Stage 2 в C++20 и DSP-закалка
-- [ ] `HarmonicMutator` + 5 архетипов, `CORE_WRATH`/`CORE_DISCORD`/`CORE_ORDER` оживают.
-- [ ] Beatless hard switch: прогрев слота + линейный кроссфейд 15–20 ms.
-- [ ] 2x/4x oversampling для сатурации/Crush, anti-alias floor > 8 kHz.
-- [ ] Калибровка петель 0.94–0.985, feedback decay corridor, Karplus-Strong по MIDI.
-- [ ] CPU: fastTanh/Pade, SIMD, Zero-Idle Hibernation; RTF < 1.0.
+- [ ] `PitchShifter`: two-head ring delay, Lagrange-4, raised-cosine xfade,
+      adaptive window 20–60 ms, per-sample ratio smoothing (stepped 5 ms / smooth 28 ms).
+- [ ] `HilbertFreqShifter`: 4+4 IIR allpass quadrature, `i*cos + q*sin` up-shift,
+      `RingMod ↔ FreqShift` morph; PURGE LPF handles >8 kHz images.
+- [ ] `CombResonator`: 1.5–25 ms + E1–E4 (24.3 ms), damping LPF + DC + tanh,
+      analytic loop-delay correction (damping phase delay only), feedback ≤ 0.985.
+- [ ] `BitCrusher`: 4–16 bit, 1–64× fractional S/H + soft reconstruction, crush mix.
+- [ ] `HarmonicMutator`: 5 archetypes + 2-slot warm-up / linear 20 ms crossfade.
+- [ ] `StereoSpreader`: M/S with HP side, `L+R = 2M` exact mono compatibility.
+- [ ] `ADV_SIGNAL_ORDER`: Temporal→Mutator ↔ Mutator→Temporal, 20 ms crossfade.
+- [ ] Все 19 оживающих параметров: `CORE_WRATH`, `CORE_DISCORD`, `CORE_ORDER`,
+      `SYS_MIDI_CHANNEL`, 10×ADV III, 5×ADV V.
+- [ ] 2x/4x oversampling только для сатурации/Crush; anti-alias floor > 8 kHz.
+- [ ] `gk_cli`: `--midi-note <sec>:<note>:<vel>:<dur>`, `--midi-cc`, `--pitchbend`,
+      параметрический MIDI-канал/диапазон/note-follow.
+- [ ] Dead-Control Audit 53/53 без исключений (включая `ADV_BRAIN_MIDI`).
+- [ ] CPU: fastTanh/Pade, SIMD, Zero-Idle Hibernation; RTF < 0.025 @ 96 kHz.
+- [ ] Память: 0 аллокаций в `processBlock`, суммарно < 4 MB.
 - [ ] Torture: max WRATH/DECAY/feedback, NaN/Inf guard, потолок −0.1 dBFS.
 
 ## Итерация 4A/4B — Лицевая панель и базовый UX
