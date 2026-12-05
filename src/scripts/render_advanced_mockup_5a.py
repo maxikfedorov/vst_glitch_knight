@@ -200,25 +200,25 @@ def draw_header(img, tab, theme):
     # inner hairline
     rrect(d, (18, 351, 942, 705), 7, outline=alpha_color(col(theme["gold"]), 0.12),
           width=0.7)
-    line(d, [(24, 377.5), (936, 377.5)], alpha_color(col(theme["gold"]), 0.22), 0.7)
+    line(d, [(24, 381.5), (936, 381.5)], alpha_color(col(theme["gold"]), 0.22), 0.7)
 
-    text(d, (34, 356), tab["title"], "serif_b", 14.5, col(theme["gold_bright"]))
+    text(d, (34, 361), tab["title"], "serif_b", 14.5, col(theme["gold_bright"]))
     tw = font("serif_b", 14.5).getlength(tab["title"]) / S
     dx = 34 + tw + 8
-    line(d, [(dx, 360), (dx, 374)], alpha_color(col(theme["gold"]), 0.28), 0.7)
+    line(d, [(dx, 361), (dx, 375)], alpha_color(col(theme["gold"]), 0.28), 0.7)
     text(d, (dx + 8, 366.5), tab["subtitle"], "sans", 7.0,
          col(theme["secondary"]), anchor="lm")
 
     # Reset Tab button
-    rrect(d, (776, 355, 866, 374), 4, fill=col(theme["drawer_panel_alt"]),
+    rrect(d, (776, 358, 866, 377), 4, fill=col(theme["drawer_panel_alt"]),
           outline=alpha_color(col(theme["gold"]), 0.42), width=0.8)
-    text(d, (821, 364.5), "RESET TAB", "sans_b", 7.0, col(theme["secondary"]),
+    text(d, (821, 367.5), "RESET TAB", "sans_b", 7.0, col(theme["secondary"]),
          anchor="mm")
 
     # close
-    rrect(d, (900, 355, 924, 374), 4, fill=col(theme["drawer_panel_alt"]),
+    rrect(d, (900, 358, 924, 377), 4, fill=col(theme["drawer_panel_alt"]),
           outline=alpha_color(col(theme["gold"]), 0.42), width=0.8)
-    text(d, (912, 364), "×", "sans_b", 11.0, col(theme["gold_bright"]), anchor="mm")
+    text(d, (912, 367), "×", "sans_b", 11.0, col(theme["gold_bright"]), anchor="mm")
 
 
 def draw_tabs(img, layout, active_idx, theme):
@@ -888,10 +888,10 @@ def gate_collisions(layout):
         tw = font("serif_b", 14.5).getlength(tab["title"]) / S
         sub_x = 34 + tw + 14
         header = [
-            ("title", (34, 354, 34 + tw + 4, 372)),
-            ("subtitle", (sub_x, 357, 760, 376)),
-            ("reset", (776, 355, 866, 374)),
-            ("close", (900, 355, 924, 374)),
+            ("title", (34, 358, 34 + tw + 4, 376)),
+            ("subtitle", (sub_x, 361, 760, 376)),
+            ("reset", (776, 358, 866, 377)),
+            ("close", (900, 358, 924, 377)),
         ]
         els = list(header)
         for i, t in enumerate(layout["tabs"]):
@@ -1061,15 +1061,16 @@ def gate_header_padding(layout, tabs_imgs):
             "subtitle": (int(round(34 + tw + 16)), 760),
         }
         tops, bottoms = [], []
+        header_bottom = layout["drawer"]["header_y"] + layout["drawer"]["header_h"]
         for _, (x0, x1) in regions.items():
-            crop = arr[353:377, x0:x1]
+            crop = arr[353:header_bottom - 1, x0:x1]
             rows = (crop > 70).sum(1)
             nz = np.where(rows >= 1)[0]
             if len(nz):
                 tops.append(int(nz[0] + 353))
                 bottoms.append(int(nz[-1] + 353))
         top_pad = (min(tops) - 348) if tops else 0
-        bottom_pad = (378 - max(bottoms)) if bottoms else 0
+        bottom_pad = (header_bottom - max(bottoms)) if bottoms else 0
         per_tab[tab["id"]] = {"top_pad": top_pad, "bottom_pad": bottom_pad}
         min_top = min(min_top, top_pad)
         min_bottom = min(min_bottom, bottom_pad)

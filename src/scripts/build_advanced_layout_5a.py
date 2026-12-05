@@ -23,7 +23,7 @@ OUT = ROOT / "assets" / "advanced_layout.json"
 CANVAS = [960, 720]
 DRAWER = {
     "x": 14, "y": 348, "w": 932, "h": 360, "radius": 10,
-    "header_y": 348, "header_h": 30,
+    "header_y": 348, "header_h": 34,
     "content_y": 386, "content_bottom": 700,
     "left": {"x": 22, "y": 386, "w": 148, "tab_h": 60, "gap": 3.5},
     "center": {"x": 184, "y": 386, "w": 434},
