@@ -1,15 +1,19 @@
 #pragma once
 
 #include <vector>
+#include "dsp_utils.h"
 
 namespace gk
 {
 /** Stage 2 fractional feedback comb / Karplus-Strong resonator.
 
-    Loop: fractional delay -> one-pole damping LPF -> 10 Hz DC blocker ->
-    tanh -> feedback. The loop delay is smoothed; FORGE computes the target
-    delay analytically from the note frequency and the damping-phase delay
-    (the DC blocker is deliberately left inside the loop).
+    Loop: integer delay + first-order Thiran allpass -> one-pole damping LPF ->
+    10 Hz DC blocker -> tanh -> feedback. Thiran has unit magnitude at every
+    frequency, so the high-frequency decay no longer depends on the fractional
+    part of the note period. The loop delay is smoothed; FORGE computes the
+    target analytically from the note frequency and the damping-phase delay.
+    An optional two-section allpass dispersion cascade adds the metallic
+    "tubular" FORGE character without changing the loop tuning.
 */
 class CombResonator
 {
@@ -20,14 +24,15 @@ public:
     void process (const float* in, float* out, int numSamples,
                   float delaySamples, float feedback, float dampHz,
                   float drive, float modDepthSamples = 0.0f,
-                  float modHz = 0.0f) noexcept;
+                  float modHz = 0.0f, float dispersion = 0.0f) noexcept;
 
     void processVariable (const float* in, float* out, int numSamples,
                           const float* delaySamples, float feedback,
-                          float dampHz, float drive) noexcept;
+                          float dampHz, float drive,
+                          float dispersion = 0.0f) noexcept;
 
 private:
-    float readFrac (float lag) const noexcept;
+    float readInteger (int lag) const noexcept;
 
     std::vector<float> ring_;
     int size_ = 0, writePos_ = 0;
@@ -40,5 +45,8 @@ private:
     float dcx_ = 0.0f, dcy_ = 0.0f;
     float modPhase_ = 0.0f;
     float delayCoeff_ = 0.999f;
+
+    ThiranAllpass thiran_;
+    ThiranAllpass disp1_, disp2_;
 };
 } // namespace gk

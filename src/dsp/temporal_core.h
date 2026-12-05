@@ -29,6 +29,7 @@ private:
     int   computeLoopLength (float cleaveMs, int div, bool bpmSync, double bpm) const noexcept;
     void  capture (float cleaveMs, int div, bool bpmSync, double bpm, bool zcSnap) noexcept;
     float nextRand() noexcept;
+    float estimatePeriod (const float* buf, int n, float& confidence) const noexcept;
 
     double sr_ = 44100.0;
     std::vector<float> history_, loop_, fbBuf_;

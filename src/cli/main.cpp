@@ -465,6 +465,9 @@ int main (int argc, char** argv)
     m->setProperty ("midi_have_note", engine.getHaveMidiNote());
     m->setProperty ("pitchbend_semis", engine.getPitchBendSemis());
     m->setProperty ("veil_dropout_frac", engine.getVeilDropoutFraction());
+    m->setProperty ("pitch_confidence", engine.getPitchConfidence());
+    m->setProperty ("pitch_period_ms", engine.getPitchPeriodMs());
+    m->setProperty ("pitch_latency_ms", engine.getPitchLatencyMs());
     m->setProperty ("order_switching", engine.isOrderSwitching());
     m->setProperty ("brain_strike_max", strikeMax);
     m->setProperty ("brain_tail_max", tailMax);

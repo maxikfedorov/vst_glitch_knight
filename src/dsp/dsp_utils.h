@@ -22,6 +22,14 @@ public:
         current_ = float (coeff_ * current_ + (1.0 - coeff_) * target_);
         return current_;
     }
+    /** Advance an entire block without per-sample calls. Keeps the configured
+        time constant correct when a module updates a smoother once per block. */
+    float advance (int numSamples) noexcept
+    {
+        for (int i = 0; i < numSamples; ++i)
+            next();
+        return current_;
+    }
     float current() const noexcept { return current_; }
     float target() const noexcept { return target_; }
     void snap (float v) noexcept { current_ = target_ = v; }
@@ -98,6 +106,80 @@ struct Biquad
         b2 = (1.0f - alpha * A) / a0;
         a1 = -2.0f * c / a0;
         a2 = (1.0f - alpha / A) / a0;
+    }
+};
+
+/** One-pole high-pass (6 dB/oct). Same topology as the DC blocker, used for
+    the soft PURGE pre-HPF (40..220 Hz) and for gentle DC removal.
+*/
+struct OnePoleHP
+{
+    float R = 0.997f, x1 = 0.0f, y1 = 0.0f;
+    void prepare (double sr, float fc = 20.0f) noexcept
+    {
+        setCutoff (sr, fc);
+        reset();
+    }
+    void setCutoff (double sr, float fc) noexcept
+    {
+        R = float (std::exp (-2.0 * 3.141592653589793 * fc / std::max (1.0, sr)));
+    }
+    void reset() noexcept { x1 = y1 = 0.0f; }
+    float process (float x) noexcept
+    {
+        const float y = x - x1 + R * y1;
+        x1 = x; y1 = y;
+        return y;
+    }
+};
+
+/** First-order Thiran allpass fractional delay.
+
+    H(z) = (a + z^-1) / (1 + a z^-1), a = (1 - delta) / (1 + delta).
+    Magnitude is exactly 1 at every frequency, so it does not add a
+    note-dependent brightness loss inside a feedback loop. `delta` is the
+    fractional part, nominally in [0.5, 1.5].
+*/
+struct ThiranAllpass
+{
+    float a = 0.0f, x1 = 0.0f, y1 = 0.0f;
+    void reset() noexcept { x1 = y1 = 0.0f; }
+    float process (float x) noexcept
+    {
+        const float y = a * x + x1 - a * y1;
+        x1 = x; y1 = y;
+        return y;
+    }
+};
+
+/** Zero-delay-feedback state-variable filter (TPT / Zavalishin). */
+struct Svf
+{
+    float g = 0.1f, k = 1.41421356f;
+    float a1 = 0.0f, a2 = 0.0f, a3 = 0.0f;
+    float ic1 = 0.0f, ic2 = 0.0f;
+
+    void reset() noexcept { ic1 = ic2 = 0.0f; }
+
+    void setLowpass (double sr, float f, float q = 0.7071f) noexcept
+    {
+        const float fs = float (std::max (1.0, sr));
+        const float fc = std::min (std::max (f, 10.0f), fs * 0.45f);
+        g = std::tan (3.141592653589793f * fc / fs);
+        k = 1.0f / std::max (0.1f, q);
+        a1 = 1.0f / (1.0f + g * (g + k));
+        a2 = g * a1;
+        a3 = g * a2;
+    }
+
+    float process (float v0) noexcept
+    {
+        const float v3 = v0 - ic2;
+        const float v1 = a1 * ic1 + a2 * v3;
+        const float v2 = ic2 + a2 * ic1 + a3 * v3;
+        ic1 = 2.0f * v1 - ic1;
+        ic2 = 2.0f * v2 - ic2;
+        return v2;
     }
 };
 

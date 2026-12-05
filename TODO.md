@@ -80,6 +80,31 @@
       `C:\Program Files\Common Files\VST3`, MD5 `8296d2a7…`.
 - [x] 6 benchmark scenarios + reamp в `data/iter_3B/`, дашборды и отчёт `iter_3B`.
 
+## Итерация 3C — DSP Mastering: 3 RED FLAGS и научные апгрейды
+- [x] `HilbertFreqShifter`: 4+4 Niemitalo (`z^-2`) + 6+6 набор для 192 кГц,
+      фазово-согласованный `RingMod` от `H2(x)`.
+- [x] `Allpass Phase Matching`: dry/wet Pre-Sat внутри 2x-блока; Dry-ветка
+      `SYS_MIX` через идентичный oversampler; PURGE=0 — истинный bypass.
+- [x] `PURGE`: мягкий 6 dB/oct HPF `40..220 Hz`; LPF `18k->5.2k` (обычные) и
+      `10k->4.8k` (CYBER/SHARD); in-line динамический Peaking Pick-Tap.
+- [x] `BacfDetector`: 1-битная автокорреляция (`std::popcount`, 64-bit words),
+      float-уточнение периода, 0 аллокаций.
+- [x] `PitchShifter`: BACF-SOLA, phase-locked spacing, fallback на грязное
+      фиксированное окно; задержка 44.98 -> 18.2 мс, EMS warble 0.247 -> 0.010.
+- [x] `TemporalCore`: pitch-locked короткий freeze + адаптивный Hann-xfade.
+- [x] `CombResonator`: Thiran allpass 1-го порядка + 2-секционная дисперсия.
+- [x] `BitCrusher`: PolyBLEP S&H (Sharp) / Bezier (Smooth), SVF Images LPF,
+      clock jitter.
+- [x] `DiBrain`: 4-огибаточный SPL DET + Spectral Tilt защита.
+- [x] Per-mode trim в коридоре `<= ±1.5 dB`; skew `CLEAVE`, `SR_REDUCE`,
+      `BIT_DEPTH`, `PRE_SAT_DRIVE` (ID/диапазоны не менялись).
+- [x] Исправлен блочный баг сглаживания (`ParamSmoother::advance`).
+- [x] `validate_iter_3c.py`: базовые гейты 3B + 192 кГц, Audit A/B/C/D/E,
+      6 сценариев и сравнение 3B vs 3C.
+- [x] Windows x64 VST3/Standalone, `objdump`, деплой и MD5
+      (`046ab755…`, системный путь, 0 MinGW DLL).
+- [x] Отчёт `docs/reports/iter_3C_report.md`, JSON/графики/коллаж и коммит.
+
 ## Итерация 4A/4B — Лицевая панель и базовый UX
 - [ ] 7 CORE-контролов + 2 футсвича, LED, Global Mix/Output.
 - [ ] `SpriteMipCache` 64–256 px, калибровка оптических центров.

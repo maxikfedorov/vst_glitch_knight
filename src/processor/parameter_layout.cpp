@@ -50,7 +50,7 @@ juce::AudioProcessorValueTreeState::ParameterLayout createParameterLayout()
     addLinear (l, "CORE_DISCORD", "DISCORD", 0.0f, 1.0f, 0.0f, 0.50f);
 
     juce::NormalisableRange<float> cleaveRange (5.0f, 250.0f, 0.01f);
-    cleaveRange.setSkewForCentre (35.0f);
+    cleaveRange.setSkewForCentre (40.0f);
     addFloat (l, "CORE_CLEAVE", "CLEAVE", cleaveRange, 60.0f, "ms");
 
     juce::NormalisableRange<float> decayRange (0.0f, 1.0f, 0.0f);
@@ -110,9 +110,12 @@ juce::AudioProcessorValueTreeState::ParameterLayout createParameterLayout()
     addLinear (l, "ADV_COMB_DELAY", "Comb Delay", 1.5f, 25.0f, 0.01f, 8.0f, "ms");
     addLinear (l, "ADV_COMB_FEEDBACK", "Comb Feedback", 0.0f, 98.5f, 0.01f, 40.0f, "%");
     addLinear (l, "ADV_RING_FS_MORPH", "Ring / FreqShift Morph", 0.0f, 100.0f, 0.01f, 50.0f, "%");
-    addFloat (l, "ADV_BIT_DEPTH", "Bit Depth",
-              juce::NormalisableRange<float> (4.0f, 16.0f, 1.0f), 16.0f, "bit");
-    addLinear (l, "ADV_SR_REDUCE", "Sample-Rate Reduce", 1.0f, 64.0f, 0.01f, 1.0f, "x");
+    juce::NormalisableRange<float> bitRange (4.0f, 16.0f, 1.0f);
+    bitRange.skew = 0.45f;
+    addFloat (l, "ADV_BIT_DEPTH", "Bit Depth", bitRange, 16.0f, "bit");
+    juce::NormalisableRange<float> srRange (1.0f, 64.0f, 0.01f);
+    srRange.setSkewForCentre (7.0f);
+    addFloat (l, "ADV_SR_REDUCE", "Sample-Rate Reduce", srRange, 1.0f, "x");
     addLinear (l, "ADV_CRUSH_MIX", "Crush Mix", 0.0f, 100.0f, 0.01f, 0.0f, "%");
     addBool (l, "ADV_MIDI_PITCH_FOLLOW", "MIDI Pitch Follow", false);
 
@@ -122,7 +125,9 @@ juce::AudioProcessorValueTreeState::ParameterLayout createParameterLayout()
     addLinear (l, "ADV_MID_FREQ", "Mid Focus Freq", 800.0f, 5000.0f, 1.0f, 2200.0f, "Hz");
     addLinear (l, "ADV_MID_GAIN", "Mid Focus Gain", 0.0f, 6.0f, 0.01f, 0.0f, "dB");
     addLinear (l, "ADV_PICK_BLEND", "Pick Blend", 0.0f, 100.0f, 0.01f, 50.0f, "%");
-    addLinear (l, "ADV_PRE_SAT_DRIVE", "Pre-Saturation Drive", 0.0f, 100.0f, 0.01f, 0.0f, "%");
+    juce::NormalisableRange<float> driveRange (0.0f, 100.0f, 0.01f);
+    driveRange.setSkewForCentre (25.0f);
+    addFloat (l, "ADV_PRE_SAT_DRIVE", "Pre-Saturation Drive", driveRange, 0.0f, "%");
     addBool (l, "ADV_PURGE_LINK", "Purge Link", true);
 
     // ---------------- ADV V — ROUTING & MIDI ----------------

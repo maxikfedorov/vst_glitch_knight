@@ -41,6 +41,9 @@ public:
                   const float* instinctDepth) noexcept;
 
     int  getActiveMode() const noexcept { return slots_[active_].mode; }
+    float getPitchConfidence() const noexcept { return slots_[active_].pitch.getConfidence(); }
+    float getPitchPeriodMs() const noexcept { return slots_[active_].pitch.getDetectedPeriodMs(); }
+    float getPitchLatencyMs() const noexcept { return slots_[active_].pitch.getLatencyMs(); }
     bool isSwitching() const noexcept { return phase_ != Phase::Idle; }
     /** Fraction of active-VEIL samples inside a dropout envelope (telemetry). */
     float getDropoutFraction() const noexcept

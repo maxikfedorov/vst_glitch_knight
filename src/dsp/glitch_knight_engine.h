@@ -53,6 +53,9 @@ public:
     bool  getHaveMidiNote() const noexcept { return haveMidiNoteAtomic_.load (std::memory_order_relaxed); }
     float getPitchBendSemis() const noexcept { return pitchBendSemis_.load (std::memory_order_relaxed); }
     float getVeilDropoutFraction() const noexcept { return veilDropoutFrac_.load (std::memory_order_relaxed); }
+    float getPitchConfidence() const noexcept { return pitchConfidence_.load (std::memory_order_relaxed); }
+    float getPitchPeriodMs() const noexcept { return pitchPeriodMs_.load (std::memory_order_relaxed); }
+    float getPitchLatencyMs() const noexcept { return pitchLatencyMs_.load (std::memory_order_relaxed); }
     bool  isOrderSwitching() const noexcept { return orderPhase_ != OrderPhase::Idle; }
 
 private:
@@ -81,6 +84,7 @@ private:
 
     std::vector<float> mono_, clean_, strike_, tail_, env_, instDepth_;
     std::vector<float> pathA_, pathB_, tempBuf_, wetFinal_, wetL_, wetR_;
+    std::vector<float> dryL_, dryR_;
     ParamSmoother mixS_, outS_;
     float engageGain_ = 0.0f;
     float instGain_ = 0.0f;
@@ -113,5 +117,8 @@ private:
     std::atomic<bool>  haveMidiNoteAtomic_ { false };
     std::atomic<float> pitchBendSemis_ { 0.0f };
     std::atomic<float> veilDropoutFrac_ { 0.0f };
+    std::atomic<float> pitchConfidence_ { 0.0f };
+    std::atomic<float> pitchPeriodMs_ { 0.0f };
+    std::atomic<float> pitchLatencyMs_ { 0.0f };
 };
 } // namespace gk

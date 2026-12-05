@@ -20,7 +20,7 @@ constexpr float kVeilCents[7] = { -50.0f, -25.0f, -8.0f, 0.0f, 8.0f, 25.0f, 50.0
 // Static per-mode trim, calibrated at CORE_WRATH = 50% on the reference DI.
 // FORGE is deliberately boosted because a resonator extracts much less RMS
 // than the input; VEIL is attenuated because its lo-fi stage is dense.
-constexpr float kTrim[5] = { 1.30f, 1.20f, 1.10f, 2.15f, 0.51f };
+constexpr float kTrim[5] = { 1.47f, 1.57f, 1.29f, 2.04f, 0.26f };
 
 float interp7 (const float* table, float v) noexcept
 {
@@ -145,14 +145,15 @@ void HarmonicMutator::processSlot (Slot& slot, const float* in, float* out,
             slot.pitch.process (in, slot.a.data(), numSamples, semis,
                                 p.adv_pitch_micro,
                                 clamp01 (p.adv_pitch_mix / 100.0f),
-                                p.adv_pitch_smooth);
+                                p.adv_pitch_smooth, 0.0f, 0.0f, 0.0f,
+                                0.0f, 0.0f, true);
             const float fb = std::min (0.985f, std::max (0.0f, p.adv_comb_feedback / 100.0f));
             const float d = std::min (25.0f, std::max (1.5f, p.adv_comb_delay_ms))
                             * 0.001f * float (sr_);
             const float modDepth = 0.6f * decay * 0.001f * float (sr_);
             const float modHz = 0.35f + 2.2f * decay;
             slot.comb.process (slot.a.data(), slot.b.data(), numSamples, d, fb,
-                               5200.0f, 1.2f, modDepth, modHz);
+                               5200.0f, 1.2f, modDepth, modHz, 0.0f);
             for (int i = 0; i < numSamples; ++i)
             {
                 const float y = (1.0f - 0.35f * w) * slot.a[(size_t) i]
@@ -175,7 +176,7 @@ void HarmonicMutator::processSlot (Slot& slot, const float* in, float* out,
             const float red = std::min (64.0f, std::max (1.0f, p.adv_sr_reduce));
             const float cmix = clamp01 (p.adv_crush_mix / 100.0f);
             slot.crush.process (slot.a.data(), slot.b.data(), numSamples,
-                                bits, red, cmix);
+                                bits, red, cmix, false, decay);
             break;
         }
         case 2: // III. SHARD
@@ -200,7 +201,7 @@ void HarmonicMutator::processSlot (Slot& slot, const float* in, float* out,
             }
             slot.comb.processVariable (in, slot.a.data(), numSamples,
                                        slot.delay.data(), 0.25f + 0.55f * w,
-                                       7000.0f, 1.0f);
+                                       7000.0f, 1.0f, 0.0f);
             // ADV controls only add crush on top of the SHARD character.
             const float bits = std::min (float (p.adv_bit_depth),
                                          4.0f + 11.0f * (1.0f - 0.8f * w));
@@ -208,7 +209,7 @@ void HarmonicMutator::processSlot (Slot& slot, const float* in, float* out,
             const float cmix = clamp01 (std::max (0.5f * w,
                                                   p.adv_crush_mix / 100.0f));
             slot.crush.process (slot.a.data(), slot.b.data(), numSamples,
-                                bits, red, cmix);
+                                bits, red, cmix, false, decay);
             break;
         }
         case 3: // IV. FORGE
@@ -227,7 +228,8 @@ void HarmonicMutator::processSlot (Slot& slot, const float* in, float* out,
             float d = float (sr_) / f - tau;
             d = std::min (float (sr_) * 0.029f, std::max (2.0f, d));
             const float fb = 0.93f + 0.05f * decay;
-            slot.comb.process (in, slot.a.data(), numSamples, d, fb, damp, 1.5f);
+            slot.comb.process (in, slot.a.data(), numSamples, d, fb, damp, 1.5f,
+                               0.0f, 0.0f, decay);
             for (int i = 0; i < numSamples; ++i)
                 slot.b[(size_t) i] = 0.88f * slot.a[(size_t) i] + 0.12f * in[i];
             break;
@@ -240,14 +242,14 @@ void HarmonicMutator::processSlot (Slot& slot, const float* in, float* out,
             const float vib2Depth = 0.0006f + 0.0018f * decay;
             slot.pitch.process (in, slot.a.data(), numSamples, 0.0f, cents, 1.0f,
                                 true, 35.0f, vibDepth, wowHz,
-                                vib2Depth, wowHz * 2.7f);
+                                vib2Depth, wowHz * 2.7f, false);
             const float bits = std::min (float (p.adv_bit_depth),
                                          6.0f + 8.0f * (1.0f - 0.7f * w));
             const float red = std::max (p.adv_sr_reduce, 1.0f + 4.0f * w);
             const float cmix = clamp01 (std::max (0.30f + 0.45f * w,
                                                   p.adv_crush_mix / 100.0f));
             slot.crush.process (slot.a.data(), slot.b.data(), numSamples,
-                                bits, red, cmix);
+                                bits, red, cmix, false, decay);
 
             const float duty = std::min (0.15f, std::max (0.0f,
                 0.04f * decay + 0.08f * decay * decay * decay));

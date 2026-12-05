@@ -33,6 +33,8 @@ void GlitchKnightEngine::prepare (double sampleRate, int maximumBlockSize) noexc
     wetFinal_.assign (n, 0.0f);
     wetL_.assign (n, 0.0f);
     wetR_.assign (n, 0.0f);
+    dryL_.assign (n, 0.0f);
+    dryR_.assign (n, 0.0f);
 
     input_.prepare (sampleRate_, maxBlockSize_);
     brain_.prepare (sampleRate_, maxBlockSize_);
@@ -91,6 +93,9 @@ void GlitchKnightEngine::reset() noexcept
     haveMidiNoteAtomic_.store (false, std::memory_order_relaxed);
     pitchBendSemis_.store (0.0f, std::memory_order_relaxed);
     veilDropoutFrac_.store (0.0f, std::memory_order_relaxed);
+    pitchConfidence_.store (0.0f, std::memory_order_relaxed);
+    pitchPeriodMs_.store (0.0f, std::memory_order_relaxed);
+    pitchLatencyMs_.store (0.0f, std::memory_order_relaxed);
 }
 
 void GlitchKnightEngine::resetPath (int path, int mode) noexcept
@@ -262,6 +267,22 @@ void GlitchKnightEngine::processSegment (const float* const* input,
     outS_.setTarget (p.sys_output_db);
     const float engageStep = float (1.0 / (0.008 * sampleRate_));
 
+    // Phase-matched SYS_MIX dry branch: the dry signal runs through an
+    // identical half-band IIR oversampler so a 50/50 blend does not comb.
+    const bool needDry = (mixS_.current() < 0.999f || p.sys_mix < 99.999f)
+                         && ampPrep_.isPreSatActive();
+    if (needDry)
+    {
+        for (int i = 0; i < numSamples; ++i)
+        {
+            dryL_[(size_t) i] = segIn[0][i];
+            if (chCount > 1)
+                dryR_[(size_t) i] = segIn[1][i];
+        }
+        ampPrep_.alignDry (dryL_.data(), chCount > 1 ? dryR_.data() : nullptr,
+                           numSamples);
+    }
+
     for (int i = 0; i < numSamples; ++i)
     {
         if (p.core_engage)
@@ -274,10 +295,12 @@ void GlitchKnightEngine::processSegment (const float* const* input,
 
         for (int ch = 0; ch < chCount; ++ch)
         {
-            const float dry = segIn[ch][i];
+            const float rawDry = segIn[ch][i];
+            const float dry = needDry
+                ? (ch == 0 ? dryL_[(size_t) i] : dryR_[(size_t) i]) : rawDry;
             const float wet = ch == 0 ? wetL_[(size_t) i] : wetR_[(size_t) i];
             const float processed = (dry * (1.0f - mix) + wet * mix) * outGain;
-            segOut[ch][i] = dry + engageGain_ * (processed - dry);
+            segOut[ch][i] = rawDry + engageGain_ * (processed - rawDry);
         }
 
         strikeMax = std::max (strikeMax, strike_[(size_t) i]);
@@ -415,5 +438,14 @@ void GlitchKnightEngine::processBlock (const float* const* input,
     veilDropoutFrac_.store (activePath_ == 0 ? mutatorA_.getDropoutFraction()
                                              : mutatorB_.getDropoutFraction(),
                             std::memory_order_relaxed);
+    pitchConfidence_.store (activePath_ == 0 ? mutatorA_.getPitchConfidence()
+                                             : mutatorB_.getPitchConfidence(),
+                            std::memory_order_relaxed);
+    pitchPeriodMs_.store (activePath_ == 0 ? mutatorA_.getPitchPeriodMs()
+                                           : mutatorB_.getPitchPeriodMs(),
+                          std::memory_order_relaxed);
+    pitchLatencyMs_.store (activePath_ == 0 ? mutatorA_.getPitchLatencyMs()
+                                            : mutatorB_.getPitchLatencyMs(),
+                           std::memory_order_relaxed);
 }
 } // namespace gk
