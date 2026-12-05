@@ -34,3 +34,4 @@ data/iter_*/
 
 # Generated test inputs (recreate via src/scripts/make_test_inputs.py)
 data/test_inputs/*.wav
+user/media/
