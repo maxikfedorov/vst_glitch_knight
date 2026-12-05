@@ -226,10 +226,11 @@
       `visual_summary_collage.png`, `ui_rfc_5a_metrics.json`.
 - [x] 5 режимов `Alchemical Signal Scroll`: `STRIKE/TAIL/GATE`,
       `RUNIC SEAMS + HANN`, `ORDER SIGIL`, `SPECTRAL SHIELDS`, `CHAMBERS/COMPASS`.
-- [x] 10 числовых гейтов PASS: coverage `41/41`, clearance `14 px`,
+- [x] 11 числовых гейтов PASS: coverage `41/41`, clearance `14 px`,
       collisions `0`, label overflow `0`, contrast `8.34…13.02`,
       scroll distinctness `max IoU 0.079 / max corr 0.117`,
       right-panel fill `304×314`, vertical align `386…700` (все колонки),
+      header padding `8/8 px`,
       assets **`3.265 MB`** (`0` новых растров),
       base preserved (Top Bar diff `0.0`, related knobs diff `0.0`).
 - [x] Отчёт `docs/reports/iter_5A_report.md`; коммиты `35f2597`, `2b1b07b`,

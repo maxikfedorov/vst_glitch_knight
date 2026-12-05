@@ -202,23 +202,23 @@ def draw_header(img, tab, theme):
           width=0.7)
     line(d, [(24, 377.5), (936, 377.5)], alpha_color(col(theme["gold"]), 0.22), 0.7)
 
-    text(d, (34, 352), tab["title"], "serif_b", 15.5, col(theme["gold_bright"]))
-    tw = font("serif_b", 15.5).getlength(tab["title"]) / S
+    text(d, (34, 356), tab["title"], "serif_b", 14.5, col(theme["gold_bright"]))
+    tw = font("serif_b", 14.5).getlength(tab["title"]) / S
     dx = 34 + tw + 8
-    line(d, [(dx, 356), (dx, 373)], alpha_color(col(theme["gold"]), 0.28), 0.7)
-    text(d, (dx + 8, 365), tab["subtitle"], "sans", 7.0,
+    line(d, [(dx, 360), (dx, 374)], alpha_color(col(theme["gold"]), 0.28), 0.7)
+    text(d, (dx + 8, 366.5), tab["subtitle"], "sans", 7.0,
          col(theme["secondary"]), anchor="lm")
 
     # Reset Tab button
-    rrect(d, (776, 353, 866, 373), 4, fill=col(theme["drawer_panel_alt"]),
+    rrect(d, (776, 355, 866, 374), 4, fill=col(theme["drawer_panel_alt"]),
           outline=alpha_color(col(theme["gold"]), 0.42), width=0.8)
-    text(d, (821, 363), "RESET TAB", "sans_b", 7.0, col(theme["secondary"]),
+    text(d, (821, 364.5), "RESET TAB", "sans_b", 7.0, col(theme["secondary"]),
          anchor="mm")
 
     # close
-    rrect(d, (900, 353, 924, 373), 4, fill=col(theme["drawer_panel_alt"]),
+    rrect(d, (900, 355, 924, 374), 4, fill=col(theme["drawer_panel_alt"]),
           outline=alpha_color(col(theme["gold"]), 0.42), width=0.8)
-    text(d, (912, 362), "×", "sans_b", 11.5, col(theme["gold_bright"]), anchor="mm")
+    text(d, (912, 364), "×", "sans_b", 11.0, col(theme["gold_bright"]), anchor="mm")
 
 
 def draw_tabs(img, layout, active_idx, theme):
@@ -885,13 +885,13 @@ def gate_collisions(layout):
     right = layout["drawer"]["right"]
     scroll_box = (right["x"], right["y"], right["x"] + right["w"], right["y"] + right["h"])
     for tab in layout["tabs"]:
-        tw = font("serif_b", 15.5).getlength(tab["title"]) / S
+        tw = font("serif_b", 14.5).getlength(tab["title"]) / S
         sub_x = 34 + tw + 14
         header = [
-            ("title", (34, 350, 34 + tw + 4, 369)),
-            ("subtitle", (sub_x, 354, 760, 376)),
-            ("reset", (776, 353, 866, 373)),
-            ("close", (900, 353, 924, 373)),
+            ("title", (34, 354, 34 + tw + 4, 372)),
+            ("subtitle", (sub_x, 357, 760, 376)),
+            ("reset", (776, 355, 866, 374)),
+            ("close", (900, 355, 924, 374)),
         ]
         els = list(header)
         for i, t in enumerate(layout["tabs"]):
@@ -1048,6 +1048,34 @@ def gate_alignment(layout):
         "per_tab": per_tab,
         "pass": ok,
     }
+
+
+def gate_header_padding(layout, tabs_imgs):
+    per_tab = {}
+    min_top, min_bottom = 10 ** 9, 10 ** 9
+    for tab, im in zip(layout["tabs"], tabs_imgs):
+        arr = np.asarray(im.convert("L"), dtype=float)
+        tw = font("serif_b", 14.5).getlength(tab["title"]) / S
+        regions = {
+            "title": (34, int(round(34 + tw + 2))),
+            "subtitle": (int(round(34 + tw + 16)), 760),
+        }
+        tops, bottoms = [], []
+        for _, (x0, x1) in regions.items():
+            crop = arr[353:377, x0:x1]
+            rows = (crop > 70).sum(1)
+            nz = np.where(rows >= 1)[0]
+            if len(nz):
+                tops.append(int(nz[0] + 353))
+                bottoms.append(int(nz[-1] + 353))
+        top_pad = (min(tops) - 348) if tops else 0
+        bottom_pad = (378 - max(bottoms)) if bottoms else 0
+        per_tab[tab["id"]] = {"top_pad": top_pad, "bottom_pad": bottom_pad}
+        min_top = min(min_top, top_pad)
+        min_bottom = min(min_bottom, bottom_pad)
+    return {"per_tab": per_tab, "min_top_pad": min_top,
+            "min_bottom_pad": min_bottom, "required_px": 6,
+            "pass": min_top >= 6 and min_bottom >= 6}
 
 
 def gate_panel_fill(layout, tabs_imgs):
@@ -1213,6 +1241,7 @@ def main():
         "scroll_distinctness": gate_distinct(layout, scroll_imgs),
         "assets_budget": gate_assets(layout),
         "right_panel_fill": gate_panel_fill(layout, tabs_imgs),
+        "header_padding": gate_header_padding(layout, tabs_imgs),
         "column_alignment": gate_alignment(layout),
         "base_preserved": gate_base_preserved(layout, tabs_imgs),
         "spotlight": {
@@ -1231,6 +1260,7 @@ def main():
         metrics["scroll_distinctness"]["pass"],
         metrics["assets_budget"]["pass"],
         metrics["right_panel_fill"]["pass"],
+        metrics["header_padding"]["pass"],
         metrics["column_alignment"]["pass"],
         metrics["base_preserved"]["pass"],
     ])

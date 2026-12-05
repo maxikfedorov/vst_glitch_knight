@@ -291,6 +291,34 @@
     "required_h": 306,
     "pass": true
   },
+  "header_padding": {
+    "per_tab": {
+      "input_brain": {
+        "top_pad": 8,
+        "bottom_pad": 8
+      },
+      "temporal": {
+        "top_pad": 8,
+        "bottom_pad": 8
+      },
+      "mutator": {
+        "top_pad": 8,
+        "bottom_pad": 8
+      },
+      "ampprep": {
+        "top_pad": 8,
+        "bottom_pad": 9
+      },
+      "routing_midi": {
+        "top_pad": 8,
+        "bottom_pad": 8
+      }
+    },
+    "min_top_pad": 8,
+    "min_bottom_pad": 8,
+    "required_px": 6,
+    "pass": true
+  },
   "column_alignment": {
     "left": [
       386,
