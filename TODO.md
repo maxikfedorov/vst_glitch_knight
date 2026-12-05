@@ -21,7 +21,7 @@
 - [x] CMake-таргеты: `gk_dsp`, `GlitchKnightAssets`, `gk_ui`, `GlitchKnight_VST3`, `GlitchKnight_Standalone`, `gk_cli`, `gk_ui_snapshot`.
 - [x] Завести полный `ParameterLayout` (CORE/ADV/SYS) и POD `ParameterSnapshot`.
 - [x] Реализовать `processBlock` как прозрачный pass-through (байпас = цифровой ноль).
-- [x] `gk_cli`: WAV I/O, `--param`, `--bypass`, JSON-метрики; `Null Test` = PASS.
+- [x] `gk_cli`: WAV I/O, `--param`, `--sweep`, JSON-метрики; `Null Test` = PASS.
 - [x] `gk_ui_snapshot`: offscreen-рендер состояний (front/advanced) без DAW.
 - [x] Linux-сборка CLI/snapshot; кросс-сборка Windows VST3/Standalone (`-static`, strip, exports).
 - [x] Проверить отсутствие зависимостей от MinGW DLL через `objdump -p`.
