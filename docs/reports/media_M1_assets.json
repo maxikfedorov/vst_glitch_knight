@@ -1,0 +1,371 @@
+{
+  "iteration": "M1",
+  "generated_at_utc": "2026-12-05T18:47:12Z",
+  "root": "/home/maxim/projects/sandbox/glitch_knight_media",
+  "media_source_dir": "/home/maxim/projects/sandbox/glitch_knight_media/user/media",
+  "assets": [
+    {
+      "slot": "hero_banner",
+      "status": "SOURCE_REAL",
+      "source": "user/media/hero_banner.jpg",
+      "target": "docs/images/hero_banner.png",
+      "bytes": 509091,
+      "checks": [
+        {
+          "name": "dimensions",
+          "expected": [
+            1920,
+            823
+          ],
+          "actual": [
+            1920,
+            823
+          ],
+          "pass": true
+        },
+        {
+          "name": "weight_kb",
+          "expected_max": 500,
+          "actual": 497.2,
+          "pass": true
+        }
+      ],
+      "pass": true
+    },
+    {
+      "slot": "github_social_preview",
+      "status": "SOURCE_REAL",
+      "source": "user/media/github_social_preview.jpg",
+      "target": "docs/images/github_social_preview.png",
+      "bytes": 474511,
+      "checks": [
+        {
+          "name": "dimensions",
+          "expected": [
+            1280,
+            640
+          ],
+          "actual": [
+            1280,
+            640
+          ],
+          "pass": true
+        },
+        {
+          "name": "weight_kb",
+          "expected_max": 500,
+          "actual": 463.4,
+          "pass": true
+        }
+      ],
+      "pass": true
+    },
+    {
+      "slot": "pedal_showcase",
+      "status": "SOURCE_REAL",
+      "source": "user/media/pedal_showcase.jpg",
+      "target": "docs/images/pedal_showcase.png",
+      "bytes": 442343,
+      "checks": [
+        {
+          "name": "dimensions",
+          "expected": [
+            1600,
+            900
+          ],
+          "actual": [
+            1600,
+            900
+          ],
+          "pass": true
+        },
+        {
+          "name": "weight_kb",
+          "expected_max": 450,
+          "actual": 432.0,
+          "pass": true
+        }
+      ],
+      "pass": true
+    },
+    {
+      "slot": "promo_studio_rig",
+      "status": "SOURCE_REAL",
+      "source": "user/media/promo_studio_rig.jpg",
+      "target": "docs/images/promo_studio_rig.png",
+      "bytes": 409871,
+      "checks": [
+        {
+          "name": "dimensions",
+          "expected": [
+            1600,
+            900
+          ],
+          "actual": [
+            1600,
+            900
+          ],
+          "pass": true
+        },
+        {
+          "name": "weight_kb",
+          "expected_max": 450,
+          "actual": 400.3,
+          "pass": true
+        }
+      ],
+      "pass": true
+    },
+    {
+      "slot": "promo_alchemical_signal",
+      "status": "SOURCE_REAL",
+      "source": "user/media/promo_alchemical_signal.jpg",
+      "target": "docs/images/promo_alchemical_signal.png",
+      "bytes": 441786,
+      "checks": [
+        {
+          "name": "dimensions",
+          "expected": [
+            1600,
+            900
+          ],
+          "actual": [
+            1600,
+            900
+          ],
+          "pass": true
+        },
+        {
+          "name": "weight_kb",
+          "expected_max": 450,
+          "actual": 431.4,
+          "pass": true
+        }
+      ],
+      "pass": true
+    },
+    {
+      "slot": "brand_crest",
+      "status": "SOURCE_REAL",
+      "source": "user/media/brand_crest.jpg",
+      "target": "docs/images/brand_crest.png",
+      "bytes": 459099,
+      "checks": [
+        {
+          "name": "dimensions",
+          "expected": [
+            512,
+            512
+          ],
+          "actual": [
+            512,
+            512
+          ],
+          "pass": true
+        },
+        {
+          "name": "rgba",
+          "expected": true,
+          "actual": true,
+          "pass": true
+        }
+      ],
+      "pass": true
+    },
+    {
+      "slot": "app_icon_src",
+      "status": "SOURCE_REAL",
+      "source": "user/media/app_icon_src.jpg",
+      "target": "installer/assets/glitch_knight.ico",
+      "bytes": 372526,
+      "checks": [
+        {
+          "name": "ico_layers",
+          "expected": [
+            [
+              16,
+              16
+            ],
+            [
+              24,
+              24
+            ],
+            [
+              32,
+              32
+            ],
+            [
+              48,
+              48
+            ],
+            [
+              64,
+              64
+            ],
+            [
+              128,
+              128
+            ],
+            [
+              256,
+              256
+            ]
+          ],
+          "actual": [
+            [
+              16,
+              16
+            ],
+            [
+              24,
+              24
+            ],
+            [
+              32,
+              32
+            ],
+            [
+              48,
+              48
+            ],
+            [
+              64,
+              64
+            ],
+            [
+              128,
+              128
+            ],
+            [
+              256,
+              256
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "name": "ico_frames_rgba",
+          "expected": true,
+          "actual": true,
+          "pass": true
+        },
+        {
+          "name": "preview_png",
+          "expected": [
+            256,
+            256
+          ],
+          "actual": [
+            256,
+            256
+          ],
+          "pass": true
+        }
+      ],
+      "pass": true
+    },
+    {
+      "slot": "nsis_wizard_src",
+      "status": "SOURCE_REAL",
+      "source": "user/media/nsis_wizard_src.jpg",
+      "target": "installer/assets/nsis_wizard.bmp",
+      "bytes": 154542,
+      "checks": [
+        {
+          "name": "dimensions",
+          "expected": [
+            164,
+            314
+          ],
+          "actual": [
+            164,
+            314
+          ],
+          "pass": true
+        },
+        {
+          "name": "mode_rgb24",
+          "expected": "RGB / 24bpp BI_RGB",
+          "actual": "RGB / 24bpp comp=0",
+          "pass": true
+        }
+      ],
+      "pass": true
+    },
+    {
+      "slot": "nsis_header_src",
+      "status": "SOURCE_REAL",
+      "source": "user/media/nsis_header_src.jpg",
+      "target": "installer/assets/nsis_header.bmp",
+      "bytes": 25818,
+      "checks": [
+        {
+          "name": "dimensions",
+          "expected": [
+            150,
+            57
+          ],
+          "actual": [
+            150,
+            57
+          ],
+          "pass": true
+        },
+        {
+          "name": "mode_rgb24",
+          "expected": "RGB / 24bpp BI_RGB",
+          "actual": "RGB / 24bpp comp=0",
+          "pass": true
+        }
+      ],
+      "pass": true
+    }
+  ],
+  "link_check": [
+    {
+      "target": "LICENSE",
+      "exists": true
+    },
+    {
+      "target": "docs/DEPLOY_VST3.md",
+      "exists": true
+    },
+    {
+      "target": "docs/MANIFEST.md",
+      "exists": true
+    },
+    {
+      "target": "docs/PARAMETER_REGISTRY.md",
+      "exists": true
+    },
+    {
+      "target": "docs/images/brand_crest.png",
+      "exists": true
+    },
+    {
+      "target": "docs/images/hero_banner.png",
+      "exists": true
+    },
+    {
+      "target": "docs/images/pedal_showcase.png",
+      "exists": true
+    },
+    {
+      "target": "docs/images/promo_alchemical_signal.png",
+      "exists": true
+    },
+    {
+      "target": "docs/images/promo_studio_rig.png",
+      "exists": true
+    }
+  ],
+  "summary": {
+    "assets_total": 9,
+    "source_real": 9,
+    "placeholders": 0,
+    "assets_failed": 0,
+    "readme_links_total": 9,
+    "readme_links_missing": 0,
+    "pass": true
+  }
+}
