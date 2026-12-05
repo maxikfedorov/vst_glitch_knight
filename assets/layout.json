@@ -4,85 +4,122 @@
     960,
     720
   ],
+  "baked_labels": true,
   "top_bar": {
-    "height": 46,
+    "height": 48,
     "elements": [
       {
         "id": "logo",
         "label": "FEDOROV / GLITCH KNIGHT",
-        "x": 10,
-        "y": 6,
-        "w": 160,
-        "h": 34
+        "x": 12,
+        "y": 10,
+        "w": 146,
+        "h": 28
+      },
+      {
+        "id": "div_brand",
+        "label": "",
+        "x": 166,
+        "y": 14,
+        "w": 1,
+        "h": 20,
+        "divider": true
       },
       {
         "id": "undo",
         "label": "Undo",
-        "x": 178,
+        "x": 176,
         "y": 10,
-        "w": 24,
-        "h": 26
+        "w": 28,
+        "h": 28
       },
       {
         "id": "redo",
         "label": "Redo",
-        "x": 204,
+        "x": 206,
         "y": 10,
-        "w": 24,
-        "h": 26
+        "w": 28,
+        "h": 28
       },
       {
         "id": "ab",
-        "label": "A > B",
-        "x": 236,
+        "label": "A | B",
+        "x": 238,
         "y": 10,
-        "w": 34,
-        "h": 26
+        "w": 44,
+        "h": 28
+      },
+      {
+        "id": "div_history",
+        "label": "",
+        "x": 290,
+        "y": 14,
+        "w": 1,
+        "h": 20,
+        "divider": true
       },
       {
         "id": "prev",
         "label": "<",
-        "x": 328,
+        "x": 296,
         "y": 10,
-        "w": 20,
-        "h": 26
+        "w": 22,
+        "h": 28
       },
       {
         "id": "preset",
         "label": "Preset",
-        "x": 352,
-        "y": 8,
-        "w": 208,
-        "h": 30
+        "x": 322,
+        "y": 10,
+        "w": 184,
+        "h": 28
       },
       {
         "id": "next",
         "label": ">",
-        "x": 564,
+        "x": 510,
         "y": 10,
-        "w": 20,
-        "h": 26
+        "w": 22,
+        "h": 28
       },
       {
         "id": "save",
         "label": "Save",
-        "x": 594,
+        "x": 538,
         "y": 10,
         "w": 28,
-        "h": 26
+        "h": 28
+      },
+      {
+        "id": "div_preset",
+        "label": "",
+        "x": 572,
+        "y": 14,
+        "w": 1,
+        "h": 20,
+        "divider": true
       },
       {
         "id": "advanced",
-        "label": "Advanced",
-        "x": 630,
-        "y": 8,
-        "w": 80,
-        "h": 30
+        "label": "ADVANCED",
+        "x": 576,
+        "y": 10,
+        "w": 78,
+        "h": 28
+      },
+      {
+        "id": "div_adv",
+        "label": "",
+        "x": 664,
+        "y": 14,
+        "w": 1,
+        "h": 20,
+        "divider": true
       },
       {
         "id": "mix_label",
         "label": "MIX",
-        "x": 748,
+        "x": 672,
         "y": 16,
         "w": 26,
         "h": 16
@@ -90,23 +127,23 @@
       {
         "id": "mix_knob",
         "label": "SYS_MIX",
-        "x": 774,
-        "y": 8,
+        "x": 700,
+        "y": 10,
         "w": 28,
         "h": 28
       },
       {
         "id": "mix_lock",
         "label": "Lock",
-        "x": 806,
+        "x": 732,
         "y": 10,
-        "w": 24,
-        "h": 26
+        "w": 22,
+        "h": 28
       },
       {
         "id": "out_label",
         "label": "OUT",
-        "x": 840,
+        "x": 766,
         "y": 16,
         "w": 26,
         "h": 16
@@ -114,24 +151,66 @@
       {
         "id": "out_knob",
         "label": "SYS_OUTPUT",
-        "x": 866,
-        "y": 8,
+        "x": 794,
+        "y": 10,
         "w": 28,
+        "h": 28
+      },
+      {
+        "id": "meter",
+        "label": "IN/OUT",
+        "x": 830,
+        "y": 10,
+        "w": 76,
         "h": 28
       },
       {
         "id": "menu",
         "label": "...",
-        "x": 930,
+        "x": 924,
         "y": 10,
         "w": 24,
-        "h": 26
+        "h": 28
       }
     ],
     "fits_960": true,
     "overlaps": [],
-    "preset_width": 208,
-    "preset_min_ok": true
+    "preset_width": 184,
+    "preset_min_ok": true,
+    "control_height": 28,
+    "radius_px": 3,
+    "supersample": 4,
+    "design": {
+      "bar_top": "#171512",
+      "bar_bottom": "#100E0C",
+      "gold_line": "#6E5832",
+      "button_fill": "#1E1B17",
+      "button_outline": "#4E4029",
+      "text": "#E8D5AA",
+      "text_muted": "#B89858",
+      "active_fill": "#2B1F13",
+      "active_text": "#F0C76E",
+      "divider": "#3A3020"
+    },
+    "star_offset_from_chevron_px": 16,
+    "meter": {
+      "levels_db": {
+        "IN": -10.0,
+        "OUT": -6.0
+      },
+      "scale_db": [
+        -24,
+        -12,
+        -6,
+        0
+      ],
+      "gradient": [
+        "#4A3A22",
+        "#C9A24B",
+        "#B8322A"
+      ],
+      "peak_hold_px": 2
+    }
   },
   "body": {
     "asset": "pedal_body.png",
@@ -154,14 +233,73 @@
       1160
     ],
     "canvas_rect": [
-      225.439,
-      65.0,
-      509.123,
-      636.0
+      235.045,
+      84.0,
+      489.91,
+      612.0
     ],
-    "scale": 0.537616,
-    "aspect": 0.800507
+    "scale": 0.517329,
+    "aspect": 0.800507,
+    "top_clearance_px": 36.0,
+    "bottom_margin_px": 24.0,
+    "baked_labels": true,
+    "baked_branding": true,
+    "note": "bg_gk_v2 already carries every control label and the brand; the 4B UI must not draw static text on the pedal face."
   },
+  "order_angles": [
+    {
+      "area": 274,
+      "cx": 857.602,
+      "cy": 730.737,
+      "angle_deg": -120.29,
+      "radius_src": 84.288,
+      "bbox_w": 25,
+      "bbox_h": 20,
+      "angle_index": 0
+    },
+    {
+      "area": 117,
+      "cx": 863.453,
+      "cy": 651.154,
+      "angle_deg": -61.02,
+      "radius_src": 76.515,
+      "bbox_w": 13,
+      "bbox_h": 19,
+      "angle_index": 1
+    },
+    {
+      "area": 89,
+      "cx": 928.034,
+      "cy": 614.191,
+      "angle_deg": -1.82,
+      "radius_src": 74.075,
+      "bbox_w": 5,
+      "bbox_h": 19,
+      "angle_index": 2
+    },
+    {
+      "area": 387,
+      "cx": 1000.7,
+      "cy": 650.233,
+      "angle_deg": 61.61,
+      "radius_src": 79.924,
+      "bbox_w": 23,
+      "bbox_h": 20,
+      "angle_index": 3
+    },
+    {
+      "area": 111,
+      "cx": 996.342,
+      "cy": 732.495,
+      "angle_deg": 123.87,
+      "radius_src": 79.435,
+      "bbox_w": 14,
+      "bbox_h": 19,
+      "angle_index": 4
+    }
+  ],
+  "order_cluster_count": 5,
+  "order_angle_convention": "12 o'clock = 0 deg, clockwise positive",
   "axis_x_src": 608.443,
   "knob_row": {
     "step_src": 172.642,
@@ -231,15 +369,15 @@
         0.308244
       ],
       "canvas": [
-        294.876,
-        261.043
+        301.862,
+        272.646
       ],
       "recess_radius_src": 37.91,
       "sprite": "knob_white.png",
-      "visual_diameter_canvas": 58.42,
+      "visual_diameter_canvas": 56.21,
       "sprite_fraction": 0.9,
-      "sprite_size_canvas": 64.91,
-      "hit_radius_canvas": 29.21,
+      "sprite_size_canvas": 62.46,
+      "hit_radius_canvas": 28.11,
       "rotary_positions": "continuous"
     },
     {
@@ -254,15 +392,15 @@
         0.308325
       ],
       "canvas": [
-        387.692,
-        261.095
+        391.175,
+        272.695
       ],
       "recess_radius_src": 37.159,
       "sprite": "knob_white.png",
-      "visual_diameter_canvas": 58.42,
+      "visual_diameter_canvas": 56.21,
       "sprite_fraction": 0.9,
-      "sprite_size_canvas": 64.91,
-      "hit_radius_canvas": 29.21,
+      "sprite_size_canvas": 62.46,
+      "hit_radius_canvas": 28.11,
       "rotary_positions": "continuous"
     },
     {
@@ -277,15 +415,15 @@
         0.308488
       ],
       "canvas": [
-        480.507,
-        261.199
+        480.488,
+        272.795
       ],
       "recess_radius_src": 37.198,
       "sprite": "knob_white.png",
-      "visual_diameter_canvas": 58.42,
+      "visual_diameter_canvas": 56.21,
       "sprite_fraction": 0.9,
-      "sprite_size_canvas": 64.91,
-      "hit_radius_canvas": 29.21,
+      "sprite_size_canvas": 62.46,
+      "hit_radius_canvas": 28.11,
       "rotary_positions": "continuous"
     },
     {
@@ -300,15 +438,15 @@
         0.308353
       ],
       "canvas": [
-        573.322,
-        261.113
+        569.801,
+        272.712
       ],
       "recess_radius_src": 36.936,
       "sprite": "knob_white.png",
-      "visual_diameter_canvas": 58.42,
+      "visual_diameter_canvas": 56.21,
       "sprite_fraction": 0.9,
-      "sprite_size_canvas": 64.91,
-      "hit_radius_canvas": 29.21,
+      "sprite_size_canvas": 62.46,
+      "hit_radius_canvas": 28.11,
       "rotary_positions": "continuous"
     },
     {
@@ -323,15 +461,15 @@
         0.308372
       ],
       "canvas": [
-        666.138,
-        261.125
+        659.114,
+        272.724
       ],
       "recess_radius_src": 37.082,
       "sprite": "knob_white.png",
-      "visual_diameter_canvas": 58.42,
+      "visual_diameter_canvas": 56.21,
       "sprite_fraction": 0.9,
-      "sprite_size_canvas": 64.91,
-      "hit_radius_canvas": 29.21,
+      "sprite_size_canvas": 62.46,
+      "hit_radius_canvas": 28.11,
       "rotary_positions": "continuous"
     },
     {
@@ -346,15 +484,15 @@
         0.572434
       ],
       "canvas": [
-        283.426,
-        429.068
+        290.844,
+        434.329
       ],
       "recess_radius_src": 31.96,
       "sprite": "sw_center.png",
-      "visual_diameter_canvas": 44.58,
+      "visual_diameter_canvas": 42.9,
       "sprite_fraction": 0.609375,
-      "sprite_size_canvas": 73.16,
-      "hit_radius_canvas": 22.29,
+      "sprite_size_canvas": 70.39,
+      "hit_radius_canvas": 21.45,
       "type": "toggle3",
       "asset_center": "sw_center.png",
       "positions": [
@@ -375,15 +513,15 @@
         0.573312
       ],
       "canvas": [
-        653.589,
-        429.626
+        647.038,
+        434.867
       ],
       "recess_radius_src": 32.645,
       "sprite": "knob_black.png",
-      "visual_diameter_canvas": 73.12,
+      "visual_diameter_canvas": 56.0,
       "sprite_fraction": 0.9,
-      "sprite_size_canvas": 81.24,
-      "hit_radius_canvas": 36.56,
+      "sprite_size_canvas": 62.22,
+      "hit_radius_canvas": 28.0,
       "type": "rotary5",
       "positions": [
         "I",
@@ -391,7 +529,8 @@
         "III",
         "IV",
         "V"
-      ]
+      ],
+      "visual_diameter_canvas_target": 56.0
     },
     {
       "id": "CORE_ENGAGE",
@@ -405,17 +544,41 @@
         0.853868
       ],
       "canvas": [
-        318.86,
-        608.06
+        324.941,
+        606.567
       ],
       "recess_radius_src": 54.54,
       "sprite": "fs_base.png+fs_button.png",
-      "visual_diameter_canvas": 72.47,
+      "visual_diameter_canvas": 69.74,
       "sprite_fraction": 0.90625,
-      "sprite_size_canvas": 79.97,
-      "hit_radius_canvas": 36.24,
+      "sprite_size_canvas": 76.95,
+      "hit_radius_canvas": 34.87,
       "type": "footswitch_latch",
-      "button_to_base_ratio": 0.5393,
+      "button_to_base_ratio": 0.6304,
+      "button_cover": 0.9,
+      "press_animation": {
+        "fps": 60,
+        "press_ms": 55,
+        "release_ms": 90,
+        "curve": "exponential spring, critically damped",
+        "scale": [
+          1.0,
+          0.91
+        ],
+        "dy_px": [
+          0.0,
+          2.2
+        ],
+        "brightness": [
+          1.0,
+          0.86
+        ],
+        "highlight": [
+          1.0,
+          0.55
+        ],
+        "shadow": "falls with press: radius 8->3 px, alpha 0.30->0.18, offset (2,5)->(1,2)"
+      },
       "led": {
         "x_src": 309.8055934515689,
         "y_src": 905.4522510231924
@@ -433,17 +596,41 @@
         0.853792
       ],
       "canvas": [
-        641.862,
-        608.012
+        635.754,
+        606.521
       ],
       "recess_radius_src": 54.476,
       "sprite": "fs_base.png+fs_button.png",
-      "visual_diameter_canvas": 72.47,
+      "visual_diameter_canvas": 69.74,
       "sprite_fraction": 0.90625,
-      "sprite_size_canvas": 79.97,
-      "hit_radius_canvas": 36.24,
+      "sprite_size_canvas": 76.95,
+      "hit_radius_canvas": 34.87,
       "type": "footswitch_momentary",
-      "button_to_base_ratio": 0.5393,
+      "button_to_base_ratio": 0.6304,
+      "button_cover": 0.9,
+      "press_animation": {
+        "fps": 60,
+        "press_ms": 55,
+        "release_ms": 90,
+        "curve": "exponential spring, critically damped",
+        "scale": [
+          1.0,
+          0.91
+        ],
+        "dy_px": [
+          0.0,
+          2.2
+        ],
+        "brightness": [
+          1.0,
+          0.86
+        ],
+        "highlight": [
+          1.0,
+          0.55
+        ],
+        "shadow": "falls with press: radius 8->3 px, alpha 0.30->0.18, offset (2,5)->(1,2)"
+      },
       "led": {
         "x_src": 904.4205921938088,
         "y_src": 905.4165545087483
@@ -462,17 +649,21 @@
         0.756918
       ],
       "canvas": [
-        320.67,
-        546.4
+        326.682,
+        547.234
       ],
       "r_lens_src": 26.0,
-      "r_lens_canvas": 13.978,
-      "glow_radius_canvas": 41.934,
+      "r_lens_canvas": 13.451,
+      "glow_radius_canvas": 40.352,
       "glow_radius_factor": 3.0,
       "hit_test": "r_lens",
       "colors": {
-        "ENGAGE": "#39E0C8",
-        "SIEGE": "#E8A33A"
+        "ENGAGE": "#F2B544",
+        "SIEGE": "#E6422E"
+      },
+      "core_colors": {
+        "ENGAGE": "#FFF3C4",
+        "SIEGE": "#FFC2B4"
       }
     },
     {
@@ -486,17 +677,21 @@
         0.756918
       ],
       "canvas": [
-        640.344,
-        546.4
+        634.294,
+        547.234
       ],
       "r_lens_src": 26.0,
-      "r_lens_canvas": 13.978,
-      "glow_radius_canvas": 41.934,
+      "r_lens_canvas": 13.451,
+      "glow_radius_canvas": 40.352,
       "glow_radius_factor": 3.0,
       "hit_test": "r_lens",
       "colors": {
-        "ENGAGE": "#39E0C8",
-        "SIEGE": "#E8A33A"
+        "ENGAGE": "#F2B544",
+        "SIEGE": "#E6422E"
+      },
+      "core_colors": {
+        "ENGAGE": "#FFF3C4",
+        "SIEGE": "#FFC2B4"
       }
     }
   ],
@@ -506,8 +701,10 @@
     "cinnabar": "#B8322A",
     "gold": "#C9A24B",
     "steel": "#6E7478",
-    "led_engage": "#39E0C8",
-    "led_siege": "#E8A33A"
+    "led_engage": "#F2B544",
+    "led_engage_core": "#FFF3C4",
+    "led_siege": "#E6422E",
+    "led_siege_core": "#FFC2B4"
   },
   "typography": {
     "recommendation": "EB Garamond (OFL) for panel/serif and About overlay; Cinzel (OFL) optional display face for the logo.",
@@ -837,17 +1034,77 @@
       "base_r_src": 483.97,
       "button_r_src": 261.01,
       "base_r_out": 116.0,
-      "button_r_out": 62.56,
-      "button_to_base_ratio": 0.5393,
+      "button_r_out": 115.2,
+      "button_cover": 0.9,
+      "button_to_base_ratio": 0.6304,
       "shared_scale": 0.23968,
       "press_animation": {
-        "scale": 0.93,
-        "dy_px": 1.5,
-        "dim": 0.88
+        "fps": 60,
+        "press_ms": 55,
+        "release_ms": 90,
+        "curve": "exponential spring, critically damped",
+        "scale": [
+          1.0,
+          0.91
+        ],
+        "dy_px": [
+          0.0,
+          2.2
+        ],
+        "brightness": [
+          1.0,
+          0.86
+        ],
+        "highlight": [
+          1.0,
+          0.55
+        ],
+        "shadow": "falls with press: radius 8->3 px, alpha 0.30->0.18, offset (2,5)->(1,2)"
       },
       "bytes": {
         "fs_base.png": 105620,
-        "fs_button.png": 39894
+        "fs_button.png": 113688
+      },
+      "reference": {
+        "source": "fs_base+button.jpg",
+        "size": [
+          2048,
+          2048
+        ],
+        "base": {
+          "area": 803043,
+          "bbox": [
+            182,
+            528,
+            980,
+            1061
+          ],
+          "cx": 660.1851918265896,
+          "cy": 1060.0736610617364,
+          "outer_center": [
+            661.714,
+            1036.155
+          ],
+          "outer_r": 497.999,
+          "outer_d": 995.998,
+          "inliers": 2340,
+          "points": 6230
+        },
+        "button": {
+          "area": 309627,
+          "bbox": [
+            1204,
+            770,
+            628,
+            719
+          ],
+          "cx": 1515.526921101842,
+          "cy": 1119.2889056832898,
+          "cap_d": 627.877,
+          "cap_d_bbox": 628
+        },
+        "button_to_base_ratio": 0.6304,
+        "ratio_method": "cap area-equivalent diameter / base RANSAC outer diameter"
       }
     },
     "backdrop": {
@@ -860,8 +1117,8 @@
       "vignette_strength": 0.2
     }
   },
-  "assets_total_bytes": 3103101,
-  "assets_total_mb": 2.959,
+  "assets_total_bytes": 3176895,
+  "assets_total_mb": 3.03,
   "assets_budget_mb": 3.5,
   "assets_budget_pass": true
 }

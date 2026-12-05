@@ -244,19 +244,132 @@
     "base_r_src": 483.97,
     "button_r_src": 261.01,
     "base_r_out": 116.0,
-    "button_r_out": 62.56,
-    "button_to_base_ratio": 0.5393,
+    "button_r_out": 115.2,
+    "button_cover": 0.9,
+    "button_to_base_ratio": 0.6304,
     "shared_scale": 0.23968,
     "press_animation": {
-      "scale": 0.93,
-      "dy_px": 1.5,
-      "dim": 0.88
+      "fps": 60,
+      "press_ms": 55,
+      "release_ms": 90,
+      "curve": "exponential spring, critically damped",
+      "scale": [
+        1.0,
+        0.91
+      ],
+      "dy_px": [
+        0.0,
+        2.2
+      ],
+      "brightness": [
+        1.0,
+        0.86
+      ],
+      "highlight": [
+        1.0,
+        0.55
+      ],
+      "shadow": "falls with press: radius 8->3 px, alpha 0.30->0.18, offset (2,5)->(1,2)"
     },
     "bytes": {
       "fs_base.png": 105620,
-      "fs_button.png": 39894
+      "fs_button.png": 113688
+    },
+    "reference": {
+      "source": "fs_base+button.jpg",
+      "size": [
+        2048,
+        2048
+      ],
+      "base": {
+        "area": 803043,
+        "bbox": [
+          182,
+          528,
+          980,
+          1061
+        ],
+        "cx": 660.1851918265896,
+        "cy": 1060.0736610617364,
+        "outer_center": [
+          661.714,
+          1036.155
+        ],
+        "outer_r": 497.999,
+        "outer_d": 995.998,
+        "inliers": 2340,
+        "points": 6230
+      },
+      "button": {
+        "area": 309627,
+        "bbox": [
+          1204,
+          770,
+          628,
+          719
+        ],
+        "cx": 1515.526921101842,
+        "cy": 1119.2889056832898,
+        "cap_d": 627.877,
+        "cap_d_bbox": 628
+      },
+      "button_to_base_ratio": 0.6304,
+      "ratio_method": "cap area-equivalent diameter / base RANSAC outer diameter"
     }
   },
+  "order_clusters": [
+    {
+      "area": 274,
+      "cx": 857.602,
+      "cy": 730.737,
+      "angle_deg": -120.29,
+      "radius_src": 84.288,
+      "bbox_w": 25,
+      "bbox_h": 20,
+      "angle_index": 0
+    },
+    {
+      "area": 117,
+      "cx": 863.453,
+      "cy": 651.154,
+      "angle_deg": -61.02,
+      "radius_src": 76.515,
+      "bbox_w": 13,
+      "bbox_h": 19,
+      "angle_index": 1
+    },
+    {
+      "area": 89,
+      "cx": 928.034,
+      "cy": 614.191,
+      "angle_deg": -1.82,
+      "radius_src": 74.075,
+      "bbox_w": 5,
+      "bbox_h": 19,
+      "angle_index": 2
+    },
+    {
+      "area": 387,
+      "cx": 1000.7,
+      "cy": 650.233,
+      "angle_deg": 61.61,
+      "radius_src": 79.924,
+      "bbox_w": 23,
+      "bbox_h": 20,
+      "angle_index": 3
+    },
+    {
+      "area": 111,
+      "cx": 996.342,
+      "cy": 732.495,
+      "angle_deg": 123.87,
+      "radius_src": 79.435,
+      "bbox_w": 14,
+      "bbox_h": 19,
+      "angle_index": 4
+    }
+  ],
+  "order_cluster_count": 5,
   "layout_axis_x_src": 608.443,
   "knob_row": {
     "step_src": 172.642,
@@ -313,7 +426,7 @@
     "half_spacing_src": 297.307,
     "symmetry_residual_px": 0.0
   },
-  "assets_total_mb": 2.959,
+  "assets_total_mb": 3.03,
   "assets_budget_pass": true,
   "top_bar": {
     "fits_960": true,

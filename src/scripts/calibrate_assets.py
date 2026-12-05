@@ -47,6 +47,7 @@ SW_OUT = 256
 SW_BEZEL_R_OUT = 78.0      # bezel radius on the 256 switch canvas
 FS_OUT = 256
 FS_BASE_R_OUT = 116.0      # base washer radius on the 256 footswitch canvas
+FS_BUTTON_COVER = 0.90     # button cap diameter = 90 % of the 256 canvas
 HL_CAP = 228               # soft metal highlight ceiling (>240 -> 228)
 
 
@@ -201,6 +202,45 @@ def detect_concept_knobs(full_rgb: np.ndarray):
                       "inliers": inl, "points": tot})
     knobs.sort(key=lambda d: d["cx"])
     return knobs
+
+
+def detect_order_clusters(bg_rgb: np.ndarray, center, rmin=50.0, rmax=115.0):
+    """Yellow roman-numeral clusters around the ORDER recess (bg_gk_v2).
+
+    Angle convention: 12 o'clock = 0 deg, clockwise positive (-180..180).
+    """
+    R, G, B = bg_rgb[..., 0], bg_rgb[..., 1], bg_rgb[..., 2]
+    cx, cy = center
+    yy, xx = np.mgrid[0:bg_rgb.shape[0], 0:bg_rgb.shape[1]]
+    d = np.hypot(xx - cx, yy - cy)
+    yellow = ((R > 140) & (G > 100) & (B < 95)
+              & (R > G + 22) & (G > B + 25)
+              & (d >= rmin) & (d <= rmax))
+    m = ndi.binary_closing(ndi.binary_opening(yellow, iterations=1),
+                           structure=np.ones((3, 3)), iterations=3)
+    lab, n = ndi.label(m)
+    sizes = ndi.sum(m, lab, range(1, n + 1))
+    out = []
+    for i in range(1, n + 1):
+        area = int(sizes[i - 1])
+        if area < 25:
+            continue
+        ys, xs = np.nonzero(lab == i)
+        mx, my = float(xs.mean()), float(ys.mean())
+        ang = math.degrees(math.atan2(mx - cx, -(my - cy)))
+        out.append({
+            "area": area,
+            "cx": round(mx, 3), "cy": round(my, 3),
+            "angle_deg": round(ang, 2),
+            "radius_src": round(math.hypot(mx - cx, my - cy), 3),
+            "bbox_w": int(xs.max() - xs.min() + 1),
+            "bbox_h": int(ys.max() - ys.min() + 1),
+        })
+    out.sort(key=lambda c: c["angle_deg"])
+    for i, c in enumerate(out):
+        c["angle_index"] = i
+    return out
+
 
 
 def build_body(bg_rgba: Image.Image):
@@ -396,28 +436,105 @@ def build_switches():
 # ---------------------------------------------------------------------------
 # 6. footswitch
 # ---------------------------------------------------------------------------
-def build_footswitch():
+def _measure_reference_footswitch():
+    """Measure the base/button diameter ratio from fs_base+button.jpg.
+
+    The reference shows two isolated parts: the larger metal base (left) and
+    the push-button cap (right).  The base diameter is the RANSAC outer circle;
+    the cap diameter is the area-equivalent diameter, which matches its bbox
+    width (the cap is a domed disc with a skirt).
+    """
+    p = SRC / "fs_base+button.jpg"
+    A = np.asarray(Image.open(p).convert("RGB")).astype(np.float64)
+    lum = A.mean(axis=2)
+    sat = A.max(axis=2) - A.min(axis=2)
+    m = (lum < 235) | (sat > 30)
+    m = ndi.binary_opening(m, iterations=2)
+    m = ndi.binary_closing(m, iterations=3)
+    m = ndi.binary_fill_holes(m)
+    lab, n = ndi.label(m)
+    sizes = ndi.sum(m, lab, range(1, n + 1))
+    order = list(np.argsort(sizes)[::-1][:2] + 1)
+    areas = {int(k): int((lab == k).sum()) for k in order}
+    base_k = max(areas, key=areas.get)
+    btn_k = min(areas, key=areas.get)
+
+    def comp_info(k):
+        comp = lab == k
+        ys, xs = np.nonzero(comp)
+        return {
+            "area": int(comp.sum()),
+            "bbox": [int(xs.min()), int(ys.min()),
+                     int(xs.max() - xs.min() + 1), int(ys.max() - ys.min() + 1)],
+            "cx": float(xs.mean()), "cy": float(ys.mean()),
+        }
+
+    base_c, btn_c = comp_info(base_k), comp_info(btn_k)
+    bd = boundary_of(lab == base_k, 2)
+    ys, xs = np.nonzero(bd)
+    bx, by, br, inl, tot = ransac_circle(np.c_[xs, ys], rmin=300, rmax=650,
+                                         thr=3.0, seed=77)
+    cap_d = 2.0 * math.sqrt(btn_c["area"] / math.pi)
+    ratio = cap_d / (2.0 * br)
+    return {
+        "source": p.name,
+        "size": list(Image.open(p).size),
+        "base": {**base_c, "outer_center": [round(bx, 3), round(by, 3)],
+                 "outer_r": round(br, 3), "outer_d": round(2 * br, 3),
+                 "inliers": inl, "points": tot},
+        "button": {**btn_c, "cap_d": round(cap_d, 3),
+                   "cap_d_bbox": btn_c["bbox"][2]},
+        "button_to_base_ratio": round(ratio, 4),
+        "ratio_method": "cap area-equivalent diameter / base RANSAC outer diameter",
+    }
+
+
+def build_footswitch(ref):
     base = load_rgba(SRC / "fs_base.png")
     button = load_rgba(SRC / "fs_button.png")
     bcx, bcy, br, bi, bn, _ = circle_fit_mask(arr(base)[:, :, 3] > 200,
                                               rmin=300, rmax=700, thr=2.0, seed=41)
-    kcx, kcy, kr, ki, kn, _ = circle_fit_mask(arr(button)[:, :, 3] > 200,
-                                              rmin=120, rmax=400, thr=2.0, seed=42)
     scale = FS_BASE_R_OUT / br
     base_out = _polish_metal(_affine_center(base, (bcx, bcy), scale, out=FS_OUT), 0.30)
-    button_out = _polish_metal(_affine_center(button, (kcx, kcy), scale, out=FS_OUT), 0.30)
     base_out.save(OUT / "fs_base.png", optimize=True)
+
+    # Rebuild the button cap at a fixed 90 % body cover so the renderer can map
+    # the reference ratio directly (base_visual * ratio / cover).
+    ba = arr(button)
+    kcx, kcy, kr, ki, kn, _ = circle_fit_mask(ba[:, :, 3] > 200,
+                                              rmin=120, rmax=400, thr=2.0, seed=42)
+    side = int(round(2.0 * kr / FS_BUTTON_COVER))
+    half = side / 2.0
+    bx0, by0 = int(round(kcx - half)), int(round(kcy - half))
+    canvas = np.zeros((side, side, 4), dtype=np.float64)
+    sx0, sy0 = max(0, bx0), max(0, by0)
+    sx1, sy1 = min(ba.shape[1], bx0 + side), min(ba.shape[0], by0 + side)
+    canvas[sy0 - by0:sy1 - by0, sx0 - bx0:sx1 - bx0] = ba[sy0:sy1, sx0:sx1]
+    button_out = to_img(canvas).resize((FS_OUT, FS_OUT), Image.Resampling.LANCZOS)
+    button_out = _polish_metal(button_out, 0.30)
     button_out.save(OUT / "fs_button.png", optimize=True)
+
     return {
         "base_center_src": [round(bcx, 3), round(bcy, 3)],
         "button_center_src": [round(kcx, 3), round(kcy, 3)],
         "base_r_src": round(br, 2),
         "button_r_src": round(kr, 2),
         "base_r_out": round(br * scale, 3),
-        "button_r_out": round(kr * scale, 3),
-        "button_to_base_ratio": round(kr / br, 4),
+        "button_r_out": round(FS_BUTTON_COVER * FS_OUT / 2.0, 3),
+        "button_cover": FS_BUTTON_COVER,
+        "button_to_base_ratio": ref["button_to_base_ratio"],
         "shared_scale": round(scale, 5),
-        "press_animation": {"scale": 0.93, "dy_px": 1.5, "dim": 0.88},
+        "press_animation": {
+            "fps": 60,
+            "press_ms": 55,
+            "release_ms": 90,
+            "curve": "exponential spring, critically damped",
+            "scale": [1.00, 0.91],
+            "dy_px": [0.0, 2.2],
+            "brightness": [1.00, 0.86],
+            "highlight": [1.00, 0.55],
+            "shadow": "falls with press: radius 8->3 px, alpha 0.30->0.18, offset (2,5)->(1,2)",
+        },
         "bytes": {"fs_base.png": (OUT / "fs_base.png").stat().st_size,
                   "fs_button.png": (OUT / "fs_button.png").stat().st_size},
     }
@@ -426,7 +543,7 @@ def build_footswitch():
 # ---------------------------------------------------------------------------
 # 7. layout contract
 # ---------------------------------------------------------------------------
-def build_layout(body_meta, recesses, concept_knobs):
+def build_layout(body_meta, recesses, concept_knobs, order_clusters, fs_meta):
     sb = body_meta
     bx, by, bw, bh = sb["src_bbox"]
     cbx, cby, cbw, cbh = sb["crop_bbox"]
@@ -458,14 +575,13 @@ def build_layout(body_meta, recesses, concept_knobs):
     fs_half = (fs_r[-1]["cx"] - fs_r[0]["cx"]) / 2.0
     led_half = (led_r[-1]["cx"] - led_r[0]["cx"]) / 2.0
 
-    # canvas placement: 960x720, top bar 46, body centred in the rest
+    # canvas placement: 960x720, top bar 48, body 612 px pushed down
     canvas_w, canvas_h = 960, 720
-    bar_h = 46
-    area_h = canvas_h - bar_h
-    body_h = 636.0
+    bar_h = 48
+    body_h = 612.0
     body_w = body_h * cbw / float(cbh)
     body_x = (canvas_w - body_w) / 2.0
-    body_y = bar_h + (area_h - body_h) / 2.0
+    body_y = 84.0
     s = body_h / float(cbh)
 
     def canvas_pt(x, y):
@@ -511,19 +627,24 @@ def build_layout(body_meta, recesses, concept_knobs):
                              "positions": [0, 1, 2]}))
     controls.append(control(6, "CORE_ORDER", "ORDER",
                             order_r["cx"], order_r["cy"], order_r["r_eq"],
-                            "knob_black.png", 2.0 * 68.0, KN,
-                            {"type": "rotary5", "positions": ["I", "II", "III", "IV", "V"]}))
+                            "knob_black.png", 56.0 / s, KN,
+                            {"type": "rotary5", "positions": ["I", "II", "III", "IV", "V"],
+                             "visual_diameter_canvas_target": 56.0}))
     controls.append(control(7, "CORE_ENGAGE", "ENGAGE",
                             fs_r[0]["cx"], fs_r[0]["cy"], fs_r[0]["r_eq"],
                             "fs_base.png+fs_button.png", 2.0 * 67.4, FS_FRAC,
                             {"type": "footswitch_latch",
-                             "button_to_base_ratio": 0.5393,
+                             "button_to_base_ratio": fs_meta["button_to_base_ratio"],
+                             "button_cover": fs_meta["button_cover"],
+                             "press_animation": fs_meta["press_animation"],
                              "led": {"x_src": led_r[0]["cx"], "y_src": led_r[0]["cy"]}}))
     controls.append(control(8, "CORE_SIEGE", "SIEGE",
                             fs_r[1]["cx"], fs_r[1]["cy"], fs_r[1]["r_eq"],
                             "fs_base.png+fs_button.png", 2.0 * 67.4, FS_FRAC,
                             {"type": "footswitch_momentary",
-                             "button_to_base_ratio": 0.5393,
+                             "button_to_base_ratio": fs_meta["button_to_base_ratio"],
+                             "button_cover": fs_meta["button_cover"],
+                             "press_animation": fs_meta["press_animation"],
                              "led": {"x_src": led_r[1]["cx"], "y_src": led_r[1]["cy"]}}))
 
     # LED lens geometry (r_lens 26 px in source concept, glow = 3*r)
@@ -542,33 +663,41 @@ def build_layout(body_meta, recesses, concept_knobs):
             "glow_radius_canvas": round(3.0 * r_lens_src * s, 3),
             "glow_radius_factor": 3.0,
             "hit_test": "r_lens",
-            "colors": {"ENGAGE": "#39E0C8", "SIEGE": "#E8A33A"},
+            "colors": {"ENGAGE": "#F2B544", "SIEGE": "#E6422E"},
+            "core_colors": {"ENGAGE": "#FFF3C4", "SIEGE": "#FFC2B4"},
         })
 
-    # top bar elements (x, y, w, h) in canvas px
+    # top bar elements (x, y, w, h) in canvas px: 48 px bar, 28 px controls
     tb = [
-        {"id": "logo", "label": "FEDOROV / GLITCH KNIGHT", "x": 10, "y": 6, "w": 160, "h": 34},
-        {"id": "undo", "label": "Undo", "x": 178, "y": 10, "w": 24, "h": 26},
-        {"id": "redo", "label": "Redo", "x": 204, "y": 10, "w": 24, "h": 26},
-        {"id": "ab", "label": "A > B", "x": 236, "y": 10, "w": 34, "h": 26},
-        {"id": "prev", "label": "<", "x": 328, "y": 10, "w": 20, "h": 26},
-        {"id": "preset", "label": "Preset", "x": 352, "y": 8, "w": 208, "h": 30},
-        {"id": "next", "label": ">", "x": 564, "y": 10, "w": 20, "h": 26},
-        {"id": "save", "label": "Save", "x": 594, "y": 10, "w": 28, "h": 26},
-        {"id": "advanced", "label": "Advanced", "x": 630, "y": 8, "w": 80, "h": 30},
-        {"id": "mix_label", "label": "MIX", "x": 748, "y": 16, "w": 26, "h": 16},
-        {"id": "mix_knob", "label": "SYS_MIX", "x": 774, "y": 8, "w": 28, "h": 28},
-        {"id": "mix_lock", "label": "Lock", "x": 806, "y": 10, "w": 24, "h": 26},
-        {"id": "out_label", "label": "OUT", "x": 840, "y": 16, "w": 26, "h": 16},
-        {"id": "out_knob", "label": "SYS_OUTPUT", "x": 866, "y": 8, "w": 28, "h": 28},
-        {"id": "menu", "label": "...", "x": 930, "y": 10, "w": 24, "h": 26},
+        {"id": "logo", "label": "FEDOROV / GLITCH KNIGHT", "x": 12, "y": 10, "w": 146, "h": 28},
+        {"id": "div_brand", "label": "", "x": 166, "y": 14, "w": 1, "h": 20, "divider": True},
+        {"id": "undo", "label": "Undo", "x": 176, "y": 10, "w": 28, "h": 28},
+        {"id": "redo", "label": "Redo", "x": 206, "y": 10, "w": 28, "h": 28},
+        {"id": "ab", "label": "A | B", "x": 238, "y": 10, "w": 44, "h": 28},
+        {"id": "div_history", "label": "", "x": 290, "y": 14, "w": 1, "h": 20, "divider": True},
+        {"id": "prev", "label": "<", "x": 296, "y": 10, "w": 22, "h": 28},
+        {"id": "preset", "label": "Preset", "x": 322, "y": 10, "w": 184, "h": 28},
+        {"id": "next", "label": ">", "x": 510, "y": 10, "w": 22, "h": 28},
+        {"id": "save", "label": "Save", "x": 538, "y": 10, "w": 28, "h": 28},
+        {"id": "div_preset", "label": "", "x": 572, "y": 14, "w": 1, "h": 20, "divider": True},
+        {"id": "advanced", "label": "ADVANCED", "x": 576, "y": 10, "w": 78, "h": 28},
+        {"id": "div_adv", "label": "", "x": 664, "y": 14, "w": 1, "h": 20, "divider": True},
+        {"id": "mix_label", "label": "MIX", "x": 672, "y": 16, "w": 26, "h": 16},
+        {"id": "mix_knob", "label": "SYS_MIX", "x": 700, "y": 10, "w": 28, "h": 28},
+        {"id": "mix_lock", "label": "Lock", "x": 732, "y": 10, "w": 22, "h": 28},
+        {"id": "out_label", "label": "OUT", "x": 766, "y": 16, "w": 26, "h": 16},
+        {"id": "out_knob", "label": "SYS_OUTPUT", "x": 794, "y": 10, "w": 28, "h": 28},
+        {"id": "meter", "label": "IN/OUT", "x": 830, "y": 10, "w": 76, "h": 28},
+        {"id": "menu", "label": "...", "x": 924, "y": 10, "w": 24, "h": 28},
     ]
     tb_ok = all(e["x"] + e["w"] <= canvas_w for e in tb)
-    # overlap check
+    # overlap check (dividers may touch neighbours, so ignore their 1 px width)
     overlap = []
     for i in range(len(tb)):
         for j in range(i + 1, len(tb)):
             a, b = tb[i], tb[j]
+            if a.get("divider") or b.get("divider"):
+                continue
             if (a["x"] < b["x"] + b["w"] and b["x"] < a["x"] + a["w"]
                     and a["y"] < b["y"] + b["h"] and b["y"] < a["y"] + a["h"]):
                 overlap.append([a["id"], b["id"]])
@@ -584,9 +713,31 @@ def build_layout(body_meta, recesses, concept_knobs):
     return {
         "schema": 1,
         "canvas": [canvas_w, canvas_h],
-        "top_bar": {"height": bar_h, "elements": tb,
-                    "fits_960": tb_ok, "overlaps": overlap,
-                    "preset_width": 208, "preset_min_ok": 208 >= 170},
+        "baked_labels": True,
+        "top_bar": {
+            "height": bar_h,
+            "elements": tb,
+            "fits_960": tb_ok,
+            "overlaps": overlap,
+            "preset_width": 184,
+            "preset_min_ok": 184 >= 170,
+            "control_height": 28,
+            "radius_px": 3,
+            "supersample": 4,
+            "design": {
+                "bar_top": "#171512", "bar_bottom": "#100E0C",
+                "gold_line": "#6E5832",
+                "button_fill": "#1E1B17", "button_outline": "#4E4029",
+                "text": "#E8D5AA", "text_muted": "#B89858",
+                "active_fill": "#2B1F13", "active_text": "#F0C76E",
+                "divider": "#3A3020",
+            },
+            "star_offset_from_chevron_px": 16,
+            "meter": {"levels_db": {"IN": -10.0, "OUT": -6.0},
+                      "scale_db": [-24, -12, -6, 0],
+                      "gradient": ["#4A3A22", "#C9A24B", "#B8322A"],
+                      "peak_hold_px": 2},
+        },
         "body": {
             "asset": "pedal_body.png",
             "source": "user/assets/bg_gk_v2.png",
@@ -598,7 +749,16 @@ def build_layout(body_meta, recesses, concept_knobs):
                             round(body_w, 3), round(body_h, 3)],
             "scale": round(s, 6),
             "aspect": round(cbw / float(cbh), 6),
+            "top_clearance_px": round(body_y - bar_h, 3),
+            "bottom_margin_px": round(canvas_h - (body_y + body_h), 3),
+            "baked_labels": True,
+            "baked_branding": True,
+            "note": "bg_gk_v2 already carries every control label and the brand; "
+                    "the 4B UI must not draw static text on the pedal face.",
         },
+        "order_angles": order_clusters,
+        "order_cluster_count": len(order_clusters),
+        "order_angle_convention": "12 o'clock = 0 deg, clockwise positive",
         "axis_x_src": round(float(axis_x), 3),
         "knob_row": {"step_src": round(float(step), 3),
                      "y_src": round(float(np.mean([r["cy"] for r in knobs_r])), 3),
@@ -636,8 +796,10 @@ def build_layout(body_meta, recesses, concept_knobs):
             "cinnabar": "#B8322A",
             "gold": "#C9A24B",
             "steel": "#6E7478",
-            "led_engage": "#39E0C8",
-            "led_siege": "#E8A33A",
+            "led_engage": "#F2B544",
+            "led_engage_core": "#FFF3C4",
+            "led_siege": "#E6422E",
+            "led_siege_core": "#FFC2B4",
         },
         "typography": {
             "recommendation": "EB Garamond (OFL) for panel/serif and About overlay; "
@@ -687,11 +849,19 @@ def main():
     print("[5] switches")
     sw = build_switches()
 
-    print("[6] footswitch")
-    fs = build_footswitch()
+    print("[6] footswitch + reference ratio")
+    fs_ref = _measure_reference_footswitch()
+    fs = build_footswitch(fs_ref)
+    fs["reference"] = fs_ref
 
-    print("[7] layout")
-    layout = build_layout(body_meta, recesses, concept_knobs)
+    print("[7] ORDER yellow clusters")
+    order_r = min([r for r in recesses if 250 < r["area"] < 6000
+                   and r["cx"] > 800 and 600 < r["cy"] < 780],
+                  key=lambda d: abs(d["cy"] - 688))
+    order_clusters = detect_order_clusters(bg_rgb, (order_r["cx"], order_r["cy"]))
+
+    print("[8] layout")
+    layout = build_layout(body_meta, recesses, concept_knobs, order_clusters, fs)
     layout["calibration"]["knob_white"] = kw
     layout["calibration"]["knob_white"]["wobble"] = kw_wobble
     layout["calibration"]["knob_black"] = kb
@@ -720,6 +890,8 @@ def main():
         "knob_white": kw, "knob_white_wobble": kw_wobble,
         "knob_black": kb, "knob_black_wobble": kb_wobble,
         "switches": sw, "footswitch": fs,
+        "order_clusters": order_clusters,
+        "order_cluster_count": len(order_clusters),
         "layout_axis_x_src": layout["axis_x_src"],
         "knob_row": layout["knob_row"],
         "middle_row": layout["middle_row"],

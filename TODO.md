@@ -123,6 +123,16 @@
       LED alpha at 3r = 0, assets 2.959 MB ≤ 3.5 MB.
 - [x] Отчёт `docs/reports/iter_4A_report.md` и коммит `feat(iter-4a): ...`.
 
+### 4A-rev2 — Полировка макета (по ревью)
+- [x] Убраны все статичные подписи с корпуса: `baked_labels: true`, UI-текст `0`.
+- [x] Футсвич перекалиброван по `fs_base+button.jpg`: ratio `0.6304`,
+      `fs_button` cover `0.90`, press `55 ms / release 90 ms`.
+- [x] `ORDER Ø56 px`, удалены UI-тики `I..V`; найдены 5 жёлтых кластеров
+      `−120.3 / −61.0 / −1.8 / +61.6 / +123.9°`.
+- [x] Корпус `612 px @ y=84`, clearance `36 px`, тени `+2/+5`, LED amber/ruby.
+- [x] Top Bar `960×48` на 4× холсте, IN/OUT метры, контраст `≥10:1`.
+- [x] Отчёт `docs/reports/iter_4A_rev2_report.md` и коммит `chore(iter-4a): ...`.
+
 ### 4B — Боевая реализация UI (следующая итерация)
 - [ ] `SpriteMipCache` 64/96/128/160/192/256 px, async rebuild вне `paint()`.
 - [ ] `MedievalLookAndFeel` + встроенные OFL `EBGaramond12-Regular/Bold.ttf`.
