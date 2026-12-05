@@ -90,7 +90,7 @@ void FootswitchButton::paint (juce::Graphics& g)
                                / juce::jmax (0.1f, control.buttonCover);
 
     const float psf = juce::jmax (1.0f, g.getInternalContext().getPhysicalPixelScaleFactor());
-    auto base = mips.get ("fs_base.png", side * 1.35f, psf);
+    auto base = mips.get ("fs_base.png", side, psf, 2.0f);
     if (base.isValid())
     {
         g.setImageResamplingQuality (juce::Graphics::highResamplingQuality);
@@ -98,17 +98,31 @@ void FootswitchButton::paint (juce::Graphics& g)
     }
 
     const float t = juce::jlimit (0.0f, 1.0f, press);
-    const float scale = 1.0f - 0.09f * t;
-    const float dy = 2.2f * t * designScale;
+    const float scale = 1.0f - 0.045f * t;      // 1.00 -> 0.955
+    const float dy = 1.1f * t * designScale;
+
+    const float buttonVisual = baseVisual * control.buttonToBaseRatio;
+
+    // Dark-steel backing ring between the base well and the cap: guarantees
+    // there is never a black hole visible while the cap travels down.
+    {
+        const float ringR = buttonVisual * 0.545f;
+        juce::ColourGradient steel (juce::Colour (0xff6a6862), centre.x, centre.y - ringR,
+                                    juce::Colour (0xff211f1b), centre.x, centre.y + ringR, false);
+        steel.addColour (0.55, juce::Colour (0xff3a3833));
+        g.setGradientFill (steel);
+        g.fillEllipse (juce::Rectangle<float> (ringR * 2.0f, ringR * 2.0f)
+                           .withCentre ({ centre.x, centre.y + dy * 0.5f }));
+    }
 
     // Shadow under the cap collapses with the press.
-    const float shadowRadius = (8.0f - 5.0f * t) * designScale + buttonSprite * 0.25f;
-    const float shadowAlpha = 0.30f - 0.12f * t;
+    const float shadowRadius = (8.0f - 4.0f * t) * designScale + buttonSprite * 0.25f;
+    const float shadowAlpha = 0.30f - 0.10f * t;
     draw::softShadow (g, centre, shadowRadius * 0.5f,
-                      { (2.0f - 1.0f * t) * designScale, (5.0f - 3.0f * t) * designScale },
+                      { (2.0f - 1.0f * t) * designScale, (5.0f - 2.0f * t) * designScale },
                       shadowRadius * 0.5f, shadowAlpha);
 
-    auto button = mips.get ("fs_button.png", buttonSprite * 1.35f, psf);
+    auto button = mips.get ("fs_button.png", buttonSprite, psf, 2.0f);
     if (button.isValid())
     {
         const float w = (float) button.getWidth();
@@ -118,14 +132,21 @@ void FootswitchButton::paint (juce::Graphics& g)
                              .scaled (k, k)
                              .scaled (scale, scale)
                              .translated (centre.x, centre.y + dy);
+        g.setImageResamplingQuality (juce::Graphics::highResamplingQuality);
         g.drawImageTransformed (button, transform, false);
 
         if (t > 0.001f)
         {
-            const float r = buttonSprite * 0.5f * scale;
-            g.setColour (juce::Colours::black.withAlpha (0.14f * t));
+            const float r = buttonVisual * 0.5f * scale;
+            g.setColour (juce::Colours::black.withAlpha (0.16f * t));
             g.fillEllipse (juce::Rectangle<float> (r * 2.0f, r * 2.0f)
                                .withCentre ({ centre.x, centre.y + dy }));
+
+            // Inner rim shading (metal, not a black hole).
+            g.setColour (juce::Colour (0xff2a2722).withAlpha (0.30f * t));
+            g.drawEllipse (juce::Rectangle<float> (r * 1.86f, r * 1.86f)
+                               .withCentre ({ centre.x, centre.y + dy }), 2.0f * designScale);
+
             g.setColour (juce::Colours::white.withAlpha (0.06f * (1.0f - t)));
             g.drawEllipse (juce::Rectangle<float> (r * 2.0f, r * 2.0f)
                                .withCentre ({ centre.x, centre.y + dy }), 1.0f);

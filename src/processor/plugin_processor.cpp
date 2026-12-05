@@ -185,12 +185,16 @@ void GlitchKnightProcessor::toggleAB()
 
 void GlitchKnightProcessor::copyAToB()
 {
+    if (! showingB)
+        slotA = apvts.copyState();
     if (slotA.isValid())
         slotB = slotA.createCopy();
 }
 
 void GlitchKnightProcessor::copyBToA()
 {
+    if (showingB)
+        slotB = apvts.copyState();
     if (slotB.isValid())
         slotA = slotB.createCopy();
 }

@@ -22,19 +22,38 @@ juce::Typeface::Ptr& boldSlot()
                                                   BinaryData::EBGaramond12Bold_ttfSize);
     return tf;
 }
+
+juce::Typeface::Ptr& uiRegularSlot()
+{
+    static juce::Typeface::Ptr tf = makeTypeface (BinaryData::UISansRegular_ttf,
+                                                  BinaryData::UISansRegular_ttfSize);
+    return tf;
+}
+
+juce::Typeface::Ptr& uiBoldSlot()
+{
+    static juce::Typeface::Ptr tf = makeTypeface (BinaryData::UISansBold_ttf,
+                                                  BinaryData::UISansBold_ttfSize);
+    return tf;
+}
 } // namespace
 
 juce::Typeface::Ptr regularTypeface() { return regularSlot(); }
 juce::Typeface::Ptr boldTypeface()    { return boldSlot(); }
 
-juce::Font bodyFont (float height)  { return juce::Font (regularSlot()).withHeight (height); }
-juce::Font boldFont (float height)  { return juce::Font (boldSlot()).withHeight (height); }
+// Small UI chrome uses the razor-sharp sans; Garamond is reserved for the
+// logo and About headings (displayFont).
+juce::Font bodyFont (float height)  { return juce::Font (uiRegularSlot()).withHeight (height); }
+juce::Font boldFont (float height)  { return juce::Font (uiBoldSlot()).withHeight (height); }
 juce::Font displayFont (float height)
 {
     auto f = juce::Font (boldSlot()).withHeight (height);
     f.setHorizontalScale (1.06f);
     return f;
 }
+
+juce::Font uiFont (float height)     { return juce::Font (uiRegularSlot()).withHeight (height); }
+juce::Font uiBoldFont (float height) { return juce::Font (uiBoldSlot()).withHeight (height); }
 
 juce::Colour colourFromString (const juce::String& hex, juce::Colour fallback)
 {

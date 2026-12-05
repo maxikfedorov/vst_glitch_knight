@@ -23,8 +23,11 @@ public:
 
     void loadAll();
 
+    /** Chooses a mip level >= targetPx * pixelScale * oversample.
+        Use oversample = 2.0 for rotated/scaled sprites so the software
+        renderer always downsamples (never upsamples) in paint(). */
     juce::Image get (const juce::String& assetName, float targetPx,
-                     float pixelScale = 1.0f) const;
+                     float pixelScale = 1.0f, float oversample = 1.0f) const;
 
     bool contains (const juce::String& assetName) const;
     float sourceSize (const juce::String& assetName) const;

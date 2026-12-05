@@ -18,6 +18,7 @@ class OrderRotarySwitch;
 class ToggleSwitch3Way;
 class FootswitchButton;
 class GlowLed;
+class PresetDropdownPreview;
 
 /** Fixed-size 960 x 720 pedal editor, implemented with the 4A-rev2 contract. */
 class GlitchKnightEditor : public juce::AudioProcessorEditor,
@@ -47,13 +48,23 @@ public:
     void setForceReadoutsForSnapshot (bool shouldShow);
     void setPresetForSnapshot (int index);
     void updateIndicatorsForSnapshot();
+    void setOrderForSnapshot (int apvtsIndex);
+    void setKnobNormForSnapshot (const juce::String& paramId, float norm);
+    void setInstinctForSnapshot (int index);
+    void setEngagePressedForSnapshot (bool pressed);
+    void setLogoHoverForSnapshot (bool hovered);
+    void setPresetListOpenForSnapshot (bool open);
+    bool saveControlProbe (const juce::File& file, const juce::String& controlId,
+                           float scaleFactor);
 
 private:
     void timerCallback() override;
     void updateIndicators();
     void showAbout (bool shouldShow);
     void updateTooltipWindow();
+    void rebuildBackgroundCache();
     float designScale() const;
+    float physicalScale() const;
 
     GlitchKnightProcessor& processor;
     const LayoutData& layout;
@@ -62,6 +73,9 @@ private:
     std::unique_ptr<juce::TooltipWindow> tooltip;
 
     juce::Image backdrop, bodyImage;
+    juce::Image backdropCache, bodyCache;
+    int cacheW = 0, cacheH = 0;
+    float cachePsf = 0.0f;
 
     juce::OwnedArray<CalibratedKnob> knobs;
     std::unique_ptr<OrderRotarySwitch> orderSwitch;
@@ -71,6 +85,7 @@ private:
 
     TopSystemBar bar;
     AboutOverlay about;
+    std::unique_ptr<PresetDropdownPreview> presetPreview;
 
     int ticks = 0;
 

@@ -78,7 +78,7 @@ juce::AudioProcessorValueTreeState::ParameterLayout createParameterLayout()
         midiChannels.add (juce::String (i));
     addChoice (l, "SYS_MIDI_CHANNEL", "MIDI Channel", midiChannels, 0);
 
-    // ---------------- ADV I — INPUT & BRAIN ----------------
+    // ---------------- ADV I - INPUT & BRAIN ----------------
     addLinear (l, "ADV_INPUT_TRIM", "Input Trim", -12.0f, 12.0f, 0.01f, 0.0f, "dB");
     addBool (l, "ADV_GATE_ENABLE", "Input Gate", false);
     addLinear (l, "ADV_GATE_THRESHOLD", "Gate Threshold", -80.0f, -20.0f, 0.1f, -60.0f, "dBFS");
@@ -90,7 +90,7 @@ juce::AudioProcessorValueTreeState::ParameterLayout createParameterLayout()
     addLinear (l, "ADV_BRAIN_BPF_HI", "Brain BPF High", 2000.0f, 8000.0f, 1.0f, 4000.0f, "Hz");
     addBool (l, "ADV_BRAIN_MIDI", "Brain MIDI Mod", false);
 
-    // ---------------- ADV II — TEMPORAL ----------------
+    // ---------------- ADV II - TEMPORAL ----------------
     addBool (l, "ADV_SIEGE_LATCH", "SIEGE Latch", false);
     addBool (l, "ADV_BPM_SYNC", "BPM Sync", false);
     addChoice (l, "ADV_CLEAVE_DIV", "Cleave Division",
@@ -103,7 +103,7 @@ juce::AudioProcessorValueTreeState::ParameterLayout createParameterLayout()
     addLinear (l, "ADV_TEMPORAL_FB", "Temporal Feedback", 0.0f, 96.0f, 0.01f, 0.0f, "%");
     addLinear (l, "ADV_DRIFT_CENTS", "Drift Detune", -50.0f, 50.0f, 0.1f, 0.0f, "cents");
 
-    // ---------------- ADV III — MUTATOR ----------------
+    // ---------------- ADV III - MUTATOR ----------------
     addLinear (l, "ADV_PITCH_MIX", "Pitch Mix", 0.0f, 100.0f, 0.01f, 100.0f, "%");
     addBool (l, "ADV_PITCH_SMOOTH", "Smooth Pitch", true);
     addLinear (l, "ADV_PITCH_MICRO", "Pitch Micro", -50.0f, 50.0f, 0.1f, 0.0f, "cents");
@@ -119,7 +119,7 @@ juce::AudioProcessorValueTreeState::ParameterLayout createParameterLayout()
     addLinear (l, "ADV_CRUSH_MIX", "Crush Mix", 0.0f, 100.0f, 0.01f, 0.0f, "%");
     addBool (l, "ADV_MIDI_PITCH_FOLLOW", "MIDI Pitch Follow", false);
 
-    // ---------------- ADV IV — AMP-PREP ----------------
+    // ---------------- ADV IV - AMP-PREP ----------------
     addLinear (l, "ADV_HPF_MANUAL", "Manual HPF", 20.0f, 400.0f, 0.1f, 30.0f, "Hz");
     addLinear (l, "ADV_LPF_MANUAL", "Manual LPF", 3000.0f, 20000.0f, 1.0f, 20000.0f, "Hz");
     addLinear (l, "ADV_MID_FREQ", "Mid Focus Freq", 800.0f, 5000.0f, 1.0f, 2200.0f, "Hz");
@@ -130,7 +130,7 @@ juce::AudioProcessorValueTreeState::ParameterLayout createParameterLayout()
     addFloat (l, "ADV_PRE_SAT_DRIVE", "Pre-Saturation Drive", driveRange, 0.0f, "%");
     addBool (l, "ADV_PURGE_LINK", "Purge Link", true);
 
-    // ---------------- ADV V — ROUTING & MIDI ----------------
+    // ---------------- ADV V - ROUTING & MIDI ----------------
     addChoice (l, "ADV_SIGNAL_ORDER", "Signal Order",
                juce::StringArray { "Temporal -> Mutator", "Mutator -> Temporal" }, 0);
     addLinear (l, "ADV_STEREO_SPREAD", "Stereo Spread", 0.0f, 100.0f, 0.01f, 0.0f, "%");

@@ -12,6 +12,57 @@
 
 namespace gk
 {
+/** Snapshot-only preset dropdown preview using the real UI fonts/colours. */
+class PresetDropdownPreview : public juce::Component
+{
+public:
+    void setContent (const juce::StringArray& items, int activeIndex, float scale)
+    {
+        names = items;
+        active = activeIndex;
+        designScale = scale;
+        repaint();
+    }
+
+    int preferredHeight() const
+    {
+        return juce::roundToInt ((float) names.size() * 20.0f * designScale + 8.0f * designScale);
+    }
+
+    void paint (juce::Graphics& g) override
+    {
+        auto r = getLocalBounds().toFloat().reduced (0.5f);
+        g.setColour (juce::Colour (0xf0161410));
+        g.fillRoundedRectangle (r, 4.0f);
+        g.setColour (theme::barOutline());
+        g.drawRoundedRectangle (r, 4.0f, 1.0f);
+
+        auto font = theme::bodyFont (juce::jmax (10.0f, 13.0f * designScale));
+        g.setFont (font);
+        const float rowH = 20.0f * designScale;
+        float y = 4.0f * designScale;
+        for (int i = 0; i < names.size(); ++i)
+        {
+            juce::Rectangle<float> row (4.0f * designScale, y,
+                                        r.getWidth() - 8.0f * designScale, rowH);
+            if (i == active)
+            {
+                g.setColour (theme::activeFill());
+                g.fillRoundedRectangle (row, 3.0f);
+            }
+            g.setColour (i == active ? theme::activeText() : theme::parchmentGold());
+            g.drawText (names[i], row.reduced (8.0f * designScale, 0.0f),
+                        juce::Justification::centredLeft, false);
+            y += rowH;
+        }
+    }
+
+private:
+    juce::StringArray names;
+    int active = 0;
+    float designScale = 1.0f;
+};
+
 GlitchKnightEditor::GlitchKnightEditor (GlitchKnightProcessor& p)
     : AudioProcessorEditor (&p),
       processor (p),
@@ -72,6 +123,9 @@ GlitchKnightEditor::GlitchKnightEditor (GlitchKnightProcessor& p)
 
     addAndMakeVisible (bar);
     addChildComponent (about);
+
+    presetPreview = std::make_unique<PresetDropdownPreview>();
+    addChildComponent (*presetPreview);
 
     bar.onAboutRequested = [this] { showAbout (true); };
     bar.onScaleRequested = [this] (int percent) { setUiScalePercent (percent); };
@@ -169,9 +223,13 @@ void GlitchKnightEditor::resized()
         else if (spec.id == "CORE_INSTINCT" && instinct != nullptr)
         {
             const float side = spec.spriteSize * s;
-            instinct->setBounds (juce::Rectangle<float> (side, side)
-                                     .withCentre (spec.center * s).toNearestInt());
+            const float extra = 132.0f * s;   // covers the baked captions
+            juce::Rectangle<float> r (side + extra, side);
+            r.setPosition (spec.center.x * s - side * 0.5f,
+                           spec.center.y * s - side * 0.5f);
+            instinct->setBounds (r.toNearestInt());
             instinct->setDesignScale (s);
+            instinct->setExtraHitWidth (extra);
         }
         else if (spec.id == "CORE_ENGAGE" && engage != nullptr)
         {
@@ -200,6 +258,42 @@ void GlitchKnightEditor::resized()
 
     about.setBounds (getLocalBounds());
 
+    if (presetPreview->isVisible())
+    {
+        const auto presetRect = layout.findTopBar ("preset")->rect * s;
+        const int h = presetPreview->preferredHeight();
+        presetPreview->setBounds (juce::roundToInt (presetRect.getX()),
+                                  juce::roundToInt (presetRect.getBottom() + 2.0f * s),
+                                  juce::roundToInt (presetRect.getWidth()), h);
+    }
+
+    rebuildBackgroundCache();
+}
+
+float GlitchKnightEditor::physicalScale() const
+{
+    return juce::jmax (1.0f, getApproximateScaleFactorForComponent (this));
+}
+
+void GlitchKnightEditor::rebuildBackgroundCache()
+{
+    const float psf = physicalScale();
+    const int w = juce::jmax (1, juce::roundToInt ((float) getWidth() * psf));
+    const int h = juce::jmax (1, juce::roundToInt ((float) getHeight() * psf));
+    if (w == cacheW && h == cacheH && std::abs (psf - cachePsf) < 0.01f)
+        return;
+    cacheW = w; cacheH = h; cachePsf = psf;
+
+    if (backdrop.isValid())
+        backdropCache = backdrop.rescaled (w, h, juce::Graphics::highResamplingQuality);
+    if (bodyImage.isValid())
+    {
+        const auto dst = layout.bodyRect * designScale();
+        bodyCache = bodyImage.rescaled (
+            juce::jmax (1, juce::roundToInt (dst.getWidth() * psf)),
+            juce::jmax (1, juce::roundToInt (dst.getHeight() * psf)),
+            juce::Graphics::highResamplingQuality);
+    }
 }
 
 void GlitchKnightEditor::paint (juce::Graphics& g)
@@ -209,19 +303,24 @@ void GlitchKnightEditor::paint (juce::Graphics& g)
     const float s = designScale();
     const auto full = getLocalBounds().toFloat();
 
-    if (backdrop.isValid())
+    const auto& bgImg = backdropCache.isValid() ? backdropCache : backdrop;
+    if (bgImg.isValid())
     {
         g.setImageResamplingQuality (juce::Graphics::highResamplingQuality);
-        g.drawImage (backdrop, full, juce::RectanglePlacement::stretchToFit);
+        g.drawImage (bgImg, full, juce::RectanglePlacement::stretchToFit);
     }
 
-    if (bodyImage.isValid())
+    if (bodyCache.isValid() || bodyImage.isValid())
     {
         const auto dst = layout.bodyRect * s;
         // Soft contact shadow under the enclosure.
         draw::softShadow (g, dst.getCentre(), dst.getWidth() * 0.33f,
                           { 6.0f * s, 10.0f * s }, dst.getWidth() * 0.18f, 0.55f);
-        g.drawImage (bodyImage, dst, juce::RectanglePlacement::stretchToFit, false);
+        g.setImageResamplingQuality (juce::Graphics::highResamplingQuality);
+        if (bodyCache.isValid())
+            g.drawImage (bodyCache, dst, juce::RectanglePlacement::stretchToFit, false);
+        else
+            g.drawImage (bodyImage, dst, juce::RectanglePlacement::stretchToFit, false);
     }
 }
 
@@ -328,5 +427,80 @@ void GlitchKnightEditor::setPresetForSnapshot (int index)
 {
     processor.getPresets().loadPreset (index);
     bar.refreshState();
+}
+
+void GlitchKnightEditor::setOrderForSnapshot (int apvtsIndex)
+{
+    if (auto* p = processor.getApvts().getParameter ("CORE_ORDER"))
+        p->setValueNotifyingHost (p->convertTo0to1 ((float) juce::jlimit (0, 4, apvtsIndex)));
+    if (orderSwitch != nullptr)
+        orderSwitch->snapAnimationToTarget();
+    bar.refreshState();
+}
+
+void GlitchKnightEditor::setKnobNormForSnapshot (const juce::String& paramId, float norm)
+{
+    if (auto* p = processor.getApvts().getParameter (paramId))
+        p->setValueNotifyingHost (juce::jlimit (0.0f, 1.0f, norm));
+}
+
+void GlitchKnightEditor::setInstinctForSnapshot (int index)
+{
+    if (auto* p = processor.getApvts().getParameter ("CORE_INSTINCT"))
+        p->setValueNotifyingHost (p->convertTo0to1 ((float) juce::jlimit (0, 2, index)));
+}
+
+void GlitchKnightEditor::setEngagePressedForSnapshot (bool pressed)
+{
+    if (engage != nullptr)
+        engage->setPressedForSnapshot (pressed);
+}
+
+void GlitchKnightEditor::setLogoHoverForSnapshot (bool hovered)
+{
+    bar.setLogoHoverForSnapshot (hovered);
+}
+
+bool GlitchKnightEditor::saveControlProbe (const juce::File& file,
+                                           const juce::String& controlId,
+                                           float scaleFactor)
+{
+    juce::Component* target = nullptr;
+    if (controlId == "CORE_ORDER")
+        target = orderSwitch.get();
+    else
+    {
+        static const char* ids[5] = { "CORE_WRATH", "CORE_DISCORD", "CORE_CLEAVE",
+                                      "CORE_DECAY", "CORE_PURGE" };
+        for (int i = 0; i < 5; ++i)
+            if (controlId == ids[i] && i < knobs.size())
+                target = knobs[i];
+    }
+    if (target == nullptr)
+        return false;
+
+    auto img = target->createComponentSnapshot (target->getLocalBounds(), true, scaleFactor);
+    if (! img.isValid())
+        return false;
+    file.deleteFile();
+    std::unique_ptr<juce::FileOutputStream> stream (file.createOutputStream());
+    if (stream == nullptr)
+        return false;
+    juce::PNGImageFormat png;
+    return png.writeImageToStream (img, *stream);
+}
+
+void GlitchKnightEditor::setPresetListOpenForSnapshot (bool open)
+{
+    presetPreview->setVisible (open);
+    if (open)
+    {
+        presetPreview->setContent (processor.getPresets().getPresetNames(),
+                                   processor.getPresets().getCurrentIndex(),
+                                   designScale());
+        resized();
+        presetPreview->toFront (false);
+    }
+    repaint();
 }
 } // namespace gk

@@ -28,9 +28,11 @@ inline juce::Colour ledSiegeCore()  { return juce::Colour (0xffffc2b4); }
 juce::Typeface::Ptr regularTypeface();
 juce::Typeface::Ptr boldTypeface();
 
-juce::Font bodyFont (float height);
-juce::Font boldFont (float height);
-juce::Font displayFont (float height);
+juce::Font bodyFont (float height);      // UI sans (small chrome)
+juce::Font boldFont (float height);      // UI sans bold
+juce::Font uiFont (float height);        // explicit UI sans regular
+juce::Font uiBoldFont (float height);    // explicit UI sans bold
+juce::Font displayFont (float height);   // EB Garamond Bold (logo/About title)
 
 /** Decode a "#RRGGBB" string coming from layout.json. */
 juce::Colour colourFromString (const juce::String& hex, juce::Colour fallback);

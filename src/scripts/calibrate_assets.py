@@ -26,11 +26,12 @@ import math
 from pathlib import Path
 
 import numpy as np
-from PIL import Image, ImageFilter
+from PIL import Image, ImageDraw, ImageFilter
 from scipy import ndimage as ndi
 
 ROOT = Path(__file__).resolve().parents[2]
 SRC = ROOT / "user" / "assets"
+SRC_MEDIA = ROOT / "user" / "media"
 OUT = ROOT / "assets"
 REPORTS = ROOT / "docs" / "reports" / "iter_4A_plots"
 OUT.mkdir(parents=True, exist_ok=True)
@@ -48,6 +49,7 @@ SW_BEZEL_R_OUT = 78.0      # bezel radius on the 256 switch canvas
 FS_OUT = 256
 FS_BASE_R_OUT = 116.0      # base washer radius on the 256 footswitch canvas
 FS_BUTTON_COVER = 0.90     # button cap diameter = 90 % of the 256 canvas
+FS_VISUAL_SAFETY = 1.05    # 4C: cap visual = reference ratio * 1.05 (~0.662)
 HL_CAP = 228               # soft metal highlight ceiling (>240 -> 228)
 
 
@@ -177,6 +179,93 @@ def build_icons():
             "bytes": dst.stat().st_size,
         }
     return out
+
+
+def build_lock_icons():
+    """4x supersampled padlock glyphs (closed / open) in parchment gold."""
+    ss = 4
+    size = 256
+    W = size * ss
+    colour = (232, 213, 170, 255)
+    stroke = 62  # 15.5 px at 256
+
+    def render(open_lock: bool):
+        im = Image.new("RGBA", (W, W), (0, 0, 0, 0))
+        d = ImageDraw.Draw(im)
+        body_w, body_h = 330, 250
+        cx = W // 2
+        body_top = 500
+        body = [cx - body_w // 2, body_top, cx + body_w // 2, body_top + body_h]
+        r = 70
+        d.rounded_rectangle(body, radius=r, fill=colour)
+
+        # Keyhole (punched out so the bar/plate shows through).
+        hole = [cx - 34, body_top + 76, cx + 34, body_top + 156]
+        d.ellipse(hole, fill=(0, 0, 0, 0))
+        d.rectangle([cx - 16, body_top + 140, cx + 16, body_top + 205],
+                    fill=(0, 0, 0, 0))
+
+        # Shackle
+        sh_r = 120
+        sh_cy = body_top + 10
+        box = [cx - sh_r, sh_cy - sh_r, cx + sh_r, sh_cy + sh_r]
+        if open_lock:
+            # Hinged open: arc lifted and rotated, with a clear right-hand gap.
+            d.arc([box[0] + 92, box[1] - 78, box[2] + 92, box[3] - 78],
+                  190, 330, fill=colour, width=stroke)
+            d.line([box[0] + 92 + 2, sh_cy + 6, box[0] + 92 + 2, body_top - 22],
+                   fill=colour, width=stroke)
+        else:
+            d.arc(box, 180, 360, fill=colour, width=stroke)
+            d.line([box[0] + stroke // 2, sh_cy, box[0] + stroke // 2, body_top + 4],
+                   fill=colour, width=stroke)
+            d.line([box[2] - stroke // 2, sh_cy, box[2] - stroke // 2, body_top + 4],
+                   fill=colour, width=stroke)
+        return im.resize((size, size), Image.Resampling.LANCZOS)
+
+    meta = {}
+    for name, is_open in (("icon_lock_closed.png", False), ("icon_lock_open.png", True)):
+        img = render(is_open)
+        img.save(OUT / name, optimize=True)
+        meta[name] = {"bytes": (OUT / name).stat().st_size,
+                      "size": [size, size], "color": "#E8D5AA"}
+    return meta
+
+
+def build_about_banner():
+    """620x170 horizontal banner from user/media, numerically cropped."""
+    src = SRC_MEDIA / "hero_banner.jpg"
+    if not src.exists():
+        src = SRC_MEDIA / "pedal_showcase.jpg"
+    im = Image.open(src).convert("RGB")
+    w, h = im.size
+    target_ar = 620.0 / 170.0
+    # Work on a downscaled copy to keep the window search cheap.
+    small = im.resize((max(1, w // 8), max(1, h // 8)), Image.Resampling.LANCZOS)
+    sw, sh = small.size
+    cw = int(min(sw, sh * target_ar))
+    ch = int(round(cw / target_ar))
+    if ch > sh:
+        ch = sh
+        cw = int(round(ch * target_ar))
+    a = np.asarray(small, dtype=np.float64).mean(axis=2)
+    best, bx, by = -1.0, (sw - cw) // 2, (sh - ch) // 2
+    for yy in range(0, max(1, sh - ch + 1), max(1, ch // 6)):
+        for xx in range(0, max(1, sw - cw + 1), max(1, cw // 8)):
+            win = a[yy:yy + ch, xx:xx + cw]
+            score = float(win.std()) + 0.25 * float(np.abs(np.diff(win, axis=1)).mean())
+            if score > best:
+                best, bx, by = score, xx, yy
+    left = int(bx * w / sw)
+    top = int(by * h / sh)
+    right = left + int(cw * w / sw)
+    bottom = top + int(ch * h / sh)
+    out = im.crop((left, top, right, bottom)).resize((620, 170), Image.Resampling.LANCZOS)
+    out.save(OUT / "about_banner.jpg", quality=86, optimize=True, progressive=True)
+    return {"file": "about_banner.jpg", "size": [620, 170],
+            "bytes": (OUT / "about_banner.jpg").stat().st_size,
+            "source": str(src.relative_to(ROOT)),
+            "crop": [left, top, right, bottom]}
 
 
 def build_backdrop():
@@ -563,17 +652,18 @@ def build_footswitch(ref):
         "button_r_out": round(FS_BUTTON_COVER * FS_OUT / 2.0, 3),
         "button_cover": FS_BUTTON_COVER,
         "button_to_base_ratio": ref["button_to_base_ratio"],
+        "button_to_base_ratio_visual": round(ref["button_to_base_ratio"] * FS_VISUAL_SAFETY, 4),
         "shared_scale": round(scale, 5),
         "press_animation": {
             "fps": 60,
             "press_ms": 55,
             "release_ms": 90,
             "curve": "exponential spring, critically damped",
-            "scale": [1.00, 0.91],
-            "dy_px": [0.0, 2.2],
-            "brightness": [1.00, 0.86],
+            "scale": [1.00, 0.955],
+            "dy_px": [0.0, 1.1],
+            "brightness": [1.00, 0.84],
             "highlight": [1.00, 0.55],
-            "shadow": "falls with press: radius 8->3 px, alpha 0.30->0.18, offset (2,5)->(1,2)",
+            "shadow": "falls with press: radius 8->4 px, alpha 0.30->0.20, offset (2,5)->(1,3)",
         },
         "bytes": {"fs_base.png": (OUT / "fs_base.png").stat().st_size,
                   "fs_button.png": (OUT / "fs_button.png").stat().st_size},
@@ -674,7 +764,7 @@ def build_layout(body_meta, recesses, concept_knobs, order_clusters, fs_meta):
                             fs_r[0]["cx"], fs_r[0]["cy"], fs_r[0]["r_eq"],
                             "fs_base.png+fs_button.png", 2.0 * 67.4, FS_FRAC,
                             {"type": "footswitch_latch",
-                             "button_to_base_ratio": fs_meta["button_to_base_ratio"],
+                             "button_to_base_ratio": fs_meta["button_to_base_ratio_visual"],
                              "button_cover": fs_meta["button_cover"],
                              "press_animation": fs_meta["press_animation"],
                              "led": {"x_src": led_r[0]["cx"], "y_src": led_r[0]["cy"]}}))
@@ -682,7 +772,7 @@ def build_layout(body_meta, recesses, concept_knobs, order_clusters, fs_meta):
                             fs_r[1]["cx"], fs_r[1]["cy"], fs_r[1]["r_eq"],
                             "fs_base.png+fs_button.png", 2.0 * 67.4, FS_FRAC,
                             {"type": "footswitch_momentary",
-                             "button_to_base_ratio": fs_meta["button_to_base_ratio"],
+                             "button_to_base_ratio": fs_meta["button_to_base_ratio_visual"],
                              "button_cover": fs_meta["button_cover"],
                              "press_animation": fs_meta["press_animation"],
                              "led": {"x_src": led_r[1]["cx"], "y_src": led_r[1]["cy"]}}))
@@ -864,6 +954,9 @@ def build_layout(body_meta, recesses, concept_knobs, order_clusters, fs_meta):
 def main():
     print("[0] toolbar icons")
     icons = build_icons()
+    print("[0b] lock icons + about banner")
+    lock_icons = build_lock_icons()
+    banner = build_about_banner()
     print("[1] backdrop")
     backdrop = build_backdrop()
     bg = load_rgba(BODY)
@@ -905,6 +998,17 @@ def main():
     print("[8] layout")
     layout = build_layout(body_meta, recesses, concept_knobs, order_clusters, fs)
     layout["icons"] = icons
+    layout["icons"]["lock_closed"] = {"file": "icon_lock_closed.png",
+                                     "bytes": lock_icons["icon_lock_closed.png"]["bytes"],
+                                     "color": "#E8D5AA"}
+    layout["icons"]["lock_open"] = {"file": "icon_lock_open.png",
+                                   "bytes": lock_icons["icon_lock_open.png"]["bytes"],
+                                   "color": "#E8D5AA"}
+    layout["about_banner"] = banner
+    layout["typography"]["embed_in_4B"] = [
+        "EBGaramond12-Regular.ttf", "EBGaramond12-Bold.ttf",
+        "UISans-Regular.ttf", "UISans-Bold.ttf",
+    ]
     layout["top_bar"]["icons"] = {
         "undo": "icon_undo.png", "redo": "icon_redo.png",
         "source": "vst_volante/assets/arrow_undo.png / arrow_redo.png",

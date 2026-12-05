@@ -8,10 +8,10 @@ namespace gk
 {
 /** Five-position ORDER rotary switch.
 
-    The white pointer always lands on the exact angle of the baked Roman
-    numeral (I = -1.82 deg, II = -61.02, III = +61.61, IV = -120.29,
-    V = +123.87 on a 12-o'clock-zero clockwise scale) with a ~60 ms eased
-    settle animation.
+    APVTS indices keep their registry meaning (0 = I. SCREAM ... 4 = V. VEIL),
+    while the physical pointer order follows the baked numerals left-to-right
+    clockwise: IV, II, I, III, V. A pointer always lands on the exact plate
+    angle of the selected numeral with a ~60 ms eased settle.
 */
 class OrderRotarySwitch : public juce::Component,
                           public juce::SettableTooltipClient,
@@ -31,12 +31,19 @@ public:
 
     void setDesignScale (float scale) { designScale = scale; repaint(); }
     int getIndex() const noexcept { return index; }
+    int getPosition() const noexcept { return position; }
     void snapAnimationToTarget();
+
+    /** Physical order (plate, clockwise): APVTS indices 3,1,0,2,4. */
+    static constexpr int plateOrder[5] = { 3, 1, 0, 2, 4 };
 
 private:
     void timerCallback() override;
-    void setIndex (int newIndex, bool completeGesture);
+    void setPosition (int newPosition, bool completeGesture);
+    void setApvtsIndex (int newIndex, bool completeGesture);
     void startAnimation (float target);
+    void updateTooltip();
+    static int positionOfIndex (int apvtsIndex);
 
     juce::AudioProcessorValueTreeState& apvts;
     juce::RangedAudioParameter* param = nullptr;
@@ -44,9 +51,12 @@ private:
     SpriteMipCache& mips;
     ControlSpec control;
 
-    int index = 0;
-    int dragStartIndex = 0;
-    bool dragging = false;
+    int index = 0;          // APVTS choice index (0..4)
+    int position = 2;       // plate position (0..4)
+    int dragStartPos = 2;
+    bool mouseDownInCentre = false;
+    bool dragged = false;
+    bool gestureOpen = false;
     float designScale = 1.0f;
 
     float currentAngle = -1.82f;

@@ -161,6 +161,38 @@
       `C:\Program Files\Common Files\VST3`, MD5 `0b1534da…`.
 - [x] Отчёт `docs/reports/iter_4B_report.md` и коммит `feat(iter-4b): ...`.
 
+### 4C — Полировка UI/UX по живому тесту в Ableton (закрыта)
+- [x] Исправлена инверсия вращения: JUCE `+theta` = по часовой; белые
+      крутилки `-135 / 0 / +135°` для `0.0 / 0.5 / 1.0`, drag вверх = рост.
+- [x] `OrderRotarySwitch`: 5 позиций по плате `IV -> II -> I -> III -> V`
+      (APVTS `3,1,0,2,4`), клик по сектору и центру, все 5 значений работают.
+- [x] Причина «только 2 значений»: `ParameterAttachment` отдаёт
+      **денормализованное** значение; все кастомные контролы переведены на
+      `convertTo0to1` / `convertFrom0to1`.
+- [x] `INSTINCT` — только клик: верх/центр/низ + циклирование, хитбокс
+      расширен вправо на запечённые `CONSTANT / TAIL / STRIKE`.
+- [x] Футсвич: visual ratio `0.6619`, press `scale 0.955 / dy +1.1 px`,
+      стальная подложка — чёрная щель при нажатии отсутствует.
+- [x] Полный UTF-8 аудит `src/` (0 нарушений), `fromUTF8` для всех
+      не-ASCII; пресеты больше не дают `Â·`.
+- [x] Новый UI-шрифт: сабсеты Liberation Sans `UISans-Regular/Bold.ttf`
+      (`27 836 / 27 880 B`); Garamond только лого/About-заголовок.
+- [x] HiDPI: мипы `>= 2x` для поворачиваемых спрайтов, кэш `pedal_body` /
+      `backdrop` в физическом разрешении, `highResamplingQuality` везде.
+- [x] `A > B`: общая рамка, три кнопки A / стрелка / B; стрелка в 2 раза
+      меньше букв; стрелка меняет направление при активном B.
+- [x] Readouts `MIX` / `OUT` с `Double-Click` сбросом и `Shift`-точностью.
+- [x] `Mix Lock` — 4×-спрайты `icon_lock_closed/open.png`, глиф ×2 по
+      видимому размеру с сохранением паддинга.
+- [x] Метры `-48..0 dBFS`, `pow(t,1.45)`, атака 20 мс / спад 280 мс,
+      peak-hold 750 мс → 14 dB/s, клип-лампа 1.2 с; подписи по центрам полос.
+- [x] `AboutOverlay`: баннер `about_banner.jpg` (18.6 KB), лор, техблок,
+      `[ CLOSE ]`, hover-лого с золотым свечением; основной текст крупнее.
+- [x] `validate_iter_4c.py`: 6/6 гейтов PASS, 5 ORDER + 3 knob probes
+      (err `< 1.6°`), 0 чёрных пикселей под шляпкой футсвича.
+- [x] Windows x64 VST3/Standalone, 0 MinGW DLL, 3 экспорта, system deploy,
+      MD5 сверен; отчёт `docs/reports/iter_4C_report.md` и коммит.
+
 ## Итерация 5A/5B — Advanced-шторка, визуализатор, MIDI
 - [ ] 5 вкладок Advanced (Input/Brain, Temporal, Mutator, Amp-Prep, Routing/MIDI).
 - [ ] `Alchemical Signal Scroll` (векторный визуализатор, минимальный CPU).

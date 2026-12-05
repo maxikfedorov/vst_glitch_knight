@@ -9,8 +9,49 @@ namespace gk
 {
 class GlitchKnightProcessor;
 
-/** 960 x 48 top system bar: brand/About, Undo/Redo, A|B, presets, Save,
-    ADVANCED, MIX+Lock, OUT, IN/OUT meters and the settings menu. */
+/** 28 px gold-arc mini knob used for MIX / OUT with hover readout,
+    double-click reset and Shift fine drag. */
+class MiniKnob : public juce::Component,
+                 public juce::SettableTooltipClient
+{
+public:
+    MiniKnob (juce::AudioProcessorValueTreeState&, const juce::String& paramId,
+              const juce::String& label, int decimals, const juce::String& suffix,
+              bool showSign);
+
+    void paint (juce::Graphics&) override;
+    void mouseDown (const juce::MouseEvent&) override;
+    void mouseDrag (const juce::MouseEvent&) override;
+    void mouseUp (const juce::MouseEvent&) override;
+    void mouseDoubleClick (const juce::MouseEvent&) override;
+    void mouseEnter (const juce::MouseEvent&) override;
+    void mouseExit (const juce::MouseEvent&) override;
+
+    void setDesignScale (float s) { designScale = s; repaint(); }
+    bool isActive() const noexcept { return hover || dragging; }
+    juce::String displayText() const;
+
+private:
+    void setNorm (float newNorm, bool partOfGesture);
+
+    juce::RangedAudioParameter* param = nullptr;
+    juce::ParameterAttachment attachment;
+    juce::String label, suffix;
+    int decimals = 0;
+    bool showSign = false;
+    float norm = 0.0f;
+    float value = 0.0f;
+    float dragStartNorm = 0.0f;
+    bool dragging = false;
+    bool fine = false;
+    bool hover = false;
+    float designScale = 1.0f;
+
+    JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (MiniKnob)
+};
+
+/** 960 x 48 top system bar: brand/About, Undo/Redo, A > B cluster, presets,
+    Save, ADVANCED, MIX+Lock, OUT, IN/OUT meters and the settings menu. */
 class TopSystemBar : public juce::Component
 {
 public:
@@ -22,6 +63,8 @@ public:
     void paintOverChildren (juce::Graphics&) override;
     void resized() override;
     void mouseDown (const juce::MouseEvent&) override;
+    void mouseMove (const juce::MouseEvent&) override;
+    void mouseExit (const juce::MouseEvent&) override;
 
     void setDesignScale (float scale);
     void refreshState();
@@ -33,6 +76,7 @@ public:
     std::function<void (bool)> onTooltipsToggled;
 
     void setAboutOpen (bool isOpen) { aboutOpen = isOpen; repaint(); }
+    void setLogoHoverForSnapshot (bool on) { logoHover = on; repaint(); }
 
 private:
     class BarButton;
@@ -41,8 +85,8 @@ private:
     void drawBrand (juce::Graphics&);
     void drawMeters (juce::Graphics&);
     void drawStar (juce::Graphics&);
+    void drawMiniReadouts (juce::Graphics&);
     void showSettingsMenu();
-    void updateAttachments();
 
     GlitchKnightProcessor& processor;
     const LayoutData& layout;
@@ -51,20 +95,24 @@ private:
 
     juce::OwnedArray<BarButton> buttons;
     juce::ComboBox presetBox;
-    juce::Slider mixKnob, outKnob;
-    std::unique_ptr<juce::AudioProcessorValueTreeState::SliderAttachment> mixAtt, outAtt;
+    std::unique_ptr<MiniKnob> mixKnob, outKnob;
 
     BarButton* undoBtn = nullptr;
     BarButton* redoBtn = nullptr;
-    BarButton* abBtn = nullptr;
+    BarButton* abA = nullptr;
+    BarButton* abB = nullptr;
+    BarButton* copyAB = nullptr;
     BarButton* lockBtn = nullptr;
 
     float designScale = 1.0f;
     bool aboutOpen = false;
+    bool logoHover = false;
 
     float meterIn = -100.0f, meterOut = -100.0f;
     float holdIn = -100.0f, holdOut = -100.0f;
     double holdInMs = 0.0, holdOutMs = 0.0;
+    double lastMeterMs = 0.0;
+    double clipInUntil = 0.0, clipOutUntil = 0.0;
 
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (TopSystemBar)
 };

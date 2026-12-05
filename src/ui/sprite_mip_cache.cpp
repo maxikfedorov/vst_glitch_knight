@@ -21,6 +21,8 @@ AssetRef assetTable[]
     { "fs_button.png",   BinaryData::fs_button_png,   BinaryData::fs_button_pngSize   },
     { "icon_undo.png",   BinaryData::icon_undo_png,   BinaryData::icon_undo_pngSize   },
     { "icon_redo.png",   BinaryData::icon_redo_png,   BinaryData::icon_redo_pngSize   },
+    { "icon_lock_closed.png", BinaryData::icon_lock_closed_png, BinaryData::icon_lock_closed_pngSize },
+    { "icon_lock_open.png",   BinaryData::icon_lock_open_png,   BinaryData::icon_lock_open_pngSize   },
 };
 
 juce::Image loadEmbedded (const char* data, int size)
@@ -69,7 +71,7 @@ void SpriteMipCache::buildLevels (Entry& e) const
 }
 
 juce::Image SpriteMipCache::get (const juce::String& assetName, float targetPx,
-                                 float pixelScale) const
+                                 float pixelScale, float oversample) const
 {
     const auto it = entries.find (assetName);
     if (it == entries.end())
@@ -79,7 +81,8 @@ juce::Image SpriteMipCache::get (const juce::String& assetName, float targetPx,
     if (levels.empty())
         return {};
 
-    const float wanted = juce::jmax (1.0f, targetPx * juce::jmax (1.0f, pixelScale));
+    const float wanted = juce::jmax (1.0f, targetPx * juce::jmax (1.0f, pixelScale)
+                                              * juce::jmax (1.0f, oversample));
     for (const auto& l : levels)
         if ((float) l.first >= wanted)
             return l.second;

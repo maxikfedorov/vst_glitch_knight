@@ -10,7 +10,8 @@ ToggleSwitch3Way::ToggleSwitch3Way (juce::AudioProcessorValueTreeState& state,
       attachment (*state.getParameter (spec.id),
                   [this] (float v)
                   {
-                      index = juce::jlimit (0, 2, juce::roundToInt (v * 2.0f));
+                      // ParameterAttachment delivers the DENORMALISED index.
+                      index = juce::jlimit (0, 2, juce::roundToInt (v));
                       repaint();
                   }),
       mips (cache),
@@ -33,20 +34,18 @@ juce::String ToggleSwitch3Way::spriteFor (int value) const
 
 bool ToggleSwitch3Way::hitTest (int x, int y)
 {
-    const auto c = getLocalBounds().toFloat().getCentre();
-    const float r = (float) juce::jmin (getWidth(), getHeight()) * 0.42f;
-    return c.getDistanceFrom ({ (float) x, (float) y }) <= r;
+    juce::ignoreUnused (x, y);
+    return true;   // includes the extended caption strip on the right
 }
 
 void ToggleSwitch3Way::paint (juce::Graphics& g)
 {
-    const float side = (float) juce::jmin (getWidth(), getHeight());
+    const float side = (float) getHeight();
     const float psf = juce::jmax (1.0f, g.getInternalContext().getPhysicalPixelScaleFactor());
-    auto sprite = mips.get (spriteFor (index), side * 1.35f, psf);
+    auto sprite = mips.get (spriteFor (index), side, psf, 2.0f);
     if (sprite.isValid())
     {
-        const auto dst = juce::Rectangle<float> (side, side)
-                             .withCentre (getLocalBounds().toFloat().getCentre());
+        const auto dst = juce::Rectangle<float> (side, side).withCentre ({ side * 0.5f, side * 0.5f });
         g.setImageResamplingQuality (juce::Graphics::highResamplingQuality);
         g.drawImage (sprite, dst);
     }
@@ -55,48 +54,32 @@ void ToggleSwitch3Way::paint (juce::Graphics& g)
 void ToggleSwitch3Way::setIndex (int newIndex, bool complete)
 {
     newIndex = juce::jlimit (0, 2, newIndex);
-    const float normalised = (float) newIndex / 2.0f;
     if (complete)
-        attachment.setValueAsCompleteGesture (normalised);
+        attachment.setValueAsCompleteGesture ((float) newIndex);
     else
-        attachment.setValueAsPartOfGesture (normalised);
+        attachment.setValueAsPartOfGesture ((float) newIndex);
 }
 
 void ToggleSwitch3Way::mouseDown (const juce::MouseEvent& e)
 {
-    dragging = true;
-    dragStartIndex = index;
+    const float side = (float) getHeight();
+    const float localX = e.position.x;
+    const float localY = e.position.y;
+
+    const bool inLever = localX < side * 0.98f;
+    const auto leverCentre = juce::Point<float> (side * 0.5f, side * 0.5f);
+    const bool onNut = inLever
+                       && leverCentre.getDistanceFrom (e.position) < side * 0.26f;
+
+    int zone = localY < side / 3.0f ? 0 : (localY > side * 2.0f / 3.0f ? 2 : 1);
+
+    if (onNut || zone == index)
+        zone = (index + 1) % 3;
+
     attachment.beginGesture();
-
-    // Clicking the top / centre / bottom third selects that position.
-    const float rel = (float) e.y / juce::jmax (1.0f, (float) getHeight());
-    const int clicked = rel < 0.34f ? 0 : (rel > 0.66f ? 2 : 1);
-    setIndex (clicked, false);
-    dragStartIndex = clicked;
-}
-
-void ToggleSwitch3Way::mouseDrag (const juce::MouseEvent& e)
-{
-    const float dy = (float) (e.getMouseDownY() - e.y);
-    const int step = (int) std::floor (std::abs (dy) / (20.0f * juce::jmax (0.6f, designScale)));
-    if (step > 0)
-        setIndex (dragStartIndex + (dy > 0.0f ? step : -step), false);
-}
-
-void ToggleSwitch3Way::mouseUp (const juce::MouseEvent&)
-{
-    if (dragging)
-    {
-        dragging = false;
-        attachment.endGesture();
-    }
-}
-
-void ToggleSwitch3Way::mouseWheelMove (const juce::MouseEvent&,
-                                       const juce::MouseWheelDetails& wheel)
-{
-    attachment.beginGesture();
-    setIndex (index + (wheel.deltaY > 0.0f ? -1 : 1), false);
+    setIndex (zone, false);
     attachment.endGesture();
+
+    juce::ignoreUnused (extraHitWidth);
 }
 } // namespace gk

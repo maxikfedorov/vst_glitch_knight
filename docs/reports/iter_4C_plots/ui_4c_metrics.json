@@ -1,0 +1,150 @@
+{
+  "assets_mb": 3.21,
+  "gates": {
+    "utf8_source_audit": true,
+    "rotation_order_knobs": true,
+    "footswitch_pressed_gap": true,
+    "top_bar_meters_about": true,
+    "assets_budget": true,
+    "dsp_regression": true
+  },
+  "details": {
+    "utf8_source_audit": {
+      "violations": [],
+      "count": 0,
+      "pass": true
+    },
+    "rotation_order_knobs": {
+      "black_base_deg": 358.21,
+      "white_base_deg": 2.42,
+      "order": [
+        {
+          "index": 0,
+          "measured_deg": 356.95,
+          "expected_deg": 356.39,
+          "err_deg": 0.56,
+          "pass": true
+        },
+        {
+          "index": 1,
+          "measured_deg": 298.39,
+          "expected_deg": 297.19,
+          "err_deg": 1.19,
+          "pass": true
+        },
+        {
+          "index": 2,
+          "measured_deg": 59.72,
+          "expected_deg": 59.82,
+          "err_deg": 0.11,
+          "pass": true
+        },
+        {
+          "index": 3,
+          "measured_deg": 239.44,
+          "expected_deg": 237.92,
+          "err_deg": 1.52,
+          "pass": true
+        },
+        {
+          "index": 4,
+          "measured_deg": 122.25,
+          "expected_deg": 122.08,
+          "err_deg": 0.17,
+          "pass": true
+        }
+      ],
+      "knobs": [
+        {
+          "norm": 0.0,
+          "measured_deg": 227.91,
+          "expected_deg": 227.42,
+          "err_deg": 0.49,
+          "pass": true
+        },
+        {
+          "norm": 0.5,
+          "measured_deg": 2.39,
+          "expected_deg": 2.42,
+          "err_deg": 0.03,
+          "pass": true
+        },
+        {
+          "norm": 1.0,
+          "measured_deg": 137.5,
+          "expected_deg": 137.42,
+          "err_deg": 0.08,
+          "pass": true
+        }
+      ],
+      "plate_order": "3,1,0,2,4",
+      "plate_order_ok": true,
+      "pass": true
+    },
+    "footswitch_pressed_gap": {
+      "roi_px": 1423,
+      "released_dark": 0,
+      "pressed_dark": 0,
+      "new_dark": 0,
+      "mean_lum_released": 154.73,
+      "mean_lum_pressed": 138.11,
+      "visual_ratio": 0.6619,
+      "pass": true
+    },
+    "top_bar_meters_about": {
+      "rows": {
+        "logo_hover_diff": 22.61,
+        "logo_hover_lum_gain": 20.81,
+        "preview_text_px": 2275,
+        "copy_direction_a": 1,
+        "copy_direction_b": -1,
+        "copy_diff": 13.87,
+        "slot_a_lum_a": 40.51,
+        "slot_b_lum_a": 30.89,
+        "slot_a_lum_b": 27.13,
+        "slot_b_lum_b": 47.86,
+        "lock_lum_default": 70.63,
+        "lock_lum_active": 104.43,
+        "meter_extent_in": 53,
+        "meter_extent_out": 58,
+        "meter_fill_ratio": 0.914,
+        "meter_label_offset_in": 0.0,
+        "meter_label_offset_out": -0.5,
+        "about_banner_variance": 33.9,
+        "about_text_px": 6889,
+        "about_brightness_ratio": 0.318
+      },
+      "pass": true
+    },
+    "assets_budget": {
+      "bytes": 3365449,
+      "mb": 3.21,
+      "budget_mb": 3.5,
+      "pass": true
+    },
+    "dsp_regression": {
+      "rows": {
+        "null": {
+          "max_abs_diff": 0.0,
+          "non_finite": 0,
+          "pass": true
+        },
+        "silence_sweep": {
+          "peak_dbfs": -200.0,
+          "non_finite": 0,
+          "pass": true
+        },
+        "phase_comb": {
+          "max_ripple_db": 0.003,
+          "pass": true
+        },
+        "cpu_rtf_96k": {
+          "rtf": 0.02281,
+          "pass": true
+        }
+      },
+      "pass": true
+    }
+  },
+  "overall_pass": true
+}

@@ -39,6 +39,19 @@ OUT_NAMES = {
     "Bold": "EBGaramond12-Bold.ttf",
 }
 
+# Clean, razor-sharp UI sans with tabular digits (Liberation Sans = OFL,
+# Arial metrics). Used for all small chrome/readouts/presets.
+UI_DIRS = [Path("/usr/share/fonts/truetype/liberation"),
+           Path("/usr/share/fonts/truetype/liberation2")]
+UI_FAMILIES = {
+    "Regular": "LiberationSans-Regular.ttf",
+    "Bold": "LiberationSans-Bold.ttf",
+}
+UI_OUT = {
+    "Regular": "UISans-Regular.ttf",
+    "Bold": "UISans-Bold.ttf",
+}
+
 # Latin-1 + typographic punctuation + symbols used by the UI.
 UNICODES = ",".join([
     "U+0020-007E",     # basic Latin
@@ -87,8 +100,17 @@ def subset(src: Path, dst: Path) -> None:
         "--name-IDs=*",
         "--recalc-bounds",
         "--notdef-outline",
+        "--name-IDs=*",
     ]
     subprocess.run(cmd, check=True, stdout=subprocess.DEVNULL)
+
+
+def find_ui_source(family: str) -> Path | None:
+    for d in UI_DIRS:
+        p = d / UI_FAMILIES[family]
+        if p.exists():
+            return p
+    return None
 
 
 def main() -> int:
@@ -102,6 +124,15 @@ def main() -> int:
         dst = ASSETS / OUT_NAMES[family]
         subset(src, dst)
         report.append((src.name, dst.name, dst.stat().st_size))
+    for family in ("Regular", "Bold"):
+        src = find_ui_source(family)
+        if src is None:
+            print(f"ERROR: Liberation Sans {family} not found on this system")
+            return 1
+        dst = ASSETS / UI_OUT[family]
+        subset(src, dst)
+        report.append((src.name, dst.name, dst.stat().st_size))
+
     total = sum(r[2] for r in report)
     for s, d, b in report:
         print(f"{s} -> assets/{d}: {b} bytes")

@@ -55,7 +55,8 @@ private:
     SpriteMipCache& mips;
     ControlSpec control;
 
-    float norm = 0.0f;
+    float norm = 0.0f;      // 0..1 view of the parameter
+    float value = 0.0f;     // denormalised value (ms, %, dB...)
     float dragStart = 0.0f;
     bool dragging = false;
     bool fineDrag = false;

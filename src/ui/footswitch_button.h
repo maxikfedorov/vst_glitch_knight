@@ -8,9 +8,10 @@ namespace gk
 {
 /** Physical footswitch with the approved 4A-rev2 press animation.
 
-    base/button ratio 0.6304, press 55 ms, release 90 ms @ 60 FPS,
-    scale 1.00 -> 0.91, dy 0 -> +2.2 px, brightness 1.00 -> 0.86 and a
-    shadow that collapses while the cap travels down.
+    4C geometry: visual base/button ratio ~0.662 (reference 0.6304 * 1.05),
+    press 55 ms / release 90 ms @ 60 FPS, scale 1.00 -> 0.955,
+    dy 0 -> +1.1 px, brightness 1.00 -> 0.84. A dark-steel backing ring sits
+    under the cap so no black gap can appear at the top-left of the well.
 */
 class FootswitchButton : public juce::Component,
                          public juce::SettableTooltipClient,

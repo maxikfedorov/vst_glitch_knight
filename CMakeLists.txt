@@ -62,6 +62,11 @@ juce_add_binary_data(GlitchKnightAssets
         assets/layout.json
         assets/EBGaramond12-Regular.ttf
         assets/EBGaramond12-Bold.ttf
+        assets/UISans-Regular.ttf
+        assets/UISans-Bold.ttf
+        assets/icon_lock_closed.png
+        assets/icon_lock_open.png
+        assets/about_banner.jpg
 )
 set_target_properties(GlitchKnightAssets PROPERTIES POSITION_INDEPENDENT_CODE ON)
 

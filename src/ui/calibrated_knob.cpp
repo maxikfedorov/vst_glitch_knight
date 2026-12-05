@@ -28,7 +28,13 @@ CalibratedKnob::CalibratedKnob (juce::AudioProcessorValueTreeState& state,
       mips (cache),
       control (spec),
       attachment (*state.getParameter (spec.id),
-                  [this] (float v) { norm = v; repaint(); })
+                  [this] (float v)
+                  {
+                      // ParameterAttachment delivers the DENORMALISED value.
+                      value = v;
+                      norm = param != nullptr ? param->convertTo0to1 (v) : v;
+                      repaint();
+                  })
 {
     param = apvts.getParameter (control.id);
     setTooltip (control.label);
@@ -63,7 +69,7 @@ void CalibratedKnob::paint (juce::Graphics& g)
 
     const float spriteSize = d / juce::jmax (0.1f, control.spriteFraction);
     const float psf = juce::jmax (1.0f, g.getInternalContext().getPhysicalPixelScaleFactor());
-    auto sprite = mips.get (control.sprite, spriteSize * 1.35f, psf);
+    auto sprite = mips.get (control.sprite, spriteSize, psf, 2.0f);
     if (sprite.isValid())
     {
         const float angle = juce::degreesToRadians (kStartAngle + norm * (kEndAngle - kStartAngle));
@@ -73,7 +79,7 @@ void CalibratedKnob::paint (juce::Graphics& g)
         const auto transform = juce::AffineTransform::translation (-w * 0.5f, -h * 0.5f)
                                    .scaled (k, k)
                                    .translated (centre.x, centre.y)
-                                   .rotated (-angle, centre.x, centre.y);
+                                   .rotated (angle, centre.x, centre.y);
         g.setImageResamplingQuality (juce::Graphics::highResamplingQuality);
         g.drawImageTransformed (sprite, transform, false);
     }
@@ -118,8 +124,6 @@ juce::String CalibratedKnob::readoutText() const
 
     if (control.id == "CORE_DISCORD")
         return discordText();
-
-    const float value = param->convertFrom0to1 (norm);
 
     if (control.id == "CORE_CLEAVE")
         return juce::String (value, value >= 100.0f ? 0 : 1) + " ms";
@@ -169,11 +173,14 @@ juce::String CalibratedKnob::discordText() const
 
 void CalibratedKnob::setNorm (float newNorm, bool asGesturePart)
 {
-    norm = juce::jlimit (0.0f, 1.0f, newNorm);
+    const float clamped = juce::jlimit (0.0f, 1.0f, newNorm);
+    if (param == nullptr)
+        return;
+    const float denorm = param->convertFrom0to1 (clamped);
     if (asGesturePart)
-        attachment.setValueAsPartOfGesture (norm);
+        attachment.setValueAsPartOfGesture (denorm);
     else
-        attachment.setValueAsCompleteGesture (norm);
+        attachment.setValueAsCompleteGesture (denorm);
     repaint();
 }
 
@@ -207,11 +214,7 @@ void CalibratedKnob::mouseUp (const juce::MouseEvent&)
 void CalibratedKnob::mouseDoubleClick (const juce::MouseEvent&)
 {
     if (param != nullptr)
-    {
-        attachment.beginGesture();
-        setNorm (param->convertTo0to1 (param->getDefaultValue()), true);
-        attachment.endGesture();
-    }
+        attachment.setValueAsCompleteGesture (param->getDefaultValue());
 }
 
 void CalibratedKnob::mouseWheelMove (const juce::MouseEvent&,

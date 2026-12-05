@@ -47,7 +47,7 @@ int main (int argc, char** argv)
     juce::ScopedJuceInitialiser_GUI init;
 
     auto outDir = juce::File::getCurrentWorkingDirectory().getChildFile (
-        argc > 1 ? juce::String (argv[1]) : juce::String ("docs/reports/iter_4B_plots"));
+        argc > 1 ? juce::String (argv[1]) : juce::String ("docs/reports/iter_4C_plots"));
     outDir.createDirectory();
 
     gk::GlitchKnightProcessor processor;
@@ -61,65 +61,122 @@ int main (int argc, char** argv)
         return 1;
     }
 
-    // ---------------- 1. default: preset 01, ENGAGE ON, meters injected -----
-    editor->setUiScale (1.0f);
-    editor->setPresetForSnapshot (1);
-    setParam (processor, "CORE_ENGAGE", 1.0f);
-    setParam (processor, "CORE_SIEGE", 0.0f);
-    setParam (processor, "CORE_ORDER", 0.0f);
-    setParam (processor, "CORE_INSTINCT", 0.0f);
-    processor.setMixLocked (false);
-    editor->setAbShowingBForSnapshot (false);
-    editor->setAboutVisibleForSnapshot (false);
-    editor->setSiegePressedForSnapshot (false);
-    editor->setMetersForSnapshot (-10.0f, -6.0f);
+    auto resetDefaultState = [&]
+    {
+        editor->setUiScale (1.0f);
+        editor->setPresetListOpenForSnapshot (false);
+        editor->setAboutVisibleForSnapshot (false);
+        editor->setLogoHoverForSnapshot (false);
+        editor->setForceReadoutsForSnapshot (false);
+        editor->setPresetForSnapshot (1);
+        setParam (processor, "CORE_ENGAGE", 1.0f);
+        setParam (processor, "CORE_SIEGE", 0.0f);
+        setParam (processor, "CORE_INSTINCT", 0.0f);
+        setParam (processor, "CORE_ORDER", 0.0f);
+        setParam (processor, "CORE_WRATH", 0.55f);
+        processor.setMixLocked (false);
+        editor->setAbShowingBForSnapshot (false);
+        editor->setSiegePressedForSnapshot (false);
+        editor->setEngagePressedForSnapshot (false);
+        editor->setMetersForSnapshot (-10.0f, -6.0f);
+        editor->snapAnimationsForSnapshot();
+    };
+
+    // ---------------- default 100 % --------------------------------------
+    resetDefaultState();
     editor->updateIndicatorsForSnapshot();
-    editor->snapAnimationsForSnapshot();
-
-    if (! render (*editor, outDir.getChildFile ("ui_4b_default_100.png")))
+    if (! render (*editor, outDir.getChildFile ("ui_4c_default_100.png")))
         return 2;
 
-    // ---------------- 4. scale 85 % ---------------------------------------
-    editor->setUiScale (0.85f);
+    // ---------------- ORDER: all five APVTS positions ---------------------
+    for (int i = 0; i < 5; ++i)
+    {
+        editor->setOrderForSnapshot (i);
+        if (! render (*editor, outDir.getChildFile ("ui_4c_order_" + juce::String (i) + ".png")))
+            return 2;
+        if (! editor->saveControlProbe (outDir.getChildFile ("probe_order_" + juce::String (i) + ".png"),
+                                       "CORE_ORDER", 6.0f))
+            return 2;
+    }
+    editor->setOrderForSnapshot (0);
+
+    // ---------------- white knob: 0.0 / 0.5 / 1.0 -------------------------
+    for (const float norm : { 0.0f, 0.5f, 1.0f })
+    {
+        editor->setKnobNormForSnapshot ("CORE_WRATH", norm);
+        editor->snapAnimationsForSnapshot();
+        const int pct = juce::roundToInt (norm * 100.0f);
+        if (! render (*editor, outDir.getChildFile ("ui_4c_knob_" + juce::String (pct) + ".png")))
+            return 2;
+        if (! editor->saveControlProbe (outDir.getChildFile ("probe_knob_" + juce::String (pct) + ".png"),
+                                       "CORE_WRATH", 6.0f))
+            return 2;
+    }
+    editor->setKnobNormForSnapshot ("CORE_WRATH", 0.55f);
+
+    // ---------------- footswitch RELEASED / PRESSED -----------------------
+    setParam (processor, "CORE_SIEGE", 0.0f);
+    editor->setSiegePressedForSnapshot (false);
     editor->snapAnimationsForSnapshot();
-    if (! render (*editor, outDir.getChildFile ("ui_4b_scale_85.png")))
+    if (! render (*editor, outDir.getChildFile ("ui_4c_footswitch_released.png")))
         return 2;
 
-    // ---------------- 5. scale 150 % --------------------------------------
-    editor->setUiScale (1.50f);
+    editor->setSiegePressedForSnapshot (true);
     editor->snapAnimationsForSnapshot();
-    if (! render (*editor, outDir.getChildFile ("ui_4b_scale_150.png")))
+    editor->updateIndicatorsForSnapshot();
+    if (! render (*editor, outDir.getChildFile ("ui_4c_footswitch_pressed.png")))
         return 2;
+    editor->setSiegePressedForSnapshot (false);
 
-    // ---------------- 2. active: SIEGE, ORDER IV, dirty *, B, mix lock ----
-    editor->setUiScale (1.0f);
-    setParam (processor, "CORE_ORDER", 3.0f);       // IV. FORGE -> -120.29 deg
-    setParam (processor, "CORE_INSTINCT", 2.0f);    // STRIKE
-    setParam (processor, "CORE_SIEGE", 1.0f);       // ruby LED on
-    setParam (processor, "CORE_WRATH", 0.68f);      // makes the preset dirty
-    editor->setPresetForSnapshot (1);
-    setParam (processor, "CORE_WRATH", 0.68f);
-    setParam (processor, "CORE_ORDER", 3.0f);
-    setParam (processor, "CORE_INSTINCT", 2.0f);
+    // ---------------- active state (ORDER IV, SIEGE, B, lock) -------------
+    resetDefaultState();
+    editor->setOrderForSnapshot (3);
+    editor->setInstinctForSnapshot (2);
     setParam (processor, "CORE_SIEGE", 1.0f);
     processor.setMixLocked (true);
     editor->setAbShowingBForSnapshot (true);
     editor->setSiegePressedForSnapshot (true);
-    editor->setMetersForSnapshot (-7.5f, -4.0f);
-    editor->setForceReadoutsForSnapshot (true);
-    processor.markPresetDirty();
+    editor->setMetersForSnapshot (-6.0f, -2.0f);
     editor->updateIndicatorsForSnapshot();
     editor->snapAnimationsForSnapshot();
+    if (! render (*editor, outDir.getChildFile ("ui_4c_active_100.png")))
+        return 2;
+    editor->setSiegePressedForSnapshot (false);
 
-    if (! render (*editor, outDir.getChildFile ("ui_4b_active_siege_100.png")))
+    // ---------------- A>B copy direction: A active and B active -----------
+    resetDefaultState();
+    editor->setAbShowingBForSnapshot (false);
+    editor->updateIndicatorsForSnapshot();
+    if (! render (*editor, outDir.getChildFile ("ui_4c_ab_a.png")))
+        return 2;
+    editor->setAbShowingBForSnapshot (true);
+    editor->updateIndicatorsForSnapshot();
+    if (! render (*editor, outDir.getChildFile ("ui_4c_ab_b.png")))
         return 2;
 
-    // ---------------- 3. About overlay ------------------------------------
-    editor->setForceReadoutsForSnapshot (false);
+    // ---------------- top bar: logo hover + preset list open --------------
+    resetDefaultState();
+    editor->setLogoHoverForSnapshot (true);
+    editor->setPresetListOpenForSnapshot (true);
+    editor->updateIndicatorsForSnapshot();
+    if (! render (*editor, outDir.getChildFile ("ui_4c_topbar_open_100.png")))
+        return 2;
+    editor->setPresetListOpenForSnapshot (false);
+    editor->setLogoHoverForSnapshot (false);
+
+    // ---------------- About overlay ---------------------------------------
     editor->setAboutVisibleForSnapshot (true);
-    if (! render (*editor, outDir.getChildFile ("ui_4b_about_100.png")))
+    if (! render (*editor, outDir.getChildFile ("ui_4c_about_100.png")))
         return 2;
     editor->setAboutVisibleForSnapshot (false);
+
+    // ---------------- discrete scale 85 / 150 -----------------------------
+    editor->setUiScale (0.85f);
+    if (! render (*editor, outDir.getChildFile ("ui_4c_scale_85.png")))
+        return 2;
+    editor->setUiScale (1.50f);
+    if (! render (*editor, outDir.getChildFile ("ui_4c_scale_150.png")))
+        return 2;
 
     return 0;
 }

@@ -76,7 +76,7 @@ public:
     void setMeterOverrideForSnapshot (float inDb, float outDb);
     void clearMeterOverride() noexcept { meterOverride = false; }
 
-    static constexpr const char* pluginVersion = "0.4.0";
+    static constexpr const char* pluginVersion = "0.4.5";
     static constexpr const char* pluginCodename = "Glitch Knight";
 
 private:

@@ -6,6 +6,7 @@ namespace gk
 namespace
 {
 constexpr const char* kPresetWildcard = "*.gkpreset";
+
 }
 
 PresetManager::PresetManager (GlitchKnightProcessor& p) : processor (p)
@@ -20,11 +21,11 @@ void PresetManager::buildFactoryPresets()
     factory.clear();
 
     FactoryPreset init;
-    init.name = "00  \xc2\xb7  Init";
+    init.name = juce::String::fromUTF8 ("00  \xc2\xb7  Init");
     factory.push_back (std::move (init));
 
     FactoryPreset p1;
-    p1.name = "01  \xc2\xb7  I. SCREAM \xe2\x80\x94 +24 Lead";
+    p1.name = juce::String::fromUTF8 ("01  \xc2\xb7  I. SCREAM \xe2\x80\x94 +24 Lead");
     p1.values = {
         { "CORE_ORDER", 0 }, { "CORE_INSTINCT", 0 }, { "CORE_WRATH", 0.55f },
         { "CORE_DISCORD", 0.17f }, { "CORE_CLEAVE", 60.0f }, { "CORE_DECAY", 0.35f },
@@ -34,7 +35,7 @@ void PresetManager::buildFactoryPresets()
     factory.push_back (std::move (p1));
 
     FactoryPreset p2;
-    p2.name = "02  \xc2\xb7  II. CYBER \xe2\x80\x94 Mirar Chug";
+    p2.name = juce::String::fromUTF8 ("02  \xc2\xb7  II. CYBER \xe2\x80\x94 Mirar Chug");
     p2.values = {
         { "CORE_ORDER", 1 }, { "CORE_INSTINCT", 0 }, { "CORE_WRATH", 0.55f },
         { "CORE_DISCORD", 0.55f }, { "CORE_CLEAVE", 60.0f }, { "CORE_DECAY", 0.40f },
@@ -44,7 +45,7 @@ void PresetManager::buildFactoryPresets()
     factory.push_back (std::move (p2));
 
     FactoryPreset p3;
-    p3.name = "03  \xc2\xb7  III. SHARD \xe2\x80\x94 Raptio Breakdown";
+    p3.name = juce::String::fromUTF8 ("03  \xc2\xb7  III. SHARD \xe2\x80\x94 Raptio Breakdown");
     p3.values = {
         { "CORE_ORDER", 2 }, { "CORE_INSTINCT", 2 }, { "CORE_WRATH", 0.70f },
         { "CORE_DISCORD", 0.50f }, { "CORE_CLEAVE", 40.0f }, { "CORE_DECAY", 0.65f },
@@ -54,7 +55,7 @@ void PresetManager::buildFactoryPresets()
     factory.push_back (std::move (p3));
 
     FactoryPreset p4;
-    p4.name = "04  \xc2\xb7  I. SCREAM \xe2\x80\x94 IMD Choking Drone";
+    p4.name = juce::String::fromUTF8 ("04  \xc2\xb7  I. SCREAM \xe2\x80\x94 IMD Choking Drone");
     p4.values = {
         { "CORE_ORDER", 0 }, { "CORE_INSTINCT", 1 }, { "CORE_WRATH", 0.75f },
         { "CORE_DISCORD", 0.0f }, { "CORE_CLEAVE", 10.0f }, { "CORE_DECAY", 0.60f },
@@ -64,7 +65,7 @@ void PresetManager::buildFactoryPresets()
     factory.push_back (std::move (p4));
 
     FactoryPreset p5;
-    p5.name = "05  \xc2\xb7  IV. FORGE \xe2\x80\x94 Tuned Scrapes";
+    p5.name = juce::String::fromUTF8 ("05  \xc2\xb7  IV. FORGE \xe2\x80\x94 Tuned Scrapes");
     p5.values = {
         { "CORE_ORDER", 3 }, { "CORE_INSTINCT", 2 }, { "CORE_WRATH", 0.65f },
         { "CORE_DISCORD", 0.50f }, { "CORE_CLEAVE", 60.0f }, { "CORE_DECAY", 0.50f },
@@ -74,7 +75,7 @@ void PresetManager::buildFactoryPresets()
     factory.push_back (std::move (p5));
 
     FactoryPreset p6;
-    p6.name = "06  \xc2\xb7  V. VEIL \xe2\x80\x94 Corrupted Clean";
+    p6.name = juce::String::fromUTF8 ("06  \xc2\xb7  V. VEIL \xe2\x80\x94 Corrupted Clean");
     p6.values = {
         { "CORE_ORDER", 4 }, { "CORE_INSTINCT", 1 }, { "CORE_WRATH", 0.30f },
         { "CORE_DISCORD", 0.50f }, { "CORE_CLEAVE", 60.0f }, { "CORE_DECAY", 0.25f },
@@ -126,8 +127,8 @@ juce::String PresetManager::getCurrentName() const
 juce::String PresetManager::getCurrentDisplayName() const
 {
     const auto n = getCurrentName();
-    // Compact display: "I. SCREAM — +24 Lead" style without the numeric prefix.
-    const auto sep = n.indexOf ("\xc2\xb7");
+    // Compact display: "I. SCREAM - +24 Lead" style without the numeric prefix.
+    const auto sep = n.indexOf (juce::String::fromUTF8 ("\xc2\xb7"));
     if (sep > 0)
     {
         auto tail = n.substring (sep + 2).trim();
