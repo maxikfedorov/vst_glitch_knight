@@ -48,6 +48,13 @@ def main() -> None:
 
     write("probe_silence_2s.wav", np.zeros(n, dtype=np.float64))
 
+    # Short stereo-decorrelated probe (different freqs/phases per channel).
+    st_n = SR * 3
+    tst = np.arange(st_n) / SR
+    left = 0.4 * np.sin(2 * np.pi * 220.0 * tst) + 0.2 * np.sin(2 * np.pi * 440.0 * tst + 0.3)
+    right = 0.4 * np.sin(2 * np.pi * 330.0 * tst + 1.1) + 0.2 * np.sin(2 * np.pi * 660.0 * tst)
+    write("probe_stereo_decorrelated.wav", np.column_stack([left, right]))
+
     print(f"test inputs ready in {OUT}")
 
 
