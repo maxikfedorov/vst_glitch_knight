@@ -31,8 +31,8 @@
 
 **Итого: 6/6 гейтов PASS.** DSP-математика `src/dsp/` не менялась.
 Windows: VST3 `11 695 577 B`, Standalone `11 647 498 B`, 0 MinGW DLL,
-3 экспорта, MD5 `b9bd81030fce5aae5a479a33f264f355` (артефакт готов; system-deploy
-ждёт закрытия запущенного Ableton Live 11).
+3 экспорта, MD5 `b9bd81030fce5aae5a479a33f264f355`; system-deploy выполнен
+после закрытия Ableton Live 11, MD5 источника и цели совпал.
 
 ---
 
@@ -177,7 +177,7 @@ Windows: VST3 `11 695 577 B`, Standalone `11 647 498 B`, 0 MinGW DLL,
 | VST3 / Standalone | `11 695 577 B` / `11 647 498 B` |
 | MinGW DLL | `0` |
 | Экспорты | `InitDll`, `ExitDll`, `GetPluginFactory` |
-| Deploy | system-copy готов; ждёт закрытия Ableton Live 11 |
+| Deploy | `C:\Program Files\Common Files\VST3\GlitchKnight.vst3` (MD5 OK) |
 | MD5 | `b9bd81030fce5aae5a479a33f264f355` |
 
 ### 3.6 Артефакты

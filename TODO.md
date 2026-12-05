@@ -191,7 +191,7 @@
 - [x] `validate_iter_4c.py`: 6/6 гейтов PASS, 5 ORDER + 3 knob probes
       (err `< 1.6°`), 0 чёрных пикселей под шляпкой футсвича.
 - [x] Windows x64 VST3/Standalone, 0 MinGW DLL, 3 экспорта; MD5
-      `b9bd8103…`. System-deploy ждёт закрытия Ableton Live 11.
+      `b9bd8103…`; system-deploy выполнен, MD5 источника и цели совпал.
 - [x] Отчёт `docs/reports/iter_4C_report.md` и коммит.
 
 ### 4C.1 — Микроисправления после ревью
