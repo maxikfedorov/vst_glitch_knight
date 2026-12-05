@@ -756,11 +756,17 @@ SCROLLERS = [scroll_input, scroll_temporal, scroll_mutator, scroll_ampprep,
              scroll_routing]
 
 
-def render_scroll(layout, index: int, theme) -> Image.Image:
+def render_scroll(layout, index: int, theme,
+                  size: tuple[int, int] = (PANEL_W, PANEL_H)) -> Image.Image:
+    """Render the scroll panel; default output is the 1x contract size.
+
+    The drawer overlay is drawn on a 4x canvas, so render_tab requests
+    ``(PANEL_W*S, PANEL_H*S)`` and composites it without scaling down first.
+    """
     tab = layout["tabs"][index]
     img = Image.new("RGBA", (sc(PANEL_W), sc(PANEL_H)), (0, 0, 0, 0))
     scroll_frame(img, tab, theme, SCROLLERS[index])
-    return img.resize((PANEL_W, PANEL_H), Image.LANCZOS)
+    return img.resize(size, Image.LANCZOS)
 
 
 # ---------------------------------------------------------------------------
@@ -819,7 +825,7 @@ def render_tab(layout, index: int) -> Image.Image:
     for c in tab["controls"]:
         draw_control(canvas, c, theme, active_order=0)
 
-    scroll = render_scroll(layout, index, theme)
+    scroll = render_scroll(layout, index, theme, (sc(PANEL_W), sc(PANEL_H)))
     canvas.alpha_composite(scroll, (sc(layout["drawer"]["right"]["x"]),
                                     sc(layout["drawer"]["right"]["y"])))
 
@@ -1017,6 +1023,34 @@ def gate_base_preserved(layout, tabs_imgs):
     }
 
 
+def gate_panel_fill(layout, tabs_imgs):
+    right = layout["drawer"]["right"]
+    per_tab = {}
+    worst_w, worst_h = 10 ** 9, 10 ** 9
+    for tab, im in zip(layout["tabs"], tabs_imgs):
+        arr = np.asarray(im.convert("L"), dtype=float)
+        crop = arr[right["y"]:right["y"] + right["h"],
+                   right["x"]:right["x"] + right["w"]]
+        ink = crop > 45
+        ys, xs = np.where(ink)
+        w = int(xs.max() - xs.min() + 1) if len(xs) else 0
+        h = int(ys.max() - ys.min() + 1) if len(ys) else 0
+        per_tab[tab["id"]] = {"ink_w": w, "ink_h": h,
+                              "panel": [right["w"], right["h"]]}
+        if tab["id"] == layout["tabs"][0]["id"]:
+            worst_w, worst_h = w, h
+    min_w = min(v["ink_w"] for v in per_tab.values())
+    min_h = min(v["ink_h"] for v in per_tab.values())
+    return {
+        "per_tab": per_tab,
+        "min_ink_w": min_w,
+        "min_ink_h": min_h,
+        "required_w": right["w"] - 8,
+        "required_h": right["h"] - 8,
+        "pass": min_w >= right["w"] - 8 and min_h >= right["h"] - 8,
+    }
+
+
 def gate_assets(layout):
     files = [p for p in ASSETS.rglob("*") if p.is_file()]
     total = sum(p.stat().st_size for p in files)
@@ -1151,6 +1185,7 @@ def main():
         "contrast_wcag": gate_contrast(layout),
         "scroll_distinctness": gate_distinct(layout, scroll_imgs),
         "assets_budget": gate_assets(layout),
+        "right_panel_fill": gate_panel_fill(layout, tabs_imgs),
         "base_preserved": gate_base_preserved(layout, tabs_imgs),
         "spotlight": {
             "veil": [layout["spotlight"]["veil_top"],
@@ -1167,6 +1202,7 @@ def main():
         metrics["contrast_wcag"]["pass"],
         metrics["scroll_distinctness"]["pass"],
         metrics["assets_budget"]["pass"],
+        metrics["right_panel_fill"]["pass"],
         metrics["base_preserved"]["pass"],
     ])
     (OUT / "ui_rfc_5a_metrics.json").write_text(

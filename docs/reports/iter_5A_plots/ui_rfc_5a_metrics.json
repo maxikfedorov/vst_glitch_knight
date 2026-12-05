@@ -242,6 +242,55 @@
     "new_raster_bytes": 0,
     "pass": true
   },
+  "right_panel_fill": {
+    "per_tab": {
+      "input_brain": {
+        "ink_w": 304,
+        "ink_h": 316,
+        "panel": [
+          304,
+          316
+        ]
+      },
+      "temporal": {
+        "ink_w": 304,
+        "ink_h": 316,
+        "panel": [
+          304,
+          316
+        ]
+      },
+      "mutator": {
+        "ink_w": 304,
+        "ink_h": 316,
+        "panel": [
+          304,
+          316
+        ]
+      },
+      "ampprep": {
+        "ink_w": 304,
+        "ink_h": 316,
+        "panel": [
+          304,
+          316
+        ]
+      },
+      "routing_midi": {
+        "ink_w": 304,
+        "ink_h": 316,
+        "panel": [
+          304,
+          316
+        ]
+      }
+    },
+    "min_ink_w": 304,
+    "min_ink_h": 316,
+    "required_w": 296,
+    "required_h": 308,
+    "pass": true
+  },
   "base_preserved": {
     "top_bar_max_abs_diff": 0.0,
     "related_knob_max_delta": 0.0,
