@@ -1,0 +1,322 @@
+{
+  "backdrop": {
+    "file": "backdrop_4x3.jpg",
+    "size": [
+      1440,
+      1080
+    ],
+    "bytes": 346675,
+    "vignette_strength": 0.2
+  },
+  "body": {
+    "file": "pedal_body.png",
+    "src_bbox": [
+      150,
+      26,
+      915,
+      1151
+    ],
+    "pad_src": 16,
+    "crop_bbox": [
+      134,
+      10,
+      947,
+      1183
+    ],
+    "out_size": [
+      929,
+      1160
+    ],
+    "out_scale": 0.9805579036348268,
+    "bytes": 1911998,
+    "alpha_max_src": 253,
+    "alpha_normalised_to": 255
+  },
+  "knob_white": {
+    "file": "knob_white.png",
+    "source": "knob_white.png",
+    "optical_center_src": [
+      992.976,
+      1047.223
+    ],
+    "radius_src": 716.686,
+    "crop_side_src": 1593,
+    "body_diameter_out": 460.8,
+    "bytes": 202823,
+    "shadow_removed": true,
+    "optical_center_out": [
+      256.0,
+      256.0
+    ],
+    "wobble": {
+      "angles": [
+        {
+          "angle": 0,
+          "cx": 255.80903304213896,
+          "cy": 255.59327846364883,
+          "r": 230.01504907805537
+        },
+        {
+          "angle": 90,
+          "cx": 255.59327846364883,
+          "cy": 255.19096695786104,
+          "r": 230.01504907805537
+        },
+        {
+          "angle": 180,
+          "cx": 255.19096695786104,
+          "cy": 255.40672153635117,
+          "r": 230.01504907805537
+        },
+        {
+          "angle": 270,
+          "cx": 255.40672153635117,
+          "cy": 255.80903304213896,
+          "r": 230.01504907805537
+        }
+      ],
+      "centroid_drift_px": 0.3228,
+      "radius_spread_px": 0.0,
+      "pass": true
+    }
+  },
+  "knob_white_wobble": {
+    "angles": [
+      {
+        "angle": 0,
+        "cx": 255.80903304213896,
+        "cy": 255.59327846364883,
+        "r": 230.01504907805537
+      },
+      {
+        "angle": 90,
+        "cx": 255.59327846364883,
+        "cy": 255.19096695786104,
+        "r": 230.01504907805537
+      },
+      {
+        "angle": 180,
+        "cx": 255.19096695786104,
+        "cy": 255.40672153635117,
+        "r": 230.01504907805537
+      },
+      {
+        "angle": 270,
+        "cx": 255.40672153635117,
+        "cy": 255.80903304213896,
+        "r": 230.01504907805537
+      }
+    ],
+    "centroid_drift_px": 0.3228,
+    "radius_spread_px": 0.0,
+    "pass": true
+  },
+  "knob_black": {
+    "file": "knob_black.png",
+    "source": "knob_black.png",
+    "optical_center_src": [
+      1025.333,
+      1023.194
+    ],
+    "radius_src": 806.955,
+    "crop_side_src": 1793,
+    "body_diameter_out": 460.8,
+    "bytes": 319915,
+    "shadow_removed": false,
+    "optical_center_out": [
+      256.0,
+      256.0
+    ],
+    "wobble": {
+      "angles": [
+        {
+          "angle": 0,
+          "cx": 255.5592371585355,
+          "cy": 254.92345197757055,
+          "r": 230.38355403916353
+        },
+        {
+          "angle": 90,
+          "cx": 254.92345197757055,
+          "cy": 255.4407628414645,
+          "r": 230.38355403916353
+        },
+        {
+          "angle": 180,
+          "cx": 255.4407628414645,
+          "cy": 256.07654802242945,
+          "r": 230.38355403916353
+        },
+        {
+          "angle": 270,
+          "cx": 256.07654802242945,
+          "cy": 255.5592371585355,
+          "r": 230.38355403916353
+        }
+      ],
+      "centroid_drift_px": 0.5796,
+      "radius_spread_px": 0.0,
+      "pass": true
+    }
+  },
+  "knob_black_wobble": {
+    "angles": [
+      {
+        "angle": 0,
+        "cx": 255.5592371585355,
+        "cy": 254.92345197757055,
+        "r": 230.38355403916353
+      },
+      {
+        "angle": 90,
+        "cx": 254.92345197757055,
+        "cy": 255.4407628414645,
+        "r": 230.38355403916353
+      },
+      {
+        "angle": 180,
+        "cx": 255.4407628414645,
+        "cy": 256.07654802242945,
+        "r": 230.38355403916353
+      },
+      {
+        "angle": 270,
+        "cx": 256.07654802242945,
+        "cy": 255.5592371585355,
+        "r": 230.38355403916353
+      }
+    ],
+    "centroid_drift_px": 0.5796,
+    "radius_spread_px": 0.0,
+    "pass": true
+  },
+  "switches": {
+    "shared_scale": 0.30092,
+    "bezel_r_src": [
+      260.58,
+      257.82
+    ],
+    "nut_center_src": {
+      "center": [
+        296.58,
+        298.44
+      ],
+      "down": [
+        440.61,
+        421.8
+      ]
+    },
+    "nut_center_out": [
+      [
+        127.5,
+        127.5,
+        77.369
+      ],
+      [
+        127.5,
+        127.5,
+        77.398
+      ],
+      [
+        127.5,
+        127.5,
+        77.204
+      ]
+    ],
+    "nut_drift_px": 0.0,
+    "pass": true,
+    "up_is_vertical_mirror_of_down": true,
+    "bytes": {
+      "sw_center.png": 55453,
+      "sw_down.png": 60425,
+      "sw_up.png": 60298
+    }
+  },
+  "footswitch": {
+    "base_center_src": [
+      564.253,
+      556.682
+    ],
+    "button_center_src": [
+      316.89,
+      328.637
+    ],
+    "base_r_src": 483.97,
+    "button_r_src": 261.01,
+    "base_r_out": 116.0,
+    "button_r_out": 62.56,
+    "button_to_base_ratio": 0.5393,
+    "shared_scale": 0.23968,
+    "press_animation": {
+      "scale": 0.93,
+      "dy_px": 1.5,
+      "dim": 0.88
+    },
+    "bytes": {
+      "fs_base.png": 105620,
+      "fs_button.png": 39894
+    }
+  },
+  "layout_axis_x_src": 608.443,
+  "knob_row": {
+    "step_src": 172.642,
+    "y_src": 374.786,
+    "recess_centers": [
+      [
+        263.75,
+        374.65
+      ],
+      [
+        439.14,
+        374.75
+      ],
+      [
+        610.92,
+        374.94
+      ],
+      [
+        782.09,
+        374.78
+      ],
+      [
+        954.32,
+        374.8
+      ]
+    ],
+    "symmetry_residual_px": 0.0,
+    "anchor_deviation_px": 3.3438,
+    "lineal_y_spread_src": 0.2884
+  },
+  "middle_row": {
+    "y_src": 687.709,
+    "lever_src": [
+      241.86,
+      687.19
+    ],
+    "order_src": [
+      930.39,
+      688.23
+    ],
+    "midpoint_src": 586.123,
+    "art_asymmetry_vs_axis_px": 22.32,
+    "layout_symmetry_residual_px": 0.0,
+    "note": "bg_gk_v2 bakes the lever/ORDER recesses 22 px left of the body axis; controls are anchored to the shipping plate."
+  },
+  "footswitch_row": {
+    "y_src": 1020.081,
+    "half_spacing_src": 300.402,
+    "symmetry_residual_px": 0.0,
+    "anchor_deviation_px": 0.2715
+  },
+  "led_row": {
+    "y_src": 905.434,
+    "half_spacing_src": 297.307,
+    "symmetry_residual_px": 0.0
+  },
+  "assets_total_mb": 2.959,
+  "assets_budget_pass": true,
+  "top_bar": {
+    "fits_960": true,
+    "overlaps": []
+  }
+}

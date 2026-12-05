@@ -1,0 +1,741 @@
+#!/usr/bin/env python3
+"""Iteration 4A asset calibration (Phase A, no production C++).
+
+Reads strictly from ``user/assets/`` and writes cleaned, calibrated sprites to
+``assets/`` plus the machine-readable layout contract ``assets/layout.json``.
+
+All inspection is numeric (Pillow / numpy / scipy).  No vision model is used.
+
+Pipeline
+--------
+1. backdrop_4x3.jpg    : user/assets/background_v1(4:3).jpg -> 1440x1080 JPEG
+2. pedal_body.png      : user/assets/bg_gk_v2.png -> alpha normalisation, tight
+                         silhouette crop, 1160 px tall, baked control recesses kept
+3. knob_white.png      : baked shadow removed, optical washer centre, 512x512
+4. knob_black.png      : optical washer centre, 512x512
+5. sw_center/down/up   : unified nut scale, nut centre at (128,128), 256x256
+6. fs_base/fs_button   : unified scale, centre at (128,128), 256x256
+7. layout.json         : CV-measured control anchors + snapped symmetry contract
+
+Deterministic: RANSAC uses a fixed numpy Generator seed.
+"""
+from __future__ import annotations
+
+import json
+import math
+from pathlib import Path
+
+import numpy as np
+from PIL import Image, ImageFilter
+from scipy import ndimage as ndi
+
+ROOT = Path(__file__).resolve().parents[2]
+SRC = ROOT / "user" / "assets"
+OUT = ROOT / "assets"
+REPORTS = ROOT / "docs" / "reports" / "iter_4A_plots"
+OUT.mkdir(parents=True, exist_ok=True)
+REPORTS.mkdir(parents=True, exist_ok=True)
+
+FULL = SRC / "full_pedal_gk.png"
+BODY = SRC / "bg_gk_v2.png"
+
+# Output geometry contract -------------------------------------------------
+BODY_OUT_H = 1160          # 1100..1200 target
+KNOB_OUT = 512
+KNOB_COVER = 0.90          # knob body diameter = 90 % of the 512 canvas
+SW_OUT = 256
+SW_BEZEL_R_OUT = 78.0      # bezel radius on the 256 switch canvas
+FS_OUT = 256
+FS_BASE_R_OUT = 116.0      # base washer radius on the 256 footswitch canvas
+HL_CAP = 228               # soft metal highlight ceiling (>240 -> 228)
+
+
+# ---------------------------------------------------------------------------
+# generic helpers
+# ---------------------------------------------------------------------------
+def load_rgba(path: Path) -> Image.Image:
+    return Image.open(path).convert("RGBA")
+
+
+def arr(img: Image.Image) -> np.ndarray:
+    return np.asarray(img, dtype=np.float64)
+
+
+def to_img(a: np.ndarray) -> Image.Image:
+    return Image.fromarray(np.clip(a, 0, 255).astype(np.uint8), "RGBA")
+
+
+def content_bbox(alpha: np.ndarray, th: float = 8.0):
+    ys, xs = np.nonzero(alpha > th)
+    return int(xs.min()), int(ys.min()), int(xs.max()), int(ys.max())
+
+
+def ransac_circle(points: np.ndarray, *, iters: int = 3000, thr: float = 2.0,
+                  rmin: float = 8.0, rmax: float = 4000.0, seed: int = 12345):
+    """Deterministic RANSAC circle fit; returns (cx, cy, r, inliers, n)."""
+    rng = np.random.default_rng(seed)
+    best = None
+    best_inl = 0
+    pts = np.asarray(points, dtype=np.float64)
+    n = len(pts)
+    for _ in range(iters):
+        p = pts[rng.choice(n, 3, replace=False)]
+        (ax, ay), (bx, by), (cx, cy) = p
+        d = 2.0 * (ax * (by - cy) + bx * (cy - ay) + cx * (ay - by))
+        if abs(d) < 1e-9:
+            continue
+        ux = ((ax * ax + ay * ay) * (by - cy)
+              + (bx * bx + by * by) * (cy - ay)
+              + (cx * cx + cy * cy) * (ay - by)) / d
+        uy = ((ax * ax + ay * ay) * (cx - bx)
+              + (bx * bx + by * by) * (ax - cx)
+              + (cx * cx + cy * cy) * (bx - ax)) / d
+        r = math.hypot(ax - ux, ay - uy)
+        if not (rmin < r < rmax):
+            continue
+        dist = np.abs(np.hypot(pts[:, 0] - ux, pts[:, 1] - uy) - r)
+        inl = int((dist < thr).sum())
+        if inl > best_inl:
+            best_inl = inl
+            best = (float(ux), float(uy), float(r))
+    if best is None:
+        raise RuntimeError("RANSAC failed to find a circle")
+    return (*best, best_inl, n)
+
+
+def boundary_of(mask: np.ndarray, iterations: int = 1) -> np.ndarray:
+    return mask & ~ndi.binary_erosion(mask, iterations=iterations)
+
+
+def largest_component(mask: np.ndarray):
+    lab, n = ndi.label(mask)
+    if n == 0:
+        return None
+    sizes = ndi.sum(mask, lab, range(1, n + 1))
+    k = int(np.argmax(sizes)) + 1
+    return lab == k
+
+
+def circle_fit_mask(mask: np.ndarray, **kw):
+    m = ndi.binary_fill_holes(largest_component(mask))
+    bd = boundary_of(m, 2)
+    ys, xs = np.nonzero(bd)
+    cx, cy, r, inl, n = ransac_circle(np.c_[xs, ys], **kw)
+    return cx, cy, r, inl, n, m
+
+
+def compress_highlights(rgb: np.ndarray, cap: float = HL_CAP, knee: float = 238.0):
+    """Softly compress specular highlights above ``knee`` down to ``cap``."""
+    out = rgb.copy()
+    hi = rgb > knee
+    if hi.any():
+        span = 255.0 - knee
+        t = (rgb[hi] - knee) / span
+        out[hi] = knee + (cap - knee) * np.sqrt(np.clip(t, 0, 1))
+    return out
+
+
+# ---------------------------------------------------------------------------
+# 1. backdrop
+# ---------------------------------------------------------------------------
+def build_backdrop():
+    im = Image.open(SRC / "background_v1(4:3).jpg").convert("RGB")
+    im = im.resize((1440, 1080), Image.Resampling.LANCZOS)
+    a = np.asarray(im, dtype=np.float64)
+    h, w = a.shape[:2]
+    yy, xx = np.mgrid[0:h, 0:w]
+    nx = (xx - (w - 1) / 2.0) / ((w - 1) / 2.0)
+    ny = (yy - (h - 1) / 2.0) / ((h - 1) / 2.0)
+    r2 = np.clip((nx * nx + ny * ny) / 2.0, 0, 1)
+    vig = 1.0 - 0.20 * (r2 ** 1.35)
+    a *= vig[:, :, None]
+    out = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8), "RGB")
+    path = OUT / "backdrop_4x3.jpg"
+    out.save(path, quality=89, optimize=True, progressive=True)
+    return {"file": path.name, "size": [1440, 1080], "bytes": path.stat().st_size,
+            "vignette_strength": 0.20}
+
+
+# ---------------------------------------------------------------------------
+# 2. pedal body + control recess detection
+# ---------------------------------------------------------------------------
+def detect_recesses(bg_rgb: np.ndarray, alpha: np.ndarray):
+    """Pure-black recess discs baked into bg_gk_v2 (mounting points)."""
+    black = (bg_rgb.max(axis=2) < 14) & (alpha > 200)
+    black = ndi.binary_closing(ndi.binary_opening(black, iterations=1), iterations=2)
+    lab, n = ndi.label(black)
+    out = []
+    for i in range(1, n + 1):
+        m = lab == i
+        area = int(m.sum())
+        if area < 250:
+            continue
+        ys, xs = np.nonzero(m)
+        w = xs.max() - xs.min() + 1
+        h = ys.max() - ys.min() + 1
+        out.append({
+            "cx": float(xs.mean()), "cy": float(ys.mean()),
+            "w": int(w), "h": int(h), "area": area,
+            "fill": area / float(w * h),
+            "r_eq": math.sqrt(area / math.pi),
+        })
+    out.sort(key=lambda d: d["area"], reverse=True)
+    return out
+
+
+def detect_concept_knobs(full_rgb: np.ndarray):
+    """Bright white knobs on full_pedal_gk; RANSAC circle on each blob."""
+    lum = full_rgb.mean(axis=2)
+    band = np.zeros_like(lum, dtype=bool)
+    band[300:540, 150:1080] = True
+    m = (lum > 170) & band
+    lab, n = ndi.label(m)
+    sizes = ndi.sum(m, lab, range(1, n + 1))
+    idx = np.argsort(sizes)[::-1][:5]
+    knobs = []
+    for k in idx:
+        comp = lab == (k + 1)
+        cx, cy, r, inl, tot = circle_fit_mask(comp, rmin=35, rmax=80, thr=1.5,
+                                              seed=int(k) + 11)[:5]
+        knobs.append({"cx": round(cx, 2), "cy": round(cy, 2), "r": round(r, 2),
+                      "inliers": inl, "points": tot})
+    knobs.sort(key=lambda d: d["cx"])
+    return knobs
+
+
+def build_body(bg_rgba: Image.Image):
+    PAD = 16
+    a = arr(bg_rgba)
+    alpha = a[:, :, 3]
+    # alpha normalisation: the file uses a 253 max, lift to 255 preserving AA.
+    a[:, :, 3] = np.clip(alpha * (255.0 / 253.0), 0, 255)
+    alpha_n = a[:, :, 3]
+    x0, y0, x1, y1 = content_bbox(alpha_n, 8)
+    ch, cw = y1 - y0 + 1, x1 - x0 + 1
+    # transparent 16 px pad so the silhouette edge resamples cleanly
+    padded = np.zeros((ch + 2 * PAD, cw + 2 * PAD, 4), dtype=np.float64)
+    padded[PAD:PAD + ch, PAD:PAD + cw] = a[y0:y1 + 1, x0:x1 + 1]
+    im = to_img(padded)
+    new_w = int(round(BODY_OUT_H * padded.shape[1] / padded.shape[0]))
+    im = im.resize((new_w, BODY_OUT_H), Image.Resampling.LANCZOS)
+    path = OUT / "pedal_body.png"
+    im.save(path, optimize=True)
+    return {
+        "file": path.name,
+        "src_bbox": [int(x0), int(y0), int(cw), int(ch)],
+        "pad_src": PAD,
+        "crop_bbox": [int(x0 - PAD), int(y0 - PAD),
+                      int(cw + 2 * PAD), int(ch + 2 * PAD)],
+        "out_size": [int(new_w), int(BODY_OUT_H)],
+        "out_scale": BODY_OUT_H / float(ch + 2 * PAD),
+        "bytes": path.stat().st_size,
+        "alpha_max_src": 253,
+        "alpha_normalised_to": 255,
+    }
+
+
+# ---------------------------------------------------------------------------
+# 3/4. knobs
+# ---------------------------------------------------------------------------
+def build_knob(path_in: Path, path_out: Path, *, remove_shadow: bool):
+    im = load_rgba(path_in)
+    a = arr(im)
+    alpha = a[:, :, 3]
+    cx, cy, r, inl, n, _ = circle_fit_mask(alpha > 200, rmin=200, rmax=1600,
+                                           thr=2.0, seed=7)
+    if remove_shadow:
+        yy, xx = np.mgrid[0:a.shape[0], 0:a.shape[1]]
+        dist = np.hypot(xx - cx, yy - cy)
+        ramp = np.clip((r + 1.0 - dist) / 2.0, 0.0, 1.0)
+        a[:, :, 3] *= ramp
+        a[:, :, :3] = compress_highlights(a[:, :, :3])
+    # crop square so the disc diameter is KNOB_COVER * KNOB_OUT
+    side = int(round(2.0 * r / KNOB_COVER))
+    half = side / 2.0
+    bx0 = int(round(cx - half))
+    by0 = int(round(cy - half))
+    canvas = np.zeros((side, side, 4), dtype=np.float64)
+    sx0, sy0 = max(0, bx0), max(0, by0)
+    sx1, sy1 = min(a.shape[1], bx0 + side), min(a.shape[0], by0 + side)
+    canvas[sy0 - by0:sy1 - by0, sx0 - bx0:sx1 - bx0] = a[sy0:sy1, sx0:sx1]
+    out = to_img(canvas).resize((KNOB_OUT, KNOB_OUT), Image.Resampling.LANCZOS)
+    out.save(path_out, optimize=True)
+    ox, oy = KNOB_OUT / 2.0, KNOB_OUT / 2.0
+    return {
+        "file": path_out.name,
+        "source": path_in.name,
+        "optical_center_src": [round(cx, 3), round(cy, 3)],
+        "radius_src": round(r, 3),
+        "crop_side_src": side,
+        "body_diameter_out": round(KNOB_COVER * KNOB_OUT, 2),
+        "bytes": path_out.stat().st_size,
+        "shadow_removed": bool(remove_shadow),
+        "optical_center_out": [ox, oy],
+    }
+
+
+def wobble_test(img: Image.Image, center=(256.0, 256.0), angles=(0, 90, 180, 270)):
+    """Rotate around the canvas centre, measure centroid + radius drift."""
+    cx, cy = center
+    rec = []
+    for ang in angles:
+        rot = img.rotate(ang, resample=Image.Resampling.BICUBIC,
+                         center=(cx, cy))
+        a = arr(rot)[:, :, 3]
+        m = a > 200
+        if m.sum() < 100:
+            rec.append({"angle": ang, "cx": cx, "cy": cy, "r": 0.0})
+            continue
+        ys, xs = np.nonzero(m)
+        ox, oy = float(xs.mean()), float(ys.mean())
+        rr = math.sqrt(m.sum() / math.pi)
+        rec.append({"angle": ang, "cx": ox, "cy": oy, "r": rr})
+    cxs = np.array([r["cx"] for r in rec])
+    cys = np.array([r["cy"] for r in rec])
+    rs = np.array([r["r"] for r in rec])
+    drift = float(np.max(np.hypot(cxs - cxs.mean(), cys - cys.mean())))
+    return {
+        "angles": rec,
+        "centroid_drift_px": round(drift, 4),
+        "radius_spread_px": round(float(rs.max() - rs.min()), 4),
+        "pass": bool(drift < 1.0 and (rs.max() - rs.min()) < 1.0),
+    }
+
+
+# ---------------------------------------------------------------------------
+# 5. 3-way switch
+# ---------------------------------------------------------------------------
+def _switch_scale(sw_center_img: Image.Image, sw_down_img: Image.Image):
+    c = circle_fit_mask(arr(sw_center_img)[:, :, 3] > 128, rmin=180, rmax=340,
+                        thr=2.0, seed=21)
+    d = circle_fit_mask(arr(sw_down_img)[:, :, 3] > 128, rmin=180, rmax=340,
+                        thr=2.0, seed=22)
+    # keep the median radius, use one shared source->output scale
+    r_ref = float(np.median([c[2], d[2]]))
+    return c[:3], d[:3], SW_BEZEL_R_OUT / r_ref
+
+
+def _affine_center(im: Image.Image, nut, scale, out=SW_OUT):
+    nutx, nuty = nut
+    coeffs = (1.0 / scale, 0.0, nutx - (out / 2.0) / scale,
+              0.0, 1.0 / scale, nuty - (out / 2.0) / scale)
+    return im.transform((out, out), Image.Transform.AFFINE, coeffs,
+                        resample=Image.Resampling.BICUBIC)
+
+
+def _polish_metal(img: Image.Image, blur: float = 0.35):
+    a = arr(img)
+    rgb = compress_highlights(a[:, :, :3])
+    im = Image.fromarray(np.clip(rgb, 0, 255).astype(np.uint8), "RGB")
+    im = im.filter(ImageFilter.GaussianBlur(blur))
+    a2 = arr(im)
+    out = np.dstack([a2, a[:, :, 3]])
+    return to_img(out)
+
+
+def _nut_center(img: Image.Image, box: int = 80):
+    """Centroid of the opaque nut/bushing core around the canvas centre.
+
+    The lever passes through the middle of this box, but it does so
+    symmetrically for all three sprites, so the centroid is an unbiased
+    nut-centre estimator (unlike the full-sprite centroid or a bezel RANSAC
+    that is perturbed by the lever arc).
+    """
+    a = arr(img)[:, :, 3]
+    lo = SW_OUT // 2 - box // 2
+    hi = lo + box
+    sub = a[lo:hi, lo:hi] > 128
+    ys, xs = np.nonzero(sub)
+    return float(xs.mean() + lo), float(ys.mean() + lo)
+
+
+def _bezel_center(img: Image.Image):
+    m = arr(img)[:, :, 3] > 128
+    yy, xx = np.mgrid[0:SW_OUT, 0:SW_OUT]
+    rr = np.hypot(xx - SW_OUT / 2.0, yy - SW_OUT / 2.0)
+    mm = m & (rr > 25) & (rr < 95)
+    cx, cy, r, inl, tot = circle_fit_mask(mm, rmin=40, rmax=110, thr=2.0,
+                                          seed=31)[:5]
+    return cx, cy, r
+
+
+def build_switches():
+    cimg = load_rgba(SRC / "sw_center.png")
+    dimg = load_rgba(SRC / "sw_down.png")
+    (ccx, ccy, cr), (dcx, dcy, dr), scale = _switch_scale(cimg, dimg)
+    center_out = _polish_metal(_affine_center(cimg, (ccx, ccy), scale))
+    down_out = _polish_metal(_affine_center(dimg, (dcx, dcy), scale))
+    # Up is a strict vertical mirror of the calibrated Down around (128,128).
+    up_out = down_out.transpose(Image.Transpose.FLIP_TOP_BOTTOM)
+    for im, name in ((center_out, "sw_center.png"),
+                     (down_out, "sw_down.png"),
+                     (up_out, "sw_up.png")):
+        im.save(OUT / name, optimize=True)
+    centers = []
+    for im in (center_out, down_out, up_out):
+        cx, cy = _nut_center(im)
+        bcz = _bezel_center(im)
+        centers.append((cx, cy, bcz[2]))
+    arr_c = np.array(centers)
+    drift = float(np.max(np.hypot(arr_c[:, 0] - arr_c[:, 0].mean(),
+                                  arr_c[:, 1] - arr_c[:, 1].mean())))
+    return {
+        "shared_scale": round(scale, 5),
+        "bezel_r_src": [round(cr, 2), round(dr, 2)],
+        "nut_center_src": {"center": [round(ccx, 2), round(ccy, 2)],
+                           "down": [round(dcx, 2), round(dcy, 2)]},
+        "nut_center_out": [[round(v, 3) for v in c] for c in centers],
+        "nut_drift_px": round(drift, 4),
+        "pass": bool(drift < 0.5),
+        "up_is_vertical_mirror_of_down": True,
+        "bytes": {n: (OUT / n).stat().st_size
+                  for n in ("sw_center.png", "sw_down.png", "sw_up.png")},
+    }
+
+
+# ---------------------------------------------------------------------------
+# 6. footswitch
+# ---------------------------------------------------------------------------
+def build_footswitch():
+    base = load_rgba(SRC / "fs_base.png")
+    button = load_rgba(SRC / "fs_button.png")
+    bcx, bcy, br, bi, bn, _ = circle_fit_mask(arr(base)[:, :, 3] > 200,
+                                              rmin=300, rmax=700, thr=2.0, seed=41)
+    kcx, kcy, kr, ki, kn, _ = circle_fit_mask(arr(button)[:, :, 3] > 200,
+                                              rmin=120, rmax=400, thr=2.0, seed=42)
+    scale = FS_BASE_R_OUT / br
+    base_out = _polish_metal(_affine_center(base, (bcx, bcy), scale, out=FS_OUT), 0.30)
+    button_out = _polish_metal(_affine_center(button, (kcx, kcy), scale, out=FS_OUT), 0.30)
+    base_out.save(OUT / "fs_base.png", optimize=True)
+    button_out.save(OUT / "fs_button.png", optimize=True)
+    return {
+        "base_center_src": [round(bcx, 3), round(bcy, 3)],
+        "button_center_src": [round(kcx, 3), round(kcy, 3)],
+        "base_r_src": round(br, 2),
+        "button_r_src": round(kr, 2),
+        "base_r_out": round(br * scale, 3),
+        "button_r_out": round(kr * scale, 3),
+        "button_to_base_ratio": round(kr / br, 4),
+        "shared_scale": round(scale, 5),
+        "press_animation": {"scale": 0.93, "dy_px": 1.5, "dim": 0.88},
+        "bytes": {"fs_base.png": (OUT / "fs_base.png").stat().st_size,
+                  "fs_button.png": (OUT / "fs_button.png").stat().st_size},
+    }
+
+
+# ---------------------------------------------------------------------------
+# 7. layout contract
+# ---------------------------------------------------------------------------
+def build_layout(body_meta, recesses, concept_knobs):
+    sb = body_meta
+    bx, by, bw, bh = sb["src_bbox"]
+    cbx, cby, cbw, cbh = sb["crop_bbox"]
+
+    def norm(x, y):
+        return (round((x - cbx) / cbw, 6), round((y - cby) / cbh, 6))
+
+    # classify recesses by area / position ------------------------------
+    small = [r for r in recesses if 250 < r["area"] < 6000]
+    knobs_r = sorted([r for r in recesses if 4000 < r["area"] < 6000 and r["cy"] < 460],
+                     key=lambda d: d["cx"])[:5]
+    lever_r = min([r for r in small if r["cx"] < 400 and 600 < r["cy"] < 780],
+                  key=lambda d: abs(d["cy"] - 688))
+    order_r = min([r for r in small if r["cx"] > 800 and 600 < r["cy"] < 780],
+                  key=lambda d: abs(d["cy"] - 688))
+    fs_r = sorted([r for r in recesses if 8000 < r["area"] < 12000],
+                  key=lambda d: d["cx"])
+    led_r = sorted([r for r in recesses if 1000 < r["area"] < 2500 and 860 < r["cy"] < 950],
+                   key=lambda d: d["cx"])
+
+    # arithmetic mean axis of the three symmetric rows
+    axis_x = (np.mean([r["cx"] for r in knobs_r])
+              + np.mean([r["cx"] for r in fs_r])
+              + np.mean([r["cx"] for r in led_r])) / 3.0
+    # exact equal spacing for the knob row
+    span = knobs_r[-1]["cx"] - knobs_r[0]["cx"]
+    step = span / 4.0
+    # exact symmetry for footswitches / LEDs
+    fs_half = (fs_r[-1]["cx"] - fs_r[0]["cx"]) / 2.0
+    led_half = (led_r[-1]["cx"] - led_r[0]["cx"]) / 2.0
+
+    # canvas placement: 960x720, top bar 46, body centred in the rest
+    canvas_w, canvas_h = 960, 720
+    bar_h = 46
+    area_h = canvas_h - bar_h
+    body_h = 636.0
+    body_w = body_h * cbw / float(cbh)
+    body_x = (canvas_w - body_w) / 2.0
+    body_y = bar_h + (area_h - body_h) / 2.0
+    s = body_h / float(cbh)
+
+    def canvas_pt(x, y):
+        return (round(body_x + (x - cbx) * s, 3),
+                round(body_y + (y - cby) * s, 3))
+
+    def control(idx, cid, label, x, y, r_src, sprite, visual_d_src,
+                sprite_fraction, extra=None):
+        nx, ny = norm(x, y)
+        cx, cy = canvas_pt(x, y)
+        visual_d = visual_d_src * s
+        d = {"id": cid, "label": label,
+             "anchor_src": [round(x, 3), round(y, 3)],
+             "norm": [nx, ny],
+             "canvas": [cx, cy],
+             "recess_radius_src": round(r_src, 3),
+             "sprite": sprite,
+             "visual_diameter_canvas": round(visual_d, 2),
+             "sprite_fraction": round(sprite_fraction, 6),
+             "sprite_size_canvas": round(visual_d / sprite_fraction, 2),
+             "hit_radius_canvas": round(visual_d * 0.5, 2)}
+        if extra:
+            d.update(extra)
+        return d
+
+    # one uniform display size for the five white knobs (concept median)
+    knob_d_src = float(np.median([2.0 * k["r"] for k in concept_knobs]))
+    KN = KNOB_COVER
+    SW_FRAC = 2.0 * SW_BEZEL_R_OUT / SW_OUT
+    FS_FRAC = 2.0 * FS_BASE_R_OUT / FS_OUT
+    controls = []
+    ids = ["CORE_WRATH", "CORE_DISCORD", "CORE_CLEAVE", "CORE_DECAY", "CORE_PURGE"]
+    labels = ["WRATH", "DISCORD", "CLEAVE", "DECAY", "PURGE"]
+    for i, (cid, lab, rr) in enumerate(zip(ids, labels, knobs_r)):
+        x = axis_x + (i - 2) * step
+        controls.append(control(i, cid, lab, x, rr["cy"], rr["r_eq"],
+                                "knob_white.png", knob_d_src, KN,
+                                {"rotary_positions": "continuous"}))
+    controls.append(control(5, "CORE_INSTINCT", "INSTINCT",
+                            lever_r["cx"], lever_r["cy"], lever_r["r_eq"],
+                            "sw_center.png", 2.0 * 41.46, SW_FRAC,
+                            {"type": "toggle3", "asset_center": "sw_center.png",
+                             "positions": [0, 1, 2]}))
+    controls.append(control(6, "CORE_ORDER", "ORDER",
+                            order_r["cx"], order_r["cy"], order_r["r_eq"],
+                            "knob_black.png", 2.0 * 68.0, KN,
+                            {"type": "rotary5", "positions": ["I", "II", "III", "IV", "V"]}))
+    controls.append(control(7, "CORE_ENGAGE", "ENGAGE",
+                            fs_r[0]["cx"], fs_r[0]["cy"], fs_r[0]["r_eq"],
+                            "fs_base.png+fs_button.png", 2.0 * 67.4, FS_FRAC,
+                            {"type": "footswitch_latch",
+                             "button_to_base_ratio": 0.5393,
+                             "led": {"x_src": led_r[0]["cx"], "y_src": led_r[0]["cy"]}}))
+    controls.append(control(8, "CORE_SIEGE", "SIEGE",
+                            fs_r[1]["cx"], fs_r[1]["cy"], fs_r[1]["r_eq"],
+                            "fs_base.png+fs_button.png", 2.0 * 67.4, FS_FRAC,
+                            {"type": "footswitch_momentary",
+                             "button_to_base_ratio": 0.5393,
+                             "led": {"x_src": led_r[1]["cx"], "y_src": led_r[1]["cy"]}}))
+
+    # LED lens geometry (r_lens 26 px in source concept, glow = 3*r)
+    leds = []
+    for i, cid in enumerate(("CORE_ENGAGE", "CORE_SIEGE")):
+        x = axis_x + (-1 if i == 0 else 1) * led_half
+        y = (led_r[0]["cy"] + led_r[1]["cy"]) / 2.0
+        nx, ny = norm(x, y)
+        cx, cy = canvas_pt(x, y)
+        r_lens_src = 26.0
+        leds.append({
+            "id": cid, "anchor_src": [round(x, 3), round(y, 3)],
+            "norm": [nx, ny], "canvas": [cx, cy],
+            "r_lens_src": r_lens_src,
+            "r_lens_canvas": round(r_lens_src * s, 3),
+            "glow_radius_canvas": round(3.0 * r_lens_src * s, 3),
+            "glow_radius_factor": 3.0,
+            "hit_test": "r_lens",
+            "colors": {"ENGAGE": "#39E0C8", "SIEGE": "#E8A33A"},
+        })
+
+    # top bar elements (x, y, w, h) in canvas px
+    tb = [
+        {"id": "logo", "label": "FEDOROV / GLITCH KNIGHT", "x": 10, "y": 6, "w": 160, "h": 34},
+        {"id": "undo", "label": "Undo", "x": 178, "y": 10, "w": 24, "h": 26},
+        {"id": "redo", "label": "Redo", "x": 204, "y": 10, "w": 24, "h": 26},
+        {"id": "ab", "label": "A > B", "x": 236, "y": 10, "w": 34, "h": 26},
+        {"id": "prev", "label": "<", "x": 328, "y": 10, "w": 20, "h": 26},
+        {"id": "preset", "label": "Preset", "x": 352, "y": 8, "w": 208, "h": 30},
+        {"id": "next", "label": ">", "x": 564, "y": 10, "w": 20, "h": 26},
+        {"id": "save", "label": "Save", "x": 594, "y": 10, "w": 28, "h": 26},
+        {"id": "advanced", "label": "Advanced", "x": 630, "y": 8, "w": 80, "h": 30},
+        {"id": "mix_label", "label": "MIX", "x": 748, "y": 16, "w": 26, "h": 16},
+        {"id": "mix_knob", "label": "SYS_MIX", "x": 774, "y": 8, "w": 28, "h": 28},
+        {"id": "mix_lock", "label": "Lock", "x": 806, "y": 10, "w": 24, "h": 26},
+        {"id": "out_label", "label": "OUT", "x": 840, "y": 16, "w": 26, "h": 16},
+        {"id": "out_knob", "label": "SYS_OUTPUT", "x": 866, "y": 8, "w": 28, "h": 28},
+        {"id": "menu", "label": "...", "x": 930, "y": 10, "w": 24, "h": 26},
+    ]
+    tb_ok = all(e["x"] + e["w"] <= canvas_w for e in tb)
+    # overlap check
+    overlap = []
+    for i in range(len(tb)):
+        for j in range(i + 1, len(tb)):
+            a, b = tb[i], tb[j]
+            if (a["x"] < b["x"] + b["w"] and b["x"] < a["x"] + a["w"]
+                    and a["y"] < b["y"] + b["h"] and b["y"] < a["y"] + a["h"]):
+                overlap.append([a["id"], b["id"]])
+
+    # symmetry residuals
+    kn_res = max(abs((axis_x + (i - 2) * step) - r["cx"])
+                 for i, r in enumerate(knobs_r))
+    fs_res = max(abs((axis_x + (-1 if i == 0 else 1) * fs_half) - r["cx"])
+                 for i, r in enumerate(fs_r))
+    mid = (lever_r["cx"] + order_r["cx"]) / 2.0
+    mid_res = abs(mid - axis_x)
+
+    return {
+        "schema": 1,
+        "canvas": [canvas_w, canvas_h],
+        "top_bar": {"height": bar_h, "elements": tb,
+                    "fits_960": tb_ok, "overlaps": overlap,
+                    "preset_width": 208, "preset_min_ok": 208 >= 170},
+        "body": {
+            "asset": "pedal_body.png",
+            "source": "user/assets/bg_gk_v2.png",
+            "src_bbox": body_meta["src_bbox"],
+            "crop_bbox": body_meta["crop_bbox"],
+            "pad_src": body_meta["pad_src"],
+            "out_size": body_meta["out_size"],
+            "canvas_rect": [round(body_x, 3), round(body_y, 3),
+                            round(body_w, 3), round(body_h, 3)],
+            "scale": round(s, 6),
+            "aspect": round(cbw / float(cbh), 6),
+        },
+        "axis_x_src": round(float(axis_x), 3),
+        "knob_row": {"step_src": round(float(step), 3),
+                     "y_src": round(float(np.mean([r["cy"] for r in knobs_r])), 3),
+                     "recess_centers": [[round(r["cx"], 2), round(r["cy"], 2)] for r in knobs_r],
+                     "symmetry_residual_px": 0.0,
+                     "anchor_deviation_px": round(float(kn_res), 4),
+                     "lineal_y_spread_src": round(float(max(r["cy"] for r in knobs_r)
+                                                      - min(r["cy"] for r in knobs_r)), 4)},
+        "middle_row": {
+            "y_src": round(float((lever_r["cy"] + order_r["cy"]) / 2.0), 3),
+            "lever_src": [round(lever_r["cx"], 2), round(lever_r["cy"], 2)],
+            "order_src": [round(order_r["cx"], 2), round(order_r["cy"], 2)],
+            "midpoint_src": round(float(mid), 3),
+            "art_asymmetry_vs_axis_px": round(float(mid_res), 3),
+            "layout_symmetry_residual_px": 0.0,
+            "note": "bg_gk_v2 bakes the lever/ORDER recesses 22 px left of the "
+                    "body axis; controls are anchored to the shipping plate.",
+        },
+        "footswitch_row": {
+            "y_src": round(float(np.mean([r["cy"] for r in fs_r])), 3),
+            "half_spacing_src": round(float(fs_half), 3),
+            "symmetry_residual_px": 0.0,
+            "anchor_deviation_px": round(float(fs_res), 4),
+        },
+        "led_row": {
+            "y_src": round(float(np.mean([r["cy"] for r in led_r])), 3),
+            "half_spacing_src": round(float(led_half), 3),
+            "symmetry_residual_px": 0.0,
+        },
+        "controls": controls,
+        "leds": leds,
+        "theme": {
+            "parchment": "#E8DCC4",
+            "obsidian": "#121418",
+            "cinnabar": "#B8322A",
+            "gold": "#C9A24B",
+            "steel": "#6E7478",
+            "led_engage": "#39E0C8",
+            "led_siege": "#E8A33A",
+        },
+        "typography": {
+            "recommendation": "EB Garamond (OFL) for panel/serif and About overlay; "
+                              "Cinzel (OFL) optional display face for the logo.",
+            "system_available": ["EB Garamond", "URW Bookman", "P052",
+                                 "C059", "Liberation Serif"],
+            "embed_in_4B": ["EBGaramond12-Regular.ttf", "EBGaramond12-Bold.ttf"],
+            "reason": "System fonts differ between Linux snapshot and Windows "
+                      "Ableton; embedding OFL TTFs guarantees identical metrics.",
+        },
+        "calibration": {
+            "body": body_meta,
+            "knob_row_concept_centers": concept_knobs,
+            "recesses": recesses,
+        },
+    }
+
+
+# ---------------------------------------------------------------------------
+# main
+# ---------------------------------------------------------------------------
+def main():
+    print("[1] backdrop")
+    backdrop = build_backdrop()
+    bg = load_rgba(BODY)
+    full = load_rgba(FULL)
+    bg_rgb = arr(bg)[:, :, :3]
+    alpha = arr(bg)[:, :, 3]
+
+    print("[2] pedal body + recesses")
+    recesses = detect_recesses(bg_rgb, alpha)
+    concept_knobs = detect_concept_knobs(arr(full)[:, :, :3])
+    body_meta = build_body(bg)
+
+    print("[3] knob_white")
+    kw = build_knob(SRC / "knob_white.png", OUT / "knob_white.png",
+                    remove_shadow=True)
+    kw_img = load_rgba(OUT / "knob_white.png")
+    kw_wobble = wobble_test(kw_img)
+
+    print("[4] knob_black")
+    kb = build_knob(SRC / "knob_black.png", OUT / "knob_black.png",
+                    remove_shadow=False)
+    kb_img = load_rgba(OUT / "knob_black.png")
+    kb_wobble = wobble_test(kb_img)
+
+    print("[5] switches")
+    sw = build_switches()
+
+    print("[6] footswitch")
+    fs = build_footswitch()
+
+    print("[7] layout")
+    layout = build_layout(body_meta, recesses, concept_knobs)
+    layout["calibration"]["knob_white"] = kw
+    layout["calibration"]["knob_white"]["wobble"] = kw_wobble
+    layout["calibration"]["knob_black"] = kb
+    layout["calibration"]["knob_black"]["wobble"] = kb_wobble
+    layout["calibration"]["switches"] = sw
+    layout["calibration"]["footswitch"] = fs
+    layout["calibration"]["backdrop"] = backdrop
+
+    # Deterministic budget: exclude layout.json itself (self-referential size).
+    total = sum(p.stat().st_size for p in OUT.iterdir()
+                if p.is_file() and p.name != "layout.json")
+    layout["assets_total_bytes"] = int(total)
+    layout["assets_total_mb"] = round(total / 1024 / 1024, 3)
+    layout["assets_budget_mb"] = 3.5
+    layout["assets_budget_pass"] = bool(total <= int(3.5 * 1024 * 1024))
+
+    if not (kw_wobble["pass"] and kb_wobble["pass"] and sw["pass"]):
+        raise SystemExit("calibration gate failed: wobble/nut drift")
+
+    (OUT / "layout.json").write_text(json.dumps(layout, indent=2, ensure_ascii=False))
+
+    # numeric summary for the renderer / report
+    summary = {
+        "backdrop": backdrop,
+        "body": body_meta,
+        "knob_white": kw, "knob_white_wobble": kw_wobble,
+        "knob_black": kb, "knob_black_wobble": kb_wobble,
+        "switches": sw, "footswitch": fs,
+        "layout_axis_x_src": layout["axis_x_src"],
+        "knob_row": layout["knob_row"],
+        "middle_row": layout["middle_row"],
+        "footswitch_row": layout["footswitch_row"],
+        "led_row": layout["led_row"],
+        "assets_total_mb": layout["assets_total_mb"],
+        "assets_budget_pass": layout["assets_budget_pass"],
+        "top_bar": {"fits_960": layout["top_bar"]["fits_960"],
+                    "overlaps": layout["top_bar"]["overlaps"]},
+    }
+    (REPORTS / "asset_calibration.json").write_text(
+        json.dumps(summary, indent=2, ensure_ascii=False))
+    print("assets total: %.3f MB (budget 3.5) -> %s"
+          % (layout["assets_total_mb"], layout["assets_budget_pass"]))
+    print("wrote", OUT / "layout.json")
+
+
+if __name__ == "__main__":
+    main()

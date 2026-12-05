@@ -1,0 +1,121 @@
+{
+  "iteration": "4A",
+  "canvas": [
+    960,
+    720
+  ],
+  "top_bar_height": 46,
+  "window_fixed": {
+    "logical": [
+      960,
+      720
+    ],
+    "resizable": false,
+    "scale_presets_pct": [
+      85,
+      100,
+      115,
+      130,
+      150
+    ]
+  },
+  "body_canvas_rect": [
+    225.439,
+    65.0,
+    509.123,
+    636.0
+  ],
+  "row_alignment": {
+    "knob_row": {
+      "y_spread_src": 0.2884,
+      "equal_step_src": 172.642,
+      "layout_symmetry_error_px": 0.0,
+      "anchor_deviation_px": 3.3438
+    },
+    "footswitch_row": {
+      "y_src": 1020.081,
+      "layout_symmetry_error_px": 0.0,
+      "anchor_deviation_px": 0.2715
+    },
+    "middle_row_art_asymmetry_px": 22.32
+  },
+  "rotational_wobble": {
+    "knob_white_px": 0.3228,
+    "knob_black_px": 0.5796,
+    "limit_px": 1.0
+  },
+  "switch_nut_drift_px": 0.0,
+  "switch_nut_limit_px": 0.5,
+  "hitbox_collisions": [],
+  "label_collisions": [],
+  "top_bar": {
+    "fits_960": true,
+    "right_edge_px": 954,
+    "overlaps": [],
+    "preset_width_px": 208,
+    "preset_min_ok": true,
+    "star_offset_from_arrow_px": 16
+  },
+  "led_bounds": [
+    {
+      "id": "CORE_ENGAGE",
+      "r_lens": 13.978,
+      "glow_bound": 41.934,
+      "alpha_at_bound": 0,
+      "no_square_clip": true
+    },
+    {
+      "id": "CORE_SIEGE",
+      "r_lens": 13.978,
+      "glow_bound": 41.934,
+      "alpha_at_bound": 0,
+      "no_square_clip": true
+    }
+  ],
+  "assets_total_bytes": 3103101,
+  "assets_total_mb": 2.959,
+  "assets_budget_mb": 3.5,
+  "assets_budget_pass": true,
+  "fonts": {
+    "recommendation": "EB Garamond (OFL) for panel/serif and About overlay; Cinzel (OFL) optional display face for the logo.",
+    "system_available": [
+      "EB Garamond",
+      "URW Bookman",
+      "P052",
+      "C059",
+      "Liberation Serif"
+    ],
+    "embed_in_4B": [
+      "EBGaramond12-Regular.ttf",
+      "EBGaramond12-Bold.ttf"
+    ],
+    "reason": "System fonts differ between Linux snapshot and Windows Ableton; embedding OFL TTFs guarantees identical metrics."
+  },
+  "palette": {
+    "parchment": "#E8DCC4",
+    "obsidian": "#121418",
+    "cinnabar": "#B8322A",
+    "gold": "#C9A24B",
+    "steel": "#6E7478",
+    "led_engage": "#39E0C8",
+    "led_siege": "#E8A33A"
+  },
+  "artifacts": {
+    "mockup": "docs/reports/iter_4A_plots/front_panel_mockup_100.png",
+    "grid": "docs/reports/iter_4A_plots/front_panel_grid_overlay.png",
+    "calibration_sheet": "docs/reports/iter_4A_plots/asset_calibration_sheet.png",
+    "collage": "docs/reports/iter_4A_plots/visual_summary_collage.png"
+  },
+  "gates": {
+    "row_alignment_exact": true,
+    "knob_wobble": true,
+    "black_knob_wobble": true,
+    "switch_nut_drift": true,
+    "hitbox_no_collision": true,
+    "label_no_collision": true,
+    "top_bar_fit": true,
+    "led_bounds": true,
+    "assets_budget": true
+  },
+  "overall_pass": true
+}

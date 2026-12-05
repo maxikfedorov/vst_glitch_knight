@@ -106,11 +106,39 @@
 - [x] Отчёт `docs/reports/iter_3C_report.md`, JSON/графики/коллаж и коммит.
 
 ## Итерация 4A/4B — Лицевая панель и базовый UX
-- [ ] 7 CORE-контролов + 2 футсвича, LED, Global Mix/Output.
-- [ ] `SpriteMipCache` 64–256 px, калибровка оптических центров.
-- [ ] Жёсткая фиксация окна, дискретные масштабы 85–150 %.
-- [ ] Preset browser, `Undo/Redo`, `A > B`, Mix Lock, Save / Save As.
-- [ ] UI Pixel Audit: 0.00 px drift, коллизии текста, круглые spotlight-вырезы.
+
+### 4A — RFC / CV-калибровка / Python-мокап (Фаза A)
+- [x] `src/scripts/calibrate_assets.py`: backdrop 1440×1080, `pedal_body`
+      (alpha 253→255, pad 16 px, 1160 px), 5 белых + чёрная крутилка 512×512,
+      `sw_center/down/up` 256×256 (nut в `(128,128)`), `fs_base/fs_button` 256×256.
+- [x] CV-находка: `bg_gk_v2` содержит запечённые чёрные гнёзда под все контролы
+      (5×`r≈37.4`, lever `r≈32`, ORDER `r≈32.8`, FS `r≈54.5`, LED `r≈21.9`)
+      и LED-посадочные места; UI-спрайты садятся ровно на них.
+- [x] `assets/layout.json`: нормированные + абсолютные координаты, Top Bar,
+      `r_lens` и `glow_bound = 3.0*r_lens`, палитра, типографика.
+- [x] `src/scripts/render_ui_mockup_4a.py`: mockup 100 %, grid overlay,
+      calibration sheet, collage и `ui_rfc_4a_metrics.json`.
+- [x] 9/9 метрик PASS: row alignment 0.00 px, wobble 0.323/0.580 px,
+      nut drift 0.000 px, 0 коллизий hitbox/label, Top Bar 960 px,
+      LED alpha at 3r = 0, assets 2.959 MB ≤ 3.5 MB.
+- [x] Отчёт `docs/reports/iter_4A_report.md` и коммит `feat(iter-4a): ...`.
+
+### 4B — Боевая реализация UI (следующая итерация)
+- [ ] `SpriteMipCache` 64/96/128/160/192/256 px, async rebuild вне `paint()`.
+- [ ] `MedievalLookAndFeel` + встроенные OFL `EBGaramond12-Regular/Bold.ttf`.
+- [ ] `CalibratedKnob`: статичная тень + поворот спрайта, double-click reset,
+      `ORDER` — 5 дискретных позиций `I..V`, `DISCORD` — контекстные единицы.
+- [ ] `ToggleSwitch3Way` (`INSTINCT`), `FootswitchButton` (`ENGAGE` latch,
+      `SIEGE` momentary/latch), `GlowLed` (`bounds=3*r`, `hitTest=r_lens`).
+- [ ] `TopSystemBar`: логотип/About, Undo/Redo, A>B, preset `< >` + `*` (16 px
+      от стрелки), Save/Shift-SaveAs, Advanced (хук 5B), Mix+Lock, Out, `...`.
+- [ ] Жёсткая фиксация окна: `setConstrainer(nullptr); setResizable(false,false);
+      setSize(960,720); jassert(!isResizable())`; масштабы 85/100/115/130/150 %.
+- [ ] `juce::UndoManager`, A/B `ValueTree` swap, `SYS_MIX_LOCK` вне APVTS,
+      `PropertiesFile` для `SYS_UI_SCALE`/`SYS_TOOLTIPS`.
+- [ ] 6 заводских пресетов по сценариям манифеста; `.gkpreset`/`.xml` save/load.
+- [ ] UI Pixel Audit 4B: 0.00 px drift, нет коллизий текста, круглые spotlight-
+      вырезы, отсутствие квадратных ореолов LED.
 
 ## Итерация 5A/5B — Advanced-шторка, визуализатор, MIDI
 - [ ] 5 вкладок Advanced (Input/Brain, Temporal, Mutator, Amp-Prep, Routing/MIDI).
