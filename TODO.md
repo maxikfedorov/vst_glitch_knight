@@ -232,7 +232,8 @@
       right-panel fill `304×314`, vertical align `386…700` (все колонки),
       assets **`3.265 MB`** (`0` новых растров),
       base preserved (Top Bar diff `0.0`, related knobs diff `0.0`).
-- [x] Отчёт `docs/reports/iter_5A_report.md`; коммит артефактов `35f2597`.
+- [x] Отчёт `docs/reports/iter_5A_report.md`; коммиты `35f2597`, `2b1b07b`,
+      `cf73d47` (выравнивание колонок и `6×` превью).
 
 ### 5B — Боевая реализация Advanced + MIDI CC Learn
 - [ ] `AdvancedDrawer` (QWidget без QWidget в JUCE: `Component`):
