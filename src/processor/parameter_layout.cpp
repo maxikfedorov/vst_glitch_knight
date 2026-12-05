@@ -96,7 +96,7 @@ juce::AudioProcessorValueTreeState::ParameterLayout createParameterLayout()
     addChoice (l, "ADV_CLEAVE_DIV", "Cleave Division",
                juce::StringArray { "1/64", "1/32", "1/32T", "1/16", "1/16T", "1/8", "1/4" }, 3);
     addLinear (l, "ADV_XFADE_MS", "Loop Crossfade", 1.0f, 8.0f, 0.01f, 3.0f, "ms");
-    addBool (l, "ADV_ZC_SNAP", "Zero-Crossing Snap", true);
+    addBool (l, "ADV_ZC_SNAP", "Zero-Crossing Snap", false);
     addChoice (l, "ADV_DRIFT_SHAPE", "Drift Shape",
                juce::StringArray { "Tape-Stop", "Pitch-Up", "Random-Chop", "Reverse" }, 0);
     addLinear (l, "ADV_THRU_DUCK", "Thru / Duck", 0.0f, 100.0f, 0.01f, 50.0f, "%");

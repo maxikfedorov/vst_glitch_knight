@@ -30,7 +30,7 @@ bool GlitchKnightProcessor::isBusesLayoutSupported (const BusesLayout& layouts) 
 }
 
 void GlitchKnightProcessor::processBlock (juce::AudioBuffer<float>& buffer,
-                                          juce::MidiBuffer&)
+                                          juce::MidiBuffer& midi)
 {
     juce::ScopedNoDenormals noDenormals;
 
@@ -45,9 +45,16 @@ void GlitchKnightProcessor::processBlock (juce::AudioBuffer<float>& buffer,
         return;
 
     fillSnapshot (apvts, snapshot);
+
+    double bpm = 120.0;
+    if (auto* ph = getPlayHead())
+        if (auto pos = ph->getPosition())
+            if (auto b = pos->getBpm())
+                bpm = *b;
+
     engine.processBlock (buffer.getArrayOfReadPointers(),
                          buffer.getArrayOfWritePointers(),
-                         numIn, numSamples, snapshot);
+                         numIn, numSamples, snapshot, bpm, &midi);
 }
 
 juce::AudioProcessorEditor* GlitchKnightProcessor::createEditor()

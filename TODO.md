@@ -35,17 +35,17 @@
 - [x] Отчёт `docs/reports/iter_2A_report.md`.
 
 ## Итерация 2B — DSP Foundation в C++20 (Stage 0, Brain, SIEGE, PURGE)
-- [ ] `InputStage`: DC-blocker 20 Hz, Input Trim, Input Gate 0.5 ms + гистерезис 6 dB, headroom guard.
-- [ ] `DiBrain`: BPF 150 Hz–4 kHz, Fast/Slow env, STRIKE/TAIL/ENVELOPE, level-independent калибровка.
-- [ ] `TemporalCore`: ring buffer 2^N до 192 kHz, Lagrange-4, Hann xfade 3 ms, ZC-snap, 4 drift-режима.
-- [ ] `TemporalCore`: THRU/Duck по Envelope, feedback ≤ 0.96 с DC/LPF/tanh, engage fade 5 ms.
-- [ ] `AmpPrepStage`: PURGE HPF/LPF/Mid-Focus, Pick-Tap, Pre-Sat (2x oversampling), ручные ADV-параметры.
-- [ ] `SafetyLimiter`: knee 0.80, ceiling −0.1 dBFS, NaN/Inf flush, denormal guard.
-- [ ] `ParamSmoother`: 15 ms уровни/микс, 40–70 ms частоты/время; кроссфейд CORE_ENGAGE 5–10 ms.
-- [ ] Глобальные SYS_MIX / SYS_OUTPUT и mono/stereo контракт (wet mono, dry stereo).
-- [ ] `gk_cli`: `--event <sec>:<PARAM_ID>=<VALUE>` (повторяемый) и `--bpm <float>`.
-- [ ] Автотесты 2B: Null, Silence Sweep, Clickless Engage/SIEGE, Feedback Torture, Multi-SR/Block, CPU RTF.
-- [ ] Обновить Windows VST3/Standalone и передеплоить в `C:\Program Files\Common Files\VST3`.
+- [x] `InputStage`: DC-blocker 20 Hz, Input Trim, Input Gate 0.5 ms + гистерезис 6 dB, headroom guard.
+- [x] `DiBrain`: BPF 150 Hz–4 kHz, Fast/Slow env, STRIKE/TAIL/ENVELOPE, level-independent калибровка.
+- [x] `TemporalCore`: ring buffer 2^N до 192 kHz, Lagrange-4, Hann xfade 3 ms, ZC-snap, 4 drift-режима.
+- [x] `TemporalCore`: THRU/Duck по Envelope, feedback ≤ 0.96 с DC/LPF/tanh, engage fade 5 ms.
+- [x] `AmpPrepStage`: PURGE HPF/LPF/Mid-Focus, Pick-Tap, Pre-Sat (2x oversampling), ручные ADV-параметры.
+- [x] `SafetyLimiter`: knee 0.80, ceiling −0.1 dBFS, NaN/Inf flush, denormal guard.
+- [x] `ParamSmoother`: 15 ms уровни/микс, 40–70 ms частоты/время; кроссфейд CORE_ENGAGE 5–10 ms.
+- [x] Глобальные SYS_MIX / SYS_OUTPUT и mono/stereo контракт (wet mono, dry stereo).
+- [x] `gk_cli`: `--event <sec>:<PARAM_ID>=<VALUE>` (повторяемый) и `--bpm <float>`.
+- [x] Автотесты 2B: Null, Silence Sweep, Clickless Engage/SIEGE, Feedback Torture, Multi-SR/Block, CPU RTF.
+- [x] Обновить Windows VST3/Standalone и передеплоить в `C:\Program Files\Common Files\VST3`.
 
 ## Итерация 3A — RFC и Python-прототип Stage 2 (Harmonic Mutator)
 - [ ] SCREAM: двухголовый pitch shifter 18–25 ms, cosine xfade, 7 ступеней + micro cents.

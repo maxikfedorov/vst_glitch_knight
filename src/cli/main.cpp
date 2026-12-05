@@ -5,21 +5,33 @@
 #include <iostream>
 #include <map>
 #include <string>
+#include <vector>
+#include <algorithm>
 
 #include "glitch_knight_engine.h"
 
 namespace
 {
+struct Event
+{
+    double seconds = 0.0;
+    std::string id;
+    float value = 0.0f;
+};
+
 struct Options
 {
     juce::String inPath;
     juce::String outPath;
     juce::String jsonPath;
+    juce::String telemetryPath;
     double sampleRate = 44100.0;
+    double bpm = 120.0;
     int blockSize = 512;
     double tailSeconds = 0.0;
     bool haveSr = false;
     std::map<std::string, float> params;
+    std::vector<Event> events;
     bool haveSweep = false;
     std::string sweepId;
     float sweepA = 0.0f, sweepB = 1.0f;
@@ -37,9 +49,11 @@ float rmsOf (const juce::AudioBuffer<float>& b, int start, int num)
 {
     double s = 0.0;
     for (int ch = 0; ch < b.getNumChannels(); ++ch)
-        s += (double) b.getRMSLevel (ch, start, num) * (double) b.getRMSLevel (ch, start, num);
-    return b.getNumChannels() > 0
-               ? (float) std::sqrt (s / (double) b.getNumChannels()) : 0.0f;
+    {
+        const auto r = (double) b.getRMSLevel (ch, start, num);
+        s += r * r;
+    }
+    return b.getNumChannels() > 0 ? (float) std::sqrt (s / (double) b.getNumChannels()) : 0.0f;
 }
 
 float toDb (float v)
@@ -49,40 +63,61 @@ float toDb (float v)
 
 void setSnapshotValue (gk::ParameterSnapshot& s, const std::string& id, float v)
 {
-    if      (id == "CORE_WRATH")    s.core_wrath = v;
-    else if (id == "CORE_DISCORD")  s.core_discord = v;
-    else if (id == "CORE_CLEAVE")   s.core_cleave_ms = v;
-    else if (id == "CORE_DECAY")    s.core_decay = v;
-    else if (id == "CORE_PURGE")    s.core_purge = v;
-    else if (id == "CORE_INSTINCT") s.core_instinct = (int) std::lround (v);
-    else if (id == "CORE_ORDER")    s.core_order = (int) std::lround (v);
-    else if (id == "CORE_ENGAGE")   s.core_engage = v > 0.5f;
-    else if (id == "CORE_SIEGE")    s.core_siege = v > 0.5f;
-    else if (id == "SYS_MIX")       s.sys_mix = v;
-    else if (id == "SYS_OUTPUT")    s.sys_output_db = v;
-    else if (id == "SYS_MIDI_CHANNEL") s.sys_midi_channel = (int) std::lround (v);
+    const bool b = v > 0.5f;
+    const int i = (int) std::lround (v);
+    if      (id == "CORE_WRATH") s.core_wrath = v;
+    else if (id == "CORE_DISCORD") s.core_discord = v;
+    else if (id == "CORE_CLEAVE") s.core_cleave_ms = v;
+    else if (id == "CORE_DECAY") s.core_decay = v;
+    else if (id == "CORE_PURGE") s.core_purge = v;
+    else if (id == "CORE_INSTINCT") s.core_instinct = i;
+    else if (id == "CORE_ORDER") s.core_order = i;
+    else if (id == "CORE_ENGAGE") s.core_engage = b;
+    else if (id == "CORE_SIEGE") s.core_siege = b;
+    else if (id == "SYS_MIX") s.sys_mix = v;
+    else if (id == "SYS_OUTPUT") s.sys_output_db = v;
+    else if (id == "SYS_MIDI_CHANNEL") s.sys_midi_channel = i;
     else if (id == "ADV_INPUT_TRIM") s.adv_input_trim_db = v;
+    else if (id == "ADV_GATE_ENABLE") s.adv_gate_enable = b;
     else if (id == "ADV_GATE_THRESHOLD") s.adv_gate_threshold_db = v;
+    else if (id == "ADV_GATE_RELEASE") s.adv_gate_release_ms = v;
     else if (id == "ADV_BRAIN_SENS") s.adv_brain_sens = v;
     else if (id == "ADV_BRAIN_ATTACK") s.adv_brain_attack_ms = v;
     else if (id == "ADV_BRAIN_RELEASE") s.adv_brain_release_ms = v;
+    else if (id == "ADV_BRAIN_BPF_LO") s.adv_brain_bpf_lo = v;
+    else if (id == "ADV_BRAIN_BPF_HI") s.adv_brain_bpf_hi = v;
+    else if (id == "ADV_BRAIN_MIDI") s.adv_brain_midi = b;
+    else if (id == "ADV_SIEGE_LATCH") s.adv_siege_latch = b;
+    else if (id == "ADV_BPM_SYNC") s.adv_bpm_sync = b;
+    else if (id == "ADV_CLEAVE_DIV") s.adv_cleave_div = i;
     else if (id == "ADV_XFADE_MS") s.adv_xfade_ms = v;
+    else if (id == "ADV_ZC_SNAP") s.adv_zc_snap = b;
+    else if (id == "ADV_DRIFT_SHAPE") s.adv_drift_shape = i;
+    else if (id == "ADV_THRU_DUCK") s.adv_thru_duck = v;
     else if (id == "ADV_TEMPORAL_FB") s.adv_temporal_fb = v;
+    else if (id == "ADV_DRIFT_CENTS") s.adv_drift_cents = v;
     else if (id == "ADV_PITCH_MIX") s.adv_pitch_mix = v;
+    else if (id == "ADV_PITCH_SMOOTH") s.adv_pitch_smooth = b;
     else if (id == "ADV_PITCH_MICRO") s.adv_pitch_micro = v;
     else if (id == "ADV_COMB_DELAY") s.adv_comb_delay_ms = v;
     else if (id == "ADV_COMB_FEEDBACK") s.adv_comb_feedback = v;
     else if (id == "ADV_RING_FS_MORPH") s.adv_ring_fs_morph = v;
-    else if (id == "ADV_BIT_DEPTH") s.adv_bit_depth = (int) std::lround (v);
+    else if (id == "ADV_BIT_DEPTH") s.adv_bit_depth = i;
     else if (id == "ADV_SR_REDUCE") s.adv_sr_reduce = v;
     else if (id == "ADV_CRUSH_MIX") s.adv_crush_mix = v;
+    else if (id == "ADV_MIDI_PITCH_FOLLOW") s.adv_midi_pitch_follow = b;
     else if (id == "ADV_HPF_MANUAL") s.adv_hpf_manual_hz = v;
     else if (id == "ADV_LPF_MANUAL") s.adv_lpf_manual_hz = v;
     else if (id == "ADV_MID_FREQ") s.adv_mid_freq_hz = v;
     else if (id == "ADV_MID_GAIN") s.adv_mid_gain_db = v;
     else if (id == "ADV_PICK_BLEND") s.adv_pick_blend = v;
     else if (id == "ADV_PRE_SAT_DRIVE") s.adv_pre_sat_drive = v;
+    else if (id == "ADV_PURGE_LINK") s.adv_purge_link = b;
+    else if (id == "ADV_SIGNAL_ORDER") s.adv_signal_order = i;
     else if (id == "ADV_STEREO_SPREAD") s.adv_stereo_spread = v;
+    else if (id == "ADV_MIDI_NOTE_MIN") s.adv_midi_note_min = i;
+    else if (id == "ADV_MIDI_NOTE_MAX") s.adv_midi_note_max = i;
+    else if (id == "ADV_PITCHBEND_RANGE") s.adv_pitchbend_range = v;
 }
 
 bool parseArgs (int argc, char** argv, Options& o)
@@ -103,21 +138,35 @@ bool parseArgs (int argc, char** argv, Options& o)
         if (a == "--in") o.inPath = next ("--in");
         else if (a == "--out") o.outPath = next ("--out");
         else if (a == "--json-metrics") o.jsonPath = next ("--json-metrics");
+        else if (a == "--dump-telemetry") o.telemetryPath = next ("--dump-telemetry");
         else if (a == "--sr") { o.sampleRate = next ("--sr").getDoubleValue(); o.haveSr = true; }
+        else if (a == "--bpm") o.bpm = next ("--bpm").getDoubleValue();
         else if (a == "--block-size") o.blockSize = next ("--block-size").getIntValue();
         else if (a == "--tail") o.tailSeconds = next ("--tail").getDoubleValue();
         else if (a == "--param")
         {
             auto kv = next ("--param");
-            auto idx = kv.indexOfChar ('=');
+            const int idx = kv.indexOfChar ('=');
             if (idx <= 0) { std::cerr << "bad --param\n"; return false; }
             o.params[kv.substring (0, idx).toStdString()] = kv.substring (idx + 1).getFloatValue();
+        }
+        else if (a == "--event")
+        {
+            auto spec = next ("--event");
+            const int colon = spec.indexOfChar (':');
+            const int eq = spec.indexOfChar ('=');
+            if (colon <= 0 || eq <= colon) { std::cerr << "bad --event\n"; return false; }
+            Event e;
+            e.seconds = spec.substring (0, colon).getDoubleValue();
+            e.id = spec.substring (colon + 1, eq).toStdString();
+            e.value = spec.substring (eq + 1).getFloatValue();
+            o.events.push_back (e);
         }
         else if (a == "--sweep")
         {
             auto spec = next ("--sweep");
-            auto eq = spec.indexOfChar ('=');
-            auto colon = spec.indexOfChar (':');
+            const int eq = spec.indexOfChar ('=');
+            const int colon = spec.indexOfChar (':');
             if (eq <= 0 || colon <= eq) { std::cerr << "bad --sweep\n"; return false; }
             o.sweepId = spec.substring (0, eq).toStdString();
             o.sweepA = spec.substring (eq + 1, colon).getFloatValue();
@@ -127,8 +176,9 @@ bool parseArgs (int argc, char** argv, Options& o)
         else if (a == "--help" || a == "-h")
         {
             std::cout << "gk_cli --in in.wav --out out.wav [--json-metrics m.json]\n"
-                         "       [--sr Hz] [--block-size N] [--tail sec]\n"
-                         "       [--param ID=VAL ...] [--sweep ID=A:B]\n";
+                         "       [--sr Hz] [--bpm BPM] [--block-size N] [--tail sec]\n"
+                         "       [--param ID=VAL ...] [--sweep ID=A:B]\n"
+                         "       [--event sec:ID=VAL ...] [--dump-telemetry t.json]\n";
             return false;
         }
         else
@@ -146,6 +196,9 @@ int main (int argc, char** argv)
     Options o;
     if (! parseArgs (argc, argv, o))
         return 2;
+
+    std::stable_sort (o.events.begin(), o.events.end(),
+                      [] (const Event& a, const Event& b) { return a.seconds < b.seconds; });
 
     juce::AudioFormatManager formats;
     formats.registerBasicFormats();
@@ -177,27 +230,69 @@ int main (int argc, char** argv)
     gk::GlitchKnightEngine engine;
     engine.prepare (sr, blockSize);
 
+    float strikeMax = 0.0f, tailMax = 0.0f, envMax = 0.0f;
+    long long siegeFrames = 0;
+    bool inputClip = false;
+    int eventsApplied = 0;
+    std::vector<double> telemTime;
+    std::vector<float> telemStrike, telemTail, telemEnv;
+    std::vector<int> telemSiege;
+    std::vector<float> telemSeam;
+    std::vector<int> telemWraps;
+
     const auto t0 = std::chrono::steady_clock::now();
-    for (int pos = 0; pos < totalFrames; pos += blockSize)
+    int pos = 0;
+    size_t ev = 0;
+    while (pos < totalFrames)
     {
-        const int n = juce::jmin (blockSize, totalFrames - pos);
+        auto sampleOf = [&] (const Event& e)
+        { return juce::jlimit (0, totalFrames, (int) std::lround (e.seconds * sr)); };
+
+        while (ev < o.events.size() && sampleOf (o.events[ev]) <= pos)
+        {
+            setSnapshotValue (snapshot, o.events[ev].id, o.events[ev].value);
+            ++ev;
+            ++eventsApplied;
+        }
+
+        int next = juce::jmin (totalFrames, pos + blockSize);
+        if (ev < o.events.size())
+        {
+            const int es = sampleOf (o.events[ev]);
+            if (es > pos && es < next)
+                next = es;
+        }
+        const int n = next - pos;
+
         if (o.haveSweep && totalFrames > 0)
         {
             const float t = (float) pos / (float) juce::jmax (1, totalFrames - 1);
-            const float v = o.sweepA + (o.sweepB - o.sweepA) * t;
-            setSnapshotValue (snapshot, o.sweepId, v);
+            setSnapshotValue (snapshot, o.sweepId, o.sweepA + (o.sweepB - o.sweepA) * t);
         }
 
         float* ptrs[2] = { buffer.getWritePointer (0, pos),
                            channels > 1 ? buffer.getWritePointer (1, pos) : nullptr };
         const float* cptrs[2] = { buffer.getReadPointer (0, pos),
                                   channels > 1 ? buffer.getReadPointer (1, pos) : nullptr };
-        engine.processBlock (cptrs, ptrs, juce::jmin (channels, 2), n, snapshot);
+        engine.processBlock (cptrs, ptrs, juce::jmin (channels, 2), n, snapshot, o.bpm, nullptr);
+
+        strikeMax = juce::jmax (strikeMax, engine.getBrainStrike());
+        tailMax = juce::jmax (tailMax, engine.getBrainTail());
+        envMax = juce::jmax (envMax, engine.getBrainEnv());
+        if (engine.isSiegeActive()) siegeFrames += n;
+        inputClip = inputClip || engine.getInputClip();
+        telemTime.push_back ((double) pos / sr);
+        telemStrike.push_back (engine.getBrainStrike());
+        telemTail.push_back (engine.getBrainTail());
+        telemEnv.push_back (engine.getBrainEnv());
+        telemSiege.push_back (engine.isSiegeActive() ? 1 : 0);
+        telemSeam.push_back (engine.getSeamJump());
+        telemWraps.push_back (engine.getSeamCount());
+        pos = next;
     }
     const auto t1 = std::chrono::steady_clock::now();
     const double elapsed = std::chrono::duration<double> (t1 - t0).count();
 
-    // Metrics over the original input region.
     float maxDiff = 0.0f;
     int nonFinite = 0;
     for (int ch = 0; ch < channels; ++ch)
@@ -212,7 +307,6 @@ int main (int argc, char** argv)
         }
     }
 
-    // Write output.
     auto outFile = juce::File::getCurrentWorkingDirectory().getChildFile (o.outPath);
     outFile.deleteFile();
     std::unique_ptr<juce::FileOutputStream> stream (outFile.createOutputStream());
@@ -234,9 +328,9 @@ int main (int argc, char** argv)
     writer.reset();
 
     const float inPeak = peakOf (original, 0, inFrames);
-    const float inRms  = rmsOf (original, 0, inFrames);
+    const float inRms = rmsOf (original, 0, inFrames);
     const float outPeak = peakOf (buffer, 0, inFrames);
-    const float outRms  = rmsOf (buffer, 0, inFrames);
+    const float outRms = rmsOf (buffer, 0, inFrames);
     const double duration = (double) inFrames / sr;
     const double rtf = duration > 0.0 ? elapsed / duration : 0.0;
 
@@ -244,6 +338,7 @@ int main (int argc, char** argv)
     m->setProperty ("input", o.inPath);
     m->setProperty ("output", o.outPath);
     m->setProperty ("sample_rate", sr);
+    m->setProperty ("bpm", o.bpm);
     m->setProperty ("channels", channels);
     m->setProperty ("frames", totalFrames);
     m->setProperty ("input_frames", inFrames);
@@ -256,15 +351,47 @@ int main (int argc, char** argv)
     m->setProperty ("max_abs_diff", maxDiff);
     m->setProperty ("null_test_pass", maxDiff == 0.0f);
     m->setProperty ("non_finite_samples", nonFinite);
+    m->setProperty ("input_clip", inputClip);
     m->setProperty ("elapsed_s", elapsed);
     m->setProperty ("rtf", rtf);
     m->setProperty ("tail_seconds", o.tailSeconds);
     m->setProperty ("sweep_applied", o.haveSweep);
+    m->setProperty ("events_applied", eventsApplied);
+    m->setProperty ("brain_strike_max", strikeMax);
+    m->setProperty ("brain_tail_max", tailMax);
+    m->setProperty ("brain_env_max", envMax);
+    m->setProperty ("siege_active_frac", duration > 0.0
+                    ? (double) siegeFrames / (double) (totalFrames) : 0.0);
 
     const auto json = juce::JSON::toString (juce::var (m.get()), true);
     if (o.jsonPath.isNotEmpty())
-        juce::File::getCurrentWorkingDirectory().getChildFile (o.jsonPath)
-            .replaceWithText (json);
+        juce::File::getCurrentWorkingDirectory().getChildFile (o.jsonPath).replaceWithText (json);
+    if (o.telemetryPath.isNotEmpty())
+    {
+        juce::DynamicObject::Ptr t (new juce::DynamicObject());
+        juce::Array<juce::var> times, strikes, tails, envs, sieges, seams, wraps;
+        for (size_t k = 0; k < telemTime.size(); ++k)
+        {
+            times.add (telemTime[k]);
+            strikes.add (telemStrike[k]);
+            tails.add (telemTail[k]);
+            envs.add (telemEnv[k]);
+            sieges.add (telemSiege[k]);
+            seams.add (telemSeam[k]);
+            wraps.add (telemWraps[k]);
+        }
+        t->setProperty ("block_size", blockSize);
+        t->setProperty ("sample_rate", sr);
+        t->setProperty ("time", juce::var (times));
+        t->setProperty ("strike", juce::var (strikes));
+        t->setProperty ("tail", juce::var (tails));
+        t->setProperty ("envelope", juce::var (envs));
+        t->setProperty ("siege", juce::var (sieges));
+        t->setProperty ("seam_jump", juce::var (seams));
+        t->setProperty ("wraps", juce::var (wraps));
+        juce::File::getCurrentWorkingDirectory().getChildFile (o.telemetryPath)
+            .replaceWithText (juce::JSON::toString (juce::var (t.get()), true));
+    }
     std::cout << json << std::endl;
     return 0;
 }

@@ -59,7 +59,7 @@
 | `ADV_BPM_SYNC` | B | false / true | false | Синхронизация CLEAVE к BPM |
 | `ADV_CLEAVE_DIV` | C | `1/64`, `1/32`, `1/32T`, `1/16`, `1/16T`, `1/8`, `1/4` | `1/16` (3) | BPM-доля петли |
 | `ADV_XFADE_MS` | F | 1 … 8 ms | 3 ms | Микро-кроссфейд границ петли |
-| `ADV_ZC_SNAP` | B | false / true | true | Zero-Crossing Snap |
+| `ADV_ZC_SNAP` | B | false / true | **false** | Zero-Crossing Snap |
 | `ADV_DRIFT_SHAPE` | C | `Tape-Stop`, `Pitch-Up`, `Random-Chop`, `Reverse` | `Tape-Stop` | Кинетика дрейфа |
 | `ADV_THRU_DUCK` | F | 0 … 100 % | 50 % | Баланс live-thru / duck |
 | `ADV_TEMPORAL_FB` | F | 0 … 96 % | 0 % | Feedback петли (cap < 1.0) |

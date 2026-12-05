@@ -16,6 +16,11 @@ add_subdirectory(external/JUCE)
 # ---------------------------------------------------------------------------
 add_library(gk_dsp STATIC
     src/dsp/glitch_knight_engine.cpp
+    src/dsp/input_stage.cpp
+    src/dsp/di_brain.cpp
+    src/dsp/temporal_core.cpp
+    src/dsp/amp_prep_stage.cpp
+    src/dsp/safety_limiter.cpp
 )
 set_target_properties(gk_dsp PROPERTIES POSITION_INDEPENDENT_CODE ON)
 target_include_directories(gk_dsp PUBLIC
