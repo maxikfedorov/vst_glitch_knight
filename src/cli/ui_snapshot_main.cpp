@@ -108,8 +108,18 @@ int main (int argc, char** argv)
 
     if (argc > 2 && juce::String (argv[2]) == "--presets-audit")
     {
-        const bool ok = editor->runPresetsAudit (outDir.getChildFile ("presets_5b.json"));
+        const bool is5c = outDir.getFileName().containsIgnoreCase ("5c");
+        const bool ok = editor->runPresetsAudit (
+            outDir.getChildFile (is5c ? "presets_5c.json" : "presets_5b.json"));
         return ok ? 0 : 4;
+    }
+
+    if (argc > 2 && juce::String (argv[2]) == "--order-snap-test")
+    {
+        juce::String summary;
+        const bool ok = editor->runOrderSnapTest (summary);
+        std::cout << summary << " pass=" << (ok ? "true" : "false") << "\n";
+        return ok ? 0 : 7;
     }
 
     auto resetDefaultState = [&]
@@ -188,6 +198,64 @@ int main (int argc, char** argv)
         editor->setAdvancedOpenForSnapshot (true);
         editor->updateIndicatorsForSnapshot();
         if (! render (*editor, outDir.getChildFile ("ui_5b_tab2_scale_150.png")))
+            return 2;
+        editor->setUiScale (1.0f);
+        editor->setAdvancedOpenForSnapshot (false);
+        return 0;
+    }
+
+    if (argc > 2 && juce::String (argv[2]) == "--iter-5c")
+    {
+        resetDefaultState();
+        editor->setForceReadoutsForSnapshot (false);
+        editor->updateIndicatorsForSnapshot();
+        if (! render (*editor, outDir.getChildFile ("ui_5c_closed_100.png")))
+            return 2;
+
+        editor->setForceReadoutsForSnapshot (true);
+        editor->setAdvancedTelemetryForSnapshot (0.85f, 0.55f, 0.62f);
+        for (int tab = 0; tab < 5; ++tab)
+        {
+            editor->setAdvancedOpenForSnapshot (true);
+            editor->setAdvancedTabForSnapshot (tab);
+            editor->updateIndicatorsForSnapshot();
+            editor->snapAnimationsForSnapshot();
+            if (! render (*editor, outDir.getChildFile (
+                    "ui_5c_tab" + juce::String (tab + 1) + "_"
+                    + juce::StringArray { "input", "temporal", "mutator", "ampprep", "routing" }[tab]
+                    + "_100.png")))
+                return 2;
+        }
+
+        // Scroll III: five ORDER states, each a full tab snapshot + a probe.
+        editor->setAdvancedTabForSnapshot (2);
+        for (int order = 0; order < 5; ++order)
+        {
+            editor->setOrderForSnapshot (order);
+            editor->setAdvancedTelemetryForSnapshot (0.4f + 0.1f * (float) order, 0.5f, 0.7f);
+            if (! render (*editor, outDir.getChildFile (
+                    "ui_5c_tab3_order_" + juce::String (order) + ".png")))
+                return 2;
+            if (! editor->saveAdvScrollProbe (outDir.getChildFile (
+                    "probe_scroll3_order_" + juce::String (order) + ".png"), 2.0f))
+                return 2;
+        }
+        editor->setOrderForSnapshot (0);
+
+        // AMP-PREP unlinked / dimmed state.
+        editor->setAdvancedTabForSnapshot (3);
+        editor->setAdvancedLinkForSnapshot (false);
+        editor->setAdvancedTelemetryForSnapshot (0.75f, 0.4f, 0.5f);
+        if (! render (*editor, outDir.getChildFile ("ui_5c_tab4_unlinked_100.png")))
+            return 2;
+        editor->setAdvancedLinkForSnapshot (true);
+
+        // 150 % drawer scaling.
+        editor->setUiScale (1.5f);
+        editor->setAdvancedTabForSnapshot (1);
+        editor->setAdvancedOpenForSnapshot (true);
+        editor->updateIndicatorsForSnapshot();
+        if (! render (*editor, outDir.getChildFile ("ui_5c_tab2_scale_150.png")))
             return 2;
         editor->setUiScale (1.0f);
         editor->setAdvancedOpenForSnapshot (false);

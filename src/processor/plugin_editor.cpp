@@ -11,6 +11,7 @@
 #include "ui_theme.h"
 #include "ui_drawing.h"
 #include "BinaryData.h"
+#include <cmath>
 
 namespace gk
 {
@@ -676,6 +677,44 @@ bool GlitchKnightEditor::runCcLearnTest()
               << " survived_preset=" << (survivedPreset ? "true" : "false")
               << " pass=" << (pass ? "true" : "false") << "\n";
     return pass;
+}
+
+bool GlitchKnightEditor::runOrderSnapTest (juce::String& summary)
+{
+    if (orderSwitch == nullptr)
+        return false;
+
+    bool ok = true;
+    float maxErr = 0.0f;
+    juce::String rows;
+    for (int i = 0; i < 5; ++i)
+    {
+        setOrderForSnapshot (i);
+        const float expected = LayoutData::instance().orderAngleDeg[i];
+        float err = std::abs (orderSwitch->getCurrentAngle() - expected);
+        if (err > 180.0f) err = std::abs (err - 360.0f);
+        maxErr = juce::jmax (maxErr, err);
+        if (err >= 1.6f || orderSwitch->isAnimating())
+            ok = false;
+        rows << " pos" << i << "=" << juce::String (orderSwitch->getCurrentAngle(), 2)
+             << "/" << juce::String (expected, 2);
+    }
+
+    // Mechanical barriers: stepping far past either end must clamp.
+    setOrderForSnapshot (4);
+    const int hiBefore = orderSwitch->getIndex();
+    orderSwitch->stepPositionBy (5);
+    const int hiAfter = orderSwitch->getIndex();
+    setOrderForSnapshot (3);
+    const int loBefore = orderSwitch->getIndex();
+    orderSwitch->stepPositionBy (-5);
+    const int loAfter = orderSwitch->getIndex();
+    const bool barriers = (hiBefore == hiAfter) && (loBefore == loAfter);
+    ok = ok && barriers;
+
+    summary = "ORDER_SNAP max_err_deg=" + juce::String (maxErr, 3)
+            + " barriers=" + (barriers ? "true" : "false") + rows;
+    return ok;
 }
 
 bool GlitchKnightEditor::runPresetsAudit (const juce::File& jsonFile)

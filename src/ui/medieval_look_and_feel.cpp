@@ -35,12 +35,12 @@ juce::Font MedievalLookAndFeel::getTextButtonFont (juce::TextButton&, int button
 
 juce::Font MedievalLookAndFeel::getComboBoxFont (juce::ComboBox&)
 {
-    return theme::bodyFont (14.0f);
+    return theme::bodyFont (13.4f);
 }
 
 juce::Font MedievalLookAndFeel::getPopupMenuFont()
 {
-    return theme::bodyFont (14.0f);
+    return theme::bodyFont (13.4f);
 }
 
 void MedievalLookAndFeel::drawButtonBackground (juce::Graphics& g, juce::Button& b,

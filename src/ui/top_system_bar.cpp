@@ -20,7 +20,7 @@ void drawChevron (juce::Graphics& g, juce::Rectangle<float> r, bool left, juce::
 {
     const float cx = r.getCentreX();
     const float cy = r.getCentreY();
-    const float w = r.getHeight() * 0.27f;
+    const float w = r.getHeight() * 0.32f;
     juce::Path p;
     if (left)
     {
@@ -35,18 +35,18 @@ void drawChevron (juce::Graphics& g, juce::Rectangle<float> r, bool left, juce::
         p.lineTo (cx - w * 0.55f, cy + w);
     }
     g.setColour (colour);
-    g.strokePath (p, juce::PathStrokeType (1.5f, juce::PathStrokeType::curved,
+    g.strokePath (p, juce::PathStrokeType (2.0f, juce::PathStrokeType::curved,
                                            juce::PathStrokeType::rounded));
 }
 
 void drawFloppy (juce::Graphics& g, juce::Rectangle<float> r, juce::Colour colour)
 {
-    const float w = r.getWidth() * 0.44f;
-    const float h = r.getHeight() * 0.44f;
+    const float w = r.getWidth() * 0.50f;
+    const float h = r.getHeight() * 0.50f;
     juce::Rectangle<float> body (w, h);
     body.setCentre (r.getCentre());
     g.setColour (colour);
-    g.drawRoundedRectangle (body, 1.0f, 1.2f);
+    g.drawRoundedRectangle (body, 1.0f, 1.6f);
     juce::Rectangle<float> shutter (body.getWidth() * 0.52f, body.getHeight() * 0.30f);
     shutter.setCentre ({ body.getCentreX(), body.getY() + body.getHeight() * 0.22f });
     g.fillRect (shutter);
@@ -242,8 +242,8 @@ public:
                     g.setColour (theme::activeFill());
                     g.fillRoundedRectangle (area.reduced (1.0f), 2.0f);
                 }
-                g.setFont (theme::boldFont (12.0f));
-                g.setColour (active ? theme::activeText() : theme::parchmentGold().withAlpha (0.48f));
+                g.setFont (theme::boldFont (12.5f));
+                g.setColour (active ? theme::activeText() : theme::parchmentGold().withAlpha (0.82f));
                 g.drawText (kind == Kind::ABA ? "A" : "B", getLocalBounds(),
                             juce::Justification::centred, false);
                 break;
@@ -253,8 +253,8 @@ public:
                 // Half the letter height, per the 4C live-review note.
                 const auto r = getLocalBounds().toFloat();
                 const float cx = r.getCentreX(), cy = r.getCentreY();
-                const float hh = 3.0f * juce::jmax (0.8f, (float) getHeight() / 28.0f);
-                const float hw = 1.8f * juce::jmax (0.8f, (float) getHeight() / 28.0f);
+                const float hh = 3.4f * juce::jmax (0.8f, (float) getHeight() / 28.0f);
+                const float hw = 2.1f * juce::jmax (0.8f, (float) getHeight() / 28.0f);
                 juce::Path p;
                 if (flipLeft)
                 {
@@ -269,7 +269,7 @@ public:
                     p.lineTo (cx - hw, cy + hh);
                 }
                 g.setColour (col);
-                g.strokePath (p, juce::PathStrokeType (1.2f, juce::PathStrokeType::curved,
+                g.strokePath (p, juce::PathStrokeType (1.6f, juce::PathStrokeType::curved,
                                                        juce::PathStrokeType::rounded));
                 break;
             }
@@ -281,14 +281,14 @@ public:
                 g.setColour (col);
                 const auto r = getLocalBounds().toFloat();
                 for (int i = -1; i <= 1; ++i)
-                    g.fillEllipse (juce::Rectangle<float> (2.4f, 2.4f)
-                                       .withCentre ({ r.getCentreX() + (float) i * 5.0f,
+                    g.fillEllipse (juce::Rectangle<float> (3.0f, 3.0f)
+                                       .withCentre ({ r.getCentreX() + (float) i * 5.6f,
                                                       r.getCentreY() }));
                 break;
             }
             case Kind::Advanced:
                 g.setColour (col);
-                g.setFont (theme::boldFont (juce::jmax (8.0f, (float) getHeight() * 0.34f)));
+                g.setFont (theme::boldFont (12.2f));
                 g.drawFittedText ("ADVANCED", getLocalBounds().reduced (4, 0),
                                   juce::Justification::centred, 1, 0.85f);
                 break;
@@ -300,7 +300,7 @@ private:
     {
         if (cache == nullptr)
             return;
-        const float target = (float) getHeight() * 0.64f;
+        const float target = (float) getHeight() * 0.74f;
         const float psf = juce::jmax (1.0f, g.getInternalContext().getPhysicalPixelScaleFactor());
         auto img = cache->get (file, target, psf, 2.0f);
         if (! img.isValid())
@@ -326,7 +326,7 @@ private:
         }
 
         const float maxSide = (float) juce::jmin (getWidth(), getHeight());
-        const float fit = file.contains ("lock") ? maxSide * 0.80f : target;
+        const float fit = file.contains ("lock") ? maxSide * 0.86f : target;
         const float w = juce::jmin (fit, fit * (float) img.getWidth() / (float) img.getHeight());
         const float h = juce::jmin (fit, fit * (float) img.getHeight() / (float) img.getWidth());
         juce::Rectangle<float> dst (w, h);
@@ -592,7 +592,7 @@ void TopSystemBar::paint (juce::Graphics& g)
     drawBrand (g);
 
     g.setColour (theme::goldMuted());
-    g.setFont (theme::boldFont (juce::jmax (7.0f, 8.5f * designScale)));
+    g.setFont (theme::boldFont (juce::jmax (11.0f, 11.0f * designScale)));
     for (const auto& [id, text] : std::initializer_list<std::pair<const char*, const char*>> {
              { "mix_label", "MIX" }, { "out_label", "OUT" } })
         g.drawText (text, scaled (id), juce::Justification::centred, false);
@@ -620,7 +620,7 @@ void TopSystemBar::drawBrand (juce::Graphics& g)
     }
 
     const auto top = r.getY() + 2.0f * designScale;
-    auto small = theme::boldFont (juce::jmax (7.0f, 8.5f * designScale));
+    auto small = theme::boldFont (juce::jmax (10.0f, 10.0f * designScale));
     small.setExtraKerningFactor (0.16f);
     g.setFont (small);
     g.setColour (lit ? juce::Colour (0xfff6d98e) : theme::goldMuted());
@@ -628,7 +628,7 @@ void TopSystemBar::drawBrand (juce::Graphics& g)
                                                    r.getHeight() * 0.36f),
                 juce::Justification::centredLeft, false);
 
-    auto title = theme::displayFont (juce::jmax (10.0f, 14.0f * designScale));
+    auto title = theme::displayFont (juce::jmax (14.0f, 14.0f * designScale));
     title.setExtraKerningFactor (0.04f);
     g.setFont (title);
     g.setColour (lit ? juce::Colour (0xfff6d98e) : theme::parchmentGold());
@@ -657,16 +657,16 @@ void TopSystemBar::drawMeters (juce::Graphics& g)
     g.drawRoundedRectangle (r, 2.0f, 1.0f);
 
     const float s = designScale;
-    const float labelW = 14.0f * s;
+    const float labelW = 18.0f * s;
     const float pad = 3.0f * s;
-    const float rowH = 6.0f * s;
-    const float gap = 4.0f * s;
+    const float rowH = 8.0f * s;
+    const float gap = 3.0f * s;
     const float totalH = rowH * 2.0f + gap;
     const float y0 = r.getCentreY() - totalH * 0.5f;
     const float barX = r.getX() + labelW + pad;
     const float barW = r.getRight() - pad - barX - 6.0f * s;
 
-    g.setFont (theme::boldFont (juce::jmax (6.0f, 7.5f * s)));
+    g.setFont (theme::boldFont (juce::jmax (10.0f, 10.0f * s)));
 
     const struct { const char* label; float db; float hold; bool clip; }
     rows[] = {
@@ -680,7 +680,7 @@ void TopSystemBar::drawMeters (juce::Graphics& g)
     {
         const float y = y0 + (float) i * (rowH + gap);
         juce::Rectangle<float> labelR (r.getX() + pad, y, labelW, rowH);
-        g.setColour (theme::goldMuted());
+        g.setColour (theme::parchmentGold().withAlpha (0.95f));
         g.drawText (rows[i].label, labelR, juce::Justification::centredLeft, false);
 
         juce::Rectangle<float> track (barX, y, barW, rowH);
@@ -720,9 +720,9 @@ void TopSystemBar::drawMiniReadouts (juce::Graphics& g)
             return;
         const auto kr = scaled (id);
         const auto text = knob.displayText();
-        auto f = theme::boldFont (juce::jmax (7.0f, 8.0f * designScale));
+        auto f = theme::boldFont (juce::jmax (12.5f, 12.5f * designScale));
         const float w = juce::jmax (58.0f * designScale, f.getStringWidthFloat (text) + 10.0f);
-        const float h = 12.0f * designScale;
+        const float h = 15.0f * designScale;
         juce::Rectangle<float> box (w, h);
         box.setCentre ({ kr.getCentreX(), kr.getBottom() + h * 0.5f - 1.0f });
         box = box.constrainedWithin (getLocalBounds().toFloat().reduced (2.0f));
@@ -754,7 +754,7 @@ void TopSystemBar::drawStar (juce::Graphics& g)
     if (r.isEmpty())
         return;
     const float x = r.getRight() - 27.0f * designScale;
-    g.setFont (theme::boldFont (juce::jmax (10.0f, 15.0f * designScale)));
+    g.setFont (theme::boldFont (juce::jmax (14.0f, 15.0f * designScale)));
     g.setColour (theme::activeText());
     g.drawText ("*", juce::Rectangle<float> (x - 8.0f, r.getY(), 16.0f, r.getHeight()),
                 juce::Justification::centred, false);
@@ -795,7 +795,7 @@ void TopSystemBar::mouseExit (const juce::MouseEvent&)
 
 juce::String TopSystemBar::elidePreset (const juce::String& text, float maxWidth) const
 {
-    auto font = theme::bodyFont (juce::jmax (10.0f, 14.0f * designScale));
+    auto font = theme::bodyFont (juce::jmax (13.4f, 13.4f * designScale));
     if (font.getStringWidthFloat (text) <= maxWidth)
         return text;
 
@@ -821,7 +821,7 @@ void TopSystemBar::drawPresetText (juce::Graphics& g)
                           : processor.getPresets().getCurrentName();
     const auto shown = elidePreset (full, maxW);
 
-    auto font = theme::bodyFont (juce::jmax (10.0f, 14.0f * s));
+    auto font = theme::bodyFont (juce::jmax (13.4f, 13.4f * s));
     g.setFont (font);
     g.setColour (theme::parchmentGold());
     g.drawText (shown,

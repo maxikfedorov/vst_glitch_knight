@@ -40,9 +40,11 @@ AdvancedDrawer::AdvancedDrawer (GlitchKnightProcessor& p, MidiCcRouter& r,
             {
                 comp->getProperties().set ("tabIndex", ti);
                 comp->getProperties().set ("paramId", c.id);
-                comp->setVisible (ti == 0);
                 controls.add (comp);
                 addAndMakeVisible (comp);
+                // addAndMakeVisible() forces visibility on; hide non-active tabs
+                // explicitly so cards from other tabs never overpaint the active one.
+                comp->setVisible (ti == 0);
             }
         }
     }
@@ -208,37 +210,39 @@ void AdvancedDrawer::drawHeader (juce::Graphics& g)
     g.setColour (theme::gold().withAlpha (0.22f));
     g.fillRect (12.0f, hh - 1.0f, d.getWidth() - 24.0f, 0.7f);
 
-    g.setFont (theme::displayFont (14.5f));
+    g.setFont (theme::displayFont (17.0f));
     g.setColour (theme::activeText());
-    g.drawText (tab.title, 20.0f, 10.0f, 240.0f, 18.0f,
+    g.drawText (tab.title, 20.0f, 8.0f, 250.0f, 20.0f,
                 juce::Justification::centredLeft, false);
-    const float tw = theme::displayFont (14.5f).getStringWidthFloat (tab.title);
-    const float dx = 20.0f + tw + 8.0f;
-    g.setColour (theme::gold().withAlpha (0.25f));
-    g.fillRect (dx, 12.0f, 0.7f, 14.0f);
-    g.setFont (theme::uiFont (9.5f));
-    g.setColour (juce::Colour (0xffc4b498));
-    g.drawText (tab.subtitle, dx + 8.0f, 10.0f, 470.0f, 18.0f,
+    const float tw = theme::displayFont (17.0f).getStringWidthFloat (tab.title);
+    const float dx = 20.0f + tw + 9.0f;
+    g.setColour (theme::gold().withAlpha (0.30f));
+    g.fillRect (dx, 10.0f, 0.8f, 16.0f);
+    g.setFont (theme::uiFont (12.0f));
+    g.setColour (juce::Colour (0xffd2c2a2));
+    g.drawText (tab.subtitle, dx + 9.0f, 8.0f, 560.0f, 20.0f,
                 juce::Justification::centredLeft, false);
 
     auto reset = designRect (layout.getHeaderResetBounds());
     g.setColour (juce::Colour (0xff201c16));
     g.fillRoundedRectangle (reset, 4.0f);
-    g.setColour (theme::gold().withAlpha (0.42f));
-    g.drawRoundedRectangle (reset, 4.0f, 0.8f);
-    g.setFont (theme::uiBoldFont (7.0f));
-    g.setColour (juce::Colour (0xffc4b498));
+    g.setColour (theme::gold().withAlpha (0.50f));
+    g.drawRoundedRectangle (reset, 4.0f, 0.9f);
+    g.setFont (theme::uiBoldFont (11.0f));
+    g.setColour (juce::Colour (0xffe8d8b8));
     g.drawText ("RESET TAB", reset, juce::Justification::centred, false);
 
     auto close = designRect (layout.getHeaderCloseBounds());
     g.setColour (juce::Colour (0xff201c16));
     g.fillRoundedRectangle (close, 4.0f);
-    g.setColour (theme::gold().withAlpha (0.42f));
-    g.drawRoundedRectangle (close, 4.0f, 0.8f);
-    g.setFont (theme::uiBoldFont (11.0f));
+    g.setColour (theme::gold().withAlpha (0.50f));
+    g.drawRoundedRectangle (close, 4.0f, 0.9f);
+    // Large, bold cross drawn as two stroked diagonals (stroke 1.8 px).
+    const auto cx = close.getCentre();
+    const float arm = 5.2f;
     g.setColour (theme::activeText());
-    g.drawText (juce::String::fromUTF8 ("\xc3\x97"), close,
-                juce::Justification::centred, false);
+    g.drawLine (cx.x - arm, cx.y - arm, cx.x + arm, cx.y + arm, 1.8f);
+    g.drawLine (cx.x - arm, cx.y + arm, cx.x + arm, cx.y - arm, 1.8f);
 }
 
 void AdvancedDrawer::drawTabs (juce::Graphics& g)
@@ -264,16 +268,16 @@ void AdvancedDrawer::drawTabs (juce::Graphics& g)
             g.setColour (theme::activeText());
             g.fillRect (x, y + 7.0f, 3.0f, tabH - 14.0f);
         }
-        g.setFont (theme::displayFont (15.0f));
-        g.setColour (on ? theme::activeText() : juce::Colour (0xff8e8068));
-        g.drawText (tab.number, x + 13.0f, y, 18.0f, tabH,
+        g.setFont (theme::displayFont (13.0f));
+        g.setColour (on ? theme::activeText() : juce::Colour (0xff9c8c72));
+        g.drawText (tab.number, x + 12.0f, y, 19.0f, tabH,
                     juce::Justification::centredLeft, false);
 
         auto name = tab.title.fromFirstOccurrenceOf (". ", false, false);
-        g.setFont (theme::uiBoldFont (9.6f));
-        g.setColour (on ? theme::gold() : theme::parchment());
-        g.drawFittedText (name, (int) (x + 35.0f), (int) y, 104, (int) tabH,
-                          juce::Justification::centredLeft, 1, 0.8f);
+        g.setFont (theme::uiBoldFont (12.8f));
+        g.setColour (on ? theme::activeText() : juce::Colour (0xffe4d4b6));
+        g.drawFittedText (name, (int) (x + 34.0f), (int) y, 110, (int) tabH,
+                          juce::Justification::centredLeft, 2, 0.90f);
     }
 }
 
@@ -284,13 +288,13 @@ void AdvancedDrawer::drawGroups (juce::Graphics& g)
     for (const auto& grp : tab.groups)
     {
         const auto r = grp.bounds.translated (-d.getX(), -d.getY());
-        g.setFont (theme::uiBoldFont (7.2f));
-        g.setColour (theme::gold().withAlpha (0.86f));
-        g.drawText (grp.title, r.getX(), r.getY() + 1.0f, r.getWidth(), 12.0f,
+        g.setFont (theme::uiBoldFont (11.0f));
+        g.setColour (theme::colourFromString ("#D8B979", theme::gold()));
+        g.drawText (grp.title, r.getX(), r.getY() - 1.0f, r.getWidth(), 13.0f,
                     juce::Justification::centredLeft, false);
-        const float tw = theme::uiBoldFont (7.2f).getStringWidthFloat (grp.title);
-        g.setColour (theme::gold().withAlpha (0.20f));
-        g.fillRect (r.getX() + tw + 8.0f, r.getY() + 7.0f,
+        const float tw = theme::uiBoldFont (11.0f).getStringWidthFloat (grp.title);
+        g.setColour (theme::gold().withAlpha (0.22f));
+        g.fillRect (r.getX() + tw + 8.0f, r.getY() + 8.0f,
                     juce::jmax (0.0f, r.getWidth() - tw - 8.0f), 0.6f);
     }
 }
@@ -306,44 +310,44 @@ void AdvancedDrawer::drawInfoCards (juce::Graphics& g)
         auto r = c.bounds.translated (-d.getX(), -d.getY());
         g.setColour (juce::Colour (0xff16120d));
         g.fillRoundedRectangle (r, 6.0f);
-        g.setColour (theme::gold().withAlpha (0.22f));
-        g.drawRoundedRectangle (r, 6.0f, 0.7f);
+        g.setColour (theme::gold().withAlpha (0.28f));
+        g.drawRoundedRectangle (r, 6.0f, 0.8f);
         g.setColour (theme::gold());
         g.fillRect (r.getX(), r.getY() + 6.0f, 2.5f, r.getHeight() - 12.0f);
-        g.setFont (theme::uiBoldFont (6.8f));
-        g.setColour (theme::activeText());
-        g.drawText (c.title, r.getX() + 10.0f, r.getY() + 8.0f,
-                    r.getWidth() - 20.0f, 10.0f,
+        g.setFont (theme::uiBoldFont (11.5f));
+        g.setColour (theme::gold());
+        g.drawText (c.title, r.getX() + 10.0f, r.getY() + 6.0f,
+                    r.getWidth() - 20.0f, 14.0f,
                     juce::Justification::centredLeft, false);
 
         if (c.id == "info_cc")
         {
-            g.setFont (theme::uiFont (7.0f));
-            g.setColour (juce::Colour (0xffc4b498));
+            g.setFont (theme::uiFont (11.0f));
+            g.setColour (juce::Colour (0xffd2c2a2));
             g.drawText ("Right-click any control to Learn CC", r.getX() + 10.0f,
-                        r.getY() + 23.0f, r.getWidth() - 20.0f, 11.0f,
+                        r.getY() + 24.0f, r.getWidth() - 20.0f, 13.0f,
                         juce::Justification::centredLeft, false);
-            g.setFont (theme::uiBoldFont (8.0f));
+            g.setFont (theme::uiBoldFont (11.5f));
             g.setColour (theme::activeText());
             g.drawText (juce::String (router.getMappedCount()) + " CC MAPPED",
-                        r.getX() + 10.0f, r.getY() + 38.0f, 120.0f, 11.0f,
+                        r.getX() + 10.0f, r.getY() + 40.0f, 160.0f, 14.0f,
                         juce::Justification::centredLeft, false);
             const auto btn = clearAllButton();
             g.setColour (juce::Colour (0xff2b1f13));
-            g.fillRoundedRectangle (btn, 3.0f);
-            g.setColour (theme::gold().withAlpha (0.6f));
-            g.drawRoundedRectangle (btn, 3.0f, 0.7f);
-            g.setFont (theme::uiBoldFont (6.8f));
+            g.fillRoundedRectangle (btn, 4.0f);
+            g.setColour (theme::gold().withAlpha (0.70f));
+            g.drawRoundedRectangle (btn, 4.0f, 0.9f);
+            g.setFont (theme::uiBoldFont (11.0f));
             g.setColour (theme::activeText());
             g.drawText ("CLEAR ALL CC", btn, juce::Justification::centred, false);
         }
         else
         {
-            g.setFont (theme::uiFont (7.0f));
-            g.setColour (juce::Colour (0xffc4b498));
-            g.drawFittedText (c.body, (int) r.getX() + 10, (int) r.getY() + 23,
-                              (int) r.getWidth() - 20, (int) r.getHeight() - 30,
-                              juce::Justification::topLeft, 4, 0.8f);
+            g.setFont (theme::uiFont (11.0f));
+            g.setColour (juce::Colour (0xffd2c2a2));
+            g.drawFittedText (c.body, (int) r.getX() + 10, (int) r.getY() + 24,
+                              (int) r.getWidth() - 20, (int) r.getHeight() - 31,
+                              juce::Justification::topLeft, 5, 0.92f);
         }
     }
 }
@@ -356,7 +360,7 @@ juce::Rectangle<float> AdvancedDrawer::clearAllButton() const
         if (c.id == "info_cc")
         {
             const auto r = c.bounds.translated (-d.getX(), -d.getY());
-            return { r.getRight() - 104.0f, r.getBottom() - 25.0f, 94.0f, 18.0f };
+            return { r.getRight() - 112.0f, r.getBottom() - 26.0f, 102.0f, 20.0f };
         }
     return {};
 }

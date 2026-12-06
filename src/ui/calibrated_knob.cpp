@@ -103,7 +103,7 @@ void CalibratedKnob::paint (juce::Graphics& g)
     if (showReadout)
     {
         const auto text = readoutText();
-        const float fs = juce::jmax (10.0f, d * 0.21f);
+        const float fs = juce::jmax (12.5f, d * 0.21f);
         const juce::Font f = theme::boldFont (fs);
         const float w = juce::jmax (d * 1.05f, f.getStringWidthFloat (text) + fs * 0.9f);
         const float h = fs * 1.55f;

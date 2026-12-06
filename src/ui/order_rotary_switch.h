@@ -7,17 +7,18 @@
 namespace gk
 {
 class MidiCcRouter;
-/** Five-position ORDER rotary switch.
+/** Five-position ORDER rotary switch (mechanical detent, no animation).
 
     APVTS indices keep their registry meaning (0 = I. SCREAM ... 4 = V. VEIL),
     while the physical pointer order follows the baked numerals left-to-right
     clockwise: IV, II, I, III, V. The arc is bounded: IV and V are mechanical
-    barriers (no 360-degree wrap), and direct moves sweep along the real arc.
-    A pointer always lands on the exact plate angle with a ~60 ms ease.
+    barriers (no 360-degree wrap). Every position change snaps the pointer to
+    the exact plate angle in the same frame (0 ms); drags accumulate 26 logical
+    px per detent, the wheel moves exactly one detent and a sector click jumps
+    straight to the nearest baked numeral.
 */
 class OrderRotarySwitch : public juce::Component,
-                          public juce::SettableTooltipClient,
-                          private juce::Timer
+                          public juce::SettableTooltipClient
 {
 public:
     OrderRotarySwitch (juce::AudioProcessorValueTreeState&, const ControlSpec&,
@@ -34,6 +35,8 @@ public:
     void setDesignScale (float scale) { designScale = scale; repaint(); }
     int getIndex() const noexcept { return index; }
     int getPosition() const noexcept { return position; }
+    float getCurrentAngle() const noexcept { return currentAngle; }
+    bool isAnimating() const noexcept { return false; }
     void snapAnimationToTarget();
     void stepPositionBy (int delta);
 
@@ -41,10 +44,8 @@ public:
     static constexpr int plateOrder[5] = { 3, 1, 0, 2, 4 };
 
 private:
-    void timerCallback() override;
     void setPosition (int newPosition, bool completeGesture);
     void setApvtsIndex (int newIndex, bool completeGesture);
-    void startAnimation (float target);
     void updateTooltip();
     static int positionOfIndex (int apvtsIndex);
 
@@ -64,10 +65,8 @@ private:
     float designScale = 1.0f;
 
     float currentAngle = -1.82f;
-    float animStartAngle = -1.82f;
-    float targetAngle = -1.82f;
-    double animStartMs = 0.0;
-    bool animating = false;
+    float dragAccum = 0.0f;
+    float lastDragX = 0.0f, lastDragY = 0.0f;
 
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (OrderRotarySwitch)
 };

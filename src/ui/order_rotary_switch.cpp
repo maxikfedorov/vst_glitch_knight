@@ -39,7 +39,8 @@ OrderRotarySwitch::OrderRotarySwitch (juce::AudioProcessorValueTreeState& state,
                       {
                           index = newIndex;
                           position = positionOfIndex (index);
-                          startAnimation (LayoutData::instance().orderAngleDeg[index]);
+                          // Hard detent: exact plate angle in the same frame.
+                          currentAngle = LayoutData::instance().orderAngleDeg[index];
                           updateTooltip();
                       }
                       repaint();
@@ -49,7 +50,7 @@ OrderRotarySwitch::OrderRotarySwitch (juce::AudioProcessorValueTreeState& state,
     param = apvts.getParameter (control.id);
     setMouseCursor (juce::MouseCursor::PointingHandCursor);
     attachment.sendInitialUpdate();
-    currentAngle = targetAngle = LayoutData::instance().orderAngleDeg[juce::jlimit (0, 4, index)];
+    currentAngle = LayoutData::instance().orderAngleDeg[juce::jlimit (0, 4, index)];
     updateTooltip();
 }
 
@@ -75,9 +76,7 @@ void OrderRotarySwitch::stepPositionBy (int delta)
 
 void OrderRotarySwitch::snapAnimationToTarget()
 {
-    stopTimer();
-    animating = false;
-    currentAngle = targetAngle;
+    currentAngle = LayoutData::instance().orderAngleDeg[juce::jlimit (0, 4, index)];
     repaint();
 }
 
@@ -133,33 +132,6 @@ void OrderRotarySwitch::setPosition (int newPosition, bool completeGesture)
     setApvtsIndex (plateOrder[clampPosition (newPosition)], completeGesture);
 }
 
-void OrderRotarySwitch::startAnimation (float target)
-{
-    animStartAngle = currentAngle;
-    targetAngle = target;
-    animStartMs = juce::Time::getMillisecondCounterHiRes();
-    animating = true;
-    if (! isTimerRunning())
-        startTimerHz (60);
-}
-
-void OrderRotarySwitch::timerCallback()
-{
-    const double elapsed = juce::Time::getMillisecondCounterHiRes() - animStartMs;
-    const float t = juce::jlimit (0.0f, 1.0f, (float) (elapsed / 60.0));
-    const float eased = t * t * (3.0f - 2.0f * t);   // smoothstep
-    currentAngle = animStartAngle + (targetAngle - animStartAngle) * eased;
-    repaint();
-
-    if (t >= 1.0f)
-    {
-        animating = false;
-        currentAngle = targetAngle;
-        stopTimer();
-        repaint();
-    }
-}
-
 void OrderRotarySwitch::mouseDown (const juce::MouseEvent& e)
 {
     if (e.mods.isPopupMenu() && router != nullptr)
@@ -176,6 +148,9 @@ void OrderRotarySwitch::mouseDown (const juce::MouseEvent& e)
 
     dragStartPos = position;
     dragged = false;
+    dragAccum = 0.0f;
+    lastDragX = e.position.x;
+    lastDragY = e.position.y;
     mouseDownInCentre = dist < visualR * 0.62f;
 
     if (! mouseDownInCentre && dist < visualR * 2.3f)
@@ -201,6 +176,7 @@ void OrderRotarySwitch::mouseDown (const juce::MouseEvent& e)
         attachment.beginGesture();
         setApvtsIndex (bestIdx, false);
         dragStartPos = positionOfIndex (bestIdx);
+        dragged = true;   // sector click is a jump, not a centre step
         return;
     }
 
@@ -210,16 +186,32 @@ void OrderRotarySwitch::mouseDown (const juce::MouseEvent& e)
 
 void OrderRotarySwitch::mouseDrag (const juce::MouseEvent& e)
 {
-    const float dy = (float) (e.getMouseDownY() - e.y);
-    if (std::abs (dy) > 3.0f)
-        dragged = true;
-    if (! dragged)
+    if (! gestureOpen)
         return;
 
-    const int steps = juce::roundToInt (dy / (26.0f * juce::jmax (0.6f, designScale)));
-    const int candidate = clampPosition (dragStartPos + steps);   // up = clockwise
-    if (candidate != position)
+    const float dx = e.position.x - lastDragX;
+    const float dy = e.position.y - lastDragY;
+    lastDragX = e.position.x;
+    lastDragY = e.position.y;
+
+    // Mechanical detent: 26 logical px of combined vertical/horizontal travel
+    // per step. Up / right advances, down / left retreats.
+    const float threshold = 26.0f * juce::jmax (0.6f, designScale);
+    dragAccum += dy * -1.0f + dx;
+
+    while (std::abs (dragAccum) >= threshold)
+    {
+        const int dir = dragAccum > 0.0f ? 1 : -1;
+        const int candidate = clampPosition (position + dir);
+        if (candidate == position)
+        {
+            dragAccum = 0.0f;   // hard barrier at IV / V
+            break;
+        }
         setPosition (candidate, false);
+        dragAccum -= (float) dir * threshold;
+        dragged = true;
+    }
 }
 
 void OrderRotarySwitch::mouseUp (const juce::MouseEvent&)
@@ -235,6 +227,7 @@ void OrderRotarySwitch::mouseUp (const juce::MouseEvent&)
     gestureOpen = false;
     dragged = false;
     mouseDownInCentre = false;
+    dragAccum = 0.0f;
 }
 
 void OrderRotarySwitch::mouseWheelMove (const juce::MouseEvent&,

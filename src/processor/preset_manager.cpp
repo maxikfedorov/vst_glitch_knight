@@ -144,7 +144,7 @@ void PresetManager::buildFactoryPresets()
     addFull (juce::String::fromUTF8 ("09  \xc2\xb7  Cyber-Pick Industrial"), {
         { "CORE_ORDER", 1 }, { "CORE_INSTINCT", 2 }, { "CORE_WRATH", 0.60f },
         { "CORE_DISCORD", 0.55f }, { "CORE_CLEAVE", 60.0f }, { "CORE_DECAY", 0.42f },
-        { "CORE_PURGE", 0.82f }, { "SYS_MIX", 100.0f }, { "SYS_OUTPUT", 0.0f },
+        { "CORE_PURGE", 0.82f }, { "SYS_MIX", 100.0f }, { "SYS_OUTPUT", -6.0f },
         { "CORE_ENGAGE", 1.0f }, { "CORE_SIEGE", 0.0f },
         { "ADV_RING_FS_MORPH", 72.0f }, { "ADV_SR_REDUCE", 8.0f },
         { "ADV_BIT_DEPTH", 10.0f }, { "ADV_CRUSH_MIX", 38.0f },

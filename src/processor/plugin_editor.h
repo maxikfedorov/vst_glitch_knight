@@ -65,6 +65,7 @@ public:
     bool runPurgeAutoUnlinkTest();
     bool runCcLearnTest();
     bool runPresetsAudit (const juce::File& jsonFile);
+    bool runOrderSnapTest (juce::String& summary);
     bool saveControlProbe (const juce::File& file, const juce::String& controlId,
                            float scaleFactor);
     void setPresetDirtyForSnapshot (bool dirty);

@@ -262,6 +262,36 @@
       выполнен в `Program Files`, MD5 сверен, per-user дубль удалён.
 - [x] Отчёт `docs/reports/iter_5B_report.md`, коллаж и метрики; коммит `1fa0b46`.
 
+## Итерация 5C — Читаемость UI и дискретный ORDER
+
+### 5C — Legibility + mechanical ORDER (закрыта)
+- [x] Аудит и апскейл шрифтов: шапка `17.0/12.0/11.0`, вкладки `13.0/12.8`,
+      группы `11.0`, подписи `11.5`, значения `12.2`, бейджи `10.0`,
+      дропдауны `12.5`, свитки `12.8/11.0/10.5`.
+- [x] `AdvMiniKnob` Ø38 (`rad 19`) с дугой `2.7 px`; карточки переразложены
+      без клиппинга, dimmed-состояние читаемо (`#B8A88C`, contrast `7.28:1`).
+- [x] `AdvTogglePill` `58×22`, `AdvDropdown` `h=29`, `AdvSegmented` `h=30`
+      с двухстрочным выбором; удалена мета-подпись `CHOICE`.
+- [x] `TopSystemBar`: иконки крупнее (`0.74`/`0.86`), preset `13.4`,
+      A/B `12.5`, `ADVANCED` `12.2`, MIX/OUT `11.0`, метры `10.0`,
+      readouts `12.5`, пресет-меню `13.4`.
+- [x] ORDER: удалена 60-мс анимация; мгновенный снэп за 0 мс, точность
+      `0.000°`; детент `26 px`, колесо `±1`, клик по сектору/центру,
+      жёсткие барьеры `IV`/`V`, Undo на каждое переключение.
+- [x] Исправлен баг видимости: `addAndMakeVisible()` после `setVisible(false)`
+      снова показывал все контролы шторки; карточки чужих вкладок больше
+      не перекрывают активную.
+- [x] Пресет `09`: `SYS_OUTPUT -6.0 dB`, пик `-2.97 dBFS`, у всех 14
+      пресетов `peak <= -2.37 dBFS`.
+- [x] `validate_iter_5c.py`: **15/15 PASS**, `legibility_audit` 143 ROI
+      (contrast >= 5.5, cap-height >= 8 px, 0 обрезаний), `font_floor` 0 нарушений.
+- [x] `4C` 7/7 и `3C` 14/14 остаются зелёными; ассеты `3.265 MB`,
+      `0` новых растровых байт.
+- [x] Windows x64 VST3/Standalone, 0 MinGW DLL, 3 экспорта, system-deploy
+      в `Program Files`, MD5 `cc4f159d9a8a43da7a982f5bdc52e366`.
+- [ ] Отчёт `docs/reports/iter_5C_report.md`, коллаж `visual_summary_collage.png`.
+- [ ] Коммит `fix(iter-5c): ...` и приёмка в Ableton.
+
 ## Итерация 6 — Релиз и упаковка
 - [ ] NSIS installer (x64), Standalone + ярлык, uninstaller, per-user/system deploy.
 - [ ] `moduleinfo.json` и финальная проверка в Ableton Live.

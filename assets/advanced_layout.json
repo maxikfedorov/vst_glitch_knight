@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "iteration": "5A",
+  "iteration": "5C",
   "canvas": [
     960,
     720
@@ -1459,5 +1459,30 @@
     "top_knob_label_top": 310,
     "spotlight_hole_radius": 35.0,
     "spotlight_hole_bottom": 307.795
+  },
+  "typography": {
+    "floor_px": 10.0,
+    "header_title_px": 17.0,
+    "header_subtitle_px": 12.0,
+    "header_button_px": 11.0,
+    "tab_number_px": 13.0,
+    "tab_name_px": 12.8,
+    "group_title_px": 11.0,
+    "card_label_px": 11.5,
+    "card_value_px": 12.2,
+    "card_badge_px": 10.0,
+    "dropdown_value_px": 12.5,
+    "scroll_title_px": 12.8,
+    "scroll_body_px": 10.5,
+    "scroll_caption_px": 11.0,
+    "top_preset_px": 13.4,
+    "top_ab_px": 12.5,
+    "top_advanced_px": 12.2,
+    "top_mix_out_px": 11.0,
+    "top_meter_px": 10.0,
+    "top_readout_px": 12.5,
+    "min_cap_height_px": 8.0,
+    "min_contrast_active": "5.5:1",
+    "min_contrast_dimmed": "3.2:1"
   }
 }

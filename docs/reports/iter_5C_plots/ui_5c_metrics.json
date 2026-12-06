@@ -1,0 +1,2003 @@
+{
+  "iteration": "5C",
+  "font_floor_audit": {
+    "minimum_px": 10.0,
+    "floor_px": 10.0,
+    "violations": [],
+    "contract": {
+      "header_title_17": true,
+      "header_subtitle_12": true,
+      "tab_name_12_8": true,
+      "group_title_11": true,
+      "card_label_11_5": true,
+      "card_value_12_2": true,
+      "scroll_title_12_8": true,
+      "top_preset_13_4": true,
+      "top_advanced_12_2": true,
+      "json_floor_10": true
+    },
+    "pass": true
+  },
+  "legibility_audit": {
+    "rows": [
+      {
+        "tab": "temporal",
+        "kind": "topbar",
+        "name": "preset",
+        "contrast": 10.87,
+        "cap_h": 10,
+        "px": 442,
+        "need": 5.5,
+        "pass": true
+      },
+      {
+        "tab": "temporal",
+        "kind": "topbar",
+        "name": "advanced",
+        "contrast": 8.22,
+        "cap_h": 9,
+        "px": 352,
+        "need": 5.5,
+        "pass": true
+      },
+      {
+        "tab": "temporal",
+        "kind": "topbar",
+        "name": "slot_a",
+        "contrast": 8.22,
+        "cap_h": 8,
+        "px": 38,
+        "need": 5.5,
+        "pass": true
+      },
+      {
+        "tab": "temporal",
+        "kind": "topbar",
+        "name": "slot_b",
+        "contrast": 8.09,
+        "cap_h": 8,
+        "px": 55,
+        "need": 5.5,
+        "pass": true
+      },
+      {
+        "tab": "temporal",
+        "kind": "topbar",
+        "name": "mix_label",
+        "contrast": 5.68,
+        "cap_h": 7,
+        "px": 86,
+        "need": 5.5,
+        "pass": true
+      },
+      {
+        "tab": "temporal",
+        "kind": "topbar",
+        "name": "out_label",
+        "contrast": 5.68,
+        "cap_h": 7,
+        "px": 94,
+        "need": 5.5,
+        "pass": true
+      },
+      {
+        "tab": "temporal",
+        "kind": "topbar",
+        "name": "meter_in",
+        "contrast": 9.81,
+        "cap_h": 7,
+        "px": 48,
+        "need": 5.5,
+        "pass": true
+      },
+      {
+        "tab": "temporal",
+        "kind": "topbar",
+        "name": "meter_out",
+        "contrast": 7.99,
+        "cap_h": 7,
+        "px": 76,
+        "need": 5.5,
+        "pass": true
+      },
+      {
+        "tab": "temporal",
+        "kind": "topbar",
+        "name": "undo_icon",
+        "contrast": 10.87,
+        "cap_h": 11,
+        "px": 54,
+        "need": 5.5,
+        "pass": true
+      },
+      {
+        "tab": "temporal",
+        "kind": "header",
+        "name": "title",
+        "contrast": 11.72,
+        "cap_h": 18,
+        "px": 603,
+        "need": 5.5,
+        "pass": true
+      },
+      {
+        "tab": "temporal",
+        "kind": "header",
+        "name": "subtitle",
+        "contrast": 10.87,
+        "cap_h": 21,
+        "px": 2366,
+        "need": 5.5,
+        "pass": true
+      },
+      {
+        "tab": "input",
+        "kind": "tab",
+        "name": "tab0_number",
+        "contrast": 8.28,
+        "cap_h": 10,
+        "px": 32,
+        "need": 5.5,
+        "pass": true
+      },
+      {
+        "tab": "input",
+        "kind": "tab",
+        "name": "tab0_name",
+        "contrast": 8.28,
+        "cap_h": 9,
+        "px": 445,
+        "need": 5.5,
+        "pass": true
+      },
+      {
+        "tab": "temporal",
+        "kind": "tab",
+        "name": "tab1_number",
+        "contrast": 8.28,
+        "cap_h": 10,
+        "px": 56,
+        "need": 5.5,
+        "pass": true
+      },
+      {
+        "tab": "temporal",
+        "kind": "tab",
+        "name": "tab1_name",
+        "contrast": 8.28,
+        "cap_h": 9,
+        "px": 345,
+        "need": 5.5,
+        "pass": true
+      },
+      {
+        "tab": "mutator",
+        "kind": "tab",
+        "name": "tab2_number",
+        "contrast": 8.28,
+        "cap_h": 10,
+        "px": 88,
+        "need": 5.5,
+        "pass": true
+      },
+      {
+        "tab": "mutator",
+        "kind": "tab",
+        "name": "tab2_name",
+        "contrast": 8.28,
+        "cap_h": 9,
+        "px": 313,
+        "need": 5.5,
+        "pass": true
+      },
+      {
+        "tab": "ampprep",
+        "kind": "tab",
+        "name": "tab3_number",
+        "contrast": 8.28,
+        "cap_h": 10,
+        "px": 68,
+        "need": 5.5,
+        "pass": true
+      },
+      {
+        "tab": "ampprep",
+        "kind": "tab",
+        "name": "tab3_name",
+        "contrast": 8.28,
+        "cap_h": 8,
+        "px": 324,
+        "need": 5.5,
+        "pass": true
+      },
+      {
+        "tab": "routing",
+        "kind": "tab",
+        "name": "tab4_number",
+        "contrast": 8.28,
+        "cap_h": 9,
+        "px": 39,
+        "need": 5.5,
+        "pass": true
+      },
+      {
+        "tab": "routing",
+        "kind": "tab",
+        "name": "tab4_name",
+        "contrast": 8.28,
+        "cap_h": 9,
+        "px": 495,
+        "need": 5.5,
+        "pass": true
+      },
+      {
+        "tab": "input",
+        "kind": "group",
+        "name": "g_input",
+        "contrast": 8.37,
+        "cap_h": 8,
+        "px": 627,
+        "need": 5.5,
+        "pass": true
+      },
+      {
+        "tab": "input",
+        "kind": "group",
+        "name": "g_brain",
+        "contrast": 8.55,
+        "cap_h": 8,
+        "px": 572,
+        "need": 5.5,
+        "pass": true
+      },
+      {
+        "tab": "input",
+        "kind": "label",
+        "name": "ADV_INPUT_TRIM_label",
+        "contrast": 12.09,
+        "cap_h": 8,
+        "px": 151,
+        "need": 5.5,
+        "pass": true
+      },
+      {
+        "tab": "input",
+        "kind": "value",
+        "name": "ADV_INPUT_TRIM_value",
+        "contrast": 10.77,
+        "cap_h": 9,
+        "px": 170,
+        "need": 5.5,
+        "pass": true
+      },
+      {
+        "tab": "input",
+        "kind": "label",
+        "name": "ADV_GATE_ENABLE_label",
+        "contrast": 12.09,
+        "cap_h": 9,
+        "px": 146,
+        "need": 5.5,
+        "pass": true
+      },
+      {
+        "tab": "input",
+        "kind": "value",
+        "name": "ADV_GATE_ENABLE_value",
+        "contrast": 10.77,
+        "cap_h": 9,
+        "px": 113,
+        "need": 5.5,
+        "pass": true
+      },
+      {
+        "tab": "input",
+        "kind": "label",
+        "name": "ADV_GATE_THRESHOLD_label",
+        "contrast": 7.28,
+        "cap_h": 9,
+        "px": 325,
+        "need": 5.5,
+        "pass": true
+      },
+      {
+        "tab": "input",
+        "kind": "value",
+        "name": "ADV_GATE_THRESHOLD_value",
+        "contrast": 7.28,
+        "cap_h": 9,
+        "px": 246,
+        "need": 5.5,
+        "pass": true
+      },
+      {
+        "tab": "input",
+        "kind": "label",
+        "name": "ADV_GATE_RELEASE_label",
+        "contrast": 7.28,
+        "cap_h": 9,
+        "px": 259,
+        "need": 5.5,
+        "pass": true
+      },
+      {
+        "tab": "input",
+        "kind": "value",
+        "name": "ADV_GATE_RELEASE_value",
+        "contrast": 7.28,
+        "cap_h": 9,
+        "px": 153,
+        "need": 5.5,
+        "pass": true
+      },
+      {
+        "tab": "input",
+        "kind": "label",
+        "name": "ADV_BRAIN_SENS_label",
+        "contrast": 12.09,
+        "cap_h": 9,
+        "px": 171,
+        "need": 5.5,
+        "pass": true
+      },
+      {
+        "tab": "input",
+        "kind": "value",
+        "name": "ADV_BRAIN_SENS_value",
+        "contrast": 10.77,
+        "cap_h": 9,
+        "px": 136,
+        "need": 5.5,
+        "pass": true
+      },
+      {
+        "tab": "input",
+        "kind": "label",
+        "name": "ADV_BRAIN_ATTACK_label",
+        "contrast": 12.09,
+        "cap_h": 9,
+        "px": 204,
+        "need": 5.5,
+        "pass": true
+      },
+      {
+        "tab": "input",
+        "kind": "value",
+        "name": "ADV_BRAIN_ATTACK_value",
+        "contrast": 10.77,
+        "cap_h": 9,
+        "px": 164,
+        "need": 5.5,
+        "pass": true
+      },
+      {
+        "tab": "input",
+        "kind": "label",
+        "name": "ADV_BRAIN_RELEASE_label",
+        "contrast": 12.09,
+        "cap_h": 9,
+        "px": 278,
+        "need": 5.5,
+        "pass": true
+      },
+      {
+        "tab": "input",
+        "kind": "value",
+        "name": "ADV_BRAIN_RELEASE_value",
+        "contrast": 10.77,
+        "cap_h": 9,
+        "px": 182,
+        "need": 5.5,
+        "pass": true
+      },
+      {
+        "tab": "input",
+        "kind": "label",
+        "name": "ADV_BRAIN_BPF_LO_label",
+        "contrast": 12.09,
+        "cap_h": 9,
+        "px": 186,
+        "need": 5.5,
+        "pass": true
+      },
+      {
+        "tab": "input",
+        "kind": "value",
+        "name": "ADV_BRAIN_BPF_LO_value",
+        "contrast": 10.77,
+        "cap_h": 9,
+        "px": 181,
+        "need": 5.5,
+        "pass": true
+      },
+      {
+        "tab": "input",
+        "kind": "label",
+        "name": "ADV_BRAIN_BPF_HI_label",
+        "contrast": 12.09,
+        "cap_h": 8,
+        "px": 183,
+        "need": 5.5,
+        "pass": true
+      },
+      {
+        "tab": "input",
+        "kind": "value",
+        "name": "ADV_BRAIN_BPF_HI_value",
+        "contrast": 10.77,
+        "cap_h": 9,
+        "px": 178,
+        "need": 5.5,
+        "pass": true
+      },
+      {
+        "tab": "input",
+        "kind": "label",
+        "name": "ADV_BRAIN_MIDI_label",
+        "contrast": 12.09,
+        "cap_h": 9,
+        "px": 269,
+        "need": 5.5,
+        "pass": true
+      },
+      {
+        "tab": "input",
+        "kind": "value",
+        "name": "ADV_BRAIN_MIDI_value",
+        "contrast": 10.77,
+        "cap_h": 9,
+        "px": 113,
+        "need": 5.5,
+        "pass": true
+      },
+      {
+        "tab": "input",
+        "kind": "info",
+        "name": "info_bpf_title",
+        "contrast": 6.04,
+        "cap_h": 8,
+        "px": 262,
+        "need": 5.5,
+        "pass": true
+      },
+      {
+        "tab": "input",
+        "kind": "info",
+        "name": "info_bpf_body",
+        "contrast": 9.96,
+        "cap_h": 10,
+        "px": 507,
+        "need": 5.5,
+        "pass": true
+      },
+      {
+        "tab": "temporal",
+        "kind": "group",
+        "name": "g_loop",
+        "contrast": 8.4,
+        "cap_h": 8,
+        "px": 438,
+        "need": 5.5,
+        "pass": true
+      },
+      {
+        "tab": "temporal",
+        "kind": "group",
+        "name": "g_kinetics",
+        "contrast": 8.55,
+        "cap_h": 8,
+        "px": 669,
+        "need": 5.5,
+        "pass": true
+      },
+      {
+        "tab": "temporal",
+        "kind": "label",
+        "name": "ADV_SIEGE_LATCH_label",
+        "contrast": 12.09,
+        "cap_h": 9,
+        "px": 379,
+        "need": 5.5,
+        "pass": true
+      },
+      {
+        "tab": "temporal",
+        "kind": "value",
+        "name": "ADV_SIEGE_LATCH_value",
+        "contrast": 10.77,
+        "cap_h": 9,
+        "px": 299,
+        "need": 5.5,
+        "pass": true
+      },
+      {
+        "tab": "temporal",
+        "kind": "label",
+        "name": "ADV_BPM_SYNC_label",
+        "contrast": 12.09,
+        "cap_h": 9,
+        "px": 277,
+        "need": 5.5,
+        "pass": true
+      },
+      {
+        "tab": "temporal",
+        "kind": "value",
+        "name": "ADV_BPM_SYNC_value",
+        "contrast": 10.77,
+        "cap_h": 8,
+        "px": 175,
+        "need": 5.5,
+        "pass": true
+      },
+      {
+        "tab": "temporal",
+        "kind": "label",
+        "name": "ADV_CLEAVE_DIV_label",
+        "contrast": 7.28,
+        "cap_h": 9,
+        "px": 295,
+        "need": 5.5,
+        "pass": true
+      },
+      {
+        "tab": "temporal",
+        "kind": "value",
+        "name": "ADV_CLEAVE_DIV_value",
+        "contrast": 7.1,
+        "cap_h": 10,
+        "px": 152,
+        "need": 5.5,
+        "pass": true
+      },
+      {
+        "tab": "temporal",
+        "kind": "label",
+        "name": "ADV_XFADE_MS_label",
+        "contrast": 12.09,
+        "cap_h": 8,
+        "px": 191,
+        "need": 5.5,
+        "pass": true
+      },
+      {
+        "tab": "temporal",
+        "kind": "value",
+        "name": "ADV_XFADE_MS_value",
+        "contrast": 10.77,
+        "cap_h": 9,
+        "px": 162,
+        "need": 5.5,
+        "pass": true
+      },
+      {
+        "tab": "temporal",
+        "kind": "label",
+        "name": "ADV_ZC_SNAP_label",
+        "contrast": 12.09,
+        "cap_h": 9,
+        "px": 231,
+        "need": 5.5,
+        "pass": true
+      },
+      {
+        "tab": "temporal",
+        "kind": "value",
+        "name": "ADV_ZC_SNAP_value",
+        "contrast": 10.77,
+        "cap_h": 9,
+        "px": 113,
+        "need": 5.5,
+        "pass": true
+      },
+      {
+        "tab": "temporal",
+        "kind": "label",
+        "name": "ADV_DRIFT_SHAPE_label",
+        "contrast": 12.09,
+        "cap_h": 9,
+        "px": 360,
+        "need": 5.5,
+        "pass": true
+      },
+      {
+        "tab": "temporal",
+        "kind": "value",
+        "name": "ADV_DRIFT_SHAPE_value",
+        "contrast": 10.51,
+        "cap_h": 11,
+        "px": 341,
+        "need": 5.5,
+        "pass": true
+      },
+      {
+        "tab": "temporal",
+        "kind": "label",
+        "name": "ADV_THRU_DUCK_label",
+        "contrast": 12.09,
+        "cap_h": 9,
+        "px": 323,
+        "need": 5.5,
+        "pass": true
+      },
+      {
+        "tab": "temporal",
+        "kind": "value",
+        "name": "ADV_THRU_DUCK_value",
+        "contrast": 10.77,
+        "cap_h": 9,
+        "px": 136,
+        "need": 5.5,
+        "pass": true
+      },
+      {
+        "tab": "temporal",
+        "kind": "label",
+        "name": "ADV_TEMPORAL_FB_label",
+        "contrast": 12.09,
+        "cap_h": 9,
+        "px": 327,
+        "need": 5.5,
+        "pass": true
+      },
+      {
+        "tab": "temporal",
+        "kind": "value",
+        "name": "ADV_TEMPORAL_FB_value",
+        "contrast": 10.77,
+        "cap_h": 9,
+        "px": 94,
+        "need": 5.5,
+        "pass": true
+      },
+      {
+        "tab": "temporal",
+        "kind": "label",
+        "name": "ADV_DRIFT_CENTS_label",
+        "contrast": 12.09,
+        "cap_h": 8,
+        "px": 162,
+        "need": 5.5,
+        "pass": true
+      },
+      {
+        "tab": "temporal",
+        "kind": "value",
+        "name": "ADV_DRIFT_CENTS_value",
+        "contrast": 10.77,
+        "cap_h": 9,
+        "px": 66,
+        "need": 5.5,
+        "pass": true
+      },
+      {
+        "tab": "temporal",
+        "kind": "info",
+        "name": "info_fb_title",
+        "contrast": 6.04,
+        "cap_h": 9,
+        "px": 177,
+        "need": 5.5,
+        "pass": true
+      },
+      {
+        "tab": "temporal",
+        "kind": "info",
+        "name": "info_fb_body",
+        "contrast": 9.37,
+        "cap_h": 10,
+        "px": 325,
+        "need": 5.5,
+        "pass": true
+      },
+      {
+        "tab": "mutator",
+        "kind": "group",
+        "name": "g_pitch",
+        "contrast": 8.37,
+        "cap_h": 8,
+        "px": 488,
+        "need": 5.5,
+        "pass": true
+      },
+      {
+        "tab": "mutator",
+        "kind": "group",
+        "name": "g_cyber",
+        "contrast": 8.55,
+        "cap_h": 8,
+        "px": 529,
+        "need": 5.5,
+        "pass": true
+      },
+      {
+        "tab": "mutator",
+        "kind": "label",
+        "name": "ADV_PITCH_MIX_label",
+        "contrast": 12.09,
+        "cap_h": 9,
+        "px": 266,
+        "need": 5.5,
+        "pass": true
+      },
+      {
+        "tab": "mutator",
+        "kind": "value",
+        "name": "ADV_PITCH_MIX_value",
+        "contrast": 10.77,
+        "cap_h": 9,
+        "px": 164,
+        "need": 5.5,
+        "pass": true
+      },
+      {
+        "tab": "mutator",
+        "kind": "label",
+        "name": "ADV_PITCH_SMOOTH_label",
+        "contrast": 12.09,
+        "cap_h": 9,
+        "px": 352,
+        "need": 5.5,
+        "pass": true
+      },
+      {
+        "tab": "mutator",
+        "kind": "value",
+        "name": "ADV_PITCH_SMOOTH_value",
+        "contrast": 10.77,
+        "cap_h": 9,
+        "px": 276,
+        "need": 5.5,
+        "pass": true
+      },
+      {
+        "tab": "mutator",
+        "kind": "label",
+        "name": "ADV_PITCH_MICRO_label",
+        "contrast": 12.09,
+        "cap_h": 9,
+        "px": 194,
+        "need": 5.5,
+        "pass": true
+      },
+      {
+        "tab": "mutator",
+        "kind": "value",
+        "name": "ADV_PITCH_MICRO_value",
+        "contrast": 10.77,
+        "cap_h": 9,
+        "px": 66,
+        "need": 5.5,
+        "pass": true
+      },
+      {
+        "tab": "mutator",
+        "kind": "label",
+        "name": "ADV_COMB_DELAY_label",
+        "contrast": 12.09,
+        "cap_h": 9,
+        "px": 178,
+        "need": 5.5,
+        "pass": true
+      },
+      {
+        "tab": "mutator",
+        "kind": "value",
+        "name": "ADV_COMB_DELAY_value",
+        "contrast": 10.77,
+        "cap_h": 9,
+        "px": 166,
+        "need": 5.5,
+        "pass": true
+      },
+      {
+        "tab": "mutator",
+        "kind": "label",
+        "name": "ADV_COMB_FEEDBACK_label",
+        "contrast": 12.09,
+        "cap_h": 9,
+        "px": 261,
+        "need": 5.5,
+        "pass": true
+      },
+      {
+        "tab": "mutator",
+        "kind": "value",
+        "name": "ADV_COMB_FEEDBACK_value",
+        "contrast": 10.77,
+        "cap_h": 9,
+        "px": 133,
+        "need": 5.5,
+        "pass": true
+      },
+      {
+        "tab": "mutator",
+        "kind": "label",
+        "name": "ADV_RING_FS_MORPH_label",
+        "contrast": 12.09,
+        "cap_h": 9,
+        "px": 249,
+        "need": 5.5,
+        "pass": true
+      },
+      {
+        "tab": "mutator",
+        "kind": "value",
+        "name": "ADV_RING_FS_MORPH_value",
+        "contrast": 10.77,
+        "cap_h": 9,
+        "px": 136,
+        "need": 5.5,
+        "pass": true
+      },
+      {
+        "tab": "mutator",
+        "kind": "label",
+        "name": "ADV_BIT_DEPTH_label",
+        "contrast": 12.09,
+        "cap_h": 9,
+        "px": 130,
+        "need": 5.5,
+        "pass": true
+      },
+      {
+        "tab": "mutator",
+        "kind": "value",
+        "name": "ADV_BIT_DEPTH_value",
+        "contrast": 10.77,
+        "cap_h": 9,
+        "px": 150,
+        "need": 5.5,
+        "pass": true
+      },
+      {
+        "tab": "mutator",
+        "kind": "label",
+        "name": "ADV_SR_REDUCE_label",
+        "contrast": 12.09,
+        "cap_h": 9,
+        "px": 340,
+        "need": 5.5,
+        "pass": true
+      },
+      {
+        "tab": "mutator",
+        "kind": "value",
+        "name": "ADV_SR_REDUCE_value",
+        "contrast": 10.77,
+        "cap_h": 8,
+        "px": 52,
+        "need": 5.5,
+        "pass": true
+      },
+      {
+        "tab": "mutator",
+        "kind": "label",
+        "name": "ADV_CRUSH_MIX_label",
+        "contrast": 12.09,
+        "cap_h": 9,
+        "px": 307,
+        "need": 5.5,
+        "pass": true
+      },
+      {
+        "tab": "mutator",
+        "kind": "value",
+        "name": "ADV_CRUSH_MIX_value",
+        "contrast": 10.77,
+        "cap_h": 9,
+        "px": 94,
+        "need": 5.5,
+        "pass": true
+      },
+      {
+        "tab": "mutator",
+        "kind": "label",
+        "name": "ADV_MIDI_PITCH_FOLLOW_label",
+        "contrast": 12.09,
+        "cap_h": 9,
+        "px": 358,
+        "need": 5.5,
+        "pass": true
+      },
+      {
+        "tab": "mutator",
+        "kind": "value",
+        "name": "ADV_MIDI_PITCH_FOLLOW_value",
+        "contrast": 10.77,
+        "cap_h": 9,
+        "px": 113,
+        "need": 5.5,
+        "pass": true
+      },
+      {
+        "tab": "mutator",
+        "kind": "info",
+        "name": "info_order_title",
+        "contrast": 6.04,
+        "cap_h": 9,
+        "px": 572,
+        "need": 5.5,
+        "pass": true
+      },
+      {
+        "tab": "mutator",
+        "kind": "info",
+        "name": "info_order_body",
+        "contrast": 9.03,
+        "cap_h": 31,
+        "px": 1352,
+        "need": 5.5,
+        "pass": true
+      },
+      {
+        "tab": "ampprep",
+        "kind": "group",
+        "name": "g_purge",
+        "contrast": 8.37,
+        "cap_h": 9,
+        "px": 766,
+        "need": 5.5,
+        "pass": true
+      },
+      {
+        "tab": "ampprep",
+        "kind": "group",
+        "name": "g_drive",
+        "contrast": 8.55,
+        "cap_h": 8,
+        "px": 497,
+        "need": 5.5,
+        "pass": true
+      },
+      {
+        "tab": "ampprep",
+        "kind": "label",
+        "name": "ADV_PURGE_LINK_label",
+        "contrast": 12.09,
+        "cap_h": 9,
+        "px": 336,
+        "need": 5.5,
+        "pass": true
+      },
+      {
+        "tab": "ampprep",
+        "kind": "value",
+        "name": "ADV_PURGE_LINK_value",
+        "contrast": 10.77,
+        "cap_h": 8,
+        "px": 209,
+        "need": 5.5,
+        "pass": true
+      },
+      {
+        "tab": "ampprep",
+        "kind": "label",
+        "name": "ADV_HPF_MANUAL_label",
+        "contrast": 7.28,
+        "cap_h": 8,
+        "px": 112,
+        "need": 5.5,
+        "pass": true
+      },
+      {
+        "tab": "ampprep",
+        "kind": "value",
+        "name": "ADV_HPF_MANUAL_value",
+        "contrast": 7.28,
+        "cap_h": 9,
+        "px": 187,
+        "need": 5.5,
+        "pass": true
+      },
+      {
+        "tab": "ampprep",
+        "kind": "label",
+        "name": "ADV_LPF_MANUAL_label",
+        "contrast": 7.28,
+        "cap_h": 8,
+        "px": 87,
+        "need": 5.5,
+        "pass": true
+      },
+      {
+        "tab": "ampprep",
+        "kind": "value",
+        "name": "ADV_LPF_MANUAL_value",
+        "contrast": 7.28,
+        "cap_h": 9,
+        "px": 176,
+        "need": 5.5,
+        "pass": true
+      },
+      {
+        "tab": "ampprep",
+        "kind": "label",
+        "name": "ADV_MID_FREQ_label",
+        "contrast": 12.09,
+        "cap_h": 10,
+        "px": 277,
+        "need": 5.5,
+        "pass": true
+      },
+      {
+        "tab": "ampprep",
+        "kind": "value",
+        "name": "ADV_MID_FREQ_value",
+        "contrast": 10.77,
+        "cap_h": 9,
+        "px": 211,
+        "need": 5.5,
+        "pass": true
+      },
+      {
+        "tab": "ampprep",
+        "kind": "label",
+        "name": "ADV_MID_GAIN_label",
+        "contrast": 7.28,
+        "cap_h": 8,
+        "px": 238,
+        "need": 5.5,
+        "pass": true
+      },
+      {
+        "tab": "ampprep",
+        "kind": "value",
+        "name": "ADV_MID_GAIN_value",
+        "contrast": 7.28,
+        "cap_h": 9,
+        "px": 177,
+        "need": 5.5,
+        "pass": true
+      },
+      {
+        "tab": "ampprep",
+        "kind": "label",
+        "name": "ADV_PICK_BLEND_label",
+        "contrast": 12.09,
+        "cap_h": 9,
+        "px": 332,
+        "need": 5.5,
+        "pass": true
+      },
+      {
+        "tab": "ampprep",
+        "kind": "value",
+        "name": "ADV_PICK_BLEND_value",
+        "contrast": 10.77,
+        "cap_h": 9,
+        "px": 136,
+        "need": 5.5,
+        "pass": true
+      },
+      {
+        "tab": "ampprep",
+        "kind": "label",
+        "name": "ADV_PRE_SAT_DRIVE_label",
+        "contrast": 12.09,
+        "cap_h": 9,
+        "px": 235,
+        "need": 5.5,
+        "pass": true
+      },
+      {
+        "tab": "ampprep",
+        "kind": "value",
+        "name": "ADV_PRE_SAT_DRIVE_value",
+        "contrast": 10.77,
+        "cap_h": 9,
+        "px": 94,
+        "need": 5.5,
+        "pass": true
+      },
+      {
+        "tab": "ampprep",
+        "kind": "info",
+        "name": "info_link_title",
+        "contrast": 6.04,
+        "cap_h": 9,
+        "px": 491,
+        "need": 5.5,
+        "pass": true
+      },
+      {
+        "tab": "ampprep",
+        "kind": "info",
+        "name": "info_link_body",
+        "contrast": 9.96,
+        "cap_h": 10,
+        "px": 1458,
+        "need": 5.5,
+        "pass": true
+      },
+      {
+        "tab": "routing",
+        "kind": "group",
+        "name": "g_route",
+        "contrast": 8.39,
+        "cap_h": 8,
+        "px": 463,
+        "need": 5.5,
+        "pass": true
+      },
+      {
+        "tab": "routing",
+        "kind": "group",
+        "name": "g_midi",
+        "contrast": 8.55,
+        "cap_h": 8,
+        "px": 538,
+        "need": 5.5,
+        "pass": true
+      },
+      {
+        "tab": "routing",
+        "kind": "label",
+        "name": "ADV_SIGNAL_ORDER_label",
+        "contrast": 12.09,
+        "cap_h": 9,
+        "px": 425,
+        "need": 5.5,
+        "pass": true
+      },
+      {
+        "tab": "routing",
+        "kind": "value",
+        "name": "ADV_SIGNAL_ORDER_value",
+        "contrast": 8.22,
+        "cap_h": 26,
+        "px": 934,
+        "need": 5.5,
+        "pass": true
+      },
+      {
+        "tab": "routing",
+        "kind": "label",
+        "name": "ADV_STEREO_SPREAD_label",
+        "contrast": 12.09,
+        "cap_h": 9,
+        "px": 241,
+        "need": 5.5,
+        "pass": true
+      },
+      {
+        "tab": "routing",
+        "kind": "value",
+        "name": "ADV_STEREO_SPREAD_value",
+        "contrast": 10.77,
+        "cap_h": 9,
+        "px": 94,
+        "need": 5.5,
+        "pass": true
+      },
+      {
+        "tab": "routing",
+        "kind": "label",
+        "name": "SYS_MIDI_CHANNEL_label",
+        "contrast": 12.09,
+        "cap_h": 9,
+        "px": 205,
+        "need": 5.5,
+        "pass": true
+      },
+      {
+        "tab": "routing",
+        "kind": "value",
+        "name": "SYS_MIDI_CHANNEL_value",
+        "contrast": 10.51,
+        "cap_h": 10,
+        "px": 168,
+        "need": 5.5,
+        "pass": true
+      },
+      {
+        "tab": "routing",
+        "kind": "label",
+        "name": "ADV_MIDI_NOTE_MIN_label",
+        "contrast": 12.09,
+        "cap_h": 11,
+        "px": 408,
+        "need": 5.5,
+        "pass": true
+      },
+      {
+        "tab": "routing",
+        "kind": "value",
+        "name": "ADV_MIDI_NOTE_MIN_value",
+        "contrast": 8.82,
+        "cap_h": 14,
+        "px": 173,
+        "need": 5.5,
+        "pass": true
+      },
+      {
+        "tab": "routing",
+        "kind": "label",
+        "name": "ADV_MIDI_NOTE_MAX_label",
+        "contrast": 12.09,
+        "cap_h": 11,
+        "px": 416,
+        "need": 5.5,
+        "pass": true
+      },
+      {
+        "tab": "routing",
+        "kind": "value",
+        "name": "ADV_MIDI_NOTE_MAX_value",
+        "contrast": 8.82,
+        "cap_h": 14,
+        "px": 188,
+        "need": 5.5,
+        "pass": true
+      },
+      {
+        "tab": "routing",
+        "kind": "label",
+        "name": "ADV_PITCHBEND_RANGE_label",
+        "contrast": 12.09,
+        "cap_h": 9,
+        "px": 381,
+        "need": 5.5,
+        "pass": true
+      },
+      {
+        "tab": "routing",
+        "kind": "value",
+        "name": "ADV_PITCHBEND_RANGE_value",
+        "contrast": 10.77,
+        "cap_h": 9,
+        "px": 122,
+        "need": 5.5,
+        "pass": true
+      },
+      {
+        "tab": "routing",
+        "kind": "info",
+        "name": "info_notes_title",
+        "contrast": 6.04,
+        "cap_h": 9,
+        "px": 406,
+        "need": 5.5,
+        "pass": true
+      },
+      {
+        "tab": "routing",
+        "kind": "info",
+        "name": "info_notes_body",
+        "contrast": 9.96,
+        "cap_h": 8,
+        "px": 206,
+        "need": 5.5,
+        "pass": true
+      },
+      {
+        "tab": "routing",
+        "kind": "info",
+        "name": "info_cc_title",
+        "contrast": 6.04,
+        "cap_h": 9,
+        "px": 307,
+        "need": 5.5,
+        "pass": true
+      },
+      {
+        "tab": "routing",
+        "kind": "info",
+        "name": "info_cc_body",
+        "contrast": 9.37,
+        "cap_h": 58,
+        "px": 3123,
+        "need": 5.5,
+        "pass": true
+      },
+      {
+        "tab": "input",
+        "kind": "scroll",
+        "name": "title",
+        "contrast": 8.47,
+        "cap_h": 12,
+        "px": 753,
+        "need": 5.5,
+        "pass": true
+      },
+      {
+        "tab": "input",
+        "kind": "scroll",
+        "name": "caption",
+        "contrast": 8.02,
+        "cap_h": 13,
+        "px": 669,
+        "need": 5.5,
+        "pass": true
+      },
+      {
+        "tab": "temporal",
+        "kind": "scroll",
+        "name": "title",
+        "contrast": 8.47,
+        "cap_h": 12,
+        "px": 999,
+        "need": 5.5,
+        "pass": true
+      },
+      {
+        "tab": "temporal",
+        "kind": "scroll",
+        "name": "caption",
+        "contrast": 7.98,
+        "cap_h": 9,
+        "px": 430,
+        "need": 5.5,
+        "pass": true
+      },
+      {
+        "tab": "mutator",
+        "kind": "scroll",
+        "name": "title",
+        "contrast": 8.47,
+        "cap_h": 12,
+        "px": 1190,
+        "need": 5.5,
+        "pass": true
+      },
+      {
+        "tab": "mutator",
+        "kind": "scroll",
+        "name": "caption",
+        "contrast": 7.51,
+        "cap_h": 13,
+        "px": 1159,
+        "need": 5.5,
+        "pass": true
+      },
+      {
+        "tab": "ampprep",
+        "kind": "scroll",
+        "name": "title",
+        "contrast": 8.47,
+        "cap_h": 12,
+        "px": 1169,
+        "need": 5.5,
+        "pass": true
+      },
+      {
+        "tab": "ampprep",
+        "kind": "scroll",
+        "name": "caption",
+        "contrast": 8.02,
+        "cap_h": 10,
+        "px": 785,
+        "need": 5.5,
+        "pass": true
+      },
+      {
+        "tab": "routing",
+        "kind": "scroll",
+        "name": "title",
+        "contrast": 8.47,
+        "cap_h": 12,
+        "px": 841,
+        "need": 5.5,
+        "pass": true
+      },
+      {
+        "tab": "routing",
+        "kind": "scroll",
+        "name": "caption",
+        "contrast": 8.02,
+        "cap_h": 10,
+        "px": 502,
+        "need": 5.5,
+        "pass": true
+      },
+      {
+        "tab": "ampprep",
+        "kind": "dim",
+        "name": "ADV_HPF_MANUAL_label",
+        "contrast": 7.28,
+        "cap_h": 8,
+        "px": 112,
+        "need": 3.2,
+        "pass": true
+      },
+      {
+        "tab": "ampprep",
+        "kind": "dim",
+        "name": "ADV_HPF_MANUAL_value",
+        "contrast": 7.28,
+        "cap_h": 9,
+        "px": 187,
+        "need": 3.2,
+        "pass": true
+      },
+      {
+        "tab": "ampprep",
+        "kind": "dim",
+        "name": "ADV_LPF_MANUAL_label",
+        "contrast": 7.28,
+        "cap_h": 8,
+        "px": 87,
+        "need": 3.2,
+        "pass": true
+      },
+      {
+        "tab": "ampprep",
+        "kind": "dim",
+        "name": "ADV_LPF_MANUAL_value",
+        "contrast": 7.28,
+        "cap_h": 9,
+        "px": 176,
+        "need": 3.2,
+        "pass": true
+      },
+      {
+        "tab": "ampprep",
+        "kind": "dim",
+        "name": "ADV_MID_GAIN_label",
+        "contrast": 7.28,
+        "cap_h": 8,
+        "px": 238,
+        "need": 3.2,
+        "pass": true
+      },
+      {
+        "tab": "ampprep",
+        "kind": "dim",
+        "name": "ADV_MID_GAIN_value",
+        "contrast": 7.28,
+        "cap_h": 9,
+        "px": 177,
+        "need": 3.2,
+        "pass": true
+      }
+    ],
+    "roi_count": 143,
+    "min_contrast_active": 5.68,
+    "min_contrast_roi": "mix_label",
+    "min_cap_height": 8,
+    "failures": [],
+    "pass": true
+  },
+  "order_discrete_snap": {
+    "output": "ORDER_SNAP max_err_deg=0.000 barriers=true pos0=-1.82/-1.82 pos1=-61.02/-61.02 pos2=61.61/61.61 pos3=-120.29/-120.29 pos4=123.87/123.87 pass=true",
+    "max_err_deg": 0.0,
+    "no_animation_source": true,
+    "pass": true
+  },
+  "utf8_source_audit": {
+    "violations": [],
+    "count": 0,
+    "pass": true
+  },
+  "drawer_clearance": {
+    "top_bar_max_diff": 0.0,
+    "advanced_button_delta": 8.72,
+    "advanced_button_rgb": [
+      77.0,
+      60.0,
+      34.7
+    ],
+    "label_clearance_px": 13,
+    "pass": true
+  },
+  "spotlight_check": {
+    "per_tab": {
+      "1": {
+        "related": [
+          "CORE_CLEAVE",
+          "CORE_DECAY"
+        ],
+        "hole_delta": {
+          "CORE_WRATH": 83.68,
+          "CORE_DISCORD": 84.44,
+          "CORE_CLEAVE": 0.0,
+          "CORE_DECAY": 0.0,
+          "CORE_PURGE": 80.6
+        },
+        "veil_ratio": 0.661,
+        "pass": true
+      },
+      "2": {
+        "related": [
+          "CORE_WRATH",
+          "CORE_DISCORD",
+          "CORE_DECAY"
+        ],
+        "hole_delta": {
+          "CORE_WRATH": 0.0,
+          "CORE_DISCORD": 0.0,
+          "CORE_CLEAVE": 84.02,
+          "CORE_DECAY": 0.0,
+          "CORE_PURGE": 80.6
+        },
+        "veil_ratio": 0.661,
+        "pass": true
+      },
+      "3": {
+        "related": [
+          "CORE_PURGE"
+        ],
+        "hole_delta": {
+          "CORE_WRATH": 83.68,
+          "CORE_DISCORD": 84.44,
+          "CORE_CLEAVE": 84.02,
+          "CORE_DECAY": 84.03,
+          "CORE_PURGE": 0.0
+        },
+        "veil_ratio": 0.661,
+        "pass": true
+      }
+    },
+    "pass": true
+  },
+  "scroll_bracket_clearance": {
+    "tabs": {
+      "input": {
+        "left_gap_px": 13,
+        "right_gap_px": 113,
+        "clusters": [
+          [
+            0,
+            0
+          ],
+          [
+            7,
+            17
+          ],
+          [
+            30,
+            35
+          ],
+          [
+            37,
+            91
+          ],
+          [
+            93,
+            127
+          ],
+          [
+            130,
+            150
+          ],
+          [
+            152,
+            172
+          ],
+          [
+            285,
+            295
+          ],
+          [
+            303,
+            303
+          ]
+        ],
+        "pass": true
+      },
+      "temporal": {
+        "left_gap_px": 13,
+        "right_gap_px": 72,
+        "clusters": [
+          [
+            0,
+            0
+          ],
+          [
+            7,
+            17
+          ],
+          [
+            30,
+            35
+          ],
+          [
+            37,
+            84
+          ],
+          [
+            86,
+            93
+          ],
+          [
+            97,
+            102
+          ],
+          [
+            104,
+            113
+          ],
+          [
+            115,
+            122
+          ],
+          [
+            124,
+            145
+          ],
+          [
+            149,
+            164
+          ]
+        ],
+        "pass": true
+      },
+      "mutator": {
+        "left_gap_px": 13,
+        "right_gap_px": 25,
+        "clusters": [
+          [
+            0,
+            0
+          ],
+          [
+            7,
+            17
+          ],
+          [
+            30,
+            45
+          ],
+          [
+            47,
+            229
+          ],
+          [
+            231,
+            238
+          ],
+          [
+            240,
+            249
+          ],
+          [
+            251,
+            260
+          ],
+          [
+            285,
+            295
+          ],
+          [
+            303,
+            303
+          ]
+        ],
+        "pass": true
+      },
+      "ampprep": {
+        "left_gap_px": 13,
+        "right_gap_px": 26,
+        "clusters": [
+          [
+            0,
+            0
+          ],
+          [
+            7,
+            17
+          ],
+          [
+            30,
+            105
+          ],
+          [
+            107,
+            159
+          ],
+          [
+            161,
+            168
+          ],
+          [
+            170,
+            176
+          ],
+          [
+            178,
+            223
+          ],
+          [
+            225,
+            227
+          ],
+          [
+            229,
+            252
+          ],
+          [
+            254,
+            259
+          ]
+        ],
+        "pass": true
+      },
+      "routing": {
+        "left_gap_px": 13,
+        "right_gap_px": 92,
+        "clusters": [
+          [
+            0,
+            0
+          ],
+          [
+            7,
+            17
+          ],
+          [
+            30,
+            96
+          ],
+          [
+            98,
+            180
+          ],
+          [
+            182,
+            193
+          ],
+          [
+            285,
+            295
+          ],
+          [
+            303,
+            303
+          ]
+        ],
+        "pass": true
+      }
+    },
+    "pass": true
+  },
+  "scroll_5_distinctness": {
+    "tabs": {
+      "pairs": [
+        {
+          "a": 0,
+          "b": 1,
+          "mean_abs_diff": 11.95,
+          "corr": 0.547,
+          "ink_iou": 0.186
+        },
+        {
+          "a": 0,
+          "b": 2,
+          "mean_abs_diff": 10.81,
+          "corr": 0.61,
+          "ink_iou": 0.2
+        },
+        {
+          "a": 0,
+          "b": 3,
+          "mean_abs_diff": 11.39,
+          "corr": 0.542,
+          "ink_iou": 0.195
+        },
+        {
+          "a": 0,
+          "b": 4,
+          "mean_abs_diff": 13.54,
+          "corr": 0.503,
+          "ink_iou": 0.147
+        },
+        {
+          "a": 1,
+          "b": 2,
+          "mean_abs_diff": 7.51,
+          "corr": 0.676,
+          "ink_iou": 0.171
+        },
+        {
+          "a": 1,
+          "b": 3,
+          "mean_abs_diff": 7.68,
+          "corr": 0.624,
+          "ink_iou": 0.185
+        },
+        {
+          "a": 1,
+          "b": 4,
+          "mean_abs_diff": 10.13,
+          "corr": 0.593,
+          "ink_iou": 0.152
+        },
+        {
+          "a": 2,
+          "b": 3,
+          "mean_abs_diff": 6.91,
+          "corr": 0.674,
+          "ink_iou": 0.195
+        },
+        {
+          "a": 2,
+          "b": 4,
+          "mean_abs_diff": 7.84,
+          "corr": 0.695,
+          "ink_iou": 0.221
+        },
+        {
+          "a": 3,
+          "b": 4,
+          "mean_abs_diff": 8.19,
+          "corr": 0.68,
+          "ink_iou": 0.248
+        }
+      ],
+      "min_diff": 6.91,
+      "max_corr": 0.695,
+      "max_iou": 0.248
+    },
+    "pass": true
+  },
+  "scale_150_check": {
+    "size": [
+      1440,
+      1080
+    ],
+    "std": 50.89,
+    "pass": true
+  },
+  "cc_learn": {
+    "output": "CC_LEARN_TEST learned=true survived_preset=true pass=true",
+    "pass": true
+  },
+  "undo_transactions": {
+    "output": "UNDO_TEST steps=2 start=0.5 after_one=0.2 after_two=0.5 pass=true",
+    "pass": true
+  },
+  "presets_audit": {
+    "count": 14,
+    "auto_unlink": true,
+    "pass": true
+  },
+  "preset_audio_sanity": {
+    "rows": [
+      {
+        "index": 0,
+        "name": "00  ·  Init",
+        "peak_dbfs": -8.43,
+        "rms_dbfs": -31.75,
+        "non_finite": 0,
+        "pass": true
+      },
+      {
+        "index": 1,
+        "name": "01  ·  I. SCREAM — +24 Lead",
+        "peak_dbfs": -10.01,
+        "rms_dbfs": -32.76,
+        "non_finite": 0,
+        "pass": true
+      },
+      {
+        "index": 2,
+        "name": "02  ·  II. CYBER — Mirar Chug",
+        "peak_dbfs": -4.36,
+        "rms_dbfs": -31.48,
+        "non_finite": 0,
+        "pass": true
+      },
+      {
+        "index": 3,
+        "name": "03  ·  III. SHARD — Raptio Breakdown",
+        "peak_dbfs": -5.79,
+        "rms_dbfs": -30.49,
+        "non_finite": 0,
+        "pass": true
+      },
+      {
+        "index": 4,
+        "name": "04  ·  I. SCREAM — IMD Choking Drone",
+        "peak_dbfs": -5.82,
+        "rms_dbfs": -30.5,
+        "non_finite": 0,
+        "pass": true
+      },
+      {
+        "index": 5,
+        "name": "05  ·  IV. FORGE — Tuned Scrapes",
+        "peak_dbfs": -5.47,
+        "rms_dbfs": -29.75,
+        "non_finite": 0,
+        "pass": true
+      },
+      {
+        "index": 6,
+        "name": "06  ·  V. VEIL — Corrupted Clean",
+        "peak_dbfs": -3.78,
+        "rms_dbfs": -28.94,
+        "non_finite": 0,
+        "pass": true
+      },
+      {
+        "index": 7,
+        "name": "07  ·  HLB Thall Octave Scream",
+        "peak_dbfs": -2.37,
+        "rms_dbfs": -24.34,
+        "non_finite": 0,
+        "pass": true
+      },
+      {
+        "index": 8,
+        "name": "08  ·  Dynamic Tail Bloom",
+        "peak_dbfs": -5.3,
+        "rms_dbfs": -29.75,
+        "non_finite": 0,
+        "pass": true
+      },
+      {
+        "index": 9,
+        "name": "09  ·  Cyber-Pick Industrial",
+        "peak_dbfs": -2.97,
+        "rms_dbfs": -25.17,
+        "non_finite": 0,
+        "pass": true
+      },
+      {
+        "index": 10,
+        "name": "10  ·  Karplus Metallic Percussion",
+        "peak_dbfs": -5.5,
+        "rms_dbfs": -29.6,
+        "non_finite": 0,
+        "pass": true
+      },
+      {
+        "index": 11,
+        "name": "11  ·  Reverse Tape-Stop Ambience",
+        "peak_dbfs": -4.28,
+        "rms_dbfs": -29.34,
+        "non_finite": 0,
+        "pass": true
+      },
+      {
+        "index": 12,
+        "name": "12  ·  Lo-Fi Shoegaze Veil",
+        "peak_dbfs": -3.7,
+        "rms_dbfs": -28.79,
+        "non_finite": 0,
+        "pass": true
+      },
+      {
+        "index": 13,
+        "name": "13  ·  Stereo Synth Mutator",
+        "peak_dbfs": -2.93,
+        "rms_dbfs": -30.89,
+        "non_finite": 0,
+        "pass": true
+      }
+    ],
+    "max_peak_dbfs": -2.37,
+    "min_rms_dbfs": -32.76,
+    "pass": true
+  },
+  "dsp_regression": {
+    "rows": {
+      "null": {
+        "max_abs_diff": 0.0,
+        "pass": true
+      },
+      "silence_sweep": {
+        "peak_dbfs": -200.0,
+        "pass": true
+      },
+      "phase_comb": {
+        "ripple_db": 0.0035,
+        "pass": true
+      },
+      "cpu_rtf_96k": {
+        "rtf": 0.01962,
+        "pass": true
+      }
+    },
+    "pass": true
+  },
+  "assets_budget": {
+    "bytes": 3424038,
+    "mb": 3.265,
+    "raster_count": 14,
+    "raster_bytes": 3214713,
+    "raster_unchanged": true,
+    "pass": true
+  },
+  "overall": true
+}

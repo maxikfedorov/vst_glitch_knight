@@ -117,14 +117,14 @@ void AlchemicalScroll::drawFrame (juce::Graphics& g, juce::Rectangle<float> r)
     g.setColour (kBright);
     g.strokePath (corners, juce::PathStrokeType (1.0f));
 
-    g.setFont (theme::displayFont (10.6f));
+    g.setFont (theme::displayFont (12.8f));
     g.setColour (kGold);
-    g.drawFittedText (title, 30, 10, baseWidth - 56, 14,
-                      juce::Justification::centredLeft, 1, 0.8f);
-    g.setFont (theme::uiFont (9.5f));
-    g.setColour (kInk);
-    g.drawFittedText (caption, 30, 23, baseWidth - 56, 12,
-                      juce::Justification::centredLeft, 1, 0.8f);
+    g.drawFittedText (title, 30, 8, baseWidth - 58, 15,
+                      juce::Justification::centredLeft, 1, 0.86f);
+    g.setFont (theme::uiFont (11.0f));
+    g.setColour (juce::Colour (0xffcbb996));
+    g.drawFittedText (caption, 30, 24, baseWidth - 58, 13,
+                      juce::Justification::centredLeft, 1, 0.86f);
 }
 
 void AlchemicalScroll::drawGrid (juce::Graphics& g)
@@ -163,9 +163,9 @@ void AlchemicalScroll::drawVoxPrima (juce::Graphics& g)
     g.fillPath (fill);
 
     g.setColour (kGold.withAlpha (0.25f));
-    g.strokePath (wave, juce::PathStrokeType (3.0f));
+    g.strokePath (wave, juce::PathStrokeType (3.4f));
     g.setColour (kBright);
-    g.strokePath (wave, juce::PathStrokeType (1.4f));
+    g.strokePath (wave, juce::PathStrokeType (1.8f));
 
     // STRIKE burst
     const float sx = left + 0.075f * (right - left);
@@ -178,12 +178,12 @@ void AlchemicalScroll::drawVoxPrima (juce::Graphics& g)
         g.drawLine (sx, sy, sx + std::cos (a) * rr, sy + std::sin (a) * rr,
                     1.2f + 0.6f * strike);
     }
-    g.setFont (theme::uiBoldFont (9.5f));
+    g.setFont (theme::uiBoldFont (11.0f));
     g.setColour (kAmber);
     g.drawText ("STRIKE", (int) sx + 10, (int) sy - 20, 52, 12,
                 juce::Justification::centredLeft, false);
     g.setColour (kGold.withAlpha (0.5f + 0.4f * tail));
-    g.setFont (theme::uiFont (9.5f));
+    g.setFont (theme::uiFont (10.5f));
     g.drawText ("TAIL", (int) (left + 0.60f * (right - left)), (int) baseY - 18, 40, 12,
                 juce::Justification::centredLeft, false);
 
@@ -195,7 +195,7 @@ void AlchemicalScroll::drawVoxPrima (juce::Graphics& g)
         g.setColour (juce::Colour (0xff6e7478).withAlpha (0.18f));
         g.drawLine (x, gateY + 2.0f, x + 30.0f, baseHeight - 18.0f, 0.5f);
     }
-    g.setFont (theme::uiFont (9.5f));
+    g.setFont (theme::uiFont (10.5f));
     g.setColour (kInk);
     g.drawText ("GATE -60 dBFS", (int) left + 2, (int) gateY + 4, 100, 12,
                 juce::Justification::centredLeft, false);
@@ -211,7 +211,7 @@ void AlchemicalScroll::drawVoxPrima (juce::Graphics& g)
     bracket.startNewSubPath (xl, by + 6.0f); bracket.lineTo (xl, by);
     bracket.lineTo (xh, by); bracket.lineTo (xh, by + 6.0f);
     g.strokePath (bracket, juce::PathStrokeType (0.9f));
-    g.setFont (theme::uiFont (9.5f));
+    g.setFont (theme::uiFont (10.5f));
     g.setColour (kInk);
     g.drawText ("BPF 150 Hz", (int) xl, (int) by - 14, 80, 12,
                 juce::Justification::centredLeft, false);
@@ -252,7 +252,7 @@ void AlchemicalScroll::drawFilumTemporis (juce::Graphics& g)
         if (i == 0) thread.startNewSubPath (x, y); else thread.lineTo (x, y);
     }
     g.setColour (kBright);
-    g.strokePath (thread, juce::PathStrokeType (1.5f));
+    g.strokePath (thread, juce::PathStrokeType (1.9f));
 
     for (float x = left + 6.0f; x < right - 6.0f; x += spacing)
     {
@@ -283,9 +283,9 @@ void AlchemicalScroll::drawFilumTemporis (juce::Graphics& g)
         if (i == 0) drift.startNewSubPath (x, y); else drift.lineTo (x, y);
     }
     g.setColour (kCinnabar.withAlpha (0.9f));
-    g.strokePath (drift, juce::PathStrokeType (1.1f));
+    g.strokePath (drift, juce::PathStrokeType (1.8f));
 
-    g.setFont (theme::uiFont (9.5f));
+    g.setFont (theme::uiFont (10.5f));
     g.setColour (kInk);
     g.drawText ("CLEAVE " + juce::String (cleave, 0) + " ms   XFADE "
                     + juce::String (processor.getApvts().getRawParameterValue ("ADV_XFADE_MS")->load(), 1)
@@ -293,10 +293,10 @@ void AlchemicalScroll::drawFilumTemporis (juce::Graphics& g)
                 16, 82, 220, 12, juce::Justification::centredLeft, false);
     static const char* const shapes[] = { "TAPE-STOP", "PITCH-UP", "RANDOM-CHOP", "REVERSE" };
     g.setColour (kCinnabar);
-    g.setFont (theme::uiBoldFont (9.5f));
+    g.setFont (theme::uiBoldFont (11.0f));
     g.drawText (shapes[juce::jlimit (0, 3, shape)], 16, 232, 150, 12,
                 juce::Justification::centredLeft, false);
-    g.setFont (theme::uiFont (9.5f));
+    g.setFont (theme::uiFont (10.5f));
     g.setColour (kInk);
     g.drawText ("THRU / DUCK " + juce::String (duck * 100.0f, 0) + " %",
                 150, 232, 140, 12, juce::Justification::centredRight, false);
@@ -315,7 +315,7 @@ void AlchemicalScroll::drawOrderPills (juce::Graphics& g)
         g.fillRoundedRectangle (pill, 3.0f);
         g.setColour ((on ? kBright : kGold).withAlpha (on ? 0.9f : 0.35f));
         g.drawRoundedRectangle (pill, 3.0f, 0.8f);
-        g.setFont (theme::displayFont (10.5f));
+        g.setFont (theme::displayFont (11.0f));
         g.setColour (on ? kBright : kInk);
         g.drawText (roman[i], pill, juce::Justification::centred, false);
     }
@@ -404,7 +404,7 @@ void AlchemicalScroll::drawSigil (juce::Graphics& g, int order,
             if (i == 0) wave.startNewSubPath (x, y); else wave.lineTo (x, y);
         }
         g.setColour (kBright);
-        g.strokePath (wave, juce::PathStrokeType (1.4f));
+        g.strokePath (wave, juce::PathStrokeType (1.8f));
         g.setColour (kAmber);
         for (int n = 0; n <= 4; ++n)
         {
@@ -415,7 +415,7 @@ void AlchemicalScroll::drawSigil (juce::Graphics& g, int order,
         if (note < 0)
             note = 28 + (int) std::lround (processor.getApvts()
                          .getRawParameterValue ("CORE_DISCORD")->load() * 36.0f);
-        g.setFont (theme::uiBoldFont (9.5f));
+        g.setFont (theme::uiBoldFont (11.0f));
         g.setColour (kGold);
         g.drawText (noteName (note), (int) c.x - 20, (int) c.y + 28, 40, 12,
                     juce::Justification::centred, false);
@@ -447,11 +447,11 @@ void AlchemicalScroll::drawSigillum (juce::Graphics& g)
                                              .getRawParameterValue ("CORE_ORDER")->load());
     drawSigil (g, order, { 152.0f, 166.0f }, 58.0f);
 
-    g.setFont (theme::uiBoldFont (9.5f));
+    g.setFont (theme::uiBoldFont (11.0f));
     g.setColour (kCinnabar);
     g.drawText ("ORDER " + juce::String (order + 1) + " - " + orderTitle (order),
                 16, 250, baseWidth - 32, 12, juce::Justification::centred, false);
-    g.setFont (theme::uiFont (9.5f));
+    g.setFont (theme::uiFont (10.5f));
     g.setColour (kInk);
     g.drawText ("CLICK A PILL TO CHANGE CORE_ORDER",
                 16, 270, baseWidth - 32, 12, juce::Justification::centred, false);
@@ -498,7 +498,7 @@ void AlchemicalScroll::drawClypeus (juce::Graphics& g)
         if (i == 0) curve.startNewSubPath (x, y); else curve.lineTo (x, y);
     }
     g.setColour (kBright);
-    g.strokePath (curve, juce::PathStrokeType (1.6f));
+    g.strokePath (curve, juce::PathStrokeType (2.0f));
     g.setColour (kGold.withAlpha (0.25f));
     g.strokePath (curve, juce::PathStrokeType (3.2f));
 
@@ -508,14 +508,14 @@ void AlchemicalScroll::drawClypeus (juce::Graphics& g)
     g.setColour (kAmber);
     g.drawLine (px, py, px, py - 26.0f, 1.0f);
     g.fillEllipse (juce::Rectangle<float> (5.0f, 5.0f).withCentre ({ px, py - 26.0f }));
-    g.setFont (theme::uiBoldFont (9.5f));
+    g.setFont (theme::uiBoldFont (11.0f));
     g.drawText ("PICK 2.5 kHz", (int) px + 4, (int) py - 34, 92, 12,
                 juce::Justification::centredLeft, false);
 
     // Axis and labels.
     g.setColour (kGold.withAlpha (0.55f));
     g.drawLine (left, bottom, right, bottom, 0.8f);
-    g.setFont (theme::uiFont (9.5f));
+    g.setFont (theme::uiFont (10.5f));
     for (const auto& [f, label] : std::initializer_list<std::pair<float, const char*>> {
              { 20.0f, "20" }, { 100.0f, "100" }, { 1000.0f, "1k" },
              { 10000.0f, "10k" }, { 20000.0f, "20k" } })
@@ -534,7 +534,7 @@ void AlchemicalScroll::drawClypeus (juce::Graphics& g)
     g.fillRoundedRectangle (inset, 3.0f);
     g.setColour (kGold.withAlpha (0.4f));
     g.drawRoundedRectangle (inset, 3.0f, 0.6f);
-    g.setFont (theme::uiBoldFont (9.5f));
+    g.setFont (theme::uiBoldFont (11.0f));
     g.setColour (kInk);
     g.drawText ("PRE-SAT", (int) inset.getX() + 5, (int) inset.getY() + 4, 70, 12,
                 juce::Justification::centredLeft, false);
@@ -556,7 +556,7 @@ void AlchemicalScroll::drawRosa (juce::Graphics& g)
     const bool reverse = processor.getApvts().getRawParameterValue ("ADV_SIGNAL_ORDER")->load() > 0.5f;
     const int spread = (int) processor.getApvts().getRawParameterValue ("ADV_STEREO_SPREAD")->load();
 
-    g.setFont (theme::uiFont (9.5f));
+    g.setFont (theme::uiFont (10.5f));
     g.setColour (kInk);
     const auto pathText = reverse
         ? juce::String::fromUTF8 ("PATH B  \xc2\xb7  MUTATOR \xe2\x86\x92 TEMPORAL")
@@ -572,7 +572,7 @@ void AlchemicalScroll::drawRosa (juce::Graphics& g)
         g.drawRoundedRectangle (r, 4.0f, 1.0f);
         g.setColour (kGold.withAlpha (0.28f));
         g.drawRoundedRectangle (r.reduced (3.0f), 3.0f, 0.6f);
-        g.setFont (theme::displayFont (10.5f));
+        g.setFont (theme::displayFont (11.0f));
         g.setColour (kGold);
         g.drawText (label, r, juce::Justification::centred, false);
     };
@@ -585,14 +585,14 @@ void AlchemicalScroll::drawRosa (juce::Graphics& g)
     arrow.startNewSubPath (reverse ? 178.0f : 126.0f, ay);
     arrow.lineTo (reverse ? 126.0f : 178.0f, ay);
     g.setColour (kBright);
-    g.strokePath (arrow, juce::PathStrokeType (2.0f));
+    g.strokePath (arrow, juce::PathStrokeType (2.2f));
     const float tipX = reverse ? 126.0f : 178.0f;
     juce::Path head;
     const float dir = reverse ? -1.0f : 1.0f;
     head.startNewSubPath (tipX - dir * 7.0f, ay - 6.0f);
     head.lineTo (tipX, ay);
     head.lineTo (tipX - dir * 7.0f, ay + 6.0f);
-    g.strokePath (head, juce::PathStrokeType (2.0f));
+    g.strokePath (head, juce::PathStrokeType (2.2f));
 
     // Compass: vertical needle at 0 %, ghost diamond for the full range.
     const juce::Point<float> c { baseWidth * 0.5f, 188.0f };
@@ -621,7 +621,7 @@ void AlchemicalScroll::drawRosa (juce::Graphics& g)
     g.setColour (kBright);
     g.drawLine (c.x, c.y - r + 8.0f, c.x, c.y + r - 8.0f, 1.5f);
 
-    g.setFont (theme::uiBoldFont (9.5f));
+    g.setFont (theme::uiBoldFont (11.0f));
     g.setColour (kInk);
     g.drawText ("M/S COMPASS  -  SPREAD " + juce::String (spread) + " %",
                 20, 232, baseWidth - 40, 12, juce::Justification::centred, false);
@@ -633,7 +633,7 @@ void AlchemicalScroll::drawRosa (juce::Graphics& g)
     g.setColour (kAmber.withAlpha (0.28f));
     g.fillRect (juce::Rectangle<float> (xa + (xb - xa) * 24.0f / 127.0f, ty - 4.0f,
                                          (xb - xa) * (96.0f - 24.0f) / 127.0f, 8.0f));
-    g.setFont (theme::uiFont (9.5f));
+    g.setFont (theme::uiFont (10.5f));
     for (const auto& [n, label] : std::initializer_list<std::pair<int, const char*>> {
              { 24, "C1" }, { 36, "C2" }, { 48, "C3" }, { 60, "C4" },
              { 72, "C5" }, { 84, "C6" }, { 96, "C7" } })

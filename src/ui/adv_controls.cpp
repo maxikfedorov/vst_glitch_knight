@@ -29,8 +29,8 @@ void drawLearnFrame (juce::Graphics& g, juce::Rectangle<float> r, bool learning,
             juce::Time::getMillisecondCounterHiRes() * 0.012));
         g.setColour (theme::activeText().withAlpha (pulse));
         g.drawRoundedRectangle (r.reduced (0.8f * s), 6.0f * s, 1.4f * s);
-        g.setFont (theme::boldFont (juce::jmax (6.0f, 6.2f * s)));
-        g.drawText ("LEARN...", r.reduced (4.0f * s).removeFromTop (10.0f * s),
+        g.setFont (theme::boldFont (juce::jmax (10.0f, 10.0f * s)));
+        g.drawText ("LEARN", r.reduced (4.0f * s).removeFromTop (12.0f * s),
                     juce::Justification::centredRight, false);
     }
     else if (mapped)
@@ -143,17 +143,17 @@ void AdvMiniKnob::paint (juce::Graphics& g)
     drawCard (g, r, s);
 
     const float cx = r.getWidth() * 0.5f;
-    const float cy = 26.0f * s;
-    const float rad = 17.0f * s;
+    const float cy = 23.0f * s;
+    const float rad = 19.0f * s;
     const auto centre = juce::Point<float> (cx, cy);
 
     g.setColour (juce::Colour (0xff120f0b));
     g.fillEllipse (juce::Rectangle<float> (rad * 2.15f, rad * 2.15f).withCentre (centre));
-    g.setColour (dim ? juce::Colour (0xff2a251d) : juce::Colour (0xff26201a));
+    g.setColour (dim ? juce::Colour (0xff2f2920) : juce::Colour (0xff26201a));
     g.fillEllipse (juce::Rectangle<float> (rad * 2.0f, rad * 2.0f).withCentre (centre));
-    g.setColour (theme::gold().withAlpha (dim ? 0.28f : 0.55f));
+    g.setColour (theme::gold().withAlpha (dim ? 0.55f : 0.75f));
     g.drawEllipse (juce::Rectangle<float> (rad * 2.0f, rad * 2.0f).withCentre (centre),
-                   0.8f * s);
+                   1.0f * s);
 
     const float start = juce::degreesToRadians (-135.0f);
     const float end = juce::degreesToRadians (135.0f);
@@ -162,12 +162,12 @@ void AdvMiniKnob::paint (juce::Graphics& g)
     juce::Path track;
     track.addCentredArc (cx, cy, rad - 2.0f * s, rad - 2.0f * s, 0.0f, start, end, true);
     g.setColour (juce::Colour (0xff3a3020));
-    g.strokePath (track, juce::PathStrokeType (1.4f * s));
+    g.strokePath (track, juce::PathStrokeType (1.8f * s));
 
     juce::Path val;
     val.addCentredArc (cx, cy, rad - 2.0f * s, rad - 2.0f * s, 0.0f, start, angle, true);
-    g.setColour (dim ? theme::gold().withAlpha (0.45f) : theme::activeText());
-    g.strokePath (val, juce::PathStrokeType (1.7f * s));
+    g.setColour (dim ? theme::gold().withAlpha (0.68f) : theme::activeText());
+    g.strokePath (val, juce::PathStrokeType (2.7f * s));
 
     if (spec.isLinked && dim)
     {
@@ -179,59 +179,58 @@ void AdvMiniKnob::paint (juce::Graphics& g)
         else if (spec.id == "ADV_LPF_MANUAL") eff = 1.0f - purge;
         else if (spec.id == "ADV_MID_GAIN") eff = purge * 0.75f;
         juce::Path linkArc;
-        linkArc.addCentredArc (cx, cy, rad + 3.0f * s, rad + 3.0f * s, 0.0f,
+        linkArc.addCentredArc (cx, cy, rad + 3.5f * s, rad + 3.5f * s, 0.0f,
                                start, start + eff * (end - start), true);
         g.setColour (theme::activeText());
-        g.strokePath (linkArc, juce::PathStrokeType (1.2f * s));
+        g.strokePath (linkArc, juce::PathStrokeType (1.8f * s));
     }
 
     for (int k = 0; k < 5; ++k)
     {
         const float a = start + (end - start) * (float) k / 4.0f;
         const auto p0 = centre.getPointOnCircumference (rad + 1.0f * s, a);
-        const auto p1 = centre.getPointOnCircumference (rad + 3.2f * s, a);
-        g.setColour (theme::gold().withAlpha (0.6f));
-        g.drawLine ({ p0, p1 }, 0.8f * s);
+        const auto p1 = centre.getPointOnCircumference (rad + 3.4f * s, a);
+        g.setColour (theme::gold().withAlpha (0.65f));
+        g.drawLine ({ p0, p1 }, 1.0f * s);
     }
 
     const auto tip = centre.getPointOnCircumference (rad * 0.82f, angle);
     g.setColour (theme::parchment());
-    g.drawLine ({ centre, tip }, 1.4f * s);
+    g.drawLine ({ centre, tip }, 1.6f * s);
 
     if (isRelevant())
     {
         g.setColour (theme::activeText());
-        g.fillEllipse (juce::Rectangle<float> (6.0f * s, 6.0f * s)
+        g.fillEllipse (juce::Rectangle<float> (7.0f * s, 7.0f * s)
                            .withCentre ({ r.getRight() - 12.0f * s, 12.0f * s }));
     }
 
-    const float fw = r.getWidth() - 8.0f * s;
-    g.setFont (theme::boldFont (juce::jmax (6.0f, 7.6f * s)));
-    g.setColour (dim ? juce::Colour (0xff8e8068) : theme::parchment());
-    g.drawText (spec.label, r.withY (r.getBottom() - 36.0f * s).withHeight (12.0f * s),
-                juce::Justification::centred, false);
+    g.setFont (theme::boldFont (juce::jmax (11.5f, 11.5f * s)));
+    g.setColour (dim ? juce::Colour (0xffb8a88c) : juce::Colour (0xffe8d8b8));
+    g.drawFittedText (spec.label, (int) r.getX(), (int) (r.getBottom() - 44.0f * s),
+                      (int) r.getWidth(), (int) (13.0f * s),
+                      juce::Justification::centred, 1, 0.90f);
 
-    g.setFont (theme::uiFont (juce::jmax (7.0f, 8.8f * s)));
-    g.setColour (dim ? juce::Colour (0xffc4b498) : theme::activeText());
+    g.setFont (theme::uiBoldFont (juce::jmax (12.0f, 12.2f * s)));
+    g.setColour (dim ? juce::Colour (0xffb8a88c) : juce::Colour (0xfff4d58d));
     juce::String vt = valueText();
-    g.drawFittedText (vt, (int) r.getX(), (int) (r.getBottom() - 24.0f * s),
-                      (int) r.getWidth(), (int) (12.0f * s),
-                      juce::Justification::centred, 1, 0.75f);
-    juce::ignoreUnused (fw);
+    g.drawFittedText (vt, (int) r.getX(), (int) (r.getBottom() - 31.0f * s),
+                      (int) r.getWidth(), (int) (13.0f * s),
+                      juce::Justification::centred, 1, 0.82f);
 
     if (dim && ! spec.isLinked)
     {
-        g.setFont (theme::boldFont (juce::jmax (5.0f, 5.4f * s)));
-        g.setColour (theme::goldMuted().withAlpha (0.85f));
-        g.drawText ("GATE OFF", r.withY (r.getBottom() - 12.0f * s).withHeight (9.0f * s),
+        g.setFont (theme::boldFont (juce::jmax (10.0f, 10.0f * s)));
+        g.setColour (theme::goldMuted());
+        g.drawText ("GATE OFF", r.withY (r.getBottom() - 17.0f * s).withHeight (10.0f * s),
                     juce::Justification::centred, false);
     }
     if (dim && spec.isLinked)
     {
-        g.setFont (theme::boldFont (juce::jmax (5.0f, 5.4f * s)));
-        g.setColour (theme::activeText().withAlpha (0.75f));
-        g.drawText ("LINKED TO PURGE",
-                    r.withY (r.getBottom() - 12.0f * s).withHeight (9.0f * s),
+        g.setFont (theme::boldFont (juce::jmax (10.0f, 10.0f * s)));
+        g.setColour (juce::Colour (0xffb8a88c));
+        g.drawText ("LINKED",
+                    r.withY (r.getBottom() - 17.0f * s).withHeight (10.0f * s),
                     juce::Justification::centred, false);
     }
 
@@ -378,29 +377,31 @@ void AdvTogglePill::paint (juce::Graphics& g)
     const float s = scale;
     drawCard (g, r, s);
     const bool on = value;
-    const float pw = juce::jmin (r.getWidth() - 24.0f * s, 72.0f * s);
+    const bool dim = false;
+    const float pw = juce::jmin (r.getWidth() - 28.0f * s, 58.0f * s);
     auto pill = juce::Rectangle<float> (pw, 22.0f * s)
-                    .withCentre ({ r.getCentreX(), r.getY() + 25.0f * s });
+                    .withCentre ({ r.getCentreX(), r.getY() + 24.0f * s });
     g.setColour (on ? juce::Colour (0xff3a2b16) : juce::Colour (0xff1d1913));
     g.fillRoundedRectangle (pill, 11.0f * s);
-    g.setColour (theme::gold().withAlpha (on ? 0.8f : 0.35f));
-    g.drawRoundedRectangle (pill, 11.0f * s, 0.8f * s);
+    g.setColour (theme::gold().withAlpha (on ? 0.9f : 0.5f));
+    g.drawRoundedRectangle (pill, 11.0f * s, 1.0f * s);
     const float kx = on ? pill.getRight() - 11.0f * s : pill.getX() + 11.0f * s;
-    g.setColour (on ? theme::activeText() : juce::Colour (0xff6e7478));
-    g.fillEllipse (juce::Rectangle<float> (15.0f * s, 15.0f * s)
+    g.setColour (on ? theme::activeText() : juce::Colour (0xff8a8074));
+    g.fillEllipse (juce::Rectangle<float> (17.0f * s, 17.0f * s)
                        .withCentre ({ kx, pill.getCentreY() }));
 
-    g.setFont (theme::boldFont (juce::jmax (6.0f, 7.6f * s)));
-    g.setColour (theme::parchment());
-    g.drawText (spec.label, r.withY (r.getBottom() - 36.0f * s).withHeight (12.0f * s),
-                juce::Justification::centred, false);
+    g.setFont (theme::boldFont (juce::jmax (11.5f, 11.5f * s)));
+    g.setColour (dim ? juce::Colour (0xffb8a88c) : juce::Colour (0xffe8d8b8));
+    g.drawFittedText (spec.label, (int) r.getX(), (int) (r.getBottom() - 44.0f * s),
+                      (int) r.getWidth(), (int) (13.0f * s),
+                      juce::Justification::centred, 1, 0.90f);
 
-    g.setFont (theme::uiBoldFont (juce::jmax (7.0f, 8.4f * s)));
-    g.setColour (theme::activeText());
+    g.setFont (theme::uiBoldFont (juce::jmax (12.0f, 12.2f * s)));
+    g.setColour (dim ? juce::Colour (0xffb8a88c) : juce::Colour (0xfff4d58d));
     const auto text = on ? spec.onText : spec.offText;
-    g.drawFittedText (text, (int) r.getX(), (int) (r.getBottom() - 24.0f * s),
-                      (int) r.getWidth(), (int) (12.0f * s),
-                      juce::Justification::centred, 1, 0.75f);
+    g.drawFittedText (text, (int) r.getX(), (int) (r.getBottom() - 31.0f * s),
+                      (int) r.getWidth(), (int) (13.0f * s),
+                      juce::Justification::centred, 1, 0.82f);
 
     drawLearnFrame (g, r, router.isLearning (paramIndex),
                     router.getCcForParam (paramIndex) >= 0, s);
@@ -463,42 +464,46 @@ void AdvDropdown::paint (juce::Graphics& g)
     auto r = getLocalBounds().toFloat();
     const float s = scale;
     drawCard (g, r, s);
-    auto box = r.withTrimmedLeft (9.0f * s).withTrimmedRight (9.0f * s)
-                  .withY (r.getY() + 14.0f * s).withHeight (25.0f * s);
+    auto box = r.withTrimmedLeft (10.0f * s).withTrimmedRight (10.0f * s)
+                  .withY (r.getY() + 12.0f * s).withHeight (29.0f * s);
     const bool dim = spec.id == "ADV_CLEAVE_DIV"
         && apvts.getRawParameterValue ("ADV_BPM_SYNC")->load() <= 0.5f;
     g.setColour (juce::Colour (0xff1d1913));
     g.fillRoundedRectangle (box, 4.0f * s);
-    g.setColour (theme::gold().withAlpha (dim ? 0.25f : 0.45f));
-    g.drawRoundedRectangle (box, 4.0f * s, 0.8f * s);
+    g.setColour (theme::gold().withAlpha (dim ? 0.40f : 0.65f));
+    g.drawRoundedRectangle (box, 4.0f * s, 0.9f * s);
 
     juce::String text = juce::isPositiveAndBelow (value, spec.choices.size())
         ? spec.choices[value] : juce::String();
-    g.setFont (theme::uiBoldFont (juce::jmax (6.5f, 7.4f * s)));
-    g.setColour (dim ? juce::Colour (0xff8e8068) : theme::activeText());
-    auto tbox = box.reduced (6.0f * s, 0.0f).withTrimmedRight (12.0f * s);
+    g.setFont (theme::uiBoldFont (juce::jmax (12.5f, 12.5f * s)));
+    g.setColour (dim ? juce::Colour (0xffb8a88c) : juce::Colour (0xfff4d58d));
+    auto tbox = box.reduced (7.0f * s, 0.0f).withTrimmedRight (14.0f * s);
     g.drawFittedText (text, (int) tbox.getX(), (int) tbox.getY(),
                       (int) tbox.getWidth(), (int) tbox.getHeight(),
-                      juce::Justification::centredLeft, 1, 0.75f);
+                      juce::Justification::centredLeft, 1, 0.86f);
 
     juce::Path chev;
-    const auto c = box.getRight() - 10.0f * s;
-    chev.startNewSubPath (c - 3.0f * s, box.getCentreY() - 2.0f * s);
-    chev.lineTo (c, box.getCentreY() + 2.0f * s);
-    chev.lineTo (c + 3.0f * s, box.getCentreY() - 2.0f * s);
-    g.setColour (theme::gold().withAlpha (0.65f));
-    g.strokePath (chev, juce::PathStrokeType (0.9f * s));
+    const auto c = box.getRight() - 12.0f * s;
+    chev.startNewSubPath (c - 4.5f * s, box.getCentreY() - 2.8f * s);
+    chev.lineTo (c, box.getCentreY() + 2.8f * s);
+    chev.lineTo (c + 4.5f * s, box.getCentreY() - 2.8f * s);
+    g.setColour (theme::gold().withAlpha (0.85f));
+    g.strokePath (chev, juce::PathStrokeType (1.6f * s));
 
-    g.setFont (theme::boldFont (juce::jmax (6.0f, 7.6f * s)));
-    g.setColour (theme::parchment());
-    g.drawText (spec.label, r.withY (r.getBottom() - 36.0f * s).withHeight (12.0f * s),
-                juce::Justification::centred, false);
+    g.setFont (theme::boldFont (juce::jmax (11.5f, 11.5f * s)));
+    g.setColour (dim ? juce::Colour (0xffb8a88c) : juce::Colour (0xffe8d8b8));
+    g.drawFittedText (spec.label, (int) r.getX(), (int) (r.getBottom() - 44.0f * s),
+                      (int) r.getWidth(), (int) (13.0f * s),
+                      juce::Justification::centred, 1, 0.90f);
 
-    g.setFont (theme::uiFont (juce::jmax (6.0f, 6.6f * s)));
-    g.setColour (dim ? juce::Colour (0xff8e8068) : juce::Colour (0xffc4b498));
-    g.drawText (dim ? "SYNC OFF" : "CHOICE",
-                r.withY (r.getBottom() - 24.0f * s).withHeight (11.0f * s),
-                juce::Justification::centred, false);
+    if (dim)
+    {
+        g.setFont (theme::uiBoldFont (juce::jmax (10.0f, 10.0f * s)));
+        g.setColour (juce::Colour (0xffb8a88c));
+        g.drawText ("SYNC OFF",
+                    r.withY (r.getBottom() - 17.0f * s).withHeight (10.0f * s),
+                    juce::Justification::centred, false);
+    }
 
     drawLearnFrame (g, r, router.isLearning (paramIndex),
                     router.getCcForParam (paramIndex) >= 0, s);
@@ -537,38 +542,39 @@ void AdvNoteStepper::paint (juce::Graphics& g)
     const float s = scale;
     drawCard (g, r, s);
     auto box = r.withTrimmedLeft (12.0f * s).withTrimmedRight (12.0f * s)
-                  .withY (r.getY() + 15.0f * s).withHeight (36.0f * s);
+                  .withY (r.getY() + 12.0f * s).withHeight (34.0f * s);
     g.setColour (juce::Colour (0xff1d1913));
     g.fillRoundedRectangle (box, 4.0f * s);
-    g.setColour (theme::gold().withAlpha (0.45f));
-    g.drawRoundedRectangle (box, 4.0f * s, 0.8f * s);
+    g.setColour (theme::gold().withAlpha (0.65f));
+    g.drawRoundedRectangle (box, 4.0f * s, 0.9f * s);
 
-    g.setFont (theme::displayFont (juce::jmax (10.0f, 16.0f * s)));
+    g.setFont (theme::displayFont (juce::jmax (18.0f, 18.0f * s)));
     g.setColour (theme::activeText());
     g.drawText (noteName (value), box.reduced (4.0f * s, 0.0f),
                 juce::Justification::centred, false);
 
     juce::Path up, down;
-    const float x = box.getRight() - 9.0f * s;
-    up.startNewSubPath (x - 3.0f * s, box.getY() + 17.0f * s);
-    up.lineTo (x, box.getY() + 13.0f * s);
-    up.lineTo (x + 3.0f * s, box.getY() + 17.0f * s);
-    down.startNewSubPath (x - 3.0f * s, box.getBottom() - 17.0f * s);
-    down.lineTo (x, box.getBottom() - 13.0f * s);
-    down.lineTo (x + 3.0f * s, box.getBottom() - 17.0f * s);
+    const float x = box.getRight() - 10.0f * s;
+    up.startNewSubPath (x - 4.0f * s, box.getY() + 18.0f * s);
+    up.lineTo (x, box.getY() + 12.5f * s);
+    up.lineTo (x + 4.0f * s, box.getY() + 18.0f * s);
+    down.startNewSubPath (x - 4.0f * s, box.getBottom() - 18.0f * s);
+    down.lineTo (x, box.getBottom() - 12.5f * s);
+    down.lineTo (x + 4.0f * s, box.getBottom() - 18.0f * s);
     g.setColour (theme::gold());
-    g.strokePath (up, juce::PathStrokeType (1.0f * s));
-    g.strokePath (down, juce::PathStrokeType (1.0f * s));
+    g.strokePath (up, juce::PathStrokeType (1.3f * s));
+    g.strokePath (down, juce::PathStrokeType (1.3f * s));
 
-    g.setFont (theme::boldFont (juce::jmax (6.0f, 7.6f * s)));
-    g.setColour (theme::parchment());
-    g.drawText (spec.label, r.withY (r.getBottom() - 36.0f * s).withHeight (12.0f * s),
-                juce::Justification::centred, false);
+    g.setFont (theme::boldFont (juce::jmax (11.5f, 11.5f * s)));
+    g.setColour (juce::Colour (0xffe8d8b8));
+    g.drawFittedText (spec.label, (int) r.getX(), (int) (r.getBottom() - 44.0f * s),
+                      (int) r.getWidth(), (int) (13.0f * s),
+                      juce::Justification::centred, 1, 0.90f);
 
-    g.setFont (theme::uiFont (juce::jmax (6.0f, 6.6f * s)));
-    g.setColour (juce::Colour (0xffc4b498));
+    g.setFont (theme::uiBoldFont (juce::jmax (10.0f, 10.0f * s)));
+    g.setColour (juce::Colour (0xffb8a88c));
     g.drawText ("MIDI " + juce::String (value),
-                r.withY (r.getBottom() - 24.0f * s).withHeight (11.0f * s),
+                r.withY (r.getBottom() - 17.0f * s).withHeight (10.0f * s),
                 juce::Justification::centred, false);
 
     drawLearnFrame (g, r, router.isLearning (paramIndex),
@@ -632,38 +638,36 @@ void AdvSegmented::paint (juce::Graphics& g)
     const float s = scale;
     drawCard (g, r, s);
     auto box = r.withTrimmedLeft (9.0f * s).withTrimmedRight (9.0f * s)
-                  .withY (r.getY() + 14.0f * s).withHeight (27.0f * s);
+                  .withY (r.getY() + 12.0f * s).withHeight (30.0f * s);
     const float mid = box.getCentreX();
     g.setColour (juce::Colour (0xff1d1913));
     g.fillRoundedRectangle (box, 4.0f * s);
-    g.setColour (theme::gold().withAlpha (0.42f));
-    g.drawRoundedRectangle (box, 4.0f * s, 0.8f * s);
+    g.setColour (theme::gold().withAlpha (0.62f));
+    g.drawRoundedRectangle (box, 4.0f * s, 0.9f * s);
     g.setColour (juce::Colour (0xff2b1f13));
     g.fillRect (value == 0 ? box.withWidth (box.getWidth() * 0.5f)
                            : box.withTrimmedLeft (box.getWidth() * 0.5f));
-    g.setColour (theme::gold().withAlpha (0.4f));
-    g.drawLine (mid, box.getY() + 2.0f * s, mid, box.getBottom() - 2.0f * s, 0.7f * s);
+    g.setColour (theme::gold().withAlpha (0.45f));
+    g.drawLine (mid, box.getY() + 2.0f * s, mid, box.getBottom() - 2.0f * s, 0.8f * s);
 
-    g.setFont (theme::uiBoldFont (juce::jmax (5.5f, 6.3f * s)));
+    g.setFont (theme::uiBoldFont (juce::jmax (12.0f, 12.0f * s)));
+    const auto arrow = juce::String::fromUTF8 (" \xe2\x86\x92 ");
     for (int i = 0; i < juce::jmin (2, spec.choices.size()); ++i)
     {
-        g.setColour (i == value ? theme::activeText() : theme::parchment().withAlpha (0.55f));
+        g.setColour (i == value ? theme::activeText() : juce::Colour (0xffcbb996));
         auto half = i == 0 ? box.withWidth (box.getWidth() * 0.5f)
                            : box.withTrimmedLeft (box.getWidth() * 0.5f);
-        auto hbox = half.reduced (2.0f * s, 0.0f);
-        g.drawFittedText (spec.choices[i], (int) hbox.getX(), (int) hbox.getY(),
-                          (int) hbox.getWidth(), (int) hbox.getHeight(),
-                          juce::Justification::centred, 1, 0.7f);
+        auto hbox = half.reduced (2.0f * s, 1.0f * s);
+        g.drawFittedText (spec.choices[i].replace (arrow, "\n"), (int) hbox.getX(),
+                          (int) hbox.getY(), (int) hbox.getWidth(),
+                          (int) hbox.getHeight(), juce::Justification::centred, 2, 0.88f);
     }
 
-    g.setFont (theme::boldFont (juce::jmax (6.0f, 7.6f * s)));
-    g.setColour (theme::parchment());
-    g.drawText (spec.label, r.withY (r.getBottom() - 36.0f * s).withHeight (12.0f * s),
-                juce::Justification::centred, false);
-    g.setFont (theme::uiFont (juce::jmax (6.0f, 6.6f * s)));
-    g.setColour (juce::Colour (0xffc4b498));
-    g.drawText ("SIGNAL FLOW", r.withY (r.getBottom() - 24.0f * s).withHeight (11.0f * s),
-                juce::Justification::centred, false);
+    g.setFont (theme::boldFont (juce::jmax (11.5f, 11.5f * s)));
+    g.setColour (juce::Colour (0xffe8d8b8));
+    g.drawFittedText (spec.label, (int) r.getX(), (int) (r.getBottom() - 44.0f * s),
+                      (int) r.getWidth(), (int) (13.0f * s),
+                      juce::Justification::centred, 1, 0.90f);
 
     drawLearnFrame (g, r, router.isLearning (paramIndex),
                     router.getCcForParam (paramIndex) >= 0, s);
