@@ -1,9 +1,10 @@
 # GLITCH KNIGHT by FEDOROV — Продуктовый и инженерный манифест
 
-> **Статус релиза: `v1.0.0` (2026-12-06) — Released.**
+> **Статус релиза: `v1.1.0` (2026-12-06) — Released.**
 > Спецификация ниже описывает поставленную сборку: 53 параметра, 14 фабричных
-> пресетов, 5 Orders, Zero-Idle Hibernation, Advanced Drawer + Alchemical Scroll,
-> MIDI CC Learn, Windows x64 VST3 / Standalone и NSIS-инсталлятор.
+> пресетов, 5 Orders, 9 богемских миниатюр свитков, Zero-Idle Hibernation,
+> Advanced Drawer + Alchemical Scroll, MIDI CC Learn, Windows x64 VST3 /
+> Standalone и NSIS-инсталлятор.
 
 ## 1. Философия звука и позиционирование
 

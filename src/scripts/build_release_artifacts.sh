@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# Build the Glitch Knight v1.0.0 Windows x64 release artefacts.
+# Build the Glitch Knight Windows x64 release artefacts.
 #
 # Produces, inside dist/:
-#   1. GlitchKnight_v1.0.0_Windows_x64_Setup.exe   (NSIS Modern UI 2)
-#   2. GlitchKnight_v1.0.0_Windows_x64_Portable.zip (VST3 bundle + standalone)
+#   1. GlitchKnight_v${VERSION}_Windows_x64_Setup.exe   (NSIS Modern UI 2)
+#   2. GlitchKnight_v${VERSION}_Windows_x64_Portable.zip (VST3 bundle + standalone)
 #   3. SHA256SUMS.txt                              (verified with sha256sum -c)
 #
 # The script is idempotent: staging lives in .temp/release_staging and is
@@ -15,7 +15,9 @@
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
-VERSION="1.0.0"
+DEFAULT_VERSION="$(sed -n 's/^project(GlitchKnight VERSION \([0-9][0-9.]*\).*/\1/p' \
+  "$ROOT/CMakeLists.txt" | head -1)"
+VERSION="${DEFAULT_VERSION:-1.1.0}"
 DO_BUILD=0
 
 while [[ $# -gt 0 ]]; do
@@ -23,7 +25,7 @@ while [[ $# -gt 0 ]]; do
     --build) DO_BUILD=1; shift ;;
     --version) VERSION="$2"; shift 2 ;;
     -h|--help)
-      echo "usage: $0 [--build] [--version 1.0.0]"
+      echo "usage: $0 [--build] [--version X.Y.Z]"
       exit 0 ;;
     *) echo "unknown argument: $1" >&2; exit 2 ;;
   esac

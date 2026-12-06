@@ -41,6 +41,7 @@ Exit code is 0 only when every slot passes verification.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import re
 import struct
@@ -71,6 +72,9 @@ FONT_SANS = FONT_DIR / "DejaVuSans.ttf"
 FONT_SANS_BOLD = FONT_DIR / "DejaVuSans-Bold.ttf"
 
 SOURCE_EXTENSIONS = (".png", ".jpg", ".jpeg", ".webp", ".bmp", ".tif", ".tiff")
+
+# Branding slots that may ship an explicit `*_v2.*` refresh in user/media/.
+V2_SLOTS = ("app_icon_src", "brand_crest", "nsis_header_src")
 
 # M1 indexed PNG artifacts that must not survive the M2 TrueColor upgrade.
 STALE_M1_PNGS = (
@@ -267,13 +271,25 @@ def _find_source(media_dir: Path, slot: str, source_name: str | None = None) -> 
     if source_name is not None:
         candidate = media_dir / source_name
         return candidate if candidate.is_file() else None
-    matches = sorted(
-        p for p in media_dir.iterdir()
-        if p.is_file()
-        and p.stem == slot
-        and p.suffix.lower() in SOURCE_EXTENSIONS
-    )
-    return matches[0] if matches else None
+    stems = [f"{slot}_v2", slot] if slot in V2_SLOTS else [slot]
+    for stem in stems:
+        matches = sorted(
+            p for p in media_dir.iterdir()
+            if p.is_file()
+            and p.stem == stem
+            and p.suffix.lower() in SOURCE_EXTENSIONS
+        )
+        if matches:
+            return matches[0]
+    return None
+
+
+def _md5(path: Path) -> str:
+    h = hashlib.md5()
+    with path.open("rb") as f:
+        for chunk in iter(lambda: f.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
 
 
 def _load_rgba(path: Path) -> Image.Image:
@@ -830,6 +846,7 @@ def run(root: Path, only: set[str] | None, force_placeholder: bool) -> dict:
             "slot": slot,
             "status": status,
             "source": str(src.relative_to(root)) if src is not None else None,
+            "source_md5": _md5(src) if src is not None else None,
             "source_format": source_meta["format"] if source_meta else None,
             "source_size": source_meta["size"] if source_meta else None,
             "source_mode": source_meta["mode"] if source_meta else None,
@@ -1033,6 +1050,8 @@ def main(argv: list[str] | None = None) -> int:
         state = "PASS" if asset["pass"] else "FAIL"
         print(f"[{state}] {asset['slot']:<26} {asset['status']:<13} -> {asset['target']} "
               f"({asset['kb']:.1f} KB, {asset['target_mode']})")
+        if asset.get("source"):
+            print(f"        source: {asset['source']}  md5={asset.get('source_md5')}")
         for check in asset["checks"]:
             if not check["pass"]:
                 print(f"        ! {check['name']}: expected={check.get('expected', check.get('expected_max'))} actual={check.get('actual')}")

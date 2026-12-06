@@ -5,8 +5,39 @@ All notable changes to **Glitch Knight by FEDOROV** are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 and the project adheres to [Semantic Versioning](https://semver.org/).
 
-The first public release is **`v1.0.0`** (2026-12-06). Earlier engineering
-milestones are kept below as an untagged log for transparency.
+The first public release was **`v1.0.0`** (2026-12-06); **`v1.1.0`** is the
+current release. Earlier engineering milestones are kept below as an untagged
+log for transparency.
+
+## [1.1.0] - 2026-12-06
+
+### Added
+
+- **Nine bohemian grimoire miniatures** replace the vector scroll diagrams:
+  one per Advanced tab plus five live `MUTATOR` Order pages (`SCREAM`, `CYBER`,
+  `SHARD`, `FORGE`, `VEIL`). Sources are composited on `#14110D`, center-cropped
+  to square, resized to `512×512` and encoded as TrueColor RGB JPEG (`q=86`).
+- **Refreshable branding pipeline:** `app_icon_src_v2`, `brand_crest_v2` and
+  `nsis_header_src_v2` are auto-detected ahead of the base names, with source
+  MD5 recorded in `media_M2_assets.json`.
+- **New Glitch Knight icon** (7-layer 32-bit ICO), `512×512` RGBA crest and
+  `150×57` 24-bit NSIS header.
+
+### Changed
+
+- `AlchemicalScroll` now caches all nine JPEGs once, draws them in a strict
+  1:1 frame with an engraved inner border, and repaints only on tab or
+  `CORE_ORDER` changes (the 30 Hz audio-meter repaint was removed).
+- `SCROLL III · SIGILLUM` keeps five clickable `I…V` pills with a dynamic
+  Order subtitle; the engraved page is `224×224` there and `252×252` on the
+  other tabs.
+- `assets/` budget raised to `4.2 MB` for the hand-painted miniatures.
+- Version raised to `1.1.0` in CMake, the plug-in target and the About overlay.
+
+### Fixed
+
+- Scroll headers and pills are numerically verified to stay clear of the
+  illustration, corner brackets and panel edges.
 
 ## [1.0.0] - 2026-12-06
 
@@ -123,5 +154,6 @@ Source of truth: `docs/reports/iter_*_report.md`.
 
 ## Release links
 
-- **Latest:** [`v1.0.0`](https://github.com/maxikfedorov/vst_glitch_knight/releases/tag/v1.0.0) — 2026-12-06.
+- **Latest:** [`v1.1.0`](https://github.com/maxikfedorov/vst_glitch_knight/releases/tag/v1.1.0) — 2026-12-06.
+- **Previous:** [`v1.0.0`](https://github.com/maxikfedorov/vst_glitch_knight/releases/tag/v1.0.0) — 2026-12-06.
 - **Repository:** <https://github.com/maxikfedorov/vst_glitch_knight>

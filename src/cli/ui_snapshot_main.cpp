@@ -109,13 +109,15 @@ int main (int argc, char** argv)
     if (argc > 2 && juce::String (argv[2]) == "--presets-audit")
     {
         const auto base = outDir.getFileName();
+        const bool is7 = base.containsIgnoreCase ("7");
         const bool is6b = base.containsIgnoreCase ("6b");
         const bool is6a = base.containsIgnoreCase ("6a");
         const bool is5c = base.containsIgnoreCase ("5c");
         const bool ok = editor->runPresetsAudit (outDir.getChildFile (
-            is6b ? "presets_6b.json"
-                 : (is6a ? "presets_6a.json"
-                         : (is5c ? "presets_5c.json" : "presets_5b.json"))));
+            is7 ? "presets_7.json"
+                : (is6b ? "presets_6b.json"
+                        : (is6a ? "presets_6a.json"
+                                : (is5c ? "presets_5c.json" : "presets_5b.json")))));
         return ok ? 0 : 4;
     }
 
@@ -264,6 +266,76 @@ int main (int argc, char** argv)
             return 2;
         editor->setUiScale (1.0f);
         editor->setAdvancedOpenForSnapshot (false);
+        return 0;
+    }
+
+    if (argc > 2 && juce::String (argv[2]) == "--iter-7")
+    {
+        resetDefaultState();
+        editor->setUiScale (1.0f);
+        editor->setForceReadoutsForSnapshot (true);
+        editor->setAdvancedTelemetryForSnapshot (0.85f, 0.55f, 0.62f);
+
+        // Nine live scroll states: five tabs + five MUTATOR Orders.
+        for (int tab = 0; tab < 5; ++tab)
+        {
+            editor->setAdvancedOpenForSnapshot (true);
+            editor->setAdvancedTabForSnapshot (tab);
+            editor->setAdvancedLinkForSnapshot (true);
+            editor->updateIndicatorsForSnapshot();
+            editor->snapAnimationsForSnapshot();
+            if (! render (*editor, outDir.getChildFile (
+                    "ui_7_tab" + juce::String (tab + 1) + "_"
+                    + juce::StringArray { "input", "temporal", "mutator", "ampprep", "routing" }[tab]
+                    + "_100.png")))
+                return 2;
+        }
+
+        editor->setAdvancedTabForSnapshot (2);
+        for (int order = 0; order < 5; ++order)
+        {
+            editor->setOrderForSnapshot (order);
+            editor->setAdvancedTelemetryForSnapshot (0.4f + 0.1f * (float) order, 0.5f, 0.7f);
+            editor->updateIndicatorsForSnapshot();
+            editor->snapAnimationsForSnapshot();
+            if (! render (*editor, outDir.getChildFile (
+                    "ui_7_tab3_order" + juce::String (order) + "_100.png")))
+                return 2;
+        }
+        editor->setOrderForSnapshot (0);
+
+        // 150 % release captures for README / collage.
+        editor->setUiScale (1.5f);
+        editor->setAdvancedOpenForSnapshot (false);
+        editor->setForceReadoutsForSnapshot (false);
+        editor->updateIndicatorsForSnapshot();
+        editor->snapAnimationsForSnapshot();
+        if (! render (*editor, outDir.getChildFile ("ui_7_front_150.png")))
+            return 2;
+
+        editor->setForceReadoutsForSnapshot (true);
+        editor->setAdvancedTelemetryForSnapshot (0.85f, 0.55f, 0.62f);
+        for (const int tab : { 0, 2, 3 })
+        {
+            editor->setAdvancedOpenForSnapshot (true);
+            editor->setAdvancedTabForSnapshot (tab);
+            editor->setAdvancedTelemetryForSnapshot (0.85f, 0.55f, 0.62f);
+            editor->updateIndicatorsForSnapshot();
+            editor->snapAnimationsForSnapshot();
+            const juce::String name = tab == 0 ? "ui_7_tab1_input_150.png"
+                                    : tab == 2 ? "ui_7_tab3_scream_150.png"
+                                               : "ui_7_tab4_ampprep_150.png";
+            if (! render (*editor, outDir.getChildFile (name)))
+                return 2;
+        }
+
+        editor->setUiScale (1.0f);
+        editor->setAdvancedOpenForSnapshot (false);
+        editor->setAboutVisibleForSnapshot (true);
+        editor->updateIndicatorsForSnapshot();
+        if (! render (*editor, outDir.getChildFile ("ui_7_about_100.png")))
+            return 2;
+        editor->setAboutVisibleForSnapshot (false);
         return 0;
     }
 

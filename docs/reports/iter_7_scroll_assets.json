@@ -1,0 +1,233 @@
+{
+  "iteration": "7",
+  "generated_at_utc": "2026-12-06T19:45:18Z",
+  "source_dir": "user/media/scrolls",
+  "size": 512,
+  "quality": 86,
+  "subsampling": 1,
+  "vignette_threshold": 55.0,
+  "scrolls": [
+    {
+      "slot": "scroll_1_input_brain",
+      "source": "user/media/scrolls/scroll_1_input_brain.jpg",
+      "source_md5": "987a85bafdf97a3f8c998abbd4788d08",
+      "source_format": "PNG",
+      "source_size": [
+        2048,
+        2048
+      ],
+      "target": "assets/scroll_1_input_brain.jpg",
+      "target_md5": "54c9dfc58074596511f8c4656995ab9e",
+      "target_size": [
+        512,
+        512
+      ],
+      "bytes": 89409,
+      "edge_mean_before": 48.89,
+      "edge_mean_after": 48.86,
+      "vignette_applied": false,
+      "mean_luma": 65.84,
+      "std_luma": 45.58,
+      "where": "Tab I · INPUT & BRAIN",
+      "pass": true
+    },
+    {
+      "slot": "scroll_2_temporal_siege",
+      "source": "user/media/scrolls/scroll_2_temporal_siege.jpg",
+      "source_md5": "64ba42695380152570a8fe3c8d4d500e",
+      "source_format": "PNG",
+      "source_size": [
+        2048,
+        2048
+      ],
+      "target": "assets/scroll_2_temporal_siege.jpg",
+      "target_md5": "5e6b91e93bc8dd2a18b8af11a91b58eb",
+      "target_size": [
+        512,
+        512
+      ],
+      "bytes": 95849,
+      "edge_mean_before": 80.49,
+      "edge_mean_after": 64.9,
+      "vignette_applied": true,
+      "mean_luma": 59.04,
+      "std_luma": 40.48,
+      "where": "Tab II · TEMPORAL",
+      "pass": true
+    },
+    {
+      "slot": "scroll_3_order1_scream",
+      "source": "user/media/scrolls/scroll_3_order1_scream.jpg",
+      "source_md5": "3877e21cc5ba3b7ac485ba7441df38e5",
+      "source_format": "PNG",
+      "source_size": [
+        2048,
+        2048
+      ],
+      "target": "assets/scroll_3_order1_scream.jpg",
+      "target_md5": "d052dd1f6dddc4fe3ce0d37ca8e91832",
+      "target_size": [
+        512,
+        512
+      ],
+      "bytes": 108324,
+      "edge_mean_before": 43.26,
+      "edge_mean_after": 43.28,
+      "vignette_applied": false,
+      "mean_luma": 71.57,
+      "std_luma": 48.88,
+      "where": "Tab III · Order I SCREAM",
+      "pass": true
+    },
+    {
+      "slot": "scroll_3_order2_cyber",
+      "source": "user/media/scrolls/scroll_3_order2_cyber.jpg",
+      "source_md5": "77fbff0e76616dd5834441b14440bcde",
+      "source_format": "PNG",
+      "source_size": [
+        2048,
+        2048
+      ],
+      "target": "assets/scroll_3_order2_cyber.jpg",
+      "target_md5": "ab7cfbca5e3c5b86548ffcf4a5ad90d7",
+      "target_size": [
+        512,
+        512
+      ],
+      "bytes": 114196,
+      "edge_mean_before": 83.58,
+      "edge_mean_after": 67.53,
+      "vignette_applied": true,
+      "mean_luma": 67.94,
+      "std_luma": 44.94,
+      "where": "Tab III · Order II CYBER",
+      "pass": true
+    },
+    {
+      "slot": "scroll_3_order3_shard",
+      "source": "user/media/scrolls/scroll_3_order3_shard_2.jpg",
+      "source_md5": "e225497dff8c94aa979ff67e3ef98ab9",
+      "source_format": "PNG",
+      "source_size": [
+        2048,
+        2048
+      ],
+      "target": "assets/scroll_3_order3_shard.jpg",
+      "target_md5": "394d834331736cc7d62afbd2e9982735",
+      "target_size": [
+        512,
+        512
+      ],
+      "bytes": 107010,
+      "edge_mean_before": 85.66,
+      "edge_mean_after": 67.41,
+      "vignette_applied": true,
+      "mean_luma": 60.04,
+      "std_luma": 42.11,
+      "where": "Tab III · Order III SHARD",
+      "pass": true
+    },
+    {
+      "slot": "scroll_3_order4_forge",
+      "source": "user/media/scrolls/scroll_3_order4_forge.jpg",
+      "source_md5": "a364bfe1104fb06c0a83496a43f5c1ba",
+      "source_format": "PNG",
+      "source_size": [
+        2048,
+        2048
+      ],
+      "target": "assets/scroll_3_order4_forge.jpg",
+      "target_md5": "eda7c06be3808379dfee7d7bb5da6606",
+      "target_size": [
+        512,
+        512
+      ],
+      "bytes": 114629,
+      "edge_mean_before": 69.19,
+      "edge_mean_after": 57.65,
+      "vignette_applied": true,
+      "mean_luma": 65.52,
+      "std_luma": 48.74,
+      "where": "Tab III · Order IV FORGE",
+      "pass": true
+    },
+    {
+      "slot": "scroll_3_order5_veil",
+      "source": "user/media/scrolls/scroll_3_order5_veil.jpg",
+      "source_md5": "23646c108bf8d60d0fe960e5c62684e9",
+      "source_format": "PNG",
+      "source_size": [
+        2048,
+        2048
+      ],
+      "target": "assets/scroll_3_order5_veil.jpg",
+      "target_md5": "cfda484abd3a90a830d1eb2acf38c537",
+      "target_size": [
+        512,
+        512
+      ],
+      "bytes": 97520,
+      "edge_mean_before": 84.87,
+      "edge_mean_after": 67.27,
+      "vignette_applied": true,
+      "mean_luma": 67.18,
+      "std_luma": 37.34,
+      "where": "Tab III · Order V VEIL",
+      "pass": true
+    },
+    {
+      "slot": "scroll_4_ampprep_purge",
+      "source": "user/media/scrolls/scroll_4_ampprep_purge.jpg",
+      "source_md5": "8ad16333331e2620dca6fa961e9dfdd8",
+      "source_format": "JPEG",
+      "source_size": [
+        1891,
+        1891
+      ],
+      "target": "assets/scroll_4_ampprep_purge.jpg",
+      "target_md5": "da44de3b73f897cde30de633d1666b34",
+      "target_size": [
+        512,
+        512
+      ],
+      "bytes": 111195,
+      "edge_mean_before": 93.85,
+      "edge_mean_after": 73.2,
+      "vignette_applied": true,
+      "mean_luma": 96.82,
+      "std_luma": 55.52,
+      "where": "Tab IV · AMP-PREP",
+      "pass": true
+    },
+    {
+      "slot": "scroll_5_routing_midi",
+      "source": "user/media/scrolls/scroll_5_routing_midi.jpg",
+      "source_md5": "8557c4214024d3125c56fba575bd5768",
+      "source_format": "JPEG",
+      "source_size": [
+        1947,
+        1947
+      ],
+      "target": "assets/scroll_5_routing_midi.jpg",
+      "target_md5": "e5e353a9b94fa96bc9180c1c25233622",
+      "target_size": [
+        512,
+        512
+      ],
+      "bytes": 122455,
+      "edge_mean_before": 81.79,
+      "edge_mean_after": 60.81,
+      "vignette_applied": true,
+      "mean_luma": 73.62,
+      "std_luma": 50.51,
+      "where": "Tab V · ROUTING & MIDI",
+      "pass": true
+    }
+  ],
+  "distinct": true,
+  "assets_total_bytes": 4384917,
+  "assets_total_mb": 4.182,
+  "assets_budget_mb": 4.2,
+  "failures": [],
+  "pass": true
+}

@@ -1,13 +1,14 @@
 {
   "iteration": "M2",
-  "generated_at_utc": "2026-12-06T00:39:02Z",
-  "root": "/home/maxim/projects/sandbox/glitch_knight_media_m2",
-  "media_source_dir": "/home/maxim/projects/sandbox/glitch_knight_media_m2/user/media",
+  "generated_at_utc": "2026-12-06T19:37:38Z",
+  "root": "/home/maxim/projects/sandbox/vst_glitch_knight",
+  "media_source_dir": "/home/maxim/projects/sandbox/vst_glitch_knight/user/media",
   "assets": [
     {
       "slot": "hero_banner",
       "status": "SOURCE_REAL",
       "source": "user/media/hero_banner.jpg",
+      "source_md5": "9884b24a77e0fb39607b68a69b7d1053",
       "source_format": "PNG",
       "source_size": [
         3168,
@@ -61,6 +62,7 @@
       "slot": "github_social_preview",
       "status": "SOURCE_REAL",
       "source": "user/media/github_social_preview.jpg",
+      "source_md5": "1b4281599ac787837e77a0f062e2ee0f",
       "source_format": "PNG",
       "source_size": [
         2912,
@@ -114,6 +116,7 @@
       "slot": "pedal_showcase",
       "status": "SOURCE_REAL",
       "source": "user/media/pedal_showcase.jpg",
+      "source_md5": "203531abda4baf00c581b4da9466179d",
       "source_format": "PNG",
       "source_size": [
         2752,
@@ -167,6 +170,7 @@
       "slot": "promo_studio_rig",
       "status": "SOURCE_REAL",
       "source": "user/media/promo_studio_rig.jpg",
+      "source_md5": "66369b96bdb57af606e0dd1539dbe521",
       "source_format": "PNG",
       "source_size": [
         2752,
@@ -220,6 +224,7 @@
       "slot": "promo_alchemical_signal",
       "status": "SOURCE_REAL",
       "source": "user/media/promo_alchemical_signal.jpg",
+      "source_md5": "3a306ad6d9ea02652648cfa4472da82a",
       "source_format": "PNG",
       "source_size": [
         2752,
@@ -272,7 +277,8 @@
     {
       "slot": "brand_crest",
       "status": "SOURCE_REAL",
-      "source": "user/media/brand_crest.jpg",
+      "source": "user/media/brand_crest_v2.jpg",
+      "source_md5": "d9ccc042d9a44b96e39df0bc0d4aa3eb",
       "source_format": "PNG",
       "source_size": [
         2048,
@@ -286,7 +292,7 @@
         512
       ],
       "target_mode": "RGBA",
-      "kb": 448.3,
+      "kb": 405.1,
       "removed": [],
       "checks": [
         {
@@ -313,7 +319,8 @@
     {
       "slot": "app_icon_src",
       "status": "SOURCE_REAL",
-      "source": "user/media/app_icon_src.jpg",
+      "source": "user/media/app_icon_src_v2.jpg",
+      "source_md5": "8663e9fba70445e9f72d91da3862e1e2",
       "source_format": "PNG",
       "source_size": [
         2048,
@@ -418,6 +425,7 @@
       "slot": "nsis_wizard_src",
       "status": "SOURCE_REAL",
       "source": "user/media/nsis_wizard_src.jpg",
+      "source_md5": "b9c5dd961bf62b82a4b793a6615f7811",
       "source_format": "PNG",
       "source_size": [
         1536,
@@ -457,7 +465,8 @@
     {
       "slot": "nsis_header_src",
       "status": "SOURCE_REAL",
-      "source": "user/media/nsis_header_src.jpg",
+      "source": "user/media/nsis_header_src_v2.jpg",
+      "source_md5": "b62c96d260435b82d24aab74723eca82",
       "source_format": "PNG",
       "source_size": [
         3168,
@@ -500,6 +509,7 @@
       "slot": "plate_1_signal_flow",
       "status": "SOURCE_REAL",
       "source": "user/media/plate_1_signal_flow.jpg",
+      "source_md5": "6ebf9911d455282032904f7cf351bd7b",
       "source_format": "PNG",
       "source_size": [
         2752,
@@ -553,6 +563,7 @@
       "slot": "plate_2_preamp_alchemy",
       "status": "SOURCE_REAL",
       "source": "user/media/Plate II. Alchemy of Pre-Amp.jpg",
+      "source_md5": "b70cbefc0e803057184c090da226c180",
       "source_format": "PNG",
       "source_size": [
         2752,
@@ -606,6 +617,7 @@
       "slot": "plate_3_five_orders",
       "status": "SOURCE_REAL",
       "source": "user/media/Plate_3_codex.jpg",
+      "source_md5": "35febc5fd18cf848251ff596c51b22d1",
       "source_format": "PNG",
       "source_size": [
         2752,
@@ -659,6 +671,7 @@
       "slot": "plate_4_anatomy_relic",
       "status": "SOURCE_REAL",
       "source": "user/media/Plate IV. Anatomy of the Relic.jpg",
+      "source_md5": "7e8a5caa3dfb6b5eddc4027cf6c32990",
       "source_format": "PNG",
       "source_size": [
         2752,
@@ -712,6 +725,7 @@
       "slot": "plate_5_dynamics_kinetics",
       "status": "SOURCE_REAL",
       "source": "user/media/Plate V. DI-Brain, SIEGE & PURGE.jpg",
+      "source_md5": "0f237f7ab04ff5c7f39f332bb39340a5",
       "source_format": "PNG",
       "source_size": [
         2752,
@@ -818,6 +832,18 @@
     {
       "target": "docs/images/promo_studio_rig.webp",
       "exists": true
+    },
+    {
+      "target": "docs/images/ui_advanced_ampprep.webp",
+      "exists": true
+    },
+    {
+      "target": "docs/images/ui_advanced_mutator.webp",
+      "exists": true
+    },
+    {
+      "target": "docs/images/ui_front_panel.webp",
+      "exists": true
     }
   ],
   "hygiene": {
@@ -835,7 +861,7 @@
     "plates_total": 5,
     "plates_source_real": 5,
     "plates_pass": true,
-    "readme_links_total": 14,
+    "readme_links_total": 17,
     "readme_links_missing": 0,
     "mermaid_block_present": false,
     "hygiene_pass": true,

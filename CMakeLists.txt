@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.22)
-project(GlitchKnight VERSION 1.0.0 LANGUAGES C CXX)
+project(GlitchKnight VERSION 1.1.0 LANGUAGES C CXX)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -68,6 +68,15 @@ juce_add_binary_data(GlitchKnightAssets
         assets/icon_lock_closed.png
         assets/icon_lock_open.png
         assets/about_banner.jpg
+        assets/scroll_1_input_brain.jpg
+        assets/scroll_2_temporal_siege.jpg
+        assets/scroll_3_order1_scream.jpg
+        assets/scroll_3_order2_cyber.jpg
+        assets/scroll_3_order3_shard.jpg
+        assets/scroll_3_order4_forge.jpg
+        assets/scroll_3_order5_veil.jpg
+        assets/scroll_4_ampprep_purge.jpg
+        assets/scroll_5_routing_midi.jpg
 )
 set_target_properties(GlitchKnightAssets PROPERTIES POSITION_INDEPENDENT_CODE ON)
 
@@ -119,7 +128,7 @@ target_link_libraries(gk_ui PUBLIC
 if(CMAKE_CROSSCOMPILING OR WIN32)
     juce_add_plugin(GlitchKnight
         FORMATS VST3 Standalone
-        VERSION 1.0.0
+        VERSION 1.1.0
         PRODUCT_NAME "Glitch Knight"
         COMPANY_NAME "FEDOROV"
         BUNDLE_ID "com.fedorov.glitchknight"

@@ -68,7 +68,7 @@ void AboutOverlay::paint (juce::Graphics& g)
 
     g.setColour (theme::goldMuted());
     g.setFont (theme::boldFont (10.5f * s));
-    g.drawFittedText (juce::String::fromUTF8 ("v1.0.0  \xc2\xb7  FEDOROV AUDIO"),
+    g.drawFittedText (juce::String::fromUTF8 ("v1.1.0  \xc2\xb7  FEDOROV AUDIO"),
                       area.removeFromTop (15.0f * s).toNearestInt(),
                       juce::Justification::centred, 1);
 

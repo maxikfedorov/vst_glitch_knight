@@ -13,7 +13,7 @@
 [![C++20 / JUCE 7](https://img.shields.io/badge/C%2B%2B20-JUCE%207.0.12-C9A24B?style=flat-square)](#engineering--dsp-highlights)
 [![License: GPLv3](https://img.shields.io/badge/license-GPLv3-D8C7A4?style=flat-square)](LICENSE)
 [![Zero-Latency Pre-Amp](https://img.shields.io/badge/latency-zero--latency%20pre--amp-9E2A2B?style=flat-square)](#engineering--dsp-highlights)
-[![Status](https://img.shields.io/badge/status-v1.0.0%20%C2%B7%20released-9E2A2B?style=flat-square)](#project-status)
+[![Status](https://img.shields.io/badge/status-v1.1.0%20%C2%B7%20released-9E2A2B?style=flat-square)](#project-status)
 [![Parameters](https://img.shields.io/badge/parameters-53-C9A24B?style=flat-square)](#engineering--dsp-highlights)
 [![Presets](https://img.shields.io/badge/factory%20presets-14-0F1115?style=flat-square)](#project-status)
 
@@ -25,14 +25,17 @@
 
 ## Project status
 
-> **Glitch Knight `v1.0.0` — released (2026-12-06).**
+> **Glitch Knight `v1.1.0` — released (2026-12-06).**
 > The DSP foundation, the five `MODE` archetypes (*Harmonic Mutator*), the
 > Alchemical Advanced UI and the release toolchain are complete and verified by
-> the headless test matrix. The Windows x64 build ships as a VST3 + Standalone
-> pair with a signed-off NSIS installer and portable ZIP.
+> the headless test matrix. `v1.1.0` replaces the vector scroll diagrams with
+> **nine bohemian grimoire miniatures** and ships refreshed Glitch Knight
+> branding (icon, crest and installer header). The Windows x64 build ships as a
+> VST3 + Standalone pair with a signed-off NSIS installer and portable ZIP.
 >
 > - **53** automatable parameters, **14** factory presets, **5** Orders.
-> - **Zero-Idle Hibernation** cuts idle CPU to roughly **1/4** (`~3.97×`
+> - **9** hand-painted scroll miniatures: five tabs plus five live Order states.
+> - **Zero-Idle Hibernation** cuts idle CPU to roughly **1/4** (`~4×`
 >   speed-up) with a zero-sample wake latency.
 > - Statically linked MinGW build: **0** `libstdc++` / `libgcc` /
 >   `libwinpthread` DLL dependencies.
@@ -102,21 +105,21 @@ instrument of transmutation.
 
 ### The released instrument
 
-Three unretouched captures from the `v1.0.0` build at `150 %` (`1440 × 1080`):
-the closed front panel, the **III. MUTATOR** scroll and the **IV. AMP-PREP**
-scroll with a live `PURGE` link card.
+Three unretouched captures from the `v1.1.0` build at `150 %` (`1440 × 1080`):
+the closed front panel, the **III. MUTATOR** grimoire page and the
+**IV. AMP-PREP** page with a live `PURGE` link card.
 
-<img src="docs/images/ui_front_panel.webp" alt="Glitch Knight v1.0.0 front panel: preset 01 I. SCREAM +24 Lead, ENGAGE LED lit, input and output meters showing live signal" width="100%">
+<img src="docs/images/ui_front_panel.webp" alt="Glitch Knight v1.1.0 front panel: preset 01 I. SCREAM +24 Lead, ENGAGE LED lit, input and output meters showing live signal" width="100%">
 
 <p align="center"><sub><em>The closed relic: preset <code>01 · I. SCREAM — +24 Lead</code>, <code>ENGAGE</code> lit, live <code>IN / OUT</code> meters.</em></sub></p>
 
-<img src="docs/images/ui_advanced_mutator.webp" alt="Glitch Knight Advanced drawer, III. MUTATOR tab, with circular spotlight cut-outs over the macro knobs and SCROLL III showing the SCREAM sigil" width="100%">
+<img src="docs/images/ui_advanced_mutator.webp" alt="Glitch Knight Advanced drawer, III. MUTATOR tab, with circular spotlight cut-outs over the macro knobs and a bohemian SCROLL III miniature for the SCREAM Order" width="100%">
 
-<p align="center"><sub><em>Advanced · III. MUTATOR — circular spotlight cut-outs and <code>SCROLL III</code> (SCREAM sigil).</em></sub></p>
+<p align="center"><sub><em>Advanced · III. MUTATOR — circular spotlight cut-outs and the bohemian <code>SCROLL III · SIGILLUM</code> miniature (SCREAM).</em></sub></p>
 
-<img src="docs/images/ui_advanced_ampprep.webp" alt="Glitch Knight Advanced drawer, IV. AMP-PREP tab, with the PURGE knob spotlit, SCROLL IV frequency response, Pre-Sat stage and a live PURGE LINK ACTIVE card" width="100%">
+<img src="docs/images/ui_advanced_ampprep.webp" alt="Glitch Knight Advanced drawer, IV. AMP-PREP tab, with the PURGE knob spotlit, SCROLL IV bohemian miniature and a live PURGE LINK ACTIVE card" width="100%">
 
-<p align="center"><sub><em>Advanced · IV. AMP-PREP — spotlight on <code>PURGE</code>, <code>SCROLL IV</code> response + Pre-Sat and the live <code>PURGE LINK ACTIVE</code> card.</em></sub></p>
+<p align="center"><sub><em>Advanced · IV. AMP-PREP — spotlight on <code>PURGE</code>, the <code>SCROLL IV · CLYPEUS</code> miniature and the live <code>PURGE LINK ACTIVE</code> card.</em></sub></p>
 
 > **Audio demos.** The six benchmark scenarios below are reproducible offline
 > through the Amp-in-the-Loop proxy (`DI → Glitch Knight → high-gain waveshaper
@@ -318,5 +321,5 @@ architecture and sound design: **FEDOROV**.
 <div align="center">
   <img src="docs/images/brand_crest.png" alt="House FEDOROV crest" width="120">
   <br>
-  <sub>GLITCH KNIGHT · PRE-AMP DI SIGNAL MUTATOR · v1.0.0 RELEASED</sub>
+  <sub>GLITCH KNIGHT · PRE-AMP DI SIGNAL MUTATOR · v1.1.0 RELEASED</sub>
 </div>

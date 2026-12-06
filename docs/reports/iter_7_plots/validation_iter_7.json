@@ -1,0 +1,2589 @@
+{
+  "iteration": "7",
+  "gates": {
+    "scroll_asset_pipeline": {
+      "count": 9,
+      "distinct": true,
+      "assets_mb": 4.182,
+      "vignetted": 7,
+      "rows": [
+        {
+          "slot": "scroll_1_input_brain",
+          "bytes": 89409,
+          "md5": "54c9dfc58074596511f8c4656995ab9e",
+          "edge": 48.86
+        },
+        {
+          "slot": "scroll_2_temporal_siege",
+          "bytes": 95849,
+          "md5": "5e6b91e93bc8dd2a18b8af11a91b58eb",
+          "edge": 64.9
+        },
+        {
+          "slot": "scroll_3_order1_scream",
+          "bytes": 108324,
+          "md5": "d052dd1f6dddc4fe3ce0d37ca8e91832",
+          "edge": 43.28
+        },
+        {
+          "slot": "scroll_3_order2_cyber",
+          "bytes": 114196,
+          "md5": "ab7cfbca5e3c5b86548ffcf4a5ad90d7",
+          "edge": 67.53
+        },
+        {
+          "slot": "scroll_3_order3_shard",
+          "bytes": 107010,
+          "md5": "394d834331736cc7d62afbd2e9982735",
+          "edge": 67.41
+        },
+        {
+          "slot": "scroll_3_order4_forge",
+          "bytes": 114629,
+          "md5": "eda7c06be3808379dfee7d7bb5da6606",
+          "edge": 57.65
+        },
+        {
+          "slot": "scroll_3_order5_veil",
+          "bytes": 97520,
+          "md5": "cfda484abd3a90a830d1eb2acf38c537",
+          "edge": 67.27
+        },
+        {
+          "slot": "scroll_4_ampprep_purge",
+          "bytes": 111195,
+          "md5": "da44de3b73f897cde30de633d1666b34",
+          "edge": 73.2
+        },
+        {
+          "slot": "scroll_5_routing_midi",
+          "bytes": 122455,
+          "md5": "e5e353a9b94fa96bc9180c1c25233622",
+          "edge": 60.81
+        }
+      ],
+      "pass": true
+    },
+    "scroll_ui_9_distinct": {
+      "rows": [
+        {
+          "slot": "scroll_1_input_brain",
+          "shape": [
+            252,
+            252
+          ],
+          "std": 46.49,
+          "header_gap": 9,
+          "header_left": 24,
+          "pill_gap": 99,
+          "pass": true
+        },
+        {
+          "slot": "scroll_2_temporal_siege",
+          "shape": [
+            252,
+            252
+          ],
+          "std": 40.67,
+          "header_gap": 10,
+          "header_left": 24,
+          "pill_gap": 99,
+          "pass": true
+        },
+        {
+          "slot": "scroll_3_order1_scream",
+          "shape": [
+            224,
+            224
+          ],
+          "std": 47.42,
+          "header_gap": 40,
+          "header_left": 24,
+          "pill_gap": 8,
+          "pass": true
+        },
+        {
+          "slot": "scroll_3_order2_cyber",
+          "shape": [
+            224,
+            224
+          ],
+          "std": 44.43,
+          "header_gap": 41,
+          "header_left": 24,
+          "pill_gap": 8,
+          "pass": true
+        },
+        {
+          "slot": "scroll_3_order3_shard",
+          "shape": [
+            224,
+            224
+          ],
+          "std": 42.17,
+          "header_gap": 41,
+          "header_left": 24,
+          "pill_gap": 8,
+          "pass": true
+        },
+        {
+          "slot": "scroll_3_order4_forge",
+          "shape": [
+            224,
+            224
+          ],
+          "std": 47.89,
+          "header_gap": 40,
+          "header_left": 24,
+          "pill_gap": 8,
+          "pass": true
+        },
+        {
+          "slot": "scroll_3_order5_veil",
+          "shape": [
+            224,
+            224
+          ],
+          "std": 38.58,
+          "header_gap": 41,
+          "header_left": 24,
+          "pill_gap": 8,
+          "pass": true
+        },
+        {
+          "slot": "scroll_4_ampprep_purge",
+          "shape": [
+            252,
+            252
+          ],
+          "std": 54.41,
+          "header_gap": 9,
+          "header_left": 24,
+          "pill_gap": 99,
+          "pass": true
+        },
+        {
+          "slot": "scroll_5_routing_midi",
+          "shape": [
+            252,
+            252
+          ],
+          "std": 49.06,
+          "header_gap": 9,
+          "header_left": 24,
+          "pill_gap": 99,
+          "pass": true
+        }
+      ],
+      "distinct": true,
+      "min_pair_diff": 33.952,
+      "pass": true
+    },
+    "scroll_source_audit": {
+      "titles": [
+        "SCROLL I · VOX PRIMA",
+        "SCROLL II · FILUM TEMPORIS",
+        "SCROLL III · SIGILLUM",
+        "SCROLL IV · CLYPEUS",
+        "SCROLL V · ROSA VIARUM"
+      ],
+      "checks": {
+        "titles": true,
+        "nine_images": true,
+        "cached_not_paint": true,
+        "no_30hz_timer": true,
+        "order_guard": true,
+        "pill_click": true,
+        "square_frames": true
+      },
+      "pass": true
+    },
+    "brand_media_audit": {
+      "checks": {
+        "ico_layers": true,
+        "ico_32bpp": true,
+        "ico_type": true,
+        "ico_new_md5": true,
+        "crest_size": true,
+        "crest_rgba": true,
+        "crest_dark_corners": true,
+        "bmp_geometry": true,
+        "bmp_bytes": true,
+        "v2_sources": true
+      },
+      "ico_md5": "5b8a27ec2e05eadf5fe1f8700932e167",
+      "ico_old_md5": "b0f2ddd7b07f285b510edc1e834418ba",
+      "crest_corners": [
+        18.7,
+        19.7,
+        19.7,
+        20.7
+      ],
+      "v2_sources": {
+        "app_icon_src": [
+          "user/media/app_icon_src_v2.jpg",
+          "8663e9fba70445e9f72d91da3862e1e2"
+        ],
+        "brand_crest": [
+          "user/media/brand_crest_v2.jpg",
+          "d9ccc042d9a44b96e39df0bc0d4aa3eb"
+        ],
+        "nsis_header_src": [
+          "user/media/nsis_header_src_v2.jpg",
+          "b62c96d260435b82d24aab74723eca82"
+        ]
+      },
+      "pass": true
+    },
+    "release_version": {
+      "project": "1.1.0",
+      "plugin": "1.1.0",
+      "about": true,
+      "pass": true
+    },
+    "readme_release": {
+      "links": 17,
+      "missing": [],
+      "stale": [],
+      "required_missing": [],
+      "pass": true
+    },
+    "webp_showcase": {
+      "rows": [
+        {
+          "file": "ui_front_panel.webp",
+          "mode": "RGB",
+          "size": [
+            1440,
+            1080
+          ],
+          "bytes": 338948,
+          "pass": true
+        },
+        {
+          "file": "ui_advanced_mutator.webp",
+          "mode": "RGB",
+          "size": [
+            1440,
+            1080
+          ],
+          "bytes": 241466,
+          "pass": true
+        },
+        {
+          "file": "ui_advanced_ampprep.webp",
+          "mode": "RGB",
+          "size": [
+            1440,
+            1080
+          ],
+          "bytes": 244424,
+          "pass": true
+        }
+      ],
+      "pass": true
+    },
+    "assets_budget": {
+      "bytes": 4384917,
+      "mb": 4.182,
+      "raster_count": 23,
+      "scrolls": 9,
+      "pass": true
+    },
+    "windows_binary": {
+      "vst_bytes": 12814887,
+      "exe_bytes": 13139544,
+      "mingw_dlls": [],
+      "exports": 3,
+      "icon_resource": true,
+      "vst_md5": "af8bdd1fdb92455c9ffa631029b156eb",
+      "pass": true
+    },
+    "deployed_build": {
+      "deployed": true,
+      "md5": "af8bdd1fdb92455c9ffa631029b156eb",
+      "source_md5": "af8bdd1fdb92455c9ffa631029b156eb",
+      "pass": true
+    },
+    "release_artifacts": {
+      "setup": true,
+      "portable": true,
+      "setup_bytes": 8491599,
+      "portable_bytes": 15823359,
+      "checksums_ok": true,
+      "zip_ok": true,
+      "pass": true
+    },
+    "utf8_source_audit": {
+      "count": 0,
+      "pass": true
+    },
+    "padding_air_audit": {
+      "topbar_geometry": {
+        "in_range": true,
+        "overlaps": [],
+        "preset_w": 180,
+        "ab_w": 54,
+        "meter_w": 98,
+        "divider_gaps": [
+          {
+            "id": "div_brand",
+            "left": 9,
+            "right": 9
+          },
+          {
+            "id": "div_history",
+            "left": 9,
+            "right": 9
+          },
+          {
+            "id": "div_preset",
+            "left": 9,
+            "right": 8
+          },
+          {
+            "id": "div_adv",
+            "left": 9,
+            "right": 8
+          }
+        ],
+        "mix_label_gap": 6,
+        "mix_lock_gap": 8,
+        "out_label_gap": 6,
+        "meter_gap": 6,
+        "pass": true
+      },
+      "meter_text_gap": {
+        "rows": [
+          {
+            "row": "IN",
+            "text_right": 11,
+            "bar_first": 31,
+            "gap_px": 19
+          },
+          {
+            "row": "OUT",
+            "text_right": 22,
+            "bar_first": 31,
+            "gap_px": 8
+          }
+        ],
+        "pass": true
+      },
+      "card_air": {
+        "min_top_air": 13,
+        "min_label_air": 11,
+        "rows": [
+          {
+            "id": "ADV_INPUT_TRIM",
+            "top_air": 13,
+            "label_air": 11,
+            "pass": true
+          },
+          {
+            "id": "ADV_GATE_THRESHOLD",
+            "top_air": 13,
+            "label_air": 12,
+            "pass": true
+          },
+          {
+            "id": "ADV_GATE_RELEASE",
+            "top_air": 13,
+            "label_air": 12,
+            "pass": true
+          },
+          {
+            "id": "ADV_BRAIN_SENS",
+            "top_air": 13,
+            "label_air": 11,
+            "pass": true
+          },
+          {
+            "id": "ADV_BRAIN_ATTACK",
+            "top_air": 13,
+            "label_air": 11,
+            "pass": true
+          },
+          {
+            "id": "ADV_BRAIN_RELEASE",
+            "top_air": 13,
+            "label_air": 11,
+            "pass": true
+          },
+          {
+            "id": "ADV_BRAIN_BPF_LO",
+            "top_air": 13,
+            "label_air": 11,
+            "pass": true
+          },
+          {
+            "id": "ADV_BRAIN_BPF_HI",
+            "top_air": 13,
+            "label_air": 11,
+            "pass": true
+          },
+          {
+            "id": "ADV_XFADE_MS",
+            "top_air": 13,
+            "label_air": 11,
+            "pass": true
+          },
+          {
+            "id": "ADV_THRU_DUCK",
+            "top_air": 13,
+            "label_air": 11,
+            "pass": true
+          },
+          {
+            "id": "ADV_TEMPORAL_FB",
+            "top_air": 13,
+            "label_air": 11,
+            "pass": true
+          },
+          {
+            "id": "ADV_DRIFT_CENTS",
+            "top_air": 13,
+            "label_air": 11,
+            "pass": true
+          },
+          {
+            "id": "ADV_PITCH_MIX",
+            "top_air": 13,
+            "label_air": 11,
+            "pass": true
+          },
+          {
+            "id": "ADV_PITCH_MICRO",
+            "top_air": 13,
+            "label_air": 11,
+            "pass": true
+          },
+          {
+            "id": "ADV_COMB_DELAY",
+            "top_air": 13,
+            "label_air": 11,
+            "pass": true
+          },
+          {
+            "id": "ADV_COMB_FEEDBACK",
+            "top_air": 13,
+            "label_air": 11,
+            "pass": true
+          },
+          {
+            "id": "ADV_RING_FS_MORPH",
+            "top_air": 13,
+            "label_air": 11,
+            "pass": true
+          },
+          {
+            "id": "ADV_BIT_DEPTH",
+            "top_air": 13,
+            "label_air": 11,
+            "pass": true
+          },
+          {
+            "id": "ADV_SR_REDUCE",
+            "top_air": 13,
+            "label_air": 11,
+            "pass": true
+          },
+          {
+            "id": "ADV_CRUSH_MIX",
+            "top_air": 13,
+            "label_air": 11,
+            "pass": true
+          },
+          {
+            "id": "ADV_HPF_MANUAL",
+            "top_air": 13,
+            "label_air": 12,
+            "pass": true
+          },
+          {
+            "id": "ADV_LPF_MANUAL",
+            "top_air": 13,
+            "label_air": 12,
+            "pass": true
+          },
+          {
+            "id": "ADV_MID_FREQ",
+            "top_air": 13,
+            "label_air": 11,
+            "pass": true
+          },
+          {
+            "id": "ADV_MID_GAIN",
+            "top_air": 13,
+            "label_air": 11,
+            "pass": true
+          },
+          {
+            "id": "ADV_PICK_BLEND",
+            "top_air": 13,
+            "label_air": 11,
+            "pass": true
+          },
+          {
+            "id": "ADV_PRE_SAT_DRIVE",
+            "top_air": 13,
+            "label_air": 11,
+            "pass": true
+          },
+          {
+            "id": "ADV_STEREO_SPREAD",
+            "top_air": 13,
+            "label_air": 11,
+            "pass": true
+          },
+          {
+            "id": "ADV_PITCHBEND_RANGE",
+            "top_air": 13,
+            "label_air": 11,
+            "pass": true
+          }
+        ],
+        "pass": true
+      },
+      "scroll_air": {
+        "rows": [
+          {
+            "tab": "input",
+            "title_top_air": 13,
+            "subtitle_bottom": 40,
+            "pass": true
+          },
+          {
+            "tab": "temporal",
+            "title_top_air": 13,
+            "subtitle_bottom": 38,
+            "pass": true
+          },
+          {
+            "tab": "mutator",
+            "title_top_air": 13,
+            "subtitle_bottom": 39,
+            "pill_top": 52,
+            "subtitle_pill_gap": 12,
+            "pass": true
+          },
+          {
+            "tab": "ampprep",
+            "title_top_air": 13,
+            "subtitle_bottom": 40,
+            "pass": true
+          },
+          {
+            "tab": "routing",
+            "title_top_air": 13,
+            "subtitle_bottom": 40,
+            "pass": true
+          }
+        ],
+        "pass": true
+      },
+      "tooltips": {
+        "source_clean": true,
+        "readout": {
+          "px": 703,
+          "contrast": 8.87,
+          "cap_h": 17,
+          "bbox_x": [
+            0,
+            55
+          ]
+        },
+        "readout_present": true,
+        "pass": true
+      },
+      "ab_flash": {
+        "cluster": [
+          216,
+          10,
+          54,
+          28
+        ],
+        "rows": [
+          {
+            "dir": "ab",
+            "px": 1024,
+            "bbox": [
+              217,
+              11,
+              268,
+              36
+            ],
+            "inside_cluster": true,
+            "pass": true
+          },
+          {
+            "dir": "ba",
+            "px": 1025,
+            "bbox": [
+              217,
+              11,
+              268,
+              36
+            ],
+            "inside_cluster": true,
+            "pass": true
+          }
+        ],
+        "pass": true
+      },
+      "pass": true
+    },
+    "legibility_audit": {
+      "rows": [
+        {
+          "tab": "temporal",
+          "kind": "topbar",
+          "name": "preset",
+          "contrast": 10.87,
+          "cap_h": 10,
+          "px": 466,
+          "need": 5.5,
+          "dim": false,
+          "pass": true
+        },
+        {
+          "tab": "temporal",
+          "kind": "topbar",
+          "name": "advanced",
+          "contrast": 8.22,
+          "cap_h": 9,
+          "px": 352,
+          "need": 5.5,
+          "dim": false,
+          "pass": true
+        },
+        {
+          "tab": "temporal",
+          "kind": "topbar",
+          "name": "slot_a",
+          "contrast": 8.22,
+          "cap_h": 8,
+          "px": 38,
+          "need": 5.5,
+          "dim": false,
+          "pass": true
+        },
+        {
+          "tab": "temporal",
+          "kind": "topbar",
+          "name": "slot_b",
+          "contrast": 8.19,
+          "cap_h": 8,
+          "px": 55,
+          "need": 5.5,
+          "dim": false,
+          "pass": true
+        },
+        {
+          "tab": "temporal",
+          "kind": "topbar",
+          "name": "mix_label",
+          "contrast": 5.76,
+          "cap_h": 8,
+          "px": 107,
+          "need": 5.5,
+          "dim": false,
+          "pass": true
+        },
+        {
+          "tab": "temporal",
+          "kind": "topbar",
+          "name": "out_label",
+          "contrast": 5.76,
+          "cap_h": 9,
+          "px": 118,
+          "need": 5.5,
+          "dim": false,
+          "pass": true
+        },
+        {
+          "tab": "temporal",
+          "kind": "topbar",
+          "name": "meter_in",
+          "contrast": 9.81,
+          "cap_h": 7,
+          "px": 48,
+          "need": 5.5,
+          "dim": false,
+          "pass": true
+        },
+        {
+          "tab": "temporal",
+          "kind": "topbar",
+          "name": "meter_out",
+          "contrast": 10.17,
+          "cap_h": 8,
+          "px": 87,
+          "need": 5.5,
+          "dim": false,
+          "pass": true
+        },
+        {
+          "tab": "temporal",
+          "kind": "topbar",
+          "name": "undo_icon",
+          "contrast": 10.87,
+          "cap_h": 11,
+          "px": 54,
+          "need": 5.5,
+          "dim": false,
+          "pass": true
+        },
+        {
+          "tab": "temporal",
+          "kind": "header",
+          "name": "title",
+          "contrast": 11.91,
+          "cap_h": 18,
+          "px": 597,
+          "need": 5.5,
+          "dim": false,
+          "pass": true
+        },
+        {
+          "tab": "temporal",
+          "kind": "header",
+          "name": "subtitle",
+          "contrast": 11.88,
+          "cap_h": 21,
+          "px": 3773,
+          "need": 5.5,
+          "dim": false,
+          "pass": true
+        },
+        {
+          "tab": "input",
+          "kind": "tab",
+          "name": "tab0_number",
+          "contrast": 8.28,
+          "cap_h": 10,
+          "px": 32,
+          "need": 5.5,
+          "dim": false,
+          "pass": true
+        },
+        {
+          "tab": "input",
+          "kind": "tab",
+          "name": "tab0_name",
+          "contrast": 8.28,
+          "cap_h": 9,
+          "px": 445,
+          "need": 5.5,
+          "dim": false,
+          "pass": true
+        },
+        {
+          "tab": "temporal",
+          "kind": "tab",
+          "name": "tab1_number",
+          "contrast": 8.28,
+          "cap_h": 10,
+          "px": 56,
+          "need": 5.5,
+          "dim": false,
+          "pass": true
+        },
+        {
+          "tab": "temporal",
+          "kind": "tab",
+          "name": "tab1_name",
+          "contrast": 8.28,
+          "cap_h": 9,
+          "px": 345,
+          "need": 5.5,
+          "dim": false,
+          "pass": true
+        },
+        {
+          "tab": "mutator",
+          "kind": "tab",
+          "name": "tab2_number",
+          "contrast": 8.28,
+          "cap_h": 10,
+          "px": 88,
+          "need": 5.5,
+          "dim": false,
+          "pass": true
+        },
+        {
+          "tab": "mutator",
+          "kind": "tab",
+          "name": "tab2_name",
+          "contrast": 8.28,
+          "cap_h": 9,
+          "px": 313,
+          "need": 5.5,
+          "dim": false,
+          "pass": true
+        },
+        {
+          "tab": "ampprep",
+          "kind": "tab",
+          "name": "tab3_number",
+          "contrast": 8.28,
+          "cap_h": 10,
+          "px": 68,
+          "need": 5.5,
+          "dim": false,
+          "pass": true
+        },
+        {
+          "tab": "ampprep",
+          "kind": "tab",
+          "name": "tab3_name",
+          "contrast": 8.28,
+          "cap_h": 8,
+          "px": 324,
+          "need": 5.5,
+          "dim": false,
+          "pass": true
+        },
+        {
+          "tab": "routing",
+          "kind": "tab",
+          "name": "tab4_number",
+          "contrast": 8.28,
+          "cap_h": 9,
+          "px": 39,
+          "need": 5.5,
+          "dim": false,
+          "pass": true
+        },
+        {
+          "tab": "routing",
+          "kind": "tab",
+          "name": "tab4_name",
+          "contrast": 8.28,
+          "cap_h": 9,
+          "px": 495,
+          "need": 5.5,
+          "dim": false,
+          "pass": true
+        },
+        {
+          "tab": "input",
+          "kind": "group",
+          "name": "g_input",
+          "contrast": 8.4,
+          "cap_h": 8,
+          "px": 635,
+          "need": 5.5,
+          "dim": false,
+          "pass": true
+        },
+        {
+          "tab": "input",
+          "kind": "group",
+          "name": "g_brain",
+          "contrast": 8.55,
+          "cap_h": 8,
+          "px": 572,
+          "need": 5.5,
+          "dim": false,
+          "pass": true
+        },
+        {
+          "tab": "input",
+          "kind": "label",
+          "name": "ADV_INPUT_TRIM_label",
+          "contrast": 12.09,
+          "cap_h": 8,
+          "px": 151,
+          "need": 5.5,
+          "dim": false,
+          "pass": true
+        },
+        {
+          "tab": "input",
+          "kind": "value",
+          "name": "ADV_INPUT_TRIM_value",
+          "contrast": 10.77,
+          "cap_h": 9,
+          "px": 170,
+          "need": 5.5,
+          "dim": false,
+          "pass": true
+        },
+        {
+          "tab": "input",
+          "kind": "label",
+          "name": "ADV_GATE_ENABLE_label",
+          "contrast": 12.09,
+          "cap_h": 9,
+          "px": 146,
+          "need": 5.5,
+          "dim": false,
+          "pass": true
+        },
+        {
+          "tab": "input",
+          "kind": "value",
+          "name": "ADV_GATE_ENABLE_value",
+          "contrast": 10.77,
+          "cap_h": 9,
+          "px": 113,
+          "need": 5.5,
+          "dim": false,
+          "pass": true
+        },
+        {
+          "tab": "input",
+          "kind": "label",
+          "name": "ADV_GATE_THRESHOLD_label",
+          "contrast": 3.68,
+          "cap_h": 8,
+          "px": 285,
+          "need": 3.2,
+          "dim": true,
+          "pass": true
+        },
+        {
+          "tab": "input",
+          "kind": "value",
+          "name": "ADV_GATE_THRESHOLD_value",
+          "contrast": 3.68,
+          "cap_h": 8,
+          "px": 229,
+          "need": 3.2,
+          "dim": true,
+          "pass": true
+        },
+        {
+          "tab": "input",
+          "kind": "label",
+          "name": "ADV_GATE_RELEASE_label",
+          "contrast": 3.68,
+          "cap_h": 8,
+          "px": 227,
+          "need": 3.2,
+          "dim": true,
+          "pass": true
+        },
+        {
+          "tab": "input",
+          "kind": "value",
+          "name": "ADV_GATE_RELEASE_value",
+          "contrast": 3.68,
+          "cap_h": 8,
+          "px": 140,
+          "need": 3.2,
+          "dim": true,
+          "pass": true
+        },
+        {
+          "tab": "input",
+          "kind": "label",
+          "name": "ADV_BRAIN_SENS_label",
+          "contrast": 12.09,
+          "cap_h": 9,
+          "px": 171,
+          "need": 5.5,
+          "dim": false,
+          "pass": true
+        },
+        {
+          "tab": "input",
+          "kind": "value",
+          "name": "ADV_BRAIN_SENS_value",
+          "contrast": 10.77,
+          "cap_h": 9,
+          "px": 136,
+          "need": 5.5,
+          "dim": false,
+          "pass": true
+        },
+        {
+          "tab": "input",
+          "kind": "label",
+          "name": "ADV_BRAIN_ATTACK_label",
+          "contrast": 12.09,
+          "cap_h": 9,
+          "px": 204,
+          "need": 5.5,
+          "dim": false,
+          "pass": true
+        },
+        {
+          "tab": "input",
+          "kind": "value",
+          "name": "ADV_BRAIN_ATTACK_value",
+          "contrast": 10.77,
+          "cap_h": 9,
+          "px": 164,
+          "need": 5.5,
+          "dim": false,
+          "pass": true
+        },
+        {
+          "tab": "input",
+          "kind": "label",
+          "name": "ADV_BRAIN_RELEASE_label",
+          "contrast": 12.09,
+          "cap_h": 9,
+          "px": 278,
+          "need": 5.5,
+          "dim": false,
+          "pass": true
+        },
+        {
+          "tab": "input",
+          "kind": "value",
+          "name": "ADV_BRAIN_RELEASE_value",
+          "contrast": 10.77,
+          "cap_h": 9,
+          "px": 182,
+          "need": 5.5,
+          "dim": false,
+          "pass": true
+        },
+        {
+          "tab": "input",
+          "kind": "label",
+          "name": "ADV_BRAIN_BPF_LO_label",
+          "contrast": 12.09,
+          "cap_h": 9,
+          "px": 186,
+          "need": 5.5,
+          "dim": false,
+          "pass": true
+        },
+        {
+          "tab": "input",
+          "kind": "value",
+          "name": "ADV_BRAIN_BPF_LO_value",
+          "contrast": 10.77,
+          "cap_h": 9,
+          "px": 181,
+          "need": 5.5,
+          "dim": false,
+          "pass": true
+        },
+        {
+          "tab": "input",
+          "kind": "label",
+          "name": "ADV_BRAIN_BPF_HI_label",
+          "contrast": 12.09,
+          "cap_h": 8,
+          "px": 183,
+          "need": 5.5,
+          "dim": false,
+          "pass": true
+        },
+        {
+          "tab": "input",
+          "kind": "value",
+          "name": "ADV_BRAIN_BPF_HI_value",
+          "contrast": 10.77,
+          "cap_h": 9,
+          "px": 178,
+          "need": 5.5,
+          "dim": false,
+          "pass": true
+        },
+        {
+          "tab": "input",
+          "kind": "label",
+          "name": "ADV_BRAIN_MIDI_label",
+          "contrast": 12.09,
+          "cap_h": 9,
+          "px": 269,
+          "need": 5.5,
+          "dim": false,
+          "pass": true
+        },
+        {
+          "tab": "input",
+          "kind": "value",
+          "name": "ADV_BRAIN_MIDI_value",
+          "contrast": 10.77,
+          "cap_h": 9,
+          "px": 113,
+          "need": 5.5,
+          "dim": false,
+          "pass": true
+        },
+        {
+          "tab": "input",
+          "kind": "info",
+          "name": "info_bpf_full",
+          "contrast": 11.44,
+          "cap_h": 59,
+          "px": 1459,
+          "need": 5.5,
+          "dim": false,
+          "pass": true
+        },
+        {
+          "tab": "input",
+          "kind": "info",
+          "name": "info_bpf_lower",
+          "contrast": 11.42,
+          "cap_h": 24,
+          "px": 848,
+          "need": 5.5,
+          "dim": false,
+          "pass": true
+        },
+        {
+          "tab": "temporal",
+          "kind": "group",
+          "name": "g_loop",
+          "contrast": 8.4,
+          "cap_h": 8,
+          "px": 438,
+          "need": 5.5,
+          "dim": false,
+          "pass": true
+        },
+        {
+          "tab": "temporal",
+          "kind": "group",
+          "name": "g_kinetics",
+          "contrast": 8.55,
+          "cap_h": 8,
+          "px": 669,
+          "need": 5.5,
+          "dim": false,
+          "pass": true
+        },
+        {
+          "tab": "temporal",
+          "kind": "label",
+          "name": "ADV_SIEGE_LATCH_label",
+          "contrast": 12.09,
+          "cap_h": 9,
+          "px": 379,
+          "need": 5.5,
+          "dim": false,
+          "pass": true
+        },
+        {
+          "tab": "temporal",
+          "kind": "value",
+          "name": "ADV_SIEGE_LATCH_value",
+          "contrast": 10.77,
+          "cap_h": 9,
+          "px": 299,
+          "need": 5.5,
+          "dim": false,
+          "pass": true
+        },
+        {
+          "tab": "temporal",
+          "kind": "label",
+          "name": "ADV_BPM_SYNC_label",
+          "contrast": 12.09,
+          "cap_h": 9,
+          "px": 277,
+          "need": 5.5,
+          "dim": false,
+          "pass": true
+        },
+        {
+          "tab": "temporal",
+          "kind": "value",
+          "name": "ADV_BPM_SYNC_value",
+          "contrast": 10.77,
+          "cap_h": 8,
+          "px": 175,
+          "need": 5.5,
+          "dim": false,
+          "pass": true
+        },
+        {
+          "tab": "temporal",
+          "kind": "label",
+          "name": "ADV_CLEAVE_DIV_label",
+          "contrast": 5.17,
+          "cap_h": 8,
+          "px": 272,
+          "need": 3.2,
+          "dim": true,
+          "pass": true
+        },
+        {
+          "tab": "temporal",
+          "kind": "value",
+          "name": "ADV_CLEAVE_DIV_value",
+          "contrast": 5.04,
+          "cap_h": 17,
+          "px": 173,
+          "need": 3.2,
+          "dim": true,
+          "pass": true
+        },
+        {
+          "tab": "temporal",
+          "kind": "label",
+          "name": "ADV_XFADE_MS_label",
+          "contrast": 12.09,
+          "cap_h": 8,
+          "px": 191,
+          "need": 5.5,
+          "dim": false,
+          "pass": true
+        },
+        {
+          "tab": "temporal",
+          "kind": "value",
+          "name": "ADV_XFADE_MS_value",
+          "contrast": 10.77,
+          "cap_h": 9,
+          "px": 162,
+          "need": 5.5,
+          "dim": false,
+          "pass": true
+        },
+        {
+          "tab": "temporal",
+          "kind": "label",
+          "name": "ADV_ZC_SNAP_label",
+          "contrast": 12.09,
+          "cap_h": 9,
+          "px": 231,
+          "need": 5.5,
+          "dim": false,
+          "pass": true
+        },
+        {
+          "tab": "temporal",
+          "kind": "value",
+          "name": "ADV_ZC_SNAP_value",
+          "contrast": 10.77,
+          "cap_h": 9,
+          "px": 113,
+          "need": 5.5,
+          "dim": false,
+          "pass": true
+        },
+        {
+          "tab": "temporal",
+          "kind": "label",
+          "name": "ADV_DRIFT_SHAPE_label",
+          "contrast": 12.09,
+          "cap_h": 9,
+          "px": 360,
+          "need": 5.5,
+          "dim": false,
+          "pass": true
+        },
+        {
+          "tab": "temporal",
+          "kind": "value",
+          "name": "ADV_DRIFT_SHAPE_value",
+          "contrast": 10.51,
+          "cap_h": 11,
+          "px": 339,
+          "need": 5.5,
+          "dim": false,
+          "pass": true
+        },
+        {
+          "tab": "temporal",
+          "kind": "label",
+          "name": "ADV_THRU_DUCK_label",
+          "contrast": 12.09,
+          "cap_h": 9,
+          "px": 323,
+          "need": 5.5,
+          "dim": false,
+          "pass": true
+        },
+        {
+          "tab": "temporal",
+          "kind": "value",
+          "name": "ADV_THRU_DUCK_value",
+          "contrast": 10.77,
+          "cap_h": 9,
+          "px": 136,
+          "need": 5.5,
+          "dim": false,
+          "pass": true
+        },
+        {
+          "tab": "temporal",
+          "kind": "label",
+          "name": "ADV_TEMPORAL_FB_label",
+          "contrast": 12.09,
+          "cap_h": 9,
+          "px": 327,
+          "need": 5.5,
+          "dim": false,
+          "pass": true
+        },
+        {
+          "tab": "temporal",
+          "kind": "value",
+          "name": "ADV_TEMPORAL_FB_value",
+          "contrast": 10.77,
+          "cap_h": 9,
+          "px": 94,
+          "need": 5.5,
+          "dim": false,
+          "pass": true
+        },
+        {
+          "tab": "temporal",
+          "kind": "label",
+          "name": "ADV_DRIFT_CENTS_label",
+          "contrast": 12.09,
+          "cap_h": 8,
+          "px": 162,
+          "need": 5.5,
+          "dim": false,
+          "pass": true
+        },
+        {
+          "tab": "temporal",
+          "kind": "value",
+          "name": "ADV_DRIFT_CENTS_value",
+          "contrast": 10.77,
+          "cap_h": 9,
+          "px": 66,
+          "need": 5.5,
+          "dim": false,
+          "pass": true
+        },
+        {
+          "tab": "temporal",
+          "kind": "info",
+          "name": "info_fb_full",
+          "contrast": 10.96,
+          "cap_h": 74,
+          "px": 1137,
+          "need": 5.5,
+          "dim": false,
+          "pass": true
+        },
+        {
+          "tab": "temporal",
+          "kind": "info",
+          "name": "info_fb_lower",
+          "contrast": 10.96,
+          "cap_h": 33,
+          "px": 611,
+          "need": 5.5,
+          "dim": false,
+          "pass": true
+        },
+        {
+          "tab": "mutator",
+          "kind": "group",
+          "name": "g_pitch",
+          "contrast": 8.4,
+          "cap_h": 8,
+          "px": 489,
+          "need": 5.5,
+          "dim": false,
+          "pass": true
+        },
+        {
+          "tab": "mutator",
+          "kind": "group",
+          "name": "g_cyber",
+          "contrast": 8.55,
+          "cap_h": 8,
+          "px": 529,
+          "need": 5.5,
+          "dim": false,
+          "pass": true
+        },
+        {
+          "tab": "mutator",
+          "kind": "label",
+          "name": "ADV_PITCH_MIX_label",
+          "contrast": 12.09,
+          "cap_h": 9,
+          "px": 266,
+          "need": 5.5,
+          "dim": false,
+          "pass": true
+        },
+        {
+          "tab": "mutator",
+          "kind": "value",
+          "name": "ADV_PITCH_MIX_value",
+          "contrast": 10.77,
+          "cap_h": 9,
+          "px": 164,
+          "need": 5.5,
+          "dim": false,
+          "pass": true
+        },
+        {
+          "tab": "mutator",
+          "kind": "label",
+          "name": "ADV_PITCH_SMOOTH_label",
+          "contrast": 12.09,
+          "cap_h": 9,
+          "px": 352,
+          "need": 5.5,
+          "dim": false,
+          "pass": true
+        },
+        {
+          "tab": "mutator",
+          "kind": "value",
+          "name": "ADV_PITCH_SMOOTH_value",
+          "contrast": 10.77,
+          "cap_h": 9,
+          "px": 276,
+          "need": 5.5,
+          "dim": false,
+          "pass": true
+        },
+        {
+          "tab": "mutator",
+          "kind": "label",
+          "name": "ADV_PITCH_MICRO_label",
+          "contrast": 12.09,
+          "cap_h": 9,
+          "px": 194,
+          "need": 5.5,
+          "dim": false,
+          "pass": true
+        },
+        {
+          "tab": "mutator",
+          "kind": "value",
+          "name": "ADV_PITCH_MICRO_value",
+          "contrast": 10.77,
+          "cap_h": 9,
+          "px": 66,
+          "need": 5.5,
+          "dim": false,
+          "pass": true
+        },
+        {
+          "tab": "mutator",
+          "kind": "label",
+          "name": "ADV_COMB_DELAY_label",
+          "contrast": 12.09,
+          "cap_h": 9,
+          "px": 178,
+          "need": 5.5,
+          "dim": false,
+          "pass": true
+        },
+        {
+          "tab": "mutator",
+          "kind": "value",
+          "name": "ADV_COMB_DELAY_value",
+          "contrast": 10.77,
+          "cap_h": 9,
+          "px": 166,
+          "need": 5.5,
+          "dim": false,
+          "pass": true
+        },
+        {
+          "tab": "mutator",
+          "kind": "label",
+          "name": "ADV_COMB_FEEDBACK_label",
+          "contrast": 12.09,
+          "cap_h": 9,
+          "px": 261,
+          "need": 5.5,
+          "dim": false,
+          "pass": true
+        },
+        {
+          "tab": "mutator",
+          "kind": "value",
+          "name": "ADV_COMB_FEEDBACK_value",
+          "contrast": 10.77,
+          "cap_h": 9,
+          "px": 133,
+          "need": 5.5,
+          "dim": false,
+          "pass": true
+        },
+        {
+          "tab": "mutator",
+          "kind": "label",
+          "name": "ADV_RING_FS_MORPH_label",
+          "contrast": 12.09,
+          "cap_h": 9,
+          "px": 249,
+          "need": 5.5,
+          "dim": false,
+          "pass": true
+        },
+        {
+          "tab": "mutator",
+          "kind": "value",
+          "name": "ADV_RING_FS_MORPH_value",
+          "contrast": 10.77,
+          "cap_h": 9,
+          "px": 136,
+          "need": 5.5,
+          "dim": false,
+          "pass": true
+        },
+        {
+          "tab": "mutator",
+          "kind": "label",
+          "name": "ADV_BIT_DEPTH_label",
+          "contrast": 12.09,
+          "cap_h": 9,
+          "px": 130,
+          "need": 5.5,
+          "dim": false,
+          "pass": true
+        },
+        {
+          "tab": "mutator",
+          "kind": "value",
+          "name": "ADV_BIT_DEPTH_value",
+          "contrast": 10.77,
+          "cap_h": 9,
+          "px": 150,
+          "need": 5.5,
+          "dim": false,
+          "pass": true
+        },
+        {
+          "tab": "mutator",
+          "kind": "label",
+          "name": "ADV_SR_REDUCE_label",
+          "contrast": 12.09,
+          "cap_h": 9,
+          "px": 340,
+          "need": 5.5,
+          "dim": false,
+          "pass": true
+        },
+        {
+          "tab": "mutator",
+          "kind": "value",
+          "name": "ADV_SR_REDUCE_value",
+          "contrast": 10.77,
+          "cap_h": 8,
+          "px": 52,
+          "need": 5.5,
+          "dim": false,
+          "pass": true
+        },
+        {
+          "tab": "mutator",
+          "kind": "label",
+          "name": "ADV_CRUSH_MIX_label",
+          "contrast": 12.09,
+          "cap_h": 9,
+          "px": 307,
+          "need": 5.5,
+          "dim": false,
+          "pass": true
+        },
+        {
+          "tab": "mutator",
+          "kind": "value",
+          "name": "ADV_CRUSH_MIX_value",
+          "contrast": 10.77,
+          "cap_h": 9,
+          "px": 94,
+          "need": 5.5,
+          "dim": false,
+          "pass": true
+        },
+        {
+          "tab": "mutator",
+          "kind": "label",
+          "name": "ADV_MIDI_PITCH_FOLLOW_label",
+          "contrast": 12.09,
+          "cap_h": 9,
+          "px": 358,
+          "need": 5.5,
+          "dim": false,
+          "pass": true
+        },
+        {
+          "tab": "mutator",
+          "kind": "value",
+          "name": "ADV_MIDI_PITCH_FOLLOW_value",
+          "contrast": 10.77,
+          "cap_h": 9,
+          "px": 113,
+          "need": 5.5,
+          "dim": false,
+          "pass": true
+        },
+        {
+          "tab": "mutator",
+          "kind": "info",
+          "name": "info_order_full",
+          "contrast": 11.11,
+          "cap_h": 59,
+          "px": 1918,
+          "need": 5.5,
+          "dim": false,
+          "pass": true
+        },
+        {
+          "tab": "mutator",
+          "kind": "info",
+          "name": "info_order_lower",
+          "contrast": 11.23,
+          "cap_h": 24,
+          "px": 899,
+          "need": 5.5,
+          "dim": false,
+          "pass": true
+        },
+        {
+          "tab": "ampprep",
+          "kind": "group",
+          "name": "g_purge",
+          "contrast": 8.4,
+          "cap_h": 9,
+          "px": 767,
+          "need": 5.5,
+          "dim": false,
+          "pass": true
+        },
+        {
+          "tab": "ampprep",
+          "kind": "group",
+          "name": "g_drive",
+          "contrast": 8.55,
+          "cap_h": 8,
+          "px": 497,
+          "need": 5.5,
+          "dim": false,
+          "pass": true
+        },
+        {
+          "tab": "ampprep",
+          "kind": "label",
+          "name": "ADV_PURGE_LINK_label",
+          "contrast": 12.09,
+          "cap_h": 9,
+          "px": 336,
+          "need": 5.5,
+          "dim": false,
+          "pass": true
+        },
+        {
+          "tab": "ampprep",
+          "kind": "value",
+          "name": "ADV_PURGE_LINK_value",
+          "contrast": 10.77,
+          "cap_h": 8,
+          "px": 209,
+          "need": 5.5,
+          "dim": false,
+          "pass": true
+        },
+        {
+          "tab": "ampprep",
+          "kind": "label",
+          "name": "ADV_HPF_MANUAL_label",
+          "contrast": 5.17,
+          "cap_h": 7,
+          "px": 100,
+          "need": 3.2,
+          "dim": true,
+          "pass": true
+        },
+        {
+          "tab": "ampprep",
+          "kind": "value",
+          "name": "ADV_HPF_MANUAL_value",
+          "contrast": 5.17,
+          "cap_h": 8,
+          "px": 173,
+          "need": 3.2,
+          "dim": true,
+          "pass": true
+        },
+        {
+          "tab": "ampprep",
+          "kind": "label",
+          "name": "ADV_LPF_MANUAL_label",
+          "contrast": 5.17,
+          "cap_h": 7,
+          "px": 76,
+          "need": 3.2,
+          "dim": true,
+          "pass": true
+        },
+        {
+          "tab": "ampprep",
+          "kind": "value",
+          "name": "ADV_LPF_MANUAL_value",
+          "contrast": 5.17,
+          "cap_h": 8,
+          "px": 171,
+          "need": 3.2,
+          "dim": true,
+          "pass": true
+        },
+        {
+          "tab": "ampprep",
+          "kind": "label",
+          "name": "ADV_MID_FREQ_label",
+          "contrast": 12.09,
+          "cap_h": 10,
+          "px": 277,
+          "need": 5.5,
+          "dim": false,
+          "pass": true
+        },
+        {
+          "tab": "ampprep",
+          "kind": "value",
+          "name": "ADV_MID_FREQ_value",
+          "contrast": 10.77,
+          "cap_h": 9,
+          "px": 211,
+          "need": 5.5,
+          "dim": false,
+          "pass": true
+        },
+        {
+          "tab": "ampprep",
+          "kind": "label",
+          "name": "ADV_MID_GAIN_label",
+          "contrast": 5.17,
+          "cap_h": 8,
+          "px": 224,
+          "need": 3.2,
+          "dim": true,
+          "pass": true
+        },
+        {
+          "tab": "ampprep",
+          "kind": "value",
+          "name": "ADV_MID_GAIN_value",
+          "contrast": 5.17,
+          "cap_h": 9,
+          "px": 169,
+          "need": 3.2,
+          "dim": true,
+          "pass": true
+        },
+        {
+          "tab": "ampprep",
+          "kind": "label",
+          "name": "ADV_PICK_BLEND_label",
+          "contrast": 12.09,
+          "cap_h": 9,
+          "px": 332,
+          "need": 5.5,
+          "dim": false,
+          "pass": true
+        },
+        {
+          "tab": "ampprep",
+          "kind": "value",
+          "name": "ADV_PICK_BLEND_value",
+          "contrast": 10.77,
+          "cap_h": 9,
+          "px": 136,
+          "need": 5.5,
+          "dim": false,
+          "pass": true
+        },
+        {
+          "tab": "ampprep",
+          "kind": "label",
+          "name": "ADV_PRE_SAT_DRIVE_label",
+          "contrast": 12.09,
+          "cap_h": 9,
+          "px": 235,
+          "need": 5.5,
+          "dim": false,
+          "pass": true
+        },
+        {
+          "tab": "ampprep",
+          "kind": "value",
+          "name": "ADV_PRE_SAT_DRIVE_value",
+          "contrast": 10.77,
+          "cap_h": 9,
+          "px": 94,
+          "need": 5.5,
+          "dim": false,
+          "pass": true
+        },
+        {
+          "tab": "ampprep",
+          "kind": "info",
+          "name": "info_link_full",
+          "contrast": 11.66,
+          "cap_h": 44,
+          "px": 1607,
+          "need": 5.5,
+          "dim": false,
+          "pass": true
+        },
+        {
+          "tab": "ampprep",
+          "kind": "info",
+          "name": "info_link_lower",
+          "contrast": 11.66,
+          "cap_h": 22,
+          "px": 815,
+          "need": 5.5,
+          "dim": false,
+          "pass": true
+        },
+        {
+          "tab": "routing",
+          "kind": "group",
+          "name": "g_route",
+          "contrast": 8.4,
+          "cap_h": 8,
+          "px": 463,
+          "need": 5.5,
+          "dim": false,
+          "pass": true
+        },
+        {
+          "tab": "routing",
+          "kind": "group",
+          "name": "g_midi",
+          "contrast": 8.55,
+          "cap_h": 8,
+          "px": 538,
+          "need": 5.5,
+          "dim": false,
+          "pass": true
+        },
+        {
+          "tab": "routing",
+          "kind": "label",
+          "name": "ADV_SIGNAL_ORDER_label",
+          "contrast": 12.09,
+          "cap_h": 9,
+          "px": 425,
+          "need": 5.5,
+          "dim": false,
+          "pass": true
+        },
+        {
+          "tab": "routing",
+          "kind": "value",
+          "name": "ADV_SIGNAL_ORDER_value",
+          "contrast": 8.82,
+          "cap_h": 32,
+          "px": 999,
+          "need": 5.5,
+          "dim": false,
+          "pass": true
+        },
+        {
+          "tab": "routing",
+          "kind": "label",
+          "name": "ADV_STEREO_SPREAD_label",
+          "contrast": 12.09,
+          "cap_h": 9,
+          "px": 241,
+          "need": 5.5,
+          "dim": false,
+          "pass": true
+        },
+        {
+          "tab": "routing",
+          "kind": "value",
+          "name": "ADV_STEREO_SPREAD_value",
+          "contrast": 10.77,
+          "cap_h": 9,
+          "px": 94,
+          "need": 5.5,
+          "dim": false,
+          "pass": true
+        },
+        {
+          "tab": "routing",
+          "kind": "label",
+          "name": "SYS_MIDI_CHANNEL_label",
+          "contrast": 12.09,
+          "cap_h": 9,
+          "px": 205,
+          "need": 5.5,
+          "dim": false,
+          "pass": true
+        },
+        {
+          "tab": "routing",
+          "kind": "value",
+          "name": "SYS_MIDI_CHANNEL_value",
+          "contrast": 10.51,
+          "cap_h": 10,
+          "px": 166,
+          "need": 5.5,
+          "dim": false,
+          "pass": true
+        },
+        {
+          "tab": "routing",
+          "kind": "label",
+          "name": "ADV_MIDI_NOTE_MIN_label",
+          "contrast": 12.09,
+          "cap_h": 9,
+          "px": 277,
+          "need": 5.5,
+          "dim": false,
+          "pass": true
+        },
+        {
+          "tab": "routing",
+          "kind": "value",
+          "name": "ADV_MIDI_NOTE_MIN_value",
+          "contrast": 8.82,
+          "cap_h": 20,
+          "px": 189,
+          "need": 5.5,
+          "dim": false,
+          "pass": true
+        },
+        {
+          "tab": "routing",
+          "kind": "label",
+          "name": "ADV_MIDI_NOTE_MAX_label",
+          "contrast": 12.09,
+          "cap_h": 9,
+          "px": 285,
+          "need": 5.5,
+          "dim": false,
+          "pass": true
+        },
+        {
+          "tab": "routing",
+          "kind": "value",
+          "name": "ADV_MIDI_NOTE_MAX_value",
+          "contrast": 8.82,
+          "cap_h": 20,
+          "px": 204,
+          "need": 5.5,
+          "dim": false,
+          "pass": true
+        },
+        {
+          "tab": "routing",
+          "kind": "label",
+          "name": "ADV_PITCHBEND_RANGE_label",
+          "contrast": 12.09,
+          "cap_h": 9,
+          "px": 381,
+          "need": 5.5,
+          "dim": false,
+          "pass": true
+        },
+        {
+          "tab": "routing",
+          "kind": "value",
+          "name": "ADV_PITCHBEND_RANGE_value",
+          "contrast": 10.77,
+          "cap_h": 9,
+          "px": 122,
+          "need": 5.5,
+          "dim": false,
+          "pass": true
+        },
+        {
+          "tab": "routing",
+          "kind": "info",
+          "name": "info_notes_full",
+          "contrast": 11.04,
+          "cap_h": 43,
+          "px": 671,
+          "need": 5.5,
+          "dim": false,
+          "pass": true
+        },
+        {
+          "tab": "routing",
+          "kind": "info",
+          "name": "info_notes_lower",
+          "contrast": 11.66,
+          "cap_h": 21,
+          "px": 227,
+          "need": 5.5,
+          "dim": false,
+          "pass": true
+        },
+        {
+          "tab": "routing",
+          "kind": "info",
+          "name": "info_cc_full",
+          "contrast": 10.4,
+          "cap_h": 46,
+          "px": 4335,
+          "need": 5.5,
+          "dim": false,
+          "pass": true
+        },
+        {
+          "tab": "routing",
+          "kind": "info",
+          "name": "info_cc_lower",
+          "contrast": 10.89,
+          "cap_h": 24,
+          "px": 2659,
+          "need": 5.5,
+          "dim": false,
+          "pass": true
+        },
+        {
+          "tab": "input",
+          "kind": "scroll",
+          "name": "title",
+          "contrast": 8.47,
+          "cap_h": 15,
+          "px": 722,
+          "need": 5.5,
+          "dim": false,
+          "pass": true
+        },
+        {
+          "tab": "input",
+          "kind": "scroll",
+          "name": "caption",
+          "contrast": 8.09,
+          "cap_h": 10,
+          "px": 557,
+          "need": 5.5,
+          "dim": false,
+          "pass": true
+        },
+        {
+          "tab": "temporal",
+          "kind": "scroll",
+          "name": "title",
+          "contrast": 8.47,
+          "cap_h": 15,
+          "px": 968,
+          "need": 5.5,
+          "dim": false,
+          "pass": true
+        },
+        {
+          "tab": "temporal",
+          "kind": "scroll",
+          "name": "caption",
+          "contrast": 7.98,
+          "cap_h": 9,
+          "px": 430,
+          "need": 5.5,
+          "dim": false,
+          "pass": true
+        },
+        {
+          "tab": "mutator",
+          "kind": "scroll",
+          "name": "title",
+          "contrast": 8.47,
+          "cap_h": 15,
+          "px": 723,
+          "need": 5.5,
+          "dim": false,
+          "pass": true
+        },
+        {
+          "tab": "mutator",
+          "kind": "scroll",
+          "name": "caption",
+          "contrast": 8.99,
+          "cap_h": 8,
+          "px": 194,
+          "need": 5.5,
+          "dim": false,
+          "pass": true
+        },
+        {
+          "tab": "ampprep",
+          "kind": "scroll",
+          "name": "title",
+          "contrast": 8.47,
+          "cap_h": 15,
+          "px": 664,
+          "need": 5.5,
+          "dim": false,
+          "pass": true
+        },
+        {
+          "tab": "ampprep",
+          "kind": "scroll",
+          "name": "caption",
+          "contrast": 8.02,
+          "cap_h": 10,
+          "px": 785,
+          "need": 5.5,
+          "dim": false,
+          "pass": true
+        },
+        {
+          "tab": "routing",
+          "kind": "scroll",
+          "name": "title",
+          "contrast": 8.47,
+          "cap_h": 15,
+          "px": 810,
+          "need": 5.5,
+          "dim": false,
+          "pass": true
+        },
+        {
+          "tab": "routing",
+          "kind": "scroll",
+          "name": "caption",
+          "contrast": 8.02,
+          "cap_h": 10,
+          "px": 502,
+          "need": 5.5,
+          "dim": false,
+          "pass": true
+        },
+        {
+          "tab": "ampprep",
+          "kind": "dim",
+          "name": "ADV_HPF_MANUAL_label",
+          "contrast": 5.17,
+          "cap_h": 7,
+          "px": 100,
+          "need": 3.2,
+          "dim": true,
+          "pass": true
+        },
+        {
+          "tab": "ampprep",
+          "kind": "dim",
+          "name": "ADV_HPF_MANUAL_value",
+          "contrast": 5.17,
+          "cap_h": 8,
+          "px": 173,
+          "need": 3.2,
+          "dim": true,
+          "pass": true
+        },
+        {
+          "tab": "ampprep",
+          "kind": "dim",
+          "name": "ADV_LPF_MANUAL_label",
+          "contrast": 5.17,
+          "cap_h": 7,
+          "px": 76,
+          "need": 3.2,
+          "dim": true,
+          "pass": true
+        },
+        {
+          "tab": "ampprep",
+          "kind": "dim",
+          "name": "ADV_LPF_MANUAL_value",
+          "contrast": 5.17,
+          "cap_h": 8,
+          "px": 171,
+          "need": 3.2,
+          "dim": true,
+          "pass": true
+        },
+        {
+          "tab": "ampprep",
+          "kind": "dim",
+          "name": "ADV_MID_GAIN_label",
+          "contrast": 5.17,
+          "cap_h": 8,
+          "px": 224,
+          "need": 3.2,
+          "dim": true,
+          "pass": true
+        },
+        {
+          "tab": "ampprep",
+          "kind": "dim",
+          "name": "ADV_MID_GAIN_value",
+          "contrast": 5.17,
+          "cap_h": 9,
+          "px": 169,
+          "need": 3.2,
+          "dim": true,
+          "pass": true
+        }
+      ],
+      "roi_count": 143,
+      "min_contrast_active": 5.76,
+      "min_contrast_roi": "mix_label",
+      "dim_min_contrast": 5.17,
+      "min_cap_height": 7,
+      "failures": [],
+      "pass": true
+    },
+    "order_discrete_snap": {
+      "output": "ORDER_SNAP max_err_deg=0.000 barriers=true pos0=-1.82/-1.82 pos1=-61.02/-61.02 pos2=61.61/61.61 pos3=-120.29/-120.29 pos4=123.87/123.87 pass=true",
+      "max_err_deg": 0.0,
+      "no_animation_source": true,
+      "pass": true
+    },
+    "cc_learn": {
+      "output": "CC_LEARN_TEST learned=true survived_preset=true pass=true",
+      "pass": true
+    },
+    "undo_transactions": {
+      "output": "UNDO_TEST steps=2 start=0.5 after_one=0.2 after_two=0.5 pass=true",
+      "pass": true
+    },
+    "presets_audit": {
+      "count": 14,
+      "auto_unlink": true,
+      "pass": true
+    },
+    "preset_audio_sanity": {
+      "rows": [
+        {
+          "index": 0,
+          "peak_dbfs": -8.43,
+          "rms_dbfs": -31.75,
+          "pass": true
+        },
+        {
+          "index": 1,
+          "peak_dbfs": -10.01,
+          "rms_dbfs": -32.76,
+          "pass": true
+        },
+        {
+          "index": 2,
+          "peak_dbfs": -4.36,
+          "rms_dbfs": -31.48,
+          "pass": true
+        },
+        {
+          "index": 3,
+          "peak_dbfs": -5.79,
+          "rms_dbfs": -30.49,
+          "pass": true
+        },
+        {
+          "index": 4,
+          "peak_dbfs": -5.82,
+          "rms_dbfs": -30.5,
+          "pass": true
+        },
+        {
+          "index": 5,
+          "peak_dbfs": -5.47,
+          "rms_dbfs": -29.75,
+          "pass": true
+        },
+        {
+          "index": 6,
+          "peak_dbfs": -3.78,
+          "rms_dbfs": -28.94,
+          "pass": true
+        },
+        {
+          "index": 7,
+          "peak_dbfs": -2.37,
+          "rms_dbfs": -24.34,
+          "pass": true
+        },
+        {
+          "index": 8,
+          "peak_dbfs": -5.3,
+          "rms_dbfs": -29.75,
+          "pass": true
+        },
+        {
+          "index": 9,
+          "peak_dbfs": -2.97,
+          "rms_dbfs": -25.17,
+          "pass": true
+        },
+        {
+          "index": 10,
+          "peak_dbfs": -5.5,
+          "rms_dbfs": -29.6,
+          "pass": true
+        },
+        {
+          "index": 11,
+          "peak_dbfs": -4.28,
+          "rms_dbfs": -29.34,
+          "pass": true
+        },
+        {
+          "index": 12,
+          "peak_dbfs": -3.7,
+          "rms_dbfs": -28.79,
+          "pass": true
+        },
+        {
+          "index": 13,
+          "peak_dbfs": -2.93,
+          "rms_dbfs": -30.89,
+          "pass": true
+        }
+      ],
+      "max_peak_dbfs": -2.37,
+      "pass": true
+    },
+    "fast_tanh": {
+      "max_error": 9.606352636692961e-05,
+      "odd": true,
+      "zero": true,
+      "applied_in_hot_loops": true,
+      "pass": true
+    },
+    "hibernation": {
+      "active_rtf": 0.01784,
+      "idle_rtf": 0.00415,
+      "speedup": 4.3,
+      "hibernated_frames": 95744,
+      "wake_latency_samples": 0,
+      "max_abs_diff": 0.0,
+      "pre_wake_rms": 0.0,
+      "pass": true
+    },
+    "dsp_smoke": {
+      "null": 0.0,
+      "silence_peak": -200.0,
+      "phase_ripple": 0.0035,
+      "pass": true
+    },
+    "multi_sr_block_fuzz": {
+      "runs": 125,
+      "failures": [],
+      "pass": true
+    },
+    "cpu_benchmark": {
+      "rtf_96k": 0.01768,
+      "target_5c": 0.0196,
+      "pass": true
+    },
+    "dead_control_3c": {
+      "gates_pass": 14,
+      "gates_total": 14,
+      "dead_control": {
+        "tests": {
+          "CORE_WRATH": {
+            "delta_rms_db": -29.15,
+            "pass": true
+          },
+          "CORE_DISCORD": {
+            "delta_rms_db": -31.587,
+            "pass": true
+          },
+          "CORE_CLEAVE": {
+            "delta_rms_db": -36.073,
+            "pass": true
+          },
+          "CORE_DECAY": {
+            "delta_rms_db": -40.347,
+            "pass": true
+          },
+          "CORE_PURGE": {
+            "delta_rms_db": -35.529,
+            "pass": true
+          },
+          "CORE_INSTINCT": {
+            "delta_rms_db": -32.631,
+            "pass": true
+          },
+          "CORE_ORDER": {
+            "delta_rms_db": -37.04,
+            "pass": true
+          },
+          "CORE_ENGAGE": {
+            "delta_rms_db": -32.8,
+            "pass": true
+          },
+          "CORE_SIEGE": {
+            "delta_rms_db": -38.527,
+            "pass": true
+          },
+          "SYS_MIX": {
+            "delta_rms_db": -32.826,
+            "pass": true
+          },
+          "SYS_OUTPUT": {
+            "delta_rms_db": -20.897,
+            "pass": true
+          },
+          "SYS_MIDI_CHANNEL": {
+            "delta_rms_db": -22.398,
+            "pass": true
+          },
+          "ADV_INPUT_TRIM": {
+            "delta_rms_db": -21.211,
+            "pass": true
+          },
+          "ADV_GATE_ENABLE": {
+            "delta_rms_db": -43.387,
+            "pass": true
+          },
+          "ADV_GATE_THRESHOLD": {
+            "delta_rms_db": -41.738,
+            "pass": true
+          },
+          "ADV_GATE_RELEASE": {
+            "delta_rms_db": -46.189,
+            "pass": true
+          },
+          "ADV_BRAIN_SENS": {
+            "delta_rms_db": -62.365,
+            "pass": true
+          },
+          "ADV_BRAIN_ATTACK": {
+            "delta_rms_db": -54.913,
+            "pass": true
+          },
+          "ADV_BRAIN_RELEASE": {
+            "delta_rms_db": -58.171,
+            "pass": true
+          },
+          "ADV_BRAIN_BPF_LO": {
+            "delta_rms_db": -75.643,
+            "pass": true
+          },
+          "ADV_BRAIN_BPF_HI": {
+            "delta_rms_db": -87.978,
+            "pass": true
+          },
+          "ADV_BRAIN_MIDI": {
+            "delta_rms_db": -59.172,
+            "pass": true
+          },
+          "ADV_SIEGE_LATCH": {
+            "delta_rms_db": -36.539,
+            "pass": true
+          },
+          "ADV_BPM_SYNC": {
+            "delta_rms_db": -38.748,
+            "pass": true
+          },
+          "ADV_CLEAVE_DIV": {
+            "delta_rms_db": -34.246,
+            "pass": true
+          },
+          "ADV_XFADE_MS": {
+            "delta_rms_db": -40.894,
+            "pass": true
+          },
+          "ADV_ZC_SNAP": {
+            "delta_rms_db": -43.547,
+            "pass": true
+          },
+          "ADV_DRIFT_SHAPE": {
+            "delta_rms_db": -40.635,
+            "pass": true
+          },
+          "ADV_THRU_DUCK": {
+            "delta_rms_db": -32.962,
+            "pass": true
+          },
+          "ADV_TEMPORAL_FB": {
+            "delta_rms_db": -40.398,
+            "pass": true
+          },
+          "ADV_DRIFT_CENTS": {
+            "delta_rms_db": -40.744,
+            "pass": true
+          },
+          "ADV_PITCH_MIX": {
+            "delta_rms_db": -32.154,
+            "pass": true
+          },
+          "ADV_PITCH_SMOOTH": {
+            "delta_rms_db": -32.188,
+            "pass": true
+          },
+          "ADV_PITCH_MICRO": {
+            "delta_rms_db": -32.742,
+            "pass": true
+          },
+          "ADV_COMB_DELAY": {
+            "delta_rms_db": -42.013,
+            "pass": true
+          },
+          "ADV_COMB_FEEDBACK": {
+            "delta_rms_db": -39.589,
+            "pass": true
+          },
+          "ADV_RING_FS_MORPH": {
+            "delta_rms_db": -28.951,
+            "pass": true
+          },
+          "ADV_BIT_DEPTH": {
+            "delta_rms_db": -38.757,
+            "pass": true
+          },
+          "ADV_SR_REDUCE": {
+            "delta_rms_db": -31.728,
+            "pass": true
+          },
+          "ADV_CRUSH_MIX": {
+            "delta_rms_db": -33.333,
+            "pass": true
+          },
+          "ADV_MIDI_PITCH_FOLLOW": {
+            "delta_rms_db": -22.398,
+            "pass": true
+          },
+          "ADV_HPF_MANUAL": {
+            "delta_rms_db": -34.216,
+            "pass": true
+          },
+          "ADV_LPF_MANUAL": {
+            "delta_rms_db": -48.157,
+            "pass": true
+          },
+          "ADV_MID_FREQ": {
+            "delta_rms_db": -42.55,
+            "pass": true
+          },
+          "ADV_MID_GAIN": {
+            "delta_rms_db": -50.881,
+            "pass": true
+          },
+          "ADV_PICK_BLEND": {
+            "delta_rms_db": -55.92,
+            "pass": true
+          },
+          "ADV_PRE_SAT_DRIVE": {
+            "delta_rms_db": -22.318,
+            "pass": true
+          },
+          "ADV_PURGE_LINK": {
+            "delta_rms_db": -40.026,
+            "pass": true
+          },
+          "ADV_SIGNAL_ORDER": {
+            "delta_rms_db": -45.948,
+            "pass": true
+          },
+          "ADV_STEREO_SPREAD": {
+            "delta_rms_db": -33.943,
+            "pass": true
+          },
+          "ADV_MIDI_NOTE_MIN": {
+            "delta_rms_db": -22.398,
+            "pass": true
+          },
+          "ADV_MIDI_NOTE_MAX": {
+            "delta_rms_db": -22.398,
+            "pass": true
+          },
+          "ADV_PITCHBEND_RANGE": {
+            "delta_rms_db": -22.639,
+            "pass": true
+          }
+        },
+        "passed": 53,
+        "total": 53,
+        "pass": true
+      },
+      "attempts": 1,
+      "pass": true
+    }
+  },
+  "overall": true
+}
