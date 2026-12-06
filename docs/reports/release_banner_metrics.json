@@ -1,0 +1,33 @@
+{
+  "tag": "v1.1.1",
+  "tag_safe": "v1_1_1",
+  "source": "user/media/releases/release_banner_v1.1.1.jpg",
+  "source_format": "PNG",
+  "source_mode": "RGBA",
+  "source_size": [
+    2752,
+    1536
+  ],
+  "source_bytes": 8798050,
+  "output": "docs/images/releases/release_v1_1_1_banner.webp",
+  "output_width": 1600,
+  "output_height": 893,
+  "output_bytes": 428162,
+  "output_kb": 418.13,
+  "quality": 88,
+  "budget_bytes": 460800,
+  "aspect_src": 1.791667,
+  "aspect_out": 1.791713,
+  "aspect_deviation_pct": 0.0026,
+  "luma_mean": 64.046,
+  "luma_std": 57.522,
+  "checks": {
+    "mode_rgb": true,
+    "format_webp": true,
+    "width_1600": true,
+    "under_450kb": true,
+    "non_empty_std": true,
+    "aspect_deviation_lt_0_1pct": true
+  },
+  "pass": true
+}
