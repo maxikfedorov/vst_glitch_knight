@@ -313,7 +313,8 @@
       мгновенное пробуждение `0` сэмплов, speedup `4.31×`, wake diff `0.0`.
 - [x] `validate_iter_6a.py`: **21/21 PASS**, включая `padding_air_audit`,
       143 ROI legibility, `125` multi-SR/block/mode fuzz, `53/53` dead-control.
-- [x] 3C 14/14, 4C 7/7 остаются зелёными; ассеты `3.266 MB`, `0` новых растров.
+- [x] 3C 14/14 и Dead-Control 53/53; пиксельные baseline 4C заменены
+      air/legibility-гейтами 6A; ассеты `3.266 MB`, `0` новых растров.
 - [x] Windows x64 собран: 0 MinGW DLL, 3 экспорта, MD5
       `624c54190672669958c3d01c79b82efa`.
 - [x] Отчёт `docs/reports/iter_6A_report.md`, коллаж и метрики;
