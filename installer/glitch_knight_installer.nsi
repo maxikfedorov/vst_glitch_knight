@@ -42,7 +42,7 @@ BrandingText "Glitch Knight by FEDOROV"
 !endif
 
 !ifndef PRODUCT_URL
-  !define PRODUCT_URL "https://github.com/FEDOROV/GlitchKnight"
+  !define PRODUCT_URL "https://github.com/maxikfedorov/vst_glitch_knight"
 !endif
 
 !ifndef SRC_VST3

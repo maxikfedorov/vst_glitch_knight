@@ -220,7 +220,7 @@ sand-shelf and 2.2 kHz mid-focus stages of `PURGE`.
 ### For musicians (Windows x64)
 
 1. Download the latest **Windows x64 Setup** or **Portable ZIP** from
-   **[GitHub Releases](https://github.com/FEDOROV/GlitchKnight/releases)**.
+   **[GitHub Releases](https://github.com/maxikfedorov/vst_glitch_knight/releases)**.
    *(Artifacts appear when `v1.0.0` ships; until then, build from source.)*
 2. Run `GlitchKnight_vX.Y.Z_Windows_x64_Setup.exe`. The installer copies the
    VST3 bundle to `C:\Program Files\Common Files\VST3\GlitchKnight.vst3`,
@@ -240,7 +240,7 @@ Linux stands, MinGW-w64 with the POSIX thread model, Python 3.10+.
 
 ```bash
 # 1. Clone with the pinned JUCE 7.0.12 dependency
-git clone --recursive https://github.com/FEDOROV/GlitchKnight.git
+git clone --recursive https://github.com/maxikfedorov/vst_glitch_knight.git
 cd GlitchKnight
 git submodule update --init --recursive
 

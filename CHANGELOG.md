@@ -75,4 +75,4 @@ Source of truth: `docs/reports/iter_*_report.md`.
 ## Release links
 
 - **Latest:** not released yet — the project is preparing `v1.0.0`.
-- **Repository:** <https://github.com/FEDOROV/GlitchKnight>
+- **Repository:** <https://github.com/maxikfedorov/vst_glitch_knight>
