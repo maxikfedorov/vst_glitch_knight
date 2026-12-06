@@ -292,4 +292,5 @@ Windows-билд готов, но **не задеплоен**.
 **Коммиты:** `c0cece6` (`perf(iter-6a): polish ui spacing, add zero-idle
 hibernation and fastTanh`), `8da2031` (`fix(iter-6a): balance ab slots,
 center advanced cards and fit info text`), `5846da9` (`fix(iter-6a): expand
-signal order cells and note stepper drag`).
+signal order cells and note stepper drag`), `5dfd5dc` (`fix(iter-6a): align ab
+copy flash with new slot widths`).

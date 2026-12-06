@@ -321,7 +321,7 @@
 - [x] Windows x64 собран: 0 MinGW DLL, 3 экспорта, MD5
       `962a87e2f5f5cd2cca77cf9f51fa3593`.
 - [x] Отчёт `docs/reports/iter_6A_report.md`, коллаж и метрики;
-      коммиты `c0cece6`, `8da2031`, `5846da9`.
+      коммиты `c0cece6`, `8da2031`, `5846da9`, `5dfd5dc`.
 - [x] System-deploy `3d1a7717…` выполнен; сборка `962a87e2…` ждёт
       просмотра окон A>B и разрешения.
 - [ ] Приёмка 6A в Ableton Live перед 6B (NSIS/README).
