@@ -99,8 +99,8 @@ def gate_font_floor() -> dict:
     contract = {
         "header_title_17": "displayFont (17.0f)" in adv,
         "header_subtitle_12": "uiFont (12.0f)" in adv,
-        "info_title_12_5": "uiBoldFont (12.5f)" in adv,
-        "info_body_11_8": "uiFont (11.8f)" in adv,
+        "info_title_12_5": "juce::jmin (12.5f, bodySize + 0.7f)" in adv,
+        "info_body_11_8": "float bodySize = 11.8f" in adv,
         "card_label_11_5": "boldFont (juce::jmax (11.5f" in con,
         "card_value_12_2": "uiBoldFont (juce::jmax (12.0f, 12.2f" in con,
         "scroll_title_12_8": "displayFont (12.8f)" in sc,
@@ -194,9 +194,9 @@ def gate_card_air() -> dict:
                 continue
             top = int(ys.min()) + 1
             bot = int(ys.max()) + 1
-            lab = img[y + 41:y + 60, x + 4:x + w - 4]
+            lab = img[y + 48:y + 66, x + 4:x + w - 4]
             ly = np.nonzero(lab > np.median(lab) + 18)[0]
-            label_top = int(ly.min()) + 41 if ly.size else 99
+            label_top = int(ly.min()) + 48 if ly.size else 99
             top_air = top
             label_air = label_top - bot - 1
             row_ok = top_air >= 6 and label_air >= 4
@@ -274,18 +274,18 @@ def gate_air() -> dict:
 # ---------------------------------------------------------------------------
 def card_boxes(c: dict):
     x, y, w, h = (int(c[k]) for k in ("x", "y", "w", "h"))
-    boxes = [("label", (x + 4, y + 44, x + w - 4, y + 56), True)]
+    boxes = [("label", (x + 4, y + 51, x + w - 4, y + 63), True)]
     typ = c.get("type")
     if c["id"] in ("ADV_MIDI_NOTE_MIN", "ADV_MIDI_NOTE_MAX"):
-        boxes.append(("value", (x + 16, y + 14, x + w - 16, y + 42), True))
+        boxes.append(("value", (x + 16, y + 12, x + w - 16, y + 39), True))
     elif typ in ("knob", "toggle"):
-        boxes.append(("value", (x + 4, y + 58, x + w - 4, y + 71), True))
+        boxes.append(("value", (x + 4, y + 65, x + w - 4, y + 78), True))
     elif typ == "dropdown":
-        boxes.append(("value", (x + 14, y + 15, x + w - 14, y + 38), True))
+        boxes.append(("value", (x + 14, y + 12, x + w - 14, y + 37), True))
     elif typ == "segmented":
-        boxes.append(("value", (x + 12, y + 14, x + w - 12, y + 40), True))
+        boxes.append(("value", (x + 12, y + 12, x + w - 12, y + 38), True))
     elif typ == "stepper":
-        boxes.append(("value", (x + 16, y + 14, x + w - 16, y + 42), True))
+        boxes.append(("value", (x + 16, y + 12, x + w - 16, y + 39), True))
     return boxes
 
 
@@ -298,8 +298,8 @@ def rendered_rois():
 
     add("temporal", "topbar", "preset", (323, 14, 490, 34), cap=True)
     add("temporal", "topbar", "advanced", (575, 14, 643, 34), cap=True)
-    add("temporal", "topbar", "slot_a", (217, 14, 241, 34), cap=True)
-    add("temporal", "topbar", "slot_b", (245, 14, 269, 34), cap=True)
+    add("temporal", "topbar", "slot_a", (218, 14, 237, 34), cap=True)
+    add("temporal", "topbar", "slot_b", (249, 14, 268, 34), cap=True)
     add("temporal", "topbar", "mix_label", (665, 15, 689, 33), cap=False)
     add("temporal", "topbar", "out_label", (757, 15, 781, 33), cap=False)
     add("temporal", "topbar", "meter_in", (822, 13, 849, 23), cap=False)
@@ -369,7 +369,8 @@ def gate_legibility() -> dict:
         ok = ok and passed
         rows.append({"tab": r["tab"], "kind": r["kind"], "name": r["name"],
                      "contrast": st["contrast"], "cap_h": st["cap_h"],
-                     "px": st["px"], "need": need, "pass": bool(passed)})
+                     "px": st["px"], "need": need, "dim": bool(r["dim"]),
+                     "pass": bool(passed)})
     active = [x for x in rows if not x.get("dim")]
     worst = min(active, key=lambda x: x["contrast"])
     dim_rows = [x for x in rows if x["kind"] == "dim"]

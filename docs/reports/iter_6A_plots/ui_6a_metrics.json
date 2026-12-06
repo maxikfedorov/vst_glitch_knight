@@ -72,175 +72,175 @@
       "pass": true
     },
     "card_air": {
-      "min_top_air": 6,
-      "min_label_air": 6,
+      "min_top_air": 13,
+      "min_label_air": 11,
       "rows": [
         {
           "id": "ADV_INPUT_TRIM",
-          "top_air": 6,
-          "label_air": 6,
+          "top_air": 13,
+          "label_air": 11,
           "pass": true
         },
         {
           "id": "ADV_GATE_THRESHOLD",
-          "top_air": 6,
-          "label_air": 7,
+          "top_air": 13,
+          "label_air": 12,
           "pass": true
         },
         {
           "id": "ADV_GATE_RELEASE",
-          "top_air": 6,
-          "label_air": 7,
+          "top_air": 13,
+          "label_air": 12,
           "pass": true
         },
         {
           "id": "ADV_BRAIN_SENS",
-          "top_air": 6,
-          "label_air": 6,
+          "top_air": 13,
+          "label_air": 11,
           "pass": true
         },
         {
           "id": "ADV_BRAIN_ATTACK",
-          "top_air": 6,
-          "label_air": 6,
+          "top_air": 13,
+          "label_air": 11,
           "pass": true
         },
         {
           "id": "ADV_BRAIN_RELEASE",
-          "top_air": 6,
-          "label_air": 6,
+          "top_air": 13,
+          "label_air": 11,
           "pass": true
         },
         {
           "id": "ADV_BRAIN_BPF_LO",
-          "top_air": 6,
-          "label_air": 6,
+          "top_air": 13,
+          "label_air": 11,
           "pass": true
         },
         {
           "id": "ADV_BRAIN_BPF_HI",
-          "top_air": 6,
-          "label_air": 6,
+          "top_air": 13,
+          "label_air": 11,
           "pass": true
         },
         {
           "id": "ADV_XFADE_MS",
-          "top_air": 6,
-          "label_air": 6,
+          "top_air": 13,
+          "label_air": 11,
           "pass": true
         },
         {
           "id": "ADV_THRU_DUCK",
-          "top_air": 6,
-          "label_air": 6,
+          "top_air": 13,
+          "label_air": 11,
           "pass": true
         },
         {
           "id": "ADV_TEMPORAL_FB",
-          "top_air": 6,
-          "label_air": 6,
+          "top_air": 13,
+          "label_air": 11,
           "pass": true
         },
         {
           "id": "ADV_DRIFT_CENTS",
-          "top_air": 6,
-          "label_air": 6,
+          "top_air": 13,
+          "label_air": 11,
           "pass": true
         },
         {
           "id": "ADV_PITCH_MIX",
-          "top_air": 6,
-          "label_air": 6,
+          "top_air": 13,
+          "label_air": 11,
           "pass": true
         },
         {
           "id": "ADV_PITCH_MICRO",
-          "top_air": 6,
-          "label_air": 6,
+          "top_air": 13,
+          "label_air": 11,
           "pass": true
         },
         {
           "id": "ADV_COMB_DELAY",
-          "top_air": 6,
-          "label_air": 6,
+          "top_air": 13,
+          "label_air": 11,
           "pass": true
         },
         {
           "id": "ADV_COMB_FEEDBACK",
-          "top_air": 6,
-          "label_air": 6,
+          "top_air": 13,
+          "label_air": 11,
           "pass": true
         },
         {
           "id": "ADV_RING_FS_MORPH",
-          "top_air": 6,
-          "label_air": 6,
+          "top_air": 13,
+          "label_air": 11,
           "pass": true
         },
         {
           "id": "ADV_BIT_DEPTH",
-          "top_air": 6,
-          "label_air": 6,
+          "top_air": 13,
+          "label_air": 11,
           "pass": true
         },
         {
           "id": "ADV_SR_REDUCE",
-          "top_air": 6,
-          "label_air": 6,
+          "top_air": 13,
+          "label_air": 11,
           "pass": true
         },
         {
           "id": "ADV_CRUSH_MIX",
-          "top_air": 6,
-          "label_air": 6,
+          "top_air": 13,
+          "label_air": 11,
           "pass": true
         },
         {
           "id": "ADV_HPF_MANUAL",
-          "top_air": 6,
-          "label_air": 8,
+          "top_air": 13,
+          "label_air": 12,
           "pass": true
         },
         {
           "id": "ADV_LPF_MANUAL",
-          "top_air": 6,
-          "label_air": 8,
+          "top_air": 13,
+          "label_air": 12,
           "pass": true
         },
         {
           "id": "ADV_MID_FREQ",
-          "top_air": 6,
-          "label_air": 6,
+          "top_air": 13,
+          "label_air": 11,
           "pass": true
         },
         {
           "id": "ADV_MID_GAIN",
-          "top_air": 6,
-          "label_air": 7,
+          "top_air": 13,
+          "label_air": 11,
           "pass": true
         },
         {
           "id": "ADV_PICK_BLEND",
-          "top_air": 6,
-          "label_air": 6,
+          "top_air": 13,
+          "label_air": 11,
           "pass": true
         },
         {
           "id": "ADV_PRE_SAT_DRIVE",
-          "top_air": 6,
-          "label_air": 6,
+          "top_air": 13,
+          "label_air": 11,
           "pass": true
         },
         {
           "id": "ADV_STEREO_SPREAD",
-          "top_air": 6,
-          "label_air": 6,
+          "top_air": 13,
+          "label_air": 11,
           "pass": true
         },
         {
           "id": "ADV_PITCHBEND_RANGE",
-          "top_air": 6,
-          "label_air": 6,
+          "top_air": 13,
+          "label_air": 11,
           "pass": true
         }
       ],
@@ -309,6 +309,7 @@
         "cap_h": 10,
         "px": 466,
         "need": 5.5,
+        "dim": false,
         "pass": true
       },
       {
@@ -319,16 +320,18 @@
         "cap_h": 9,
         "px": 352,
         "need": 5.5,
+        "dim": false,
         "pass": true
       },
       {
         "tab": "temporal",
         "kind": "topbar",
         "name": "slot_a",
-        "contrast": 9.49,
-        "cap_h": 20,
-        "px": 270,
+        "contrast": 8.22,
+        "cap_h": 8,
+        "px": 38,
         "need": 5.5,
+        "dim": false,
         "pass": true
       },
       {
@@ -339,6 +342,7 @@
         "cap_h": 8,
         "px": 55,
         "need": 5.5,
+        "dim": false,
         "pass": true
       },
       {
@@ -349,6 +353,7 @@
         "cap_h": 8,
         "px": 107,
         "need": 5.5,
+        "dim": false,
         "pass": true
       },
       {
@@ -359,6 +364,7 @@
         "cap_h": 9,
         "px": 118,
         "need": 5.5,
+        "dim": false,
         "pass": true
       },
       {
@@ -369,6 +375,7 @@
         "cap_h": 7,
         "px": 48,
         "need": 5.5,
+        "dim": false,
         "pass": true
       },
       {
@@ -379,6 +386,7 @@
         "cap_h": 8,
         "px": 87,
         "need": 5.5,
+        "dim": false,
         "pass": true
       },
       {
@@ -389,6 +397,7 @@
         "cap_h": 11,
         "px": 54,
         "need": 5.5,
+        "dim": false,
         "pass": true
       },
       {
@@ -399,6 +408,7 @@
         "cap_h": 18,
         "px": 597,
         "need": 5.5,
+        "dim": false,
         "pass": true
       },
       {
@@ -407,8 +417,9 @@
         "name": "subtitle",
         "contrast": 11.88,
         "cap_h": 21,
-        "px": 3659,
+        "px": 3773,
         "need": 5.5,
+        "dim": false,
         "pass": true
       },
       {
@@ -419,6 +430,7 @@
         "cap_h": 10,
         "px": 32,
         "need": 5.5,
+        "dim": false,
         "pass": true
       },
       {
@@ -429,6 +441,7 @@
         "cap_h": 9,
         "px": 445,
         "need": 5.5,
+        "dim": false,
         "pass": true
       },
       {
@@ -439,6 +452,7 @@
         "cap_h": 10,
         "px": 56,
         "need": 5.5,
+        "dim": false,
         "pass": true
       },
       {
@@ -449,6 +463,7 @@
         "cap_h": 9,
         "px": 345,
         "need": 5.5,
+        "dim": false,
         "pass": true
       },
       {
@@ -459,6 +474,7 @@
         "cap_h": 10,
         "px": 88,
         "need": 5.5,
+        "dim": false,
         "pass": true
       },
       {
@@ -469,6 +485,7 @@
         "cap_h": 9,
         "px": 313,
         "need": 5.5,
+        "dim": false,
         "pass": true
       },
       {
@@ -479,6 +496,7 @@
         "cap_h": 10,
         "px": 68,
         "need": 5.5,
+        "dim": false,
         "pass": true
       },
       {
@@ -489,6 +507,7 @@
         "cap_h": 8,
         "px": 324,
         "need": 5.5,
+        "dim": false,
         "pass": true
       },
       {
@@ -499,6 +518,7 @@
         "cap_h": 9,
         "px": 39,
         "need": 5.5,
+        "dim": false,
         "pass": true
       },
       {
@@ -509,6 +529,7 @@
         "cap_h": 9,
         "px": 495,
         "need": 5.5,
+        "dim": false,
         "pass": true
       },
       {
@@ -519,6 +540,7 @@
         "cap_h": 8,
         "px": 635,
         "need": 5.5,
+        "dim": false,
         "pass": true
       },
       {
@@ -529,6 +551,7 @@
         "cap_h": 8,
         "px": 572,
         "need": 5.5,
+        "dim": false,
         "pass": true
       },
       {
@@ -539,6 +562,7 @@
         "cap_h": 8,
         "px": 151,
         "need": 5.5,
+        "dim": false,
         "pass": true
       },
       {
@@ -549,6 +573,7 @@
         "cap_h": 9,
         "px": 170,
         "need": 5.5,
+        "dim": false,
         "pass": true
       },
       {
@@ -559,6 +584,7 @@
         "cap_h": 9,
         "px": 146,
         "need": 5.5,
+        "dim": false,
         "pass": true
       },
       {
@@ -569,46 +595,51 @@
         "cap_h": 9,
         "px": 113,
         "need": 5.5,
+        "dim": false,
         "pass": true
       },
       {
         "tab": "input",
         "kind": "label",
         "name": "ADV_GATE_THRESHOLD_label",
-        "contrast": 5.17,
+        "contrast": 3.68,
         "cap_h": 8,
-        "px": 291,
+        "px": 285,
         "need": 3.2,
+        "dim": true,
         "pass": true
       },
       {
         "tab": "input",
         "kind": "value",
         "name": "ADV_GATE_THRESHOLD_value",
-        "contrast": 5.17,
+        "contrast": 3.68,
         "cap_h": 8,
-        "px": 240,
+        "px": 229,
         "need": 3.2,
+        "dim": true,
         "pass": true
       },
       {
         "tab": "input",
         "kind": "label",
         "name": "ADV_GATE_RELEASE_label",
-        "contrast": 5.17,
+        "contrast": 3.68,
         "cap_h": 8,
-        "px": 232,
+        "px": 227,
         "need": 3.2,
+        "dim": true,
         "pass": true
       },
       {
         "tab": "input",
         "kind": "value",
         "name": "ADV_GATE_RELEASE_value",
-        "contrast": 5.17,
+        "contrast": 3.68,
         "cap_h": 8,
-        "px": 147,
+        "px": 140,
         "need": 3.2,
+        "dim": true,
         "pass": true
       },
       {
@@ -619,6 +650,7 @@
         "cap_h": 9,
         "px": 171,
         "need": 5.5,
+        "dim": false,
         "pass": true
       },
       {
@@ -629,6 +661,7 @@
         "cap_h": 9,
         "px": 136,
         "need": 5.5,
+        "dim": false,
         "pass": true
       },
       {
@@ -639,6 +672,7 @@
         "cap_h": 9,
         "px": 204,
         "need": 5.5,
+        "dim": false,
         "pass": true
       },
       {
@@ -649,6 +683,7 @@
         "cap_h": 9,
         "px": 164,
         "need": 5.5,
+        "dim": false,
         "pass": true
       },
       {
@@ -659,6 +694,7 @@
         "cap_h": 9,
         "px": 278,
         "need": 5.5,
+        "dim": false,
         "pass": true
       },
       {
@@ -669,6 +705,7 @@
         "cap_h": 9,
         "px": 182,
         "need": 5.5,
+        "dim": false,
         "pass": true
       },
       {
@@ -679,6 +716,7 @@
         "cap_h": 9,
         "px": 186,
         "need": 5.5,
+        "dim": false,
         "pass": true
       },
       {
@@ -689,6 +727,7 @@
         "cap_h": 9,
         "px": 181,
         "need": 5.5,
+        "dim": false,
         "pass": true
       },
       {
@@ -699,6 +738,7 @@
         "cap_h": 8,
         "px": 183,
         "need": 5.5,
+        "dim": false,
         "pass": true
       },
       {
@@ -709,6 +749,7 @@
         "cap_h": 9,
         "px": 178,
         "need": 5.5,
+        "dim": false,
         "pass": true
       },
       {
@@ -719,6 +760,7 @@
         "cap_h": 9,
         "px": 269,
         "need": 5.5,
+        "dim": false,
         "pass": true
       },
       {
@@ -729,6 +771,7 @@
         "cap_h": 9,
         "px": 113,
         "need": 5.5,
+        "dim": false,
         "pass": true
       },
       {
@@ -739,6 +782,7 @@
         "cap_h": 59,
         "px": 1459,
         "need": 5.5,
+        "dim": false,
         "pass": true
       },
       {
@@ -749,6 +793,7 @@
         "cap_h": 24,
         "px": 848,
         "need": 5.5,
+        "dim": false,
         "pass": true
       },
       {
@@ -759,6 +804,7 @@
         "cap_h": 8,
         "px": 438,
         "need": 5.5,
+        "dim": false,
         "pass": true
       },
       {
@@ -769,6 +815,7 @@
         "cap_h": 8,
         "px": 669,
         "need": 5.5,
+        "dim": false,
         "pass": true
       },
       {
@@ -779,6 +826,7 @@
         "cap_h": 9,
         "px": 379,
         "need": 5.5,
+        "dim": false,
         "pass": true
       },
       {
@@ -789,6 +837,7 @@
         "cap_h": 9,
         "px": 299,
         "need": 5.5,
+        "dim": false,
         "pass": true
       },
       {
@@ -799,6 +848,7 @@
         "cap_h": 9,
         "px": 277,
         "need": 5.5,
+        "dim": false,
         "pass": true
       },
       {
@@ -809,6 +859,7 @@
         "cap_h": 8,
         "px": 175,
         "need": 5.5,
+        "dim": false,
         "pass": true
       },
       {
@@ -819,6 +870,7 @@
         "cap_h": 8,
         "px": 272,
         "need": 3.2,
+        "dim": true,
         "pass": true
       },
       {
@@ -826,9 +878,10 @@
         "kind": "value",
         "name": "ADV_CLEAVE_DIV_value",
         "contrast": 5.04,
-        "cap_h": 10,
-        "px": 151,
+        "cap_h": 17,
+        "px": 173,
         "need": 3.2,
+        "dim": true,
         "pass": true
       },
       {
@@ -839,6 +892,7 @@
         "cap_h": 8,
         "px": 191,
         "need": 5.5,
+        "dim": false,
         "pass": true
       },
       {
@@ -849,6 +903,7 @@
         "cap_h": 9,
         "px": 162,
         "need": 5.5,
+        "dim": false,
         "pass": true
       },
       {
@@ -859,6 +914,7 @@
         "cap_h": 9,
         "px": 231,
         "need": 5.5,
+        "dim": false,
         "pass": true
       },
       {
@@ -869,6 +925,7 @@
         "cap_h": 9,
         "px": 113,
         "need": 5.5,
+        "dim": false,
         "pass": true
       },
       {
@@ -879,6 +936,7 @@
         "cap_h": 9,
         "px": 360,
         "need": 5.5,
+        "dim": false,
         "pass": true
       },
       {
@@ -887,8 +945,9 @@
         "name": "ADV_DRIFT_SHAPE_value",
         "contrast": 10.51,
         "cap_h": 11,
-        "px": 341,
+        "px": 339,
         "need": 5.5,
+        "dim": false,
         "pass": true
       },
       {
@@ -899,6 +958,7 @@
         "cap_h": 9,
         "px": 323,
         "need": 5.5,
+        "dim": false,
         "pass": true
       },
       {
@@ -909,6 +969,7 @@
         "cap_h": 9,
         "px": 136,
         "need": 5.5,
+        "dim": false,
         "pass": true
       },
       {
@@ -919,6 +980,7 @@
         "cap_h": 9,
         "px": 327,
         "need": 5.5,
+        "dim": false,
         "pass": true
       },
       {
@@ -929,6 +991,7 @@
         "cap_h": 9,
         "px": 94,
         "need": 5.5,
+        "dim": false,
         "pass": true
       },
       {
@@ -939,6 +1002,7 @@
         "cap_h": 8,
         "px": 162,
         "need": 5.5,
+        "dim": false,
         "pass": true
       },
       {
@@ -949,26 +1013,29 @@
         "cap_h": 9,
         "px": 66,
         "need": 5.5,
+        "dim": false,
         "pass": true
       },
       {
         "tab": "temporal",
         "kind": "info",
         "name": "info_fb_full",
-        "contrast": 11.23,
-        "cap_h": 73,
-        "px": 1136,
+        "contrast": 10.96,
+        "cap_h": 74,
+        "px": 1137,
         "need": 5.5,
+        "dim": false,
         "pass": true
       },
       {
         "tab": "temporal",
         "kind": "info",
         "name": "info_fb_lower",
-        "contrast": 11.38,
-        "cap_h": 39,
-        "px": 588,
+        "contrast": 10.96,
+        "cap_h": 33,
+        "px": 611,
         "need": 5.5,
+        "dim": false,
         "pass": true
       },
       {
@@ -979,6 +1046,7 @@
         "cap_h": 8,
         "px": 489,
         "need": 5.5,
+        "dim": false,
         "pass": true
       },
       {
@@ -989,6 +1057,7 @@
         "cap_h": 8,
         "px": 529,
         "need": 5.5,
+        "dim": false,
         "pass": true
       },
       {
@@ -999,6 +1068,7 @@
         "cap_h": 9,
         "px": 266,
         "need": 5.5,
+        "dim": false,
         "pass": true
       },
       {
@@ -1009,6 +1079,7 @@
         "cap_h": 9,
         "px": 164,
         "need": 5.5,
+        "dim": false,
         "pass": true
       },
       {
@@ -1019,6 +1090,7 @@
         "cap_h": 9,
         "px": 352,
         "need": 5.5,
+        "dim": false,
         "pass": true
       },
       {
@@ -1029,6 +1101,7 @@
         "cap_h": 9,
         "px": 276,
         "need": 5.5,
+        "dim": false,
         "pass": true
       },
       {
@@ -1039,6 +1112,7 @@
         "cap_h": 9,
         "px": 194,
         "need": 5.5,
+        "dim": false,
         "pass": true
       },
       {
@@ -1049,6 +1123,7 @@
         "cap_h": 9,
         "px": 66,
         "need": 5.5,
+        "dim": false,
         "pass": true
       },
       {
@@ -1059,6 +1134,7 @@
         "cap_h": 9,
         "px": 178,
         "need": 5.5,
+        "dim": false,
         "pass": true
       },
       {
@@ -1069,6 +1145,7 @@
         "cap_h": 9,
         "px": 166,
         "need": 5.5,
+        "dim": false,
         "pass": true
       },
       {
@@ -1079,6 +1156,7 @@
         "cap_h": 9,
         "px": 261,
         "need": 5.5,
+        "dim": false,
         "pass": true
       },
       {
@@ -1089,6 +1167,7 @@
         "cap_h": 9,
         "px": 133,
         "need": 5.5,
+        "dim": false,
         "pass": true
       },
       {
@@ -1099,6 +1178,7 @@
         "cap_h": 9,
         "px": 249,
         "need": 5.5,
+        "dim": false,
         "pass": true
       },
       {
@@ -1109,6 +1189,7 @@
         "cap_h": 9,
         "px": 136,
         "need": 5.5,
+        "dim": false,
         "pass": true
       },
       {
@@ -1119,6 +1200,7 @@
         "cap_h": 9,
         "px": 130,
         "need": 5.5,
+        "dim": false,
         "pass": true
       },
       {
@@ -1129,6 +1211,7 @@
         "cap_h": 9,
         "px": 150,
         "need": 5.5,
+        "dim": false,
         "pass": true
       },
       {
@@ -1139,6 +1222,7 @@
         "cap_h": 9,
         "px": 340,
         "need": 5.5,
+        "dim": false,
         "pass": true
       },
       {
@@ -1149,6 +1233,7 @@
         "cap_h": 8,
         "px": 52,
         "need": 5.5,
+        "dim": false,
         "pass": true
       },
       {
@@ -1159,6 +1244,7 @@
         "cap_h": 9,
         "px": 307,
         "need": 5.5,
+        "dim": false,
         "pass": true
       },
       {
@@ -1169,6 +1255,7 @@
         "cap_h": 9,
         "px": 94,
         "need": 5.5,
+        "dim": false,
         "pass": true
       },
       {
@@ -1179,6 +1266,7 @@
         "cap_h": 9,
         "px": 358,
         "need": 5.5,
+        "dim": false,
         "pass": true
       },
       {
@@ -1189,6 +1277,7 @@
         "cap_h": 9,
         "px": 113,
         "need": 5.5,
+        "dim": false,
         "pass": true
       },
       {
@@ -1199,6 +1288,7 @@
         "cap_h": 59,
         "px": 1918,
         "need": 5.5,
+        "dim": false,
         "pass": true
       },
       {
@@ -1209,6 +1299,7 @@
         "cap_h": 24,
         "px": 899,
         "need": 5.5,
+        "dim": false,
         "pass": true
       },
       {
@@ -1219,6 +1310,7 @@
         "cap_h": 9,
         "px": 767,
         "need": 5.5,
+        "dim": false,
         "pass": true
       },
       {
@@ -1229,6 +1321,7 @@
         "cap_h": 8,
         "px": 497,
         "need": 5.5,
+        "dim": false,
         "pass": true
       },
       {
@@ -1239,6 +1332,7 @@
         "cap_h": 9,
         "px": 336,
         "need": 5.5,
+        "dim": false,
         "pass": true
       },
       {
@@ -1249,6 +1343,7 @@
         "cap_h": 8,
         "px": 209,
         "need": 5.5,
+        "dim": false,
         "pass": true
       },
       {
@@ -1259,6 +1354,7 @@
         "cap_h": 7,
         "px": 100,
         "need": 3.2,
+        "dim": true,
         "pass": true
       },
       {
@@ -1269,6 +1365,7 @@
         "cap_h": 8,
         "px": 173,
         "need": 3.2,
+        "dim": true,
         "pass": true
       },
       {
@@ -1279,6 +1376,7 @@
         "cap_h": 7,
         "px": 76,
         "need": 3.2,
+        "dim": true,
         "pass": true
       },
       {
@@ -1289,6 +1387,7 @@
         "cap_h": 8,
         "px": 171,
         "need": 3.2,
+        "dim": true,
         "pass": true
       },
       {
@@ -1299,6 +1398,7 @@
         "cap_h": 10,
         "px": 277,
         "need": 5.5,
+        "dim": false,
         "pass": true
       },
       {
@@ -1309,6 +1409,7 @@
         "cap_h": 9,
         "px": 211,
         "need": 5.5,
+        "dim": false,
         "pass": true
       },
       {
@@ -1319,6 +1420,7 @@
         "cap_h": 8,
         "px": 224,
         "need": 3.2,
+        "dim": true,
         "pass": true
       },
       {
@@ -1329,6 +1431,7 @@
         "cap_h": 9,
         "px": 169,
         "need": 3.2,
+        "dim": true,
         "pass": true
       },
       {
@@ -1339,6 +1442,7 @@
         "cap_h": 9,
         "px": 332,
         "need": 5.5,
+        "dim": false,
         "pass": true
       },
       {
@@ -1349,6 +1453,7 @@
         "cap_h": 9,
         "px": 136,
         "need": 5.5,
+        "dim": false,
         "pass": true
       },
       {
@@ -1359,6 +1464,7 @@
         "cap_h": 9,
         "px": 235,
         "need": 5.5,
+        "dim": false,
         "pass": true
       },
       {
@@ -1369,6 +1475,7 @@
         "cap_h": 9,
         "px": 94,
         "need": 5.5,
+        "dim": false,
         "pass": true
       },
       {
@@ -1379,6 +1486,7 @@
         "cap_h": 44,
         "px": 1607,
         "need": 5.5,
+        "dim": false,
         "pass": true
       },
       {
@@ -1389,6 +1497,7 @@
         "cap_h": 22,
         "px": 815,
         "need": 5.5,
+        "dim": false,
         "pass": true
       },
       {
@@ -1399,6 +1508,7 @@
         "cap_h": 8,
         "px": 463,
         "need": 5.5,
+        "dim": false,
         "pass": true
       },
       {
@@ -1409,6 +1519,7 @@
         "cap_h": 8,
         "px": 538,
         "need": 5.5,
+        "dim": false,
         "pass": true
       },
       {
@@ -1419,6 +1530,7 @@
         "cap_h": 9,
         "px": 425,
         "need": 5.5,
+        "dim": false,
         "pass": true
       },
       {
@@ -1426,9 +1538,10 @@
         "kind": "value",
         "name": "ADV_SIGNAL_ORDER_value",
         "contrast": 8.82,
-        "cap_h": 26,
-        "px": 987,
+        "cap_h": 25,
+        "px": 985,
         "need": 5.5,
+        "dim": false,
         "pass": true
       },
       {
@@ -1439,6 +1552,7 @@
         "cap_h": 9,
         "px": 241,
         "need": 5.5,
+        "dim": false,
         "pass": true
       },
       {
@@ -1449,6 +1563,7 @@
         "cap_h": 9,
         "px": 94,
         "need": 5.5,
+        "dim": false,
         "pass": true
       },
       {
@@ -1459,6 +1574,7 @@
         "cap_h": 9,
         "px": 205,
         "need": 5.5,
+        "dim": false,
         "pass": true
       },
       {
@@ -1467,8 +1583,9 @@
         "name": "SYS_MIDI_CHANNEL_value",
         "contrast": 10.51,
         "cap_h": 10,
-        "px": 168,
+        "px": 166,
         "need": 5.5,
+        "dim": false,
         "pass": true
       },
       {
@@ -1479,6 +1596,7 @@
         "cap_h": 9,
         "px": 277,
         "need": 5.5,
+        "dim": false,
         "pass": true
       },
       {
@@ -1486,9 +1604,10 @@
         "kind": "value",
         "name": "ADV_MIDI_NOTE_MIN_value",
         "contrast": 8.82,
-        "cap_h": 23,
-        "px": 245,
+        "cap_h": 27,
+        "px": 260,
         "need": 5.5,
+        "dim": false,
         "pass": true
       },
       {
@@ -1499,6 +1618,7 @@
         "cap_h": 9,
         "px": 285,
         "need": 5.5,
+        "dim": false,
         "pass": true
       },
       {
@@ -1506,9 +1626,10 @@
         "kind": "value",
         "name": "ADV_MIDI_NOTE_MAX_value",
         "contrast": 8.82,
-        "cap_h": 23,
-        "px": 260,
+        "cap_h": 27,
+        "px": 275,
         "need": 5.5,
+        "dim": false,
         "pass": true
       },
       {
@@ -1519,6 +1640,7 @@
         "cap_h": 9,
         "px": 381,
         "need": 5.5,
+        "dim": false,
         "pass": true
       },
       {
@@ -1529,6 +1651,7 @@
         "cap_h": 9,
         "px": 122,
         "need": 5.5,
+        "dim": false,
         "pass": true
       },
       {
@@ -1536,9 +1659,10 @@
         "kind": "info",
         "name": "info_notes_full",
         "contrast": 11.04,
-        "cap_h": 44,
+        "cap_h": 43,
         "px": 671,
         "need": 5.5,
+        "dim": false,
         "pass": true
       },
       {
@@ -1546,9 +1670,10 @@
         "kind": "info",
         "name": "info_notes_lower",
         "contrast": 11.66,
-        "cap_h": 22,
-        "px": 213,
+        "cap_h": 21,
+        "px": 227,
         "need": 5.5,
+        "dim": false,
         "pass": true
       },
       {
@@ -1559,6 +1684,7 @@
         "cap_h": 46,
         "px": 4335,
         "need": 5.5,
+        "dim": false,
         "pass": true
       },
       {
@@ -1569,6 +1695,7 @@
         "cap_h": 24,
         "px": 2659,
         "need": 5.5,
+        "dim": false,
         "pass": true
       },
       {
@@ -1579,6 +1706,7 @@
         "cap_h": 15,
         "px": 722,
         "need": 5.5,
+        "dim": false,
         "pass": true
       },
       {
@@ -1589,6 +1717,7 @@
         "cap_h": 10,
         "px": 557,
         "need": 5.5,
+        "dim": false,
         "pass": true
       },
       {
@@ -1599,6 +1728,7 @@
         "cap_h": 15,
         "px": 968,
         "need": 5.5,
+        "dim": false,
         "pass": true
       },
       {
@@ -1609,6 +1739,7 @@
         "cap_h": 9,
         "px": 430,
         "need": 5.5,
+        "dim": false,
         "pass": true
       },
       {
@@ -1619,6 +1750,7 @@
         "cap_h": 15,
         "px": 1159,
         "need": 5.5,
+        "dim": false,
         "pass": true
       },
       {
@@ -1629,6 +1761,7 @@
         "cap_h": 10,
         "px": 644,
         "need": 5.5,
+        "dim": false,
         "pass": true
       },
       {
@@ -1639,6 +1772,7 @@
         "cap_h": 15,
         "px": 1138,
         "need": 5.5,
+        "dim": false,
         "pass": true
       },
       {
@@ -1649,6 +1783,7 @@
         "cap_h": 10,
         "px": 785,
         "need": 5.5,
+        "dim": false,
         "pass": true
       },
       {
@@ -1659,6 +1794,7 @@
         "cap_h": 15,
         "px": 810,
         "need": 5.5,
+        "dim": false,
         "pass": true
       },
       {
@@ -1669,6 +1805,7 @@
         "cap_h": 10,
         "px": 502,
         "need": 5.5,
+        "dim": false,
         "pass": true
       },
       {
@@ -1679,6 +1816,7 @@
         "cap_h": 7,
         "px": 100,
         "need": 3.2,
+        "dim": true,
         "pass": true
       },
       {
@@ -1689,6 +1827,7 @@
         "cap_h": 8,
         "px": 173,
         "need": 3.2,
+        "dim": true,
         "pass": true
       },
       {
@@ -1699,6 +1838,7 @@
         "cap_h": 7,
         "px": 76,
         "need": 3.2,
+        "dim": true,
         "pass": true
       },
       {
@@ -1709,6 +1849,7 @@
         "cap_h": 8,
         "px": 171,
         "need": 3.2,
+        "dim": true,
         "pass": true
       },
       {
@@ -1719,6 +1860,7 @@
         "cap_h": 8,
         "px": 224,
         "need": 3.2,
+        "dim": true,
         "pass": true
       },
       {
@@ -1729,12 +1871,13 @@
         "cap_h": 9,
         "px": 169,
         "need": 3.2,
+        "dim": true,
         "pass": true
       }
     ],
     "roi_count": 143,
-    "min_contrast_active": 5.04,
-    "min_contrast_roi": "ADV_CLEAVE_DIV_value",
+    "min_contrast_active": 5.76,
+    "min_contrast_roi": "mix_label",
     "dim_min_contrast": 5.17,
     "min_cap_height": 7,
     "failures": [],
@@ -1826,7 +1969,7 @@
   },
   "scroll_5_distinctness": {
     "min_diff": 7.18,
-    "max_corr": 0.694,
+    "max_corr": 0.68,
     "pass": true
   },
   "scale_150_check": {
@@ -1834,7 +1977,7 @@
       1440,
       1080
     ],
-    "std": 50.96,
+    "std": 50.92,
     "pass": true
   },
   "cc_learn": {
@@ -1948,9 +2091,9 @@
     "pass": true
   },
   "hibernation": {
-    "active_rtf": 0.01965,
-    "idle_rtf": 0.00456,
-    "speedup": 4.31,
+    "active_rtf": 0.01858,
+    "idle_rtf": 0.00469,
+    "speedup": 3.97,
     "hibernated_frames": 95744,
     "wake_latency_samples": 0,
     "max_abs_diff": 0.0,
@@ -2194,7 +2337,7 @@
     "pass": true
   },
   "cpu_benchmark": {
-    "rtf_96k": 0.01917,
+    "rtf_96k": 0.01916,
     "target_5c": 0.0196,
     "pass": true
   },

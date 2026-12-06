@@ -391,37 +391,55 @@ void AdvancedDrawer::drawInfoCards (juce::Graphics& g)
             lines.add (c.body);
         }
 
-        const float lineH = 15.5f;
-        const float titleH = 16.0f;
         const float gap = 4.0f;
         const float contentW = r.getWidth() - 14.0f - 12.0f
                                - (c.id == "info_cc" ? 112.0f : 0.0f);
-        auto titleFont = theme::uiBoldFont (12.5f);
-        auto bodyFont = theme::uiFont (11.8f);
+        // Fit the block inside the card: shrink body from 11.8 px down to the
+        // 10 px floor until the wrapped lines + title fit with 4 px air.
+        const float lineFactor = contentW < 100.0f ? 1.22f : 1.31f;
+        const float titleFactor = contentW < 100.0f ? 1.22f : 1.28f;
+        float bodySize = 11.8f;
+        float lineH = bodySize * lineFactor;
+        float titleSize = juce::jmin (12.5f, bodySize + 0.7f);
+        float titleH = titleSize * titleFactor;
         juce::StringArray wrapped;
-        for (const auto& line : lines)
+        for (;;)
         {
-            juce::String current;
-            for (const auto& word : juce::StringArray::fromTokens (line, " ", ""))
+            wrapped.clearQuick();
+            const auto bodyFont = theme::uiFont (bodySize);
+            for (const auto& line : lines)
             {
-                const auto candidate = current.isEmpty() ? word : current + " " + word;
-                if (bodyFont.getStringWidthFloat (candidate) > contentW
-                    && current.isNotEmpty())
+                juce::String current;
+                for (const auto& word : juce::StringArray::fromTokens (line, " ", ""))
                 {
+                    const auto candidate = current.isEmpty() ? word : current + " " + word;
+                    if (bodyFont.getStringWidthFloat (candidate) > contentW
+                        && current.isNotEmpty())
+                    {
+                        wrapped.add (current);
+                        current = word;
+                    }
+                    else
+                    {
+                        current = candidate;
+                    }
+                }
+                if (current.isNotEmpty())
                     wrapped.add (current);
-                    current = word;
-                }
-                else
-                {
-                    current = candidate;
-                }
             }
-            if (current.isNotEmpty())
-                wrapped.add (current);
+            const float total = titleH + gap + (float) wrapped.size() * lineH;
+            if (total <= r.getHeight() - 10.0f || bodySize <= 10.0f)
+                break;
+            bodySize -= 0.2f;
+            lineH = bodySize * lineFactor;
+            titleSize = juce::jmin (12.5f, bodySize + 0.7f);
+            titleH = titleSize * titleFactor;
         }
+        const auto titleFont = theme::uiBoldFont (titleSize);
+        const auto bodyFont = theme::uiFont (bodySize);
         const float bodyH = (float) wrapped.size() * lineH;
         const float totalH = titleH + gap + bodyH;
-        float y = r.getY() + juce::jmax (7.0f, (r.getHeight() - totalH) * 0.5f);
+        float y = r.getY() + juce::jmax (5.0f, (r.getHeight() - totalH) * 0.5f);
         const float x = r.getX() + 14.0f;
 
         g.setFont (titleFont);

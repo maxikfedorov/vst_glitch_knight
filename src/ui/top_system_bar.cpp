@@ -482,9 +482,9 @@ void TopSystemBar::resized()
     // A > B cluster derived from the single 44 px "ab" element.
     const auto ab = scaled ("ab");
     const float y = ab.getY(), h = ab.getHeight();
-    const float aW = 16.0f * designScale;
     const float cW = 10.0f * designScale;
-    const float bW = ab.getWidth() - aW - cW;
+    const float aW = (ab.getWidth() - cW) * 0.5f;
+    const float bW = aW;
     abA->setBounds (juce::Rectangle<float> (ab.getX(), y, aW, h).toNearestInt());
     copyAB->setBounds (juce::Rectangle<float> (ab.getX() + aW, y, cW, h).toNearestInt());
     abB->setBounds (juce::Rectangle<float> (ab.getX() + aW + cW, y, bW, h).toNearestInt());

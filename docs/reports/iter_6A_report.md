@@ -11,12 +11,13 @@
 ## 1. Executive Summary
 
 Top System Bar перебалансирован под `960×48`: логотип сжат до `122 px`,
-освободившийся воздух распределён между `A > B` (`54 px`), пресетами
+освободившийся воздух распределён между `A > B` (`54 px`, слоты A/B по `22 px` и копирование `10 px`), пресетами
 (`180 px`), `MIX/OUT`, метром (`98 px`) и разделителями (`8–9 px` с каждой
 стороны). Двойной тултип убран: у ручек больше нет коротких `setTooltip`,
 `TooltipWindow` стал non-opaque, а `drawTooltip` рисует только скруглённую
-карточку. Карточки Advanced получили вертикальный воздух: ручка Ø32,
-`6 px` сверху, `6–8 px` до подписи, `>= 6 px` снизу. Инфо-карточки
+карточку. Карточки Advanced получили вертикальный воздух и центрирование: ручка Ø32,
+`13 px` сверху, `11 px` до подписи, `11 px` снизу; подпись/значение стоят
+оптически по центру ячейки. Инфо-карточки
 центрированы по вертикали и показывают живые значения. Свитки получили
 `13 px` верхнего отступа и `12 px` до контента.
 
@@ -29,8 +30,8 @@ DSP: добавлен `fastTanh` (Padé `[7/6]`, ошибка `9.61e-5`) в го
 | Гейт 6A | Статус | Факт |
 | :--- | :---: | :--- |
 | `font_floor_audit` | **PASS** | минимум `10.0 px`, 0 нарушений, контракт 11/11 |
-| `padding_air_audit` | **PASS** | Top Bar без наложений, meter gap `19/8 px`, card air `6 px`, scroll `13 px` |
-| `legibility_audit` | **PASS** | `143` ROI, min active contrast `5.04:1`, dim `5.17:1`, 0 обрезаний |
+| `padding_air_audit` | **PASS** | Top Bar без наложений, meter gap `19/8 px`, card air `13/11 px`, scroll `13 px` |
+| `legibility_audit` | **PASS** | `143` ROI, min active contrast `5.76:1`, dim `5.17:1`, gate-off `3.68:1`, 0 обрезаний |
 | `order_discrete_snap` | **PASS** | `0.000°`, барьеры, нет анимации |
 | `utf8_source_audit` | **PASS** | `0` нарушений |
 | `drawer_clearance` | **PASS** | Top Bar diff `0.0`, `ADVANCED Δ >= 8` |
@@ -43,17 +44,17 @@ DSP: добавлен `fastTanh` (Padé `[7/6]`, ошибка `9.61e-5`) в го
 | `presets_audit` | **PASS** | `14` пресетов, auto-unlink |
 | `preset_audio_sanity` | **PASS** | max peak `-2.37 dBFS`, 0 NaN/Inf |
 | `fast_tanh` | **PASS** | max error `9.61e-5`, odd, zero, применён в 4 горячих местах |
-| `hibernation` | **PASS** | speedup `4.31×`, wake latency `0`, diff `0.0` |
+| `hibernation` | **PASS** | speedup `3.97×`, wake latency `0`, diff `0.0` |
 | `dsp_smoke` | **PASS** | Null `0.0`, Silence `-200 dBFS`, Phase `0.0035 dB` |
 | `dead_control_3c` | **PASS** | 3C `14/14`, Dead-Control `53/53` |
 | `multi_sr_block_fuzz` | **PASS** | `125/125`, 0 NaN/Inf, 0 крэшей |
-| `cpu_benchmark` | **PASS** | RTF @ 96 kHz `0.01917` (`5C: 0.01962`) |
+| `cpu_benchmark` | **PASS** | RTF @ 96 kHz `0.01916` (`5C: 0.01962`) |
 | `assets_budget` | **PASS** | `3.266 MB`, 14 растров, `0` новых растровых байт |
 
 **Итого: 21/21 гейтов 6A PASS.**
 
-Windows x64 собран: VST3 `11 867 687 B`, Standalone `11 820 632 B`,
-0 MinGW DLL, 3 экспорта, MD5 `624c54190672669958c3d01c79b82efa`.
+Windows x64 собран: VST3 `11 868 711 B`, Standalone `11 820 632 B`,
+0 MinGW DLL, 3 экспорта, MD5 `80acc0032229b50334c391d03437d5c4`.
 **System-deploy отложен по решению Заказчика** и не выполнялся.
 
 ---
@@ -68,7 +69,7 @@ Windows x64 собран: VST3 `11 867 687 B`, Standalone `11 820 632 B`,
 | :--- | :--- |
 | Logo | `12…134` (`122 px`) |
 | Undo / Redo | `153…181` / `184…212` |
-| `A > B` | `216…270` (`54 px`) |
+| `A > B` | `216…270` (`54 px`; A/B `22 px`, copy `10 px`) |
 | Preset dropdown | `315…495` (`180 px`) |
 | Advanced | `571…647` (`76 px`) |
 | MIX label / knob / lock | `665`, `695…721`, `729…751` |
@@ -95,11 +96,13 @@ Windows x64 собран: VST3 `11 867 687 B`, Standalone `11 820 632 B`,
 ### 2.3 Карточки и инфо-панели
 
 - `AdvMiniKnob` уменьшен до Ø32 (`rad 16`), дуга `2.6 px`, тики укорочены.
-- Вертикальная сетка карточки: верхний воздух `6 px`, подпись `y+44`,
-  значение `y+58`, бейдж `y+72.5` (`9.5 px`), нижний воздух `>= 6 px`.
-- Dim-текст `#9A8C74`, дуга `gold @ 0.58` → контраст `5.17:1`.
-- `AdvInfoCard`: заголовок `12.5 px`, тело `11.8 px`, межстрочный `15.5 px`,
-  блок центрируется по вертикали; левый отступ `14 px`, правый `12 px`.
+- Вертикальная сетка карточки: верхний воздух `13 px`, подпись `y+51`,
+  значение `y+65`, нижний воздух `11 px`; композиция центрирована.
+- `GATE OFF` удалён; gate-off ручки затемнены до `3.68:1`, linked-dim
+  остаётся `5.17:1`. `LINKED`-бейдж убран, состояние читается по дуге.
+- `AdvInfoCard`: заголовок `12.5 px`, тело `11.8 px` с авто-уменьшением
+  до `10.0 px`, блок центрируется по вертикали; левый отступ `14 px`,
+  правый `12 px`. Для узкой `FB CAP` межстрочный коэффициент `1.22`.
   Тексты стали живыми: BPF band + Brain timings, FB cap + drift/duck,
   active Order, PURGE→HPF/LPF/Mid (или Manual EQ), CC bound + Clear button.
 
@@ -108,7 +111,7 @@ Windows x64 собран: VST3 `11 867 687 B`, Standalone `11 820 632 B`,
 Заголовок поднят на `y=12` (чернила с `13 px`), подзаголовок `y=30`,
 контент начинается не выше `y=54`. Scroll III: пилюли с `y=54`, зазор
 от подзаголовка `12 px`. Vox Prima, Filum, Clypeus, Rosa сдвинуты вниз
-на `8–10 px`, нижний отступ сохранён `>= 12 px`.
+на `8–10 px`; в Scroll V палаты опущены до `y=74`, зазор от `PATH A` — `8 px`.
 
 ### 2.5 `fastTanh`
 
@@ -150,8 +153,9 @@ Zero-Point Law), `CombResonator`, `TemporalCore` feedback и `SafetyLimiter`.
 | Зазоры разделителей | `8–9 px` |
 | MIX→knob / knob→Lock / OUT→knob / knob→Meter | `6 / 8 / 6 / 6 px` |
 | Meter текст→шкала | `IN 19 px`, `OUT 8 px` |
-| Card top air (28 ручек) | `6 px` (min) |
-| Card label air | `6 px` (min), `8 px` у linked |
+| Card top air (28 ручек) | `13 px` |
+| Card label air | `11 px` |
+| Card bottom air | `11 px` |
 | Scroll title top air | `13 px` (все 5) |
 | Scroll III subtitle→pills | `12 px` |
 | Tooltip readout | `MIX: XX%`, contrast `8.87:1`, один блок |
@@ -160,8 +164,9 @@ Zero-Point Law), `CombResonator`, `TemporalCore` feedback и `SafetyLimiter`.
 
 | Метрика | Значение |
 | :--- | ---: |
-| Min active contrast | `5.04:1` (`ADV_CLEAVE_DIV_value`) |
-| Dim contrast | `5.17:1` |
+| Min active contrast | `5.76:1` |
+| Linked-dim contrast | `5.17:1` |
+| Gate-off contrast | `3.68:1` |
 | Min cap-height (dim) | `7 px` |
 | Основные подписи/значения | `8 px+` |
 | Обрезания текста | `0` |
@@ -171,15 +176,15 @@ Zero-Point Law), `CombResonator`, `TemporalCore` feedback и `SafetyLimiter`.
 
 | Метрика | 5C | 6A |
 | :--- | ---: | ---: |
-| Active RTF @ 96 kHz | `0.01962` | **`0.01917`** |
-| Idle RTF (4 s silence) | — | `0.00456` |
-| Idle speedup | — | **`4.31×`** |
+| Active RTF @ 96 kHz | `0.01962` | **`0.01916`** |
+| Idle RTF (4 s silence) | — | `0.00469` |
+| Idle speedup | — | **`3.97×`** |
 | Hibernated frames | — | `95 744` |
 | Wake latency | — | **`0` samples** |
 | Wake max abs diff | — | **`0.0`** |
 | Pre-wake RMS | — | `0.0` |
 
-Ускорение active-mode ~`2.3 %`; hibernation даёт `4.31×` в простое.
+Ускорение active-mode ~`2.3 %`; hibernation даёт `3.97×` в простое.
 
 ### 3.4 Multi-SR × Multi-Block × Mode Fuzz
 
@@ -213,10 +218,10 @@ Zero-Point Law), `CombResonator`, `TemporalCore` feedback и `SafetyLimiter`.
 | `assets/` | `3 424 352 B = 3.266 MB` |
 | Растров | `14 / 3 214 713 B` |
 | Новых растровых байт | `0` |
-| VST3 / Standalone | `11 867 687 B` / `11 820 632 B` |
+| VST3 / Standalone | `11 868 711 B` / `11 820 632 B` |
 | MinGW DLL | `0` |
 | Экспорты | `GetPluginFactory`, `InitDll`, `ExitDll` |
-| MD5 | `624c54190672669958c3d01c79b82efa` |
+| MD5 | `80acc0032229b50334c391d03437d5c4` |
 | System deploy | **не выполнялся (ожидает разрешения)** |
 
 ### 3.7 Артефакты

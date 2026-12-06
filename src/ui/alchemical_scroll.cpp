@@ -576,12 +576,12 @@ void AlchemicalScroll::drawRosa (juce::Graphics& g)
         g.setColour (kGold);
         g.drawText (label, r, juce::Justification::centred, false);
     };
-    chamber ({ 12.0f, 66.0f, 106.0f, 66.0f }, "TEMPORAL");
-    chamber ({ 186.0f, 66.0f, 106.0f, 66.0f }, "MUTATOR");
+    chamber ({ 12.0f, 74.0f, 106.0f, 66.0f }, "TEMPORAL");
+    chamber ({ 186.0f, 74.0f, 106.0f, 66.0f }, "MUTATOR");
 
     // Large clean arrow between the chambers, no clipped text.
     juce::Path arrow;
-    const float ay = 99.0f;
+    const float ay = 107.0f;
     arrow.startNewSubPath (reverse ? 178.0f : 126.0f, ay);
     arrow.lineTo (reverse ? 126.0f : 178.0f, ay);
     g.setColour (kBright);

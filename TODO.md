@@ -301,8 +301,8 @@
       `MIX/OUT` `12 px`, шевроны `< >` `~12 px`.
 - [x] Двойной тултип убран: у ручек нет коротких `setTooltip`;
       `TooltipWindow` non-opaque, скруглённый LAF без чёрных углов.
-- [x] Карточки: ручка Ø32, верхний воздух `6 px`, зазор до подписи `6–8 px`,
-      нижний воздух `>= 6 px`; dim-контраст `5.17:1`.
+- [x] Карточки: ручка Ø32, воздух `13 px` сверху, `11 px` до подписи и снизу;
+      `GATE OFF` убран, gate-off `3.68:1`, linked-dim `5.17:1`.
 - [x] `AdvInfoCard`: вертикальное центрирование, заголовок `12.5 px`,
       текст `11.8 px`, живые значения BPF/FB/ORDER/PURGE/CC.
 - [x] Свитки: заголовок `+13 px` сверху, подзаголовок с зазором `4 px`,
@@ -310,13 +310,13 @@
 - [x] `fastTanh` Padé [7/6], max error `9.61e-5`, применён в Pre-Sat,
       Comb, Temporal feedback и SafetyLimiter.
 - [x] Zero-Idle Hibernation: вход после `2.0 s` тишины, flush state,
-      мгновенное пробуждение `0` сэмплов, speedup `4.31×`, wake diff `0.0`.
+      мгновенное пробуждение `0` сэмплов, speedup `3.97×`, wake diff `0.0`.
 - [x] `validate_iter_6a.py`: **21/21 PASS**, включая `padding_air_audit`,
       143 ROI legibility, `125` multi-SR/block/mode fuzz, `53/53` dead-control.
 - [x] 3C 14/14 и Dead-Control 53/53; пиксельные baseline 4C заменены
       air/legibility-гейтами 6A; ассеты `3.266 MB`, `0` новых растров.
 - [x] Windows x64 собран: 0 MinGW DLL, 3 экспорта, MD5
-      `624c54190672669958c3d01c79b82efa`.
+      `80acc0032229b50334c391d03437d5c4`.
 - [x] Отчёт `docs/reports/iter_6A_report.md`, коллаж и метрики;
       коммит `c0cece6`.
 - [ ] **System-deploy отложен по решению Заказчика**; выполнить
