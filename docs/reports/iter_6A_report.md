@@ -278,5 +278,6 @@ Windows-билд готов, но **не задеплоен**.
 
 ---
 
-**Коммит:** `c0cece6` (`perf(iter-6a): polish ui spacing, add zero-idle
-hibernation and fastTanh`).
+**Коммиты:** `c0cece6` (`perf(iter-6a): polish ui spacing, add zero-idle
+hibernation and fastTanh`), `8da2031` (`fix(iter-6a): balance ab slots,
+center advanced cards and fit info text`).

@@ -318,7 +318,7 @@
 - [x] Windows x64 собран: 0 MinGW DLL, 3 экспорта, MD5
       `80acc0032229b50334c391d03437d5c4`.
 - [x] Отчёт `docs/reports/iter_6A_report.md`, коллаж и метрики;
-      коммит `c0cece6`.
+      коммиты `c0cece6`, `8da2031`.
 - [ ] **System-deploy отложен по решению Заказчика**; выполнить
       `src/scripts/deploy_vst3.sh --system` после подтверждения.
 - [ ] Приёмка 6A в Ableton Live перед 6B (NSIS/README).
