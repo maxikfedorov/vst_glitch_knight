@@ -52,9 +52,10 @@ juce_add_binary_data(GlitchKnightAssets
         assets/pedal_body.png
         assets/knob_white.png
         assets/knob_black.png
-        assets/sw_up.png
-        assets/sw_center.png
-        assets/sw_down.png
+        assets/sw_base.png
+        assets/sw_lever_up.png
+        assets/sw_lever_center.png
+        assets/sw_lever_down.png
         assets/fs_base.png
         assets/fs_button.png
         assets/icon_undo.png

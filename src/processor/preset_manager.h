@@ -1,6 +1,7 @@
 #pragma once
 
 #include <juce_audio_processors/juce_audio_processors.h>
+#include <functional>
 #include <vector>
 
 namespace gk
@@ -33,6 +34,10 @@ public:
     void resetToInit();
 
     juce::File getPresetDirectory() const;
+
+    /** Fired on the message thread after a preset has been applied, so the
+        UI can snap (rather than animate) its mechanical controls. */
+    std::function<void()> onPresetLoaded;
 
 private:
     struct FactoryPreset

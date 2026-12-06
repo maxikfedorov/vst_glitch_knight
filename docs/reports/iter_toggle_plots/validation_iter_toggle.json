@@ -1,0 +1,260 @@
+{
+  "iteration": "toggle",
+  "gates": {
+    "sprite_extraction": {
+      "sprites": [
+        {
+          "file": "sw_base.png",
+          "size": [
+            256,
+            256
+          ],
+          "mode": "RGBA",
+          "holes": 0,
+          "border_opaque_px": 0,
+          "border_white_px": 0,
+          "top_luma": 139.93,
+          "bottom_luma": 99.32,
+          "top_lit": true,
+          "bytes": 93020,
+          "md5": "097828fcde17cddc84999636bf7d1e14",
+          "pass": true
+        },
+        {
+          "file": "sw_lever_up.png",
+          "size": [
+            256,
+            256
+          ],
+          "mode": "RGBA",
+          "holes": 0,
+          "border_opaque_px": 0,
+          "border_white_px": 0,
+          "top_luma": 139.27,
+          "bottom_luma": 126.76,
+          "top_lit": true,
+          "bytes": 22901,
+          "md5": "215c9535effaa10e74aeb69c191d0c55",
+          "pass": true
+        },
+        {
+          "file": "sw_lever_center.png",
+          "size": [
+            256,
+            256
+          ],
+          "mode": "RGBA",
+          "holes": 0,
+          "border_opaque_px": 0,
+          "border_white_px": 0,
+          "top_luma": 166.18,
+          "bottom_luma": 102.66,
+          "top_lit": true,
+          "bytes": 28835,
+          "md5": "ceef3227435da97d5ce6317cd5b73021",
+          "pass": true
+        },
+        {
+          "file": "sw_lever_down.png",
+          "size": [
+            256,
+            256
+          ],
+          "mode": "RGBA",
+          "holes": 0,
+          "border_opaque_px": 0,
+          "border_white_px": 0,
+          "top_luma": 131.48,
+          "bottom_luma": 129.29,
+          "top_lit": true,
+          "bytes": 22677,
+          "md5": "52ec4ae53f397dc4f17c140252547a6b",
+          "pass": true
+        }
+      ],
+      "mirror_iou": 0.9438,
+      "mirror_luma_corr": 0.7911,
+      "not_mirror": true,
+      "legacy_absent": true,
+      "pass": true
+    },
+    "pivot_alignment": {
+      "pivots": {
+        "base_bezel": [
+          127.615,
+          127.613,
+          77.457
+        ],
+        "base_well": [
+          126.682,
+          128.031
+        ],
+        "up": [
+          127.563,
+          127.932
+        ],
+        "center": [
+          127.626,
+          127.721
+        ],
+        "down": [
+          127.578,
+          127.231
+        ]
+      },
+      "errors_px": {
+        "base_bezel": 0.5459,
+        "up": 0.4423,
+        "center": 0.4666,
+        "down": 0.8772
+      },
+      "max_error_px": 0.8772,
+      "lever_margins_px": {
+        "sw_lever_up.png": [
+          112,
+          12,
+          112,
+          118
+        ],
+        "sw_lever_center.png": [
+          101,
+          95,
+          101,
+          95
+        ],
+        "sw_lever_down.png": [
+          112,
+          119,
+          112,
+          12
+        ]
+      },
+      "margin_ok": true,
+      "pass": true
+    },
+    "motion_continuity": {
+      "frames": [
+        {
+          "tag": "m1.00",
+          "animPos": -1.0,
+          "diff_px": 2679,
+          "centroid_y": 51.14,
+          "bbox": [
+            91,
+            9,
+            144,
+            113
+          ]
+        },
+        {
+          "tag": "m0.55",
+          "animPos": -0.55,
+          "diff_px": 2570,
+          "centroid_y": 75.53,
+          "bbox": [
+            92,
+            34,
+            155,
+            129
+          ]
+        },
+        {
+          "tag": "p0.00",
+          "animPos": 0.0,
+          "diff_px": 3891,
+          "centroid_y": 107.29,
+          "bbox": [
+            82,
+            63,
+            164,
+            155
+          ]
+        },
+        {
+          "tag": "p0.55",
+          "animPos": 0.55,
+          "diff_px": 3091,
+          "centroid_y": 140.75,
+          "bbox": [
+            91,
+            99,
+            162,
+            175
+          ]
+        },
+        {
+          "tag": "p1.00",
+          "animPos": 1.0,
+          "diff_px": 3662,
+          "centroid_y": 155.46,
+          "bbox": [
+            84,
+            97,
+            159,
+            200
+          ]
+        }
+      ],
+      "centroids_y": [
+        51.14,
+        75.53,
+        107.29,
+        140.75,
+        155.46
+      ],
+      "monotonic_down": true,
+      "base_drift_px": 0.0,
+      "unique_frames": true,
+      "pass": true
+    },
+    "assets_budget": {
+      "bytes": 4378595,
+      "mb": 4.176,
+      "raster_count": 24,
+      "sprites_present": true,
+      "legacy_absent": true,
+      "pass": true
+    },
+    "utf8_source_audit": {
+      "count": 0,
+      "pass": true
+    },
+    "undo_transactions": {
+      "output": "UNDO_TEST steps=2 start=0.5 after_one=0.2 after_two=0.5 pass=true",
+      "pass": true
+    },
+    "dsp_smoke": {
+      "null": 0.0,
+      "silence_peak": -200.0,
+      "phase_ripple": 0.0035,
+      "pass": true
+    },
+    "cpu_benchmark": {
+      "rtf_96k": 0.0176,
+      "target_5c": 0.0196,
+      "pass": true
+    },
+    "windows_binary": {
+      "vst_bytes": 12817447,
+      "exe_bytes": 13143640,
+      "mingw_dlls": [],
+      "exports": 3,
+      "icon_resource": true,
+      "vst_md5": "3c683077813a097b817b2da9f1f0db82",
+      "pass": true
+    },
+    "deployed_build": {
+      "deployed": true,
+      "md5": "3c683077813a097b817b2da9f1f0db82",
+      "source_md5": "3c683077813a097b817b2da9f1f0db82",
+      "pass": true
+    },
+    "release_artifacts": {
+      "setup_bytes": 8486435,
+      "portable_bytes": 15815490,
+      "checksums_ok": true,
+      "pass": true
+    }
+  },
+  "overall": true
+}

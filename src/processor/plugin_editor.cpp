@@ -103,6 +103,11 @@ GlitchKnightEditor::GlitchKnightEditor (GlitchKnightProcessor& p)
         instinct = std::make_unique<ToggleSwitch3Way> (processor.getApvts(), *spec, mips);
         addAndMakeVisible (*instinct);
     }
+    processor.getPresets().onPresetLoaded = [this]
+    {
+        if (instinct != nullptr)
+            instinct->snapAnimationToTarget();
+    };
     if (const auto* spec = layout.find ("CORE_ENGAGE"))
     {
         engage = std::make_unique<FootswitchButton> (processor.getApvts(), *spec, mips, true);
@@ -187,6 +192,7 @@ GlitchKnightEditor::GlitchKnightEditor (GlitchKnightProcessor& p)
 GlitchKnightEditor::~GlitchKnightEditor()
 {
     stopTimer();
+    processor.getPresets().onPresetLoaded = nullptr;
     setLookAndFeel (nullptr);
 }
 
@@ -464,6 +470,8 @@ void GlitchKnightEditor::snapAnimationsForSnapshot()
 {
     if (orderSwitch != nullptr)
         orderSwitch->snapAnimationToTarget();
+    if (instinct != nullptr)
+        instinct->snapAnimationToTarget();
     if (engage != nullptr)
         engage->snapAnimationToTarget();
     if (siege != nullptr)
@@ -518,6 +526,43 @@ void GlitchKnightEditor::setInstinctForSnapshot (int index)
 {
     if (auto* p = processor.getApvts().getParameter ("CORE_INSTINCT"))
         p->setValueNotifyingHost (p->convertTo0to1 ((float) juce::jlimit (0, 2, index)));
+    if (instinct != nullptr)
+        instinct->snapAnimationToTarget();
+}
+
+void GlitchKnightEditor::setInstinctAnimationForSnapshot (float pos)
+{
+    if (instinct != nullptr)
+        instinct->setAnimationProgressForSnapshot (pos);
+}
+
+void GlitchKnightEditor::setInstinctLeverHiddenForSnapshot (bool hidden)
+{
+    if (instinct != nullptr)
+        instinct->setLeverHiddenForSnapshot (hidden);
+}
+
+bool GlitchKnightEditor::saveInstinctProbe (const juce::File& file,
+                                            float scaleFactor)
+{
+    if (instinct == nullptr)
+        return false;
+
+    const int side = instinct->getHeight();
+    if (side <= 0)
+        return false;
+
+    auto img = instinct->createComponentSnapshot (
+        juce::Rectangle<int> (0, 0, side, side), true, scaleFactor);
+    if (! img.isValid())
+        return false;
+
+    file.deleteFile();
+    std::unique_ptr<juce::FileOutputStream> stream (file.createOutputStream());
+    if (stream == nullptr)
+        return false;
+    juce::PNGImageFormat png;
+    return png.writeImageToStream (img, *stream);
 }
 
 void GlitchKnightEditor::setEngagePressedForSnapshot (bool pressed)

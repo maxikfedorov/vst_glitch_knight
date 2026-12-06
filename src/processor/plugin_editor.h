@@ -54,6 +54,9 @@ public:
     void setOrderForSnapshot (int apvtsIndex);
     void setKnobNormForSnapshot (const juce::String& paramId, float norm);
     void setInstinctForSnapshot (int index);
+    void setInstinctAnimationForSnapshot (float pos);
+    void setInstinctLeverHiddenForSnapshot (bool hidden);
+    bool saveInstinctProbe (const juce::File& file, float scaleFactor);
     void setEngagePressedForSnapshot (bool pressed);
     void setLogoHoverForSnapshot (bool hovered);
     void setPresetListOpenForSnapshot (bool open);

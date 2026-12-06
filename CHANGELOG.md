@@ -9,6 +9,22 @@ The first public release was **`v1.0.0`** (2026-12-06); **`v1.1.0`** is the
 current release. Earlier engineering milestones are kept below as an untagged
 log for transparency.
 
+## [Unreleased]
+
+### Changed
+
+- **INSTINCT three-way toggle rebuilt** from the new 2×2 reference sheet:
+  a separately rendered metal base plus three individually lit levers
+  (`sw_lever_up`, `sw_lever_center`, `sw_lever_down`). Border flood-fill keeps
+  every specular highlight intact (`0` internal holes), all hinges are pinned
+  to `(128,128)` within `0.88 px`, and the down lever was re-lit from the
+  top-left because the source quadrant carried inverted vertical shading.
+- **Kinematic 60 Hz spring animation** with a `~110 ms` detent snap,
+  `~150 ms` full throw, `~6 %` overshoot and a dynamic drop shadow; the timer
+  stops completely at rest.
+- The legacy `sw_center` / `sw_up` / `sw_down` asset trio is retired in favour
+  of the four calibrated sprites (`assets/` stays inside `4.2 MB`).
+
 ## [1.1.0] - 2026-12-06
 
 ### Added

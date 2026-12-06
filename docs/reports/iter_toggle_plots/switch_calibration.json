@@ -1,0 +1,153 @@
+{
+  "source": "sw_toggle_sheet.jpg",
+  "source_size": [
+    2048,
+    2048
+  ],
+  "quadrants": {
+    "base": [
+      0,
+      0,
+      0.5,
+      0.5
+    ],
+    "up": [
+      0.5,
+      0,
+      1.0,
+      0.5
+    ],
+    "center": [
+      0,
+      0.5,
+      0.5,
+      1.0
+    ],
+    "down": [
+      0.5,
+      0.5,
+      1.0,
+      1.0
+    ]
+  },
+  "segmentation": "border flood-fill + binary_fill_holes + 1 px edge erode",
+  "base_scale": 0.215374,
+  "lever_scale": 0.154873,
+  "bezel_r_out": 78.0,
+  "bezel_center_src": [
+    511.604,
+    511.294,
+    362.161
+  ],
+  "well_center_src": [
+    512.281,
+    507.673
+  ],
+  "pivot_target": [
+    128.0,
+    128.0
+  ],
+  "pivot_src": {
+    "up": [
+      510.658,
+      855.0
+    ],
+    "center": [
+      512.0,
+      511.0
+    ],
+    "down": [
+      512.158,
+      167.0
+    ]
+  },
+  "pivots_out": {
+    "base_well": [
+      126.563,
+      128.16
+    ],
+    "up": [
+      127.563,
+      127.932
+    ],
+    "center": [
+      128.0,
+      128.0
+    ],
+    "down": [
+      127.578,
+      127.231
+    ],
+    "base_bezel_fit": [
+      127.615,
+      127.613,
+      77.457
+    ]
+  },
+  "pivot_error_px": 0.8772,
+  "lever_extents_src": {
+    "up": 749.0,
+    "center": 216.0,
+    "down": 749.0
+  },
+  "down_relight_gain": 0.12,
+  "up_down_mirror_iou": 0.9438,
+  "top_lit_consistency": true,
+  "sprites": {
+    "sw_base.png": {
+      "size": [
+        256,
+        256
+      ],
+      "holes": 0,
+      "border_opaque_px": 0,
+      "top_luma": 138.95,
+      "bottom_luma": 98.41,
+      "top_lit": true,
+      "bytes": 93020
+    },
+    "sw_lever_up.png": {
+      "size": [
+        256,
+        256
+      ],
+      "holes": 0,
+      "border_opaque_px": 0,
+      "top_luma": 138.58,
+      "bottom_luma": 125.89,
+      "top_lit": true,
+      "bytes": 22901
+    },
+    "sw_lever_center.png": {
+      "size": [
+        256,
+        256
+      ],
+      "holes": 0,
+      "border_opaque_px": 0,
+      "top_luma": 165.23,
+      "bottom_luma": 101.83,
+      "top_lit": true,
+      "bytes": 28835
+    },
+    "sw_lever_down.png": {
+      "size": [
+        256,
+        256
+      ],
+      "holes": 0,
+      "border_opaque_px": 0,
+      "top_luma": 130.74,
+      "bottom_luma": 128.67,
+      "top_lit": true,
+      "bytes": 22677
+    }
+  },
+  "bytes": {
+    "sw_base.png": 93020,
+    "sw_lever_up.png": 22901,
+    "sw_lever_center.png": 28835,
+    "sw_lever_down.png": 22677
+  },
+  "pass": true
+}

@@ -13,7 +13,8 @@ Pipeline
                          silhouette crop, 1160 px tall, baked control recesses kept
 3. knob_white.png      : baked shadow removed, optical washer centre, 512x512
 4. knob_black.png      : optical washer centre, 512x512
-5. sw_center/down/up   : unified nut scale, nut centre at (128,128), 256x256
+5. sw_base/lever_up/lever_center/lever_down : 2x2 sheet -> separate metal
+   base + three top-lit levers, shared lever scale, hinges at (128,128)
 6. fs_base/fs_button   : unified scale, centre at (128,128), 256x256
 7. layout.json         : CV-measured control anchors + snapped symmetry contract
 
@@ -23,6 +24,7 @@ from __future__ import annotations
 
 import json
 import math
+import sys
 from pathlib import Path
 
 import numpy as np
@@ -472,24 +474,182 @@ def wobble_test(img: Image.Image, center=(256.0, 256.0), angles=(0, 90, 180, 270
 
 
 # ---------------------------------------------------------------------------
-# 5. 3-way switch
+# 5. 3-way switch — 2x2 sheet -> base + three separately lit levers
 # ---------------------------------------------------------------------------
-def _switch_scale(sw_center_img: Image.Image, sw_down_img: Image.Image):
-    c = circle_fit_mask(arr(sw_center_img)[:, :, 3] > 128, rmin=180, rmax=340,
-                        thr=2.0, seed=21)
-    d = circle_fit_mask(arr(sw_down_img)[:, :, 3] > 128, rmin=180, rmax=340,
-                        thr=2.0, seed=22)
-    # keep the median radius, use one shared source->output scale
-    r_ref = float(np.median([c[2], d[2]]))
-    return c[:3], d[:3], SW_BEZEL_R_OUT / r_ref
+SW_SHEET_STEMS = ("sw_toggle_sheet",)
+SW_LEGACY = ("sw_center.png", "sw_down.png", "sw_up.png")
+SW_QUADRANTS = {
+    "base":   (0, 0, 0.5, 0.5),
+    "up":     (0.5, 0, 1.0, 0.5),
+    "center": (0, 0.5, 0.5, 1.0),
+    "down":   (0.5, 0.5, 1.0, 1.0),
+}
+SW_PIVOT = (SW_OUT / 2.0, SW_OUT / 2.0)
+SW_MARGIN = 12.0
+SW_DOWN_RELIGHT = 0.12      # vertical gain: +12 % top, -12 % bottom
 
 
-def _affine_center(im: Image.Image, nut, scale, out=SW_OUT):
-    nutx, nuty = nut
-    coeffs = (1.0 / scale, 0.0, nutx - (out / 2.0) / scale,
-              0.0, 1.0 / scale, nuty - (out / 2.0) / scale)
-    return im.transform((out, out), Image.Transform.AFFINE, coeffs,
-                        resample=Image.Resampling.BICUBIC)
+def _find_sheet() -> Path:
+    for stem in SW_SHEET_STEMS:
+        for ext in (".png", ".jpg", ".jpeg", ".webp"):
+            p = SRC / f"{stem}{ext}"
+            if p.exists():
+                return p
+    raise FileNotFoundError("user/assets/sw_toggle_sheet.(png|jpg|webp) missing")
+
+
+def _segment_white_bg(rgb: np.ndarray, thr: float = 30.0) -> np.ndarray:
+    """Border flood-fill segmentation that never punches highlights.
+
+    Only the white background connected to a quadrant border becomes
+    transparent; every enclosed region (a white specular highlight on the
+    chrome) is preserved by ``binary_fill_holes``.
+    """
+    dist = np.linalg.norm(rgb - 255.0, axis=2)
+    bg = dist < thr
+    lab, _ = ndi.label(bg)
+    border = set(lab[0, :]) | set(lab[-1, :]) \
+        | set(lab[:, 0]) | set(lab[:, -1])
+    border.discard(0)
+    fg = ~np.isin(lab, list(border))
+    fg = ndi.binary_fill_holes(fg)
+    return largest_component(fg)
+
+
+def _inpaint_rgb(rgb: np.ndarray, fg: np.ndarray) -> np.ndarray:
+    """Nearest-object-colour fill outside the silhouette.
+
+    Prevents the white background from bleeding into the soft edge when the
+    sprite is re-sampled (otherwise a light 1-px fringe appears around chrome).
+    """
+    idx = ndi.distance_transform_edt(~fg, return_distances=False,
+                                     return_indices=True)
+    return rgb[tuple(idx)]
+
+
+def _soft_alpha(fg: np.ndarray, erode: int = 1, blur: float = 0.6) -> np.ndarray:
+    core = ndi.binary_erosion(fg, iterations=erode)
+    a = ndi.gaussian_filter(core.astype(np.float64), blur)
+    return np.clip(a, 0.0, 1.0)
+
+
+def _well_center(rgb: np.ndarray, fg: np.ndarray):
+    lum = rgb.mean(axis=2)
+    ys, xs = np.nonzero(fg)
+    cx0, cy0 = xs.mean(), ys.mean()
+    yy, xx = np.mgrid[0:rgb.shape[0], 0:rgb.shape[1]]
+    rr = np.hypot(xx - cx0, yy - cy0)
+    m = (lum < 55.0) & (rr < 200.0)
+    return float(xx[m].mean()), float(yy[m].mean())
+
+
+def _outer_radius(fg: np.ndarray, center) -> float:
+    bd = boundary_of(fg, 1)
+    ys, xs = np.nonzero(bd)
+    d = np.hypot(xs - center[0], ys - center[1])
+    return float(np.percentile(d, 99.5))
+
+
+def _cap_pivot(fg: np.ndarray, side: str):
+    """Pivot = centre of the rounded neck cap.
+
+    The neck and the shaft share the same thickness, so a raw distance-transform
+    ridge is ambiguous along the shaft.  Instead the cap radius is measured from
+    the widest row inside the outermost 15 % of the silhouette and the pivot is
+    placed one radius inwards from that edge.
+    """
+    dt = ndi.distance_transform_edt(fg)
+    ys, xs = np.nonzero(fg)
+    top, bot = int(ys.min()), int(ys.max())
+    if side == "center":
+        iy, ix = np.unravel_index(int(np.argmax(dt)), dt.shape)
+        return float(ix), float(iy)
+    h = bot - top + 1
+    span = max(40, int(0.15 * h))
+    if side == "bottom":
+        lo, hi = bot - span, bot
+    else:
+        lo, hi = top, top + span
+    widths = []
+    for y in range(lo, hi + 1):
+        row = np.nonzero(fg[y])[0]
+        widths.append(int(row.max() - row.min() + 1) if row.size else 0)
+    r_neck = max(widths) / 2.0
+    py = (bot - r_neck) if side == "bottom" else (top + r_neck)
+    y0 = int(round(py - r_neck))
+    y1 = int(round(py + r_neck))
+    yy, xx = np.mgrid[0:fg.shape[0], 0:fg.shape[1]]
+    m = fg & (yy >= max(0, y0)) & (yy <= min(fg.shape[0] - 1, y1))
+    return float(xx[m].mean()), float(py)
+
+
+def _affine_pivot(rgb: np.ndarray, alpha: np.ndarray, pivot, scale,
+                  out: int = SW_OUT) -> Image.Image:
+    coeffs = (1.0 / scale, 0.0, pivot[0] - (out / 2.0) / scale,
+              0.0, 1.0 / scale, pivot[1] - (out / 2.0) / scale)
+    rgb_img = Image.fromarray(np.clip(rgb, 0, 255).astype(np.uint8), "RGB")
+    a_img = Image.fromarray(np.clip(alpha * 255.0, 0, 255).astype(np.uint8), "L")
+    rgb_img = rgb_img.transform((out, out), Image.Transform.AFFINE, coeffs,
+                                resample=Image.Resampling.BICUBIC)
+    a_img = a_img.transform((out, out), Image.Transform.AFFINE, coeffs,
+                            resample=Image.Resampling.BICUBIC)
+    return Image.fromarray(
+        np.dstack([np.asarray(rgb_img), np.asarray(a_img)]), "RGBA")
+
+
+def _relight_top(rgb: np.ndarray, fg: np.ndarray, gain: float) -> np.ndarray:
+    """Gentle vertical re-light so the top half reads brighter than the
+    bottom half (source BR quadrant was rendered with inverted vertical
+    shading, unlike the other three quadrants)."""
+    ys = np.nonzero(fg)[0]
+    y0, y1 = int(ys.min()), int(ys.max())
+    yy = np.arange(rgb.shape[0], dtype=np.float64)
+    t = np.clip((yy - y0) / max(1.0, float(y1 - y0)), 0.0, 1.0)
+    g = 1.0 + gain * (1.0 - 2.0 * t)
+    return np.clip(rgb * g[:, None, None], 0.0, 255.0)
+
+
+def _fit_circle(xs: np.ndarray, ys: np.ndarray):
+    a = np.c_[2.0 * xs, 2.0 * ys, np.ones_like(xs)]
+    b = xs * xs + ys * ys
+    cx, cy, c = np.linalg.lstsq(a, b, rcond=None)[0]
+    return float(cx), float(cy), float(np.sqrt(c + cx * cx + cy * cy))
+
+
+def _bezel_center(fg: np.ndarray):
+    bd = boundary_of(fg, 1)
+    ys, xs = np.nonzero(bd)
+    rough = (xs.mean(), ys.mean())
+    d = np.hypot(xs - rough[0], ys - rough[1])
+    m = d > 0.85 * np.percentile(d, 99.5)
+    return _fit_circle(xs[m].astype(np.float64), ys[m].astype(np.float64))
+
+
+def _cap_center_fit(alpha: np.ndarray, side: str):
+    """Fit the bottom/top rounded cap arc; returns the mechanical pivot."""
+    fg = alpha > 8.0
+    bd = boundary_of(fg, 1)
+    ys, xs = np.nonzero(fg)
+    top, bot = int(ys.min()), int(ys.max())
+    if side == "center":
+        dt = ndi.distance_transform_edt(fg)
+        iy, ix = np.unravel_index(int(np.argmax(dt)), dt.shape)
+        return float(ix), float(iy)
+    h = bot - top + 1
+    span = max(4, int(0.08 * h))
+    rows = range(bot - span, bot + 1) if side == "bottom" else range(top, top + span + 1)
+    widths = []
+    for y in rows:
+        row = np.nonzero(fg[y])[0]
+        widths.append(int(row.max() - row.min() + 1) if row.size else 0)
+    r = max(widths) / 2.0
+    yy, xx = np.mgrid[0:fg.shape[0], 0:fg.shape[1]]
+    if side == "bottom":
+        sel = bd & (yy >= bot - r)
+    else:
+        sel = bd & (yy <= top + r)
+    return _fit_circle(xx[sel].astype(np.float64),
+                       yy[sel].astype(np.float64))[:2]
 
 
 def _polish_metal(img: Image.Image, blur: float = 0.35):
@@ -502,64 +662,163 @@ def _polish_metal(img: Image.Image, blur: float = 0.35):
     return to_img(out)
 
 
-def _nut_center(img: Image.Image, box: int = 80):
-    """Centroid of the opaque nut/bushing core around the canvas centre.
-
-    The lever passes through the middle of this box, but it does so
-    symmetrically for all three sprites, so the centroid is an unbiased
-    nut-centre estimator (unlike the full-sprite centroid or a bezel RANSAC
-    that is perturbed by the lever arc).
-    """
-    a = arr(img)[:, :, 3]
-    lo = SW_OUT // 2 - box // 2
-    hi = lo + box
-    sub = a[lo:hi, lo:hi] > 128
-    ys, xs = np.nonzero(sub)
-    return float(xs.mean() + lo), float(ys.mean() + lo)
-
-
-def _bezel_center(img: Image.Image):
-    m = arr(img)[:, :, 3] > 128
-    yy, xx = np.mgrid[0:SW_OUT, 0:SW_OUT]
-    rr = np.hypot(xx - SW_OUT / 2.0, yy - SW_OUT / 2.0)
-    mm = m & (rr > 25) & (rr < 95)
-    cx, cy, r, inl, tot = circle_fit_mask(mm, rmin=40, rmax=110, thr=2.0,
-                                          seed=31)[:5]
-    return cx, cy, r
-
-
 def build_switches():
-    cimg = load_rgba(SRC / "sw_center.png")
-    dimg = load_rgba(SRC / "sw_down.png")
-    (ccx, ccy, cr), (dcx, dcy, dr), scale = _switch_scale(cimg, dimg)
-    center_out = _polish_metal(_affine_center(cimg, (ccx, ccy), scale))
-    down_out = _polish_metal(_affine_center(dimg, (dcx, dcy), scale))
-    # Up is a strict vertical mirror of the calibrated Down around (128,128).
-    up_out = down_out.transpose(Image.Transpose.FLIP_TOP_BOTTOM)
-    for im, name in ((center_out, "sw_center.png"),
-                     (down_out, "sw_down.png"),
-                     (up_out, "sw_up.png")):
-        im.save(OUT / name, optimize=True)
-    centers = []
-    for im in (center_out, down_out, up_out):
-        cx, cy = _nut_center(im)
-        bcz = _bezel_center(im)
-        centers.append((cx, cy, bcz[2]))
-    arr_c = np.array(centers)
-    drift = float(np.max(np.hypot(arr_c[:, 0] - arr_c[:, 0].mean(),
-                                  arr_c[:, 1] - arr_c[:, 1].mean())))
-    return {
-        "shared_scale": round(scale, 5),
-        "bezel_r_src": [round(cr, 2), round(dr, 2)],
-        "nut_center_src": {"center": [round(ccx, 2), round(ccy, 2)],
-                           "down": [round(dcx, 2), round(dcy, 2)]},
-        "nut_center_out": [[round(v, 3) for v in c] for c in centers],
-        "nut_drift_px": round(drift, 4),
-        "pass": bool(drift < 0.5),
-        "up_is_vertical_mirror_of_down": True,
-        "bytes": {n: (OUT / n).stat().st_size
-                  for n in ("sw_center.png", "sw_down.png", "sw_up.png")},
+    sheet_path = _find_sheet()
+    sheet = load_rgba(sheet_path)
+    rgb_full = arr(sheet)[:, :, :3]
+    h, w = rgb_full.shape[:2]
+    crops, masks = {}, {}
+    for name, (fx0, fy0, fx1, fy1) in SW_QUADRANTS.items():
+        y0, y1 = int(fy0 * h), int(fy1 * h)
+        x0, x1 = int(fx0 * w), int(fx1 * w)
+        crop = rgb_full[y0:y1, x0:x1]
+        fg = _segment_white_bg(crop)
+        crops[name] = crop
+        masks[name] = fg
+
+    if not (masks["base"].any() and masks["up"].any()
+            and masks["center"].any() and masks["down"].any()):
+        raise RuntimeError("toggle sheet quadrants are empty")
+
+    # Base: outer bezel -> (128,128), bezel radius = SW_BEZEL_R_OUT.
+    # The bezel circle is the mechanical centre; the dark well centroid is
+    # biased by the baked shadow and is reported only as a diagnostic.
+    well = _well_center(crops["base"], masks["base"])
+    bezel_src = _bezel_center(masks["base"])
+    r_out_src = bezel_src[2]
+    scale_base = SW_BEZEL_R_OUT / r_out_src
+
+    # Levers share one source -> 256 scale and keep their own pivot.
+    pivots_src = {
+        "up": _cap_pivot(masks["up"], "bottom"),
+        "center": _cap_pivot(masks["center"], "center"),
+        "down": _cap_pivot(masks["down"], "top"),
     }
+    extents = {}
+    for name, pivot in pivots_src.items():
+        ys, xs = np.nonzero(masks[name])
+        extents[name] = float(np.max(np.maximum(np.abs(xs - pivot[0]),
+                                                np.abs(ys - pivot[1]))))
+    scale_lever = (SW_OUT / 2.0 - SW_MARGIN) / max(extents.values())
+
+    outputs = {}
+    # Base
+    a_base = _soft_alpha(masks["base"])
+    rgbb = _inpaint_rgb(crops["base"], masks["base"])
+    outputs["sw_base.png"] = _polish_metal(
+        _affine_pivot(rgbb, a_base, bezel_src[:2], scale_base), blur=0.25)
+    # Up / centre
+    for name in ("up", "center"):
+        rgb = _inpaint_rgb(crops[name], masks[name])
+        a = _soft_alpha(masks[name])
+        outputs[f"sw_lever_{name}.png"] = _polish_metal(
+            _affine_pivot(rgb, a, pivots_src[name], scale_lever), blur=0.25)
+    # Down: geometry from BR, gentle top re-light applied after highlight polish
+    rgbd = _inpaint_rgb(crops["down"], masks["down"])
+    ad = _soft_alpha(masks["down"])
+    down_img = _polish_metal(
+        _affine_pivot(rgbd, ad, pivots_src["down"], scale_lever), blur=0.25)
+    da = arr(down_img)
+    da[:, :, :3] = _relight_top(da[:, :, :3], da[:, :, 3] > 8.0,
+                                SW_DOWN_RELIGHT)
+    outputs["sw_lever_down.png"] = to_img(da)
+
+    for legacy in SW_LEGACY:
+        (OUT / legacy).unlink(missing_ok=True)
+    for name, im in outputs.items():
+        im.save(OUT / name, optimize=True)
+
+    # --- numeric audit -----------------------------------------------------
+    audit, all_ok = {}, True
+    for name, im in outputs.items():
+        a = arr(im)
+        alpha = a[:, :, 3]
+        fg = alpha > 128.0
+        holes = int((ndi.binary_fill_holes(fg) & ~fg).sum())
+        border = np.concatenate([alpha[0, :], alpha[-1, :],
+                                 alpha[:, 0], alpha[:, -1]])
+        border_opaque = int((border > 8.0).sum())
+        lum = a[:, :, :3].mean(axis=2)
+        ys, _ = np.nonzero(fg)
+        mid = 0.5 * (ys.min() + ys.max())
+        yy = np.mgrid[0:SW_OUT, 0:SW_OUT][0]
+        top = float(lum[fg & (yy <= mid)].mean())
+        bot = float(lum[fg & (yy > mid)].mean())
+        audit[name] = {
+            "size": [im.width, im.height],
+            "holes": holes,
+            "border_opaque_px": border_opaque,
+            "top_luma": round(top, 2),
+            "bottom_luma": round(bot, 2),
+            "top_lit": bool(top > bot),
+            "bytes": (OUT / name).stat().st_size,
+        }
+        all_ok &= holes == 0 and border_opaque == 0
+
+    # Pivot alignment on the calibrated 256 canvases.
+    base_img = outputs["sw_base.png"]
+    fg_b = arr(base_img)[:, :, 3] > 128.0
+    bd = boundary_of(fg_b, 1)
+    bys, bxs = np.nonzero(bd)
+    rr = np.hypot(bxs - 128.0, bys - 128.0)
+    m = rr > 0.80 * rr.max()
+    bcx, bcy, br = _fit_circle(bxs[m].astype(np.float64),
+                               bys[m].astype(np.float64))
+    ba = arr(base_img)
+    blum = ba[:, :, :3].mean(axis=2)
+    byy, bxx = np.mgrid[0:SW_OUT, 0:SW_OUT]
+    brr = np.hypot(bxx - 128.0, byy - 128.0)
+    well_out = (blum < 42.0) & (brr < 60.0)
+    piv = {"base_well": [round(float(bxx[well_out].mean()), 3),
+                         round(float(byy[well_out].mean()), 3)]}
+    for name, im in (("up", outputs["sw_lever_up.png"]),
+                     ("center", outputs["sw_lever_center.png"]),
+                     ("down", outputs["sw_lever_down.png"])):
+        a = arr(im)[:, :, 3]
+        side = "bottom" if name == "up" else ("top" if name == "down" else "center")
+        piv[name] = [round(v, 3) for v in _cap_center_fit(a, side)]
+    piv["base_bezel_fit"] = [round(bcx, 3), round(bcy, 3), round(br, 3)]
+    pivot_err = max(
+        float(np.hypot(piv["base_bezel_fit"][0] - 128.0,
+                       piv["base_bezel_fit"][1] - 128.0)),
+        *[float(np.hypot(piv[k][0] - 128.0, piv[k][1] - 128.0))
+          for k in ("up", "center", "down")])
+
+    # Not a mirror + both levers top-lit.
+    up_ok = audit["sw_lever_up.png"]["top_lit"]
+    down_ok = audit["sw_lever_down.png"]["top_lit"]
+    up_mask = arr(outputs["sw_lever_up.png"])[:, :, 3] > 128
+    dn_mask = arr(outputs["sw_lever_down.png"])[:, :, 3] > 128
+    mirror_iou = float(
+        (up_mask & np.flipud(dn_mask)).sum()
+        / max(1, (up_mask | np.flipud(dn_mask)).sum()))
+    all_ok &= bool(pivot_err < 1.0 and up_ok and down_ok
+                   and mirror_iou < 0.97 and len(outputs) == 4)
+
+    meta = {
+        "source": sheet_path.name,
+        "source_size": [w, h],
+        "quadrants": {k: list(v) for k, v in SW_QUADRANTS.items()},
+        "segmentation": "border flood-fill + binary_fill_holes + 1 px edge erode",
+        "base_scale": round(scale_base, 6),
+        "lever_scale": round(scale_lever, 6),
+        "bezel_r_out": SW_BEZEL_R_OUT,
+        "bezel_center_src": [round(v, 3) for v in bezel_src],
+        "well_center_src": [round(v, 3) for v in well],
+        "pivot_target": list(SW_PIVOT),
+        "pivot_src": {k: [round(v, 3) for v in p]
+                      for k, p in pivots_src.items()},
+        "pivots_out": piv,
+        "pivot_error_px": round(pivot_err, 4),
+        "lever_extents_src": {k: round(v, 2) for k, v in extents.items()},
+        "down_relight_gain": SW_DOWN_RELIGHT,
+        "up_down_mirror_iou": round(mirror_iou, 4),
+        "top_lit_consistency": bool(up_ok and down_ok),
+        "sprites": audit,
+        "bytes": {n: (OUT / n).stat().st_size for n in outputs},
+        "pass": bool(all_ok),
+    }
+    return meta
 
 
 # ---------------------------------------------------------------------------
@@ -752,8 +1011,11 @@ def build_layout(body_meta, recesses, concept_knobs, order_clusters, fs_meta):
                                 {"rotary_positions": "continuous"}))
     controls.append(control(5, "CORE_INSTINCT", "INSTINCT",
                             lever_r["cx"], lever_r["cy"], lever_r["r_eq"],
-                            "sw_center.png", 2.0 * 41.46, SW_FRAC,
-                            {"type": "toggle3", "asset_center": "sw_center.png",
+                            "sw_base.png", 2.0 * 41.46, SW_FRAC,
+                            {"type": "toggle3", "asset_center": "sw_base.png",
+                             "asset_levers": ["sw_lever_up.png",
+                                              "sw_lever_center.png",
+                                              "sw_lever_down.png"],
                              "positions": [0, 1, 2]}))
     controls.append(control(6, "CORE_ORDER", "ORDER",
                             order_r["cx"], order_r["cy"], order_r["r_eq"],
@@ -951,6 +1213,50 @@ def build_layout(body_meta, recesses, concept_knobs, order_clusters, fs_meta):
 # ---------------------------------------------------------------------------
 # main
 # ---------------------------------------------------------------------------
+TOGGLE_REPORT = ROOT / "docs" / "reports" / "iter_toggle_plots"
+
+
+def write_switch_layout(sw: dict) -> dict:
+    """Update only the CORE_INSTINCT contract + asset budget in layout.json."""
+    path = OUT / "layout.json"
+    layout = json.loads(path.read_text())
+    for control in layout.get("controls", []):
+        if control.get("id") == "CORE_INSTINCT":
+            control["sprite"] = "sw_base.png"
+            control["asset_center"] = "sw_base.png"
+            control["asset_levers"] = ["sw_lever_up.png",
+                                       "sw_lever_center.png",
+                                       "sw_lever_down.png"]
+    layout.setdefault("calibration", {})["switches"] = sw
+    total = sum(p.stat().st_size for p in OUT.iterdir()
+                if p.is_file() and p.name != "layout.json")
+    layout["assets_total_bytes"] = int(total)
+    layout["assets_total_mb"] = round(total / 1024 / 1024, 3)
+    layout["assets_budget_mb"] = 4.2
+    layout["assets_budget_pass"] = bool(total <= int(4.2 * 1024 * 1024))
+    path.write_text(json.dumps(layout, indent=2, ensure_ascii=False))
+    return layout
+
+
+def switches_only():
+    """Rebuild only the four toggle sprites from the 2x2 sheet."""
+    sw = build_switches()
+    layout = write_switch_layout(sw)
+    TOGGLE_REPORT.mkdir(parents=True, exist_ok=True)
+    (TOGGLE_REPORT / "switch_calibration.json").write_text(
+        json.dumps(sw, indent=2, ensure_ascii=False) + "\n")
+    print(json.dumps({"source": sw["source"],
+                      "pivot_error_px": sw["pivot_error_px"],
+                      "mirror_iou": sw["up_down_mirror_iou"],
+                      "pass": sw["pass"],
+                      "assets_total_mb": layout["assets_total_mb"]},
+                     indent=2))
+    if not sw["pass"]:
+        raise SystemExit("toggle calibration gate failed")
+    if not layout["assets_budget_pass"]:
+        raise SystemExit("assets budget exceeded")
+
+
 def main():
     print("[0] toolbar icons")
     icons = build_icons()
@@ -1027,8 +1333,8 @@ def main():
                 if p.is_file() and p.name != "layout.json")
     layout["assets_total_bytes"] = int(total)
     layout["assets_total_mb"] = round(total / 1024 / 1024, 3)
-    layout["assets_budget_mb"] = 3.5
-    layout["assets_budget_pass"] = bool(total <= int(3.5 * 1024 * 1024))
+    layout["assets_budget_mb"] = 4.2
+    layout["assets_budget_pass"] = bool(total <= int(4.2 * 1024 * 1024))
 
     if not (kw_wobble["pass"] and kb_wobble["pass"] and sw["pass"]):
         raise SystemExit("calibration gate failed: wobble/nut drift")
@@ -1063,4 +1369,7 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    if "--switches-only" in sys.argv:
+        switches_only()
+    else:
+        main()

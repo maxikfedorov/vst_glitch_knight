@@ -320,6 +320,8 @@ void PresetManager::loadPreset (int index)
     if (index < factoryCount)
     {
         applyFactory (factory[(size_t) index]);
+        if (onPresetLoaded != nullptr)
+            onPresetLoaded();
         return;
     }
 
@@ -345,6 +347,9 @@ void PresetManager::loadPreset (int index)
     {
         applyApvtsState (tree);
     }
+
+    if (onPresetLoaded != nullptr)
+        onPresetLoaded();
 }
 
 void PresetManager::loadNext()

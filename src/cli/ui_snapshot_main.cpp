@@ -153,6 +153,52 @@ int main (int argc, char** argv)
         editor->snapAnimationsForSnapshot();
     };
 
+    if (argc > 2 && juce::String (argv[2]) == "--toggle-strip")
+    {
+        resetDefaultState();
+        editor->setForceReadoutsForSnapshot (false);
+        editor->setMetersForSnapshot (-10.0f, -6.0f);
+
+        const int positions[3] = { 0, 1, 2 };
+        const char* posName[3] = { "constant", "tail", "strike" };
+        for (int i = 0; i < 3; ++i)
+        {
+            editor->setInstinctForSnapshot (positions[i]);
+            editor->updateIndicatorsForSnapshot();
+            editor->snapAnimationsForSnapshot();
+            if (! render (*editor, outDir.getChildFile (
+                    juce::String ("toggle_strip_pos_") + posName[i] + "_100.png")))
+                return 2;
+            if (! editor->saveInstinctProbe (outDir.getChildFile (
+                    juce::String ("toggle_zoom_pos_") + posName[i] + "_300.png"), 3.0f))
+                return 2;
+        }
+
+        const float anims[5] = { -1.0f, -0.55f, 0.0f, 0.55f, 1.0f };
+        const char* animName[5] = { "m1.00", "m0.55", "p0.00", "p0.55", "p1.00" };
+        for (int i = 0; i < 5; ++i)
+        {
+            editor->setInstinctAnimationForSnapshot (anims[i]);
+            editor->updateIndicatorsForSnapshot();
+            if (! render (*editor, outDir.getChildFile (
+                    juce::String ("toggle_strip_anim_") + animName[i] + "_100.png")))
+                return 2;
+            if (! editor->saveInstinctProbe (outDir.getChildFile (
+                    juce::String ("toggle_zoom_anim_") + animName[i] + "_300.png"), 3.0f))
+                return 2;
+        }
+
+        // Base-only reference for the numeric motion audit.
+        editor->setInstinctAnimationForSnapshot (0.0f);
+        editor->setInstinctLeverHiddenForSnapshot (true);
+        if (! editor->saveInstinctProbe (
+                outDir.getChildFile ("toggle_zoom_baseonly_300.png"), 3.0f))
+            return 2;
+        editor->setInstinctLeverHiddenForSnapshot (false);
+        editor->setInstinctForSnapshot (1);
+        return 0;
+    }
+
     if (argc > 2 && juce::String (argv[2]) == "--iter-5b")
     {
         resetDefaultState();

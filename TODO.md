@@ -383,6 +383,26 @@
 - [x] `CHANGELOG.md` `[1.1.0] - 2026-12-06`, отчёт `iter_7_report.md`,
       коммит и тег `v1.1.0`.
 
+## Итерация 8 — Кинематический тумблер `INSTINCT`
+
+### 8 — Toggle v2 (в работе)
+- [x] `user/assets/sw_toggle_sheet.jpg` (2×2, 2048²) → 4 спрайта `256×256`:
+      `sw_base.png`, `sw_lever_up.png`, `sw_lever_center.png`,
+      `sw_lever_down.png` (border flood-fill + `binary_fill_holes`,
+      1 px edge erode, `holes == 0`).
+- [x] Единый масштаб рычагов `0.1549`, шарнир каждого в `(128,128)`,
+      запас до краёв `12 px`; гайка `r_out = 78`.
+- [x] `sw_lever_down` переосвещён сверху-слева (источник BR был инвертирован
+      по вертикали): `+12 %` верх / `−12 %` низ, `top_lit_consistency`.
+- [x] `ToggleSwitch3Way`: база + живая тень + кинематический рычаг,
+      пружина 60 Гц (~110 мс соседняя / ~150 мс полная), 0 % CPU в покое.
+- [x] `gk_ui_snapshot --toggle-strip`: 3 позиции + 5 фаз + 3× кропы + base-only.
+- [x] `src/scripts/validate_toggle.py`: extraction/holes, pivots, motion,
+      assets, UTF-8, Undo, DSP smoke, CPU; коллаж для Заказчика.
+- [x] `docs/images/ui_front_panel.webp` пересобран (1440×1080 RGB, 338 KB).
+- [x] Windows Release + system-deploy, `dist/` артефакты.
+- [x] Отчёт `docs/reports/iter_toggle_report.md`, коммит `feat(ui)`.
+
 ---
 
 ## Сквозной бэклог (кандидаты после MVP)
