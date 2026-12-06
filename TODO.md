@@ -315,12 +315,14 @@
       143 ROI legibility, `125` multi-SR/block/mode fuzz, `53/53` dead-control.
 - [x] 3C 14/14 и Dead-Control 53/53; пиксельные baseline 4C заменены
       air/legibility-гейтами 6A; ассеты `3.266 MB`, `0` новых растров.
+- [x] Tab V: ячейки `SIGNAL ORDER` `36 px`, окно ноты `36 px`,
+      drag вверх/вниз `12 px/полутон`, воздух до бейджа `MIDI` `6 px`.
 - [x] Windows x64 собран: 0 MinGW DLL, 3 экспорта, MD5
-      `80acc0032229b50334c391d03437d5c4`.
+      `3d1a7717fb38ad2d790878acf6ffecf4`.
 - [x] Отчёт `docs/reports/iter_6A_report.md`, коллаж и метрики;
       коммиты `c0cece6`, `8da2031`.
-- [x] System-deploy выполнен в `Program Files`, MD5
-      `80acc0032229b50334c391d03437d5c4` сверен, per-user дубля нет.
+- [x] System-deploy предыдущей сборки (`80acc003…`) выполнен; финальная
+      `3d1a7717…` ожидает просмотра окон Tab V и разрешения.
 - [ ] Приёмка 6A в Ableton Live перед 6B (NSIS/README).
 
 ## Итерация 6 — Релиз и упаковка

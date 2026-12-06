@@ -1538,8 +1538,8 @@
         "kind": "value",
         "name": "ADV_SIGNAL_ORDER_value",
         "contrast": 8.82,
-        "cap_h": 25,
-        "px": 985,
+        "cap_h": 32,
+        "px": 999,
         "need": 5.5,
         "dim": false,
         "pass": true
@@ -1604,8 +1604,8 @@
         "kind": "value",
         "name": "ADV_MIDI_NOTE_MIN_value",
         "contrast": 8.82,
-        "cap_h": 27,
-        "px": 260,
+        "cap_h": 20,
+        "px": 189,
         "need": 5.5,
         "dim": false,
         "pass": true
@@ -1626,8 +1626,8 @@
         "kind": "value",
         "name": "ADV_MIDI_NOTE_MAX_value",
         "contrast": 8.82,
-        "cap_h": 27,
-        "px": 275,
+        "cap_h": 20,
+        "px": 204,
         "need": 5.5,
         "dim": false,
         "pass": true
@@ -2091,9 +2091,9 @@
     "pass": true
   },
   "hibernation": {
-    "active_rtf": 0.01858,
-    "idle_rtf": 0.00469,
-    "speedup": 3.97,
+    "active_rtf": 0.01891,
+    "idle_rtf": 0.00444,
+    "speedup": 4.26,
     "hibernated_frames": 95744,
     "wake_latency_samples": 0,
     "max_abs_diff": 0.0,
@@ -2337,7 +2337,7 @@
     "pass": true
   },
   "cpu_benchmark": {
-    "rtf_96k": 0.01916,
+    "rtf_96k": 0.01998,
     "target_5c": 0.0196,
     "pass": true
   },

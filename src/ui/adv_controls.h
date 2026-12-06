@@ -114,18 +114,25 @@ public:
 
     void paint (juce::Graphics&) override;
     void mouseDown (const juce::MouseEvent&) override;
+    void mouseDrag (const juce::MouseEvent&) override;
+    void mouseUp (const juce::MouseEvent&) override;
     void mouseWheelMove (const juce::MouseEvent&, const juce::MouseWheelDetails&) override;
     void setDesignScale (float s) { scale = s; repaint(); }
     void refreshFromState() { repaint(); }
 
 private:
     void step (int delta);
+    void setValue (int next, bool complete);
     juce::AudioProcessorValueTreeState& apvts;
     MidiCcRouter& router;
     AdvControlSpec spec;
     juce::RangedAudioParameter* param = nullptr;
     juce::ParameterAttachment attachment;
     int value = 60;
+    int dragStartValue = 60;
+    float dragStartY = 0.0f;
+    bool dragging = false;
+    bool didDrag = false;
     float scale = 1.0f;
     int paramIndex = -1;
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (AdvNoteStepper)

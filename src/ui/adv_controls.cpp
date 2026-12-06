@@ -531,8 +531,8 @@ void AdvNoteStepper::paint (juce::Graphics& g)
     auto r = getLocalBounds().toFloat();
     const float s = scale;
     drawCard (g, r, s);
-    auto box = r.withTrimmedLeft (12.0f * s).withTrimmedRight (12.0f * s)
-                  .withY (r.getY() + 10.0f * s).withHeight (29.0f * s);
+    auto box = r.withTrimmedLeft (8.0f * s).withTrimmedRight (8.0f * s)
+                  .withY (r.getY() + 20.0f * s).withHeight (36.0f * s);
     g.setColour (juce::Colour (0xff1d1913));
     g.fillRoundedRectangle (box, 4.0f * s);
     g.setColour (theme::gold().withAlpha (0.65f));
@@ -545,19 +545,19 @@ void AdvNoteStepper::paint (juce::Graphics& g)
 
     juce::Path up, down;
     const float x = box.getRight() - 10.0f * s;
-    up.startNewSubPath (x - 4.0f * s, box.getY() + 16.0f * s);
-    up.lineTo (x, box.getY() + 10.5f * s);
-    up.lineTo (x + 4.0f * s, box.getY() + 16.0f * s);
-    down.startNewSubPath (x - 4.0f * s, box.getBottom() - 16.0f * s);
-    down.lineTo (x, box.getBottom() - 10.5f * s);
-    down.lineTo (x + 4.0f * s, box.getBottom() - 16.0f * s);
+    up.startNewSubPath (x - 4.0f * s, box.getY() + 15.0f * s);
+    up.lineTo (x, box.getY() + 9.0f * s);
+    up.lineTo (x + 4.0f * s, box.getY() + 15.0f * s);
+    down.startNewSubPath (x - 4.0f * s, box.getBottom() - 15.0f * s);
+    down.lineTo (x, box.getBottom() - 9.0f * s);
+    down.lineTo (x + 4.0f * s, box.getBottom() - 15.0f * s);
     g.setColour (theme::gold());
     g.strokePath (up, juce::PathStrokeType (1.3f * s));
     g.strokePath (down, juce::PathStrokeType (1.3f * s));
 
     g.setFont (theme::boldFont (juce::jmax (11.5f, 11.5f * s)));
     g.setColour (juce::Colour (0xffe8d8b8));
-    g.drawFittedText (spec.label, (int) r.getX(), (int) (r.getY() + 51.0f * s),
+    g.drawFittedText (spec.label, (int) r.getX(), (int) (r.getY() + 59.0f * s),
                       (int) r.getWidth(), (int) (12.0f * s),
                       juce::Justification::centred, 1, 0.90f);
 
@@ -572,12 +572,23 @@ void AdvNoteStepper::paint (juce::Graphics& g)
                     router.getCcForParam (paramIndex) >= 0, s);
 }
 
+void AdvNoteStepper::setValue (int next, bool complete)
+{
+    if (param == nullptr)
+        return;
+    const int clamped = juce::jlimit (0, 127, next);
+    if (complete)
+        attachment.setValueAsCompleteGesture ((float) clamped);
+    else
+        attachment.setValueAsPartOfGesture ((float) clamped);
+    repaint();
+}
+
 void AdvNoteStepper::step (int delta)
 {
     if (param == nullptr)
         return;
-    const int next = juce::jlimit (0, 127, value + delta);
-    attachment.setValueAsCompleteGesture ((float) next);
+    setValue (value + delta, true);
     apvts.copyState();
 }
 
@@ -591,7 +602,35 @@ void AdvNoteStepper::mouseDown (const juce::MouseEvent& e)
         repaint();
         return;
     }
-    step (e.y < getHeight() / 2 ? 1 : -1);
+    dragging = true;
+    didDrag = false;
+    dragStartY = e.position.y;
+    dragStartValue = value;
+    attachment.beginGesture();
+}
+
+void AdvNoteStepper::mouseDrag (const juce::MouseEvent& e)
+{
+    if (! dragging)
+        return;
+    const float dy = dragStartY - e.position.y;
+    const int steps = (int) std::lround (dy / (12.0f * juce::jmax (0.7f, scale)));
+    if (steps != 0)
+        didDrag = true;
+    if (didDrag)
+        setValue (dragStartValue + steps, false);
+}
+
+void AdvNoteStepper::mouseUp (const juce::MouseEvent&)
+{
+    if (! dragging)
+        return;
+    if (! didDrag)
+        setValue (value + (dragStartY < (float) getHeight() * 0.5f ? 1 : -1), false);
+    attachment.endGesture();
+    apvts.copyState();
+    dragging = false;
+    didDrag = false;
 }
 
 void AdvNoteStepper::mouseWheelMove (const juce::MouseEvent&,
@@ -629,7 +668,7 @@ void AdvSegmented::paint (juce::Graphics& g)
     const float s = scale;
     drawCard (g, r, s);
     auto box = r.withTrimmedLeft (9.0f * s).withTrimmedRight (9.0f * s)
-                  .withY (r.getY() + 10.0f * s).withHeight (29.0f * s);
+                  .withY (r.getY() + 10.0f * s).withHeight (36.0f * s);
     const float mid = box.getCentreX();
     g.setColour (juce::Colour (0xff1d1913));
     g.fillRoundedRectangle (box, 4.0f * s);
@@ -648,7 +687,7 @@ void AdvSegmented::paint (juce::Graphics& g)
         g.setColour (i == value ? theme::activeText() : juce::Colour (0xffcbb996));
         auto half = i == 0 ? box.withWidth (box.getWidth() * 0.5f)
                            : box.withTrimmedLeft (box.getWidth() * 0.5f);
-        auto hbox = half.reduced (2.0f * s, 1.0f * s);
+        auto hbox = half.reduced (2.0f * s, 3.0f * s);
         g.drawFittedText (spec.choices[i].replace (arrow, "\n"), (int) hbox.getX(),
                           (int) hbox.getY(), (int) hbox.getWidth(),
                           (int) hbox.getHeight(), juce::Justification::centred, 2, 0.88f);
@@ -656,7 +695,7 @@ void AdvSegmented::paint (juce::Graphics& g)
 
     g.setFont (theme::boldFont (juce::jmax (11.5f, 11.5f * s)));
     g.setColour (juce::Colour (0xffe8d8b8));
-    g.drawFittedText (spec.label, (int) r.getX(), (int) (r.getY() + 51.0f * s),
+    g.drawFittedText (spec.label, (int) r.getX(), (int) (r.getY() + 56.0f * s),
                       (int) r.getWidth(), (int) (12.0f * s),
                       juce::Justification::centred, 1, 0.90f);
 

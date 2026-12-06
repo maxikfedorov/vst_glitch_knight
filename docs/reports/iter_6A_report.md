@@ -17,7 +17,9 @@ Top System Bar перебалансирован под `960×48`: логотип
 `TooltipWindow` стал non-opaque, а `drawTooltip` рисует только скруглённую
 карточку. Карточки Advanced получили вертикальный воздух и центрирование: ручка Ø32,
 `13 px` сверху, `11 px` до подписи, `11 px` снизу; подпись/значение стоят
-оптически по центру ячейки. Инфо-карточки
+оптически по центру ячейки. В Tab V `SIGNAL ORDER` ячейки выросли до
+`36 px` (подпись `y+56`), а окно ноты — до `36 px` с отступом `6 px` от
+бейджа `MIDI`; добавлен drag вверх/вниз по `12 px` на полутон. Инфо-карточки
 центрированы по вертикали и показывают живые значения. Свитки получили
 `13 px` верхнего отступа и `12 px` до контента.
 
@@ -53,10 +55,10 @@ DSP: добавлен `fastTanh` (Padé `[7/6]`, ошибка `9.61e-5`) в го
 
 **Итого: 21/21 гейтов 6A PASS.**
 
-Windows x64 собран: VST3 `11 868 711 B`, Standalone `11 820 632 B`,
-0 MinGW DLL, 3 экспорта, MD5 `80acc0032229b50334c391d03437d5c4`.
-System-deploy в `C:\Program Files\Common Files\VST3\GlitchKnight.vst3`
-выполнен, MD5 источника и цели совпал; per-user дубля нет.
+Windows x64 собран: VST3 `11 869 223 B`, Standalone `11 821 144 B`,
+0 MinGW DLL, 3 экспорта, MD5 `3d1a7717fb38ad2d790878acf6ffecf4`.
+System-deploy предыдущей сборки (`80acc003…`) выполнен; финальная сборка
+`3d1a7717…` **ожидает просмотра и отдельного разрешения на деплой**.
 
 ---
 
@@ -219,11 +221,11 @@ Zero-Point Law), `CombResonator`, `TemporalCore` feedback и `SafetyLimiter`.
 | `assets/` | `3 424 352 B = 3.266 MB` |
 | Растров | `14 / 3 214 713 B` |
 | Новых растровых байт | `0` |
-| VST3 / Standalone | `11 868 711 B` / `11 820 632 B` |
+| VST3 / Standalone | `11 869 223 B` / `11 821 144 B` |
 | MinGW DLL | `0` |
 | Экспорты | `GetPluginFactory`, `InitDll`, `ExitDll` |
-| MD5 | `80acc0032229b50334c391d03437d5c4` |
-| System deploy | `C:\Program Files\Common Files\VST3\GlitchKnight.vst3`, MD5 OK |
+| MD5 (final 6A build) | `3d1a7717fb38ad2d790878acf6ffecf4` |
+| System deploy | предыдущая сборка `80acc003…` установлена; финальная `3d1a7717…` ждёт разрешения |
 | Per-user duplicate | отсутствует |
 
 ### 3.7 Артефакты
@@ -235,6 +237,8 @@ Zero-Point Law), `CombResonator`, `TemporalCore` feedback и `SafetyLimiter`.
 - `ui_6a_tab4_unlinked_100.png`, `ui_6a_tab2_scale_150.png`
 - `presets_6a.json`, `ui_6a_metrics.json`, `top_bar_2x.png`
 - `visual_summary_collage.png` (Top Bar 2×, Tab I–IV, «До 5C / После 6A»)
+- `ui_6a_review_signal_order_3x.png`, `ui_6a_review_midi_tracking_2x.png`,
+  `ui_6a_review_combined.png` (отдельные окна Tab V для приёмки)
 
 ---
 
@@ -258,8 +262,9 @@ Zero-Point Law), `CombResonator`, `TemporalCore` feedback и `SafetyLimiter`.
    отдельный прогон 3C даёт `max_rtf_96k = 0.02197`, `14/14`.
 6. **Top Bar 28 px.** Кнопки сохранены `28 px`, чтобы не ломать контракт
    `layout.json`; крупнее стали иконки и шрифты, а не рамки.
-7. **System-deploy.** Выполнен после подтверждения Заказчика: MD5
-   `80acc0032229b50334c391d03437d5c4` совпал, per-user копия отсутствует.
+7. **System-deploy.** Предыдущая сборка установлена после подтверждения
+   (`80acc003…`). Финальная сборка `3d1a7717…` не деплоилась до просмотра
+   отдельных окон Tab V.
 
 ---
 
@@ -269,8 +274,9 @@ Zero-Point Law), `CombResonator`, `TemporalCore` feedback и `SafetyLimiter`.
 Windows-билд готов, но **не задеплоен**.
 
 ### Вопросы к Архитектору
-1. **Деплой:** выполнен в `Program Files`, MD5 `80acc003…` сверен.
-   Подтверждаем установку как финальную для приёмки 6A в Ableton?
+1. **Деплой:** после просмотра `ui_6a_review_signal_order_3x.png` и
+   `ui_6a_review_midi_tracking_2x.png` подтвердить установку финальной
+   сборки `3d1a7717…`.
 2. **Hibernation:** пороги `-96/-100 dBFS` и `2.0 s` утверждаем, или
    поднимаем до Playbook `-110 dBFS` с риском более позднего сна?
 3. **Info-карточки:** состав живых строк (BPF/FB/ORDER/PURGE/CC) принимаем?

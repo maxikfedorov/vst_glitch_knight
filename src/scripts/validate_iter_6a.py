@@ -274,16 +274,18 @@ def gate_air() -> dict:
 # ---------------------------------------------------------------------------
 def card_boxes(c: dict):
     x, y, w, h = (int(c[k]) for k in ("x", "y", "w", "h"))
-    boxes = [("label", (x + 4, y + 51, x + w - 4, y + 63), True)]
     typ = c.get("type")
-    if c["id"] in ("ADV_MIDI_NOTE_MIN", "ADV_MIDI_NOTE_MAX"):
-        boxes.append(("value", (x + 16, y + 12, x + w - 16, y + 39), True))
+    is_stepper = c["id"] in ("ADV_MIDI_NOTE_MIN", "ADV_MIDI_NOTE_MAX")
+    labelY = 59 if is_stepper else (56 if typ == "segmented" else 51)
+    boxes = [("label", (x + 4, y + labelY, x + w - 4, y + labelY + 12), True)]
+    if is_stepper:
+        boxes.append(("value", (x + 10, y + 21, x + w - 10, y + 55), True))
     elif typ in ("knob", "toggle"):
         boxes.append(("value", (x + 4, y + 65, x + w - 4, y + 78), True))
     elif typ == "dropdown":
         boxes.append(("value", (x + 14, y + 12, x + w - 14, y + 37), True))
     elif typ == "segmented":
-        boxes.append(("value", (x + 12, y + 12, x + w - 12, y + 38), True))
+        boxes.append(("value", (x + 12, y + 12, x + w - 12, y + 44), True))
     elif typ == "stepper":
         boxes.append(("value", (x + 16, y + 12, x + w - 16, y + 39), True))
     return boxes
@@ -826,6 +828,22 @@ def build_collage() -> None:
     Image.open(PLOTS / "ui_6a_closed_100.png").convert("RGB") \
         .crop((0, 0, 960, 48)).resize((1920, 96), Image.LANCZOS) \
         .save(PLOTS / "top_bar_2x.png")
+
+    # Dedicated review windows requested for the final UI pass.
+    tab5 = Image.open(PLOTS / "ui_6a_tab5_routing_100.png").convert("RGB")
+    sig = tab5.crop((184, 402, 398, 490))
+    mid = tab5.crop((184, 514, 618, 602))
+    sig.resize((sig.width * 3, sig.height * 3), Image.LANCZOS) \
+        .save(PLOTS / "ui_6a_review_signal_order_3x.png")
+    mid.resize((mid.width * 2, mid.height * 2), Image.LANCZOS) \
+        .save(PLOTS / "ui_6a_review_midi_tracking_2x.png")
+    review = Image.new("RGB", (1920, 1100), (16, 14, 11))
+    rd = ImageDraw.Draw(review)
+    rd.text((18, 10), "6A FINAL UI REVIEW  ·  SIGNAL ORDER / MIDI TRACKING",
+            font=title, fill=(232, 213, 170))
+    review.paste(sig.resize((sig.width * 3, sig.height * 3), Image.LANCZOS), (18, 52))
+    review.paste(mid.resize((mid.width * 2, mid.height * 2), Image.LANCZOS), (18, 340))
+    review.save(PLOTS / "ui_6a_review_combined.png")
 
 
 # ---------------------------------------------------------------------------
