@@ -1,0 +1,501 @@
+{
+  "iteration": "6B",
+  "gates": {
+    "release_version": {
+      "cmake_project": "1.0.0",
+      "plugin_target": "1.0.0",
+      "about_overlay": true,
+      "stale_about": false,
+      "pass": true
+    },
+    "about_snapshot": {
+      "size": [
+        960,
+        720
+      ],
+      "ink_pixels": 1027,
+      "pass": true
+    },
+    "readme_links": {
+      "count": 17,
+      "missing": [],
+      "pass": true
+    },
+    "readme_status": {
+      "stale": [],
+      "missing": [],
+      "pass": true
+    },
+    "webp_showcase": {
+      "rows": [
+        {
+          "file": "ui_front_panel.webp",
+          "exists": true,
+          "mode": "RGB",
+          "format": "WEBP",
+          "size": [
+            1440,
+            1080
+          ],
+          "bytes": 338672,
+          "pass": true
+        },
+        {
+          "file": "ui_advanced_mutator.webp",
+          "exists": true,
+          "mode": "RGB",
+          "format": "WEBP",
+          "size": [
+            1440,
+            1080
+          ],
+          "bytes": 202390,
+          "pass": true
+        },
+        {
+          "file": "ui_advanced_ampprep.webp",
+          "exists": true,
+          "mode": "RGB",
+          "format": "WEBP",
+          "size": [
+            1440,
+            1080
+          ],
+          "bytes": 186782,
+          "pass": true
+        }
+      ],
+      "pass": true
+    },
+    "showcase_states": {
+      "engage_led_rgb": [
+        225.8,
+        179.3,
+        88.3
+      ],
+      "engage_amber": true,
+      "drawer_delta": 96.69,
+      "tab_delta": 7.81,
+      "pass": true
+    },
+    "nsis_audit": {
+      "mui2": true,
+      "x64_reg": true,
+      "admin": true,
+      "vst3_dir": true,
+      "bundle_recursive": true,
+      "preclean": true,
+      "arp_version": true,
+      "arp_publisher": true,
+      "estimated_size": true,
+      "uninstall_vst3": true,
+      "no_pdf_manual": true,
+      "license_page": true,
+      "pass": true
+    },
+    "release_artifacts": {
+      "setup": true,
+      "portable": true,
+      "sums": true,
+      "setup_bytes": 7447350,
+      "portable_bytes": 13835773,
+      "portable_entries": [
+        "Glitch Knight.exe",
+        "GlitchKnight.vst3/",
+        "GlitchKnight.vst3/Contents/",
+        "GlitchKnight.vst3/Contents/x86_64-win/",
+        "GlitchKnight.vst3/Contents/x86_64-win/GlitchKnight.vst3",
+        "INSTALL_PORTABLE.txt",
+        "LICENSE"
+      ],
+      "checksums_ok": true,
+      "zip_ok": true,
+      "pass": true
+    },
+    "gitignore_audit": {
+      "missing_patterns": [],
+      "tracked_leaks": [],
+      "pass": true
+    },
+    "windows_binary": {
+      "vst_bytes": 11869223,
+      "exe_bytes": 12193880,
+      "mingw_dlls": [],
+      "exports": 3,
+      "icon_resource": true,
+      "vst_md5": "034baeb040b2897049c5e873a145fd7d",
+      "pass": true
+    },
+    "deployed_build": {
+      "deployed": true,
+      "md5": "034baeb040b2897049c5e873a145fd7d",
+      "source_md5": "034baeb040b2897049c5e873a145fd7d",
+      "pass": true
+    },
+    "utf8_source_audit": {
+      "count": 0,
+      "pass": true
+    },
+    "presets_audit": {
+      "count": 14,
+      "auto_unlink": true,
+      "pass": true
+    },
+    "preset_audio_sanity": {
+      "rows": [
+        {
+          "index": 0,
+          "peak_dbfs": -8.43,
+          "rms_dbfs": -31.75,
+          "pass": true
+        },
+        {
+          "index": 1,
+          "peak_dbfs": -10.01,
+          "rms_dbfs": -32.76,
+          "pass": true
+        },
+        {
+          "index": 2,
+          "peak_dbfs": -4.36,
+          "rms_dbfs": -31.48,
+          "pass": true
+        },
+        {
+          "index": 3,
+          "peak_dbfs": -5.79,
+          "rms_dbfs": -30.49,
+          "pass": true
+        },
+        {
+          "index": 4,
+          "peak_dbfs": -5.82,
+          "rms_dbfs": -30.5,
+          "pass": true
+        },
+        {
+          "index": 5,
+          "peak_dbfs": -5.47,
+          "rms_dbfs": -29.75,
+          "pass": true
+        },
+        {
+          "index": 6,
+          "peak_dbfs": -3.78,
+          "rms_dbfs": -28.94,
+          "pass": true
+        },
+        {
+          "index": 7,
+          "peak_dbfs": -2.37,
+          "rms_dbfs": -24.34,
+          "pass": true
+        },
+        {
+          "index": 8,
+          "peak_dbfs": -5.3,
+          "rms_dbfs": -29.75,
+          "pass": true
+        },
+        {
+          "index": 9,
+          "peak_dbfs": -2.97,
+          "rms_dbfs": -25.17,
+          "pass": true
+        },
+        {
+          "index": 10,
+          "peak_dbfs": -5.5,
+          "rms_dbfs": -29.6,
+          "pass": true
+        },
+        {
+          "index": 11,
+          "peak_dbfs": -4.28,
+          "rms_dbfs": -29.34,
+          "pass": true
+        },
+        {
+          "index": 12,
+          "peak_dbfs": -3.7,
+          "rms_dbfs": -28.79,
+          "pass": true
+        },
+        {
+          "index": 13,
+          "peak_dbfs": -2.93,
+          "rms_dbfs": -30.89,
+          "pass": true
+        }
+      ],
+      "max_peak_dbfs": -2.37,
+      "pass": true
+    },
+    "fast_tanh": {
+      "max_error": 9.606352636692961e-05,
+      "odd": true,
+      "zero": true,
+      "applied_in_hot_loops": true,
+      "pass": true
+    },
+    "hibernation": {
+      "active_rtf": 0.02302,
+      "idle_rtf": 0.00487,
+      "speedup": 4.73,
+      "hibernated_frames": 95744,
+      "wake_latency_samples": 0,
+      "max_abs_diff": 0.0,
+      "pre_wake_rms": 0.0,
+      "pass": true
+    },
+    "dsp_smoke": {
+      "null": 0.0,
+      "silence_peak": -200.0,
+      "phase_ripple": 0.0035,
+      "pass": true
+    },
+    "multi_sr_block_fuzz": {
+      "runs": 125,
+      "failures": [],
+      "pass": true
+    },
+    "cpu_benchmark": {
+      "rtf_96k": 0.01995,
+      "target_5c": 0.0196,
+      "pass": true
+    },
+    "dead_control_3c": {
+      "gates_pass": 14,
+      "gates_total": 14,
+      "dead_control": {
+        "tests": {
+          "CORE_WRATH": {
+            "delta_rms_db": -29.15,
+            "pass": true
+          },
+          "CORE_DISCORD": {
+            "delta_rms_db": -31.587,
+            "pass": true
+          },
+          "CORE_CLEAVE": {
+            "delta_rms_db": -36.073,
+            "pass": true
+          },
+          "CORE_DECAY": {
+            "delta_rms_db": -40.347,
+            "pass": true
+          },
+          "CORE_PURGE": {
+            "delta_rms_db": -35.529,
+            "pass": true
+          },
+          "CORE_INSTINCT": {
+            "delta_rms_db": -32.631,
+            "pass": true
+          },
+          "CORE_ORDER": {
+            "delta_rms_db": -37.04,
+            "pass": true
+          },
+          "CORE_ENGAGE": {
+            "delta_rms_db": -32.8,
+            "pass": true
+          },
+          "CORE_SIEGE": {
+            "delta_rms_db": -38.527,
+            "pass": true
+          },
+          "SYS_MIX": {
+            "delta_rms_db": -32.826,
+            "pass": true
+          },
+          "SYS_OUTPUT": {
+            "delta_rms_db": -20.897,
+            "pass": true
+          },
+          "SYS_MIDI_CHANNEL": {
+            "delta_rms_db": -22.398,
+            "pass": true
+          },
+          "ADV_INPUT_TRIM": {
+            "delta_rms_db": -21.211,
+            "pass": true
+          },
+          "ADV_GATE_ENABLE": {
+            "delta_rms_db": -43.387,
+            "pass": true
+          },
+          "ADV_GATE_THRESHOLD": {
+            "delta_rms_db": -41.738,
+            "pass": true
+          },
+          "ADV_GATE_RELEASE": {
+            "delta_rms_db": -46.189,
+            "pass": true
+          },
+          "ADV_BRAIN_SENS": {
+            "delta_rms_db": -62.365,
+            "pass": true
+          },
+          "ADV_BRAIN_ATTACK": {
+            "delta_rms_db": -54.913,
+            "pass": true
+          },
+          "ADV_BRAIN_RELEASE": {
+            "delta_rms_db": -58.171,
+            "pass": true
+          },
+          "ADV_BRAIN_BPF_LO": {
+            "delta_rms_db": -75.643,
+            "pass": true
+          },
+          "ADV_BRAIN_BPF_HI": {
+            "delta_rms_db": -87.978,
+            "pass": true
+          },
+          "ADV_BRAIN_MIDI": {
+            "delta_rms_db": -59.172,
+            "pass": true
+          },
+          "ADV_SIEGE_LATCH": {
+            "delta_rms_db": -36.539,
+            "pass": true
+          },
+          "ADV_BPM_SYNC": {
+            "delta_rms_db": -38.748,
+            "pass": true
+          },
+          "ADV_CLEAVE_DIV": {
+            "delta_rms_db": -34.246,
+            "pass": true
+          },
+          "ADV_XFADE_MS": {
+            "delta_rms_db": -40.894,
+            "pass": true
+          },
+          "ADV_ZC_SNAP": {
+            "delta_rms_db": -43.547,
+            "pass": true
+          },
+          "ADV_DRIFT_SHAPE": {
+            "delta_rms_db": -40.635,
+            "pass": true
+          },
+          "ADV_THRU_DUCK": {
+            "delta_rms_db": -32.962,
+            "pass": true
+          },
+          "ADV_TEMPORAL_FB": {
+            "delta_rms_db": -40.398,
+            "pass": true
+          },
+          "ADV_DRIFT_CENTS": {
+            "delta_rms_db": -40.744,
+            "pass": true
+          },
+          "ADV_PITCH_MIX": {
+            "delta_rms_db": -32.154,
+            "pass": true
+          },
+          "ADV_PITCH_SMOOTH": {
+            "delta_rms_db": -32.188,
+            "pass": true
+          },
+          "ADV_PITCH_MICRO": {
+            "delta_rms_db": -32.742,
+            "pass": true
+          },
+          "ADV_COMB_DELAY": {
+            "delta_rms_db": -42.013,
+            "pass": true
+          },
+          "ADV_COMB_FEEDBACK": {
+            "delta_rms_db": -39.589,
+            "pass": true
+          },
+          "ADV_RING_FS_MORPH": {
+            "delta_rms_db": -28.951,
+            "pass": true
+          },
+          "ADV_BIT_DEPTH": {
+            "delta_rms_db": -38.757,
+            "pass": true
+          },
+          "ADV_SR_REDUCE": {
+            "delta_rms_db": -31.728,
+            "pass": true
+          },
+          "ADV_CRUSH_MIX": {
+            "delta_rms_db": -33.333,
+            "pass": true
+          },
+          "ADV_MIDI_PITCH_FOLLOW": {
+            "delta_rms_db": -22.398,
+            "pass": true
+          },
+          "ADV_HPF_MANUAL": {
+            "delta_rms_db": -34.216,
+            "pass": true
+          },
+          "ADV_LPF_MANUAL": {
+            "delta_rms_db": -48.157,
+            "pass": true
+          },
+          "ADV_MID_FREQ": {
+            "delta_rms_db": -42.55,
+            "pass": true
+          },
+          "ADV_MID_GAIN": {
+            "delta_rms_db": -50.881,
+            "pass": true
+          },
+          "ADV_PICK_BLEND": {
+            "delta_rms_db": -55.92,
+            "pass": true
+          },
+          "ADV_PRE_SAT_DRIVE": {
+            "delta_rms_db": -22.318,
+            "pass": true
+          },
+          "ADV_PURGE_LINK": {
+            "delta_rms_db": -40.026,
+            "pass": true
+          },
+          "ADV_SIGNAL_ORDER": {
+            "delta_rms_db": -45.948,
+            "pass": true
+          },
+          "ADV_STEREO_SPREAD": {
+            "delta_rms_db": -33.943,
+            "pass": true
+          },
+          "ADV_MIDI_NOTE_MIN": {
+            "delta_rms_db": -22.398,
+            "pass": true
+          },
+          "ADV_MIDI_NOTE_MAX": {
+            "delta_rms_db": -22.398,
+            "pass": true
+          },
+          "ADV_PITCHBEND_RANGE": {
+            "delta_rms_db": -22.639,
+            "pass": true
+          }
+        },
+        "passed": 53,
+        "total": 53,
+        "pass": true
+      },
+      "attempts": 1,
+      "pass": true
+    },
+    "assets_budget": {
+      "bytes": 3424352,
+      "mb": 3.266,
+      "raster_count": 14,
+      "raster_bytes": 3214713,
+      "pass": true
+    }
+  },
+  "overall": true
+}

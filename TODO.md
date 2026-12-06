@@ -7,7 +7,7 @@
 
 ---
 
-## Итерация 1A — RFC / аудит окружения / EDA (текущая)
+## Итерация 1A — RFC / аудит окружения / EDA
 - [x] Аудит WSL2, нативного тулчейна и MinGW-w64 posix.
 - [x] Проверка Wine, NSIS, PowerShell, Windows per-user VST3 пути.
 - [x] Изолированный `.venv`, `requirements.txt`, `bootstrap_env.sh`, `.gitignore`.
@@ -324,14 +324,40 @@
       коммиты `c0cece6`, `8da2031`, `5846da9`, `5dfd5dc`.
 - [x] System-deploy финальной сборки `962a87e2…` выполнен, MD5 сверен,
       per-user дубля нет.
-- [ ] Приёмка 6A в Ableton Live перед 6B (NSIS/README).
+- [x] Приёмка 6A в Ableton Live перед 6B (NSIS/README).
 
-## Итерация 6 — Релиз и упаковка
-- [ ] NSIS installer (x64), Standalone + ярлык, uninstaller, per-user/system deploy.
-- [ ] `moduleinfo.json` и финальная проверка в Ableton Live.
-- [ ] Portable ZIP + `SHA256SUMS.txt`, `CHANGELOG.md`, аннотированный тег `v1.0.0`.
-- [ ] `README.md` (EN, витрина), `LICENSE` (GPLv3).
-- [ ] Финальный прогон полной матрицы автотестов и отчёт `iter_6_report.md`.
+## Итерация 6B — Релизная упаковка v1.0.0
+
+### 6B — Release v1.0.0 (закрыта)
+- [x] Версия `1.0.0`: `CMakeLists.txt` (`project` + `juce_add_plugin VERSION`),
+      `AboutOverlay` (`v1.0.0`), `docs/MANIFEST.md` и `TODO.md`.
+- [x] `dev/debug`-аудит: 0 `DBG(...)`, 0 dev-оверлеев, 0 временных логов в UI.
+- [x] Windows Standalone получил нативную иконку рыцаря через `.rc` +
+      `windres` (`.rsrc` присутствует в `.exe`).
+- [x] Linux Release и Windows x64 Release собраны с `-O3 -fno-math-errno
+      -ffp-contract=fast`, без `-mavx2`/`-march=native`.
+- [x] `objdump`: 0 MinGW DLL, экспорты `GetPluginFactory`/`InitDll`/`ExitDll`,
+      3/3; `strip --strip-unneeded` применён.
+- [x] Регрессия v1.0.0: Null `0.0`, Silence `< -120 dBFS`, Phase `< 0.5 dB`,
+      hibernation `>= 3×`, CPU RTF `< 0.025`, 14/14 пресетов, UTF-8, ассеты.
+- [x] Три релизных скриншота `150 %` (`1440×1080`) в TrueColor WebP
+      (`docs/images/ui_*.webp`), каждый `< 350 KB`; коллаж
+      `docs/reports/iter_6B_plots/release_ui_showcase_collage.png`.
+- [x] `README.md`: реальные UI-скриншоты, бейдж `v1.0.0 · released`,
+      факты 53/14/Zero-Idle/0 MinGW DLL, 0 битых относительных ссылок,
+      0 устаревших `TODO`/`Coming soon`.
+- [x] `installer/glitch_knight_installer.nsi`: MUI2, x64/admin, полный VST3
+      бандл в `Common Files\VST3`, Standalone + ярлык + `Uninstall.exe`,
+      Add/Remove `DisplayVersion 1.0.0`, `Publisher Fedorov Audio`,
+      `EstimatedSize`; без фиктивного PDF-мануала.
+- [x] `src/scripts/build_release_artifacts.sh`: Setup.exe, Portable.zip,
+      `SHA256SUMS.txt` (`sha256sum -c` PASS), `dist/` в `.gitignore`.
+- [x] `src/scripts/validate_iter_6b.py`: релизные гейты + регрессия.
+- [x] System-deploy `v1.0.0`, MD5 сверен, per-user дубля нет.
+- [x] `CHANGELOG.md` `[1.0.0] - 2026-12-06`, отчёт
+      `docs/reports/iter_6B_report.md`.
+- [x] Финальный коммит `release(v1.0.0): ...` и тег `v1.0.0`.
+- [x] Релиз `v1.0.0` закрыт.
 
 ---
 

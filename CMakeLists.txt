@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.22)
-project(GlitchKnight VERSION 0.1.0 LANGUAGES C CXX)
+project(GlitchKnight VERSION 1.0.0 LANGUAGES C CXX)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -119,6 +119,7 @@ target_link_libraries(gk_ui PUBLIC
 if(CMAKE_CROSSCOMPILING OR WIN32)
     juce_add_plugin(GlitchKnight
         FORMATS VST3 Standalone
+        VERSION 1.0.0
         PRODUCT_NAME "Glitch Knight"
         COMPANY_NAME "FEDOROV"
         BUNDLE_ID "com.fedorov.glitchknight"
@@ -142,6 +143,16 @@ if(CMAKE_CROSSCOMPILING OR WIN32)
     )
 
     if(CMAKE_CROSSCOMPILING)
+        # Native Windows icon for the Standalone executable. The .ico path is
+        # baked in as an absolute path because windres resolves relative paths
+        # against the build directory, not the source tree.
+        configure_file(
+            "${CMAKE_CURRENT_SOURCE_DIR}/src/resources/glitch_knight_app.rc.in"
+            "${CMAKE_CURRENT_BINARY_DIR}/glitch_knight_app.rc"
+            @ONLY)
+        target_sources(GlitchKnight_Standalone PRIVATE
+            "${CMAKE_CURRENT_BINARY_DIR}/glitch_knight_app.rc")
+
         find_program(MINGW_STRIP x86_64-w64-mingw32-strip REQUIRED)
         add_custom_command(TARGET GlitchKnight_VST3 POST_BUILD
             COMMAND ${MINGW_STRIP} --strip-unneeded "$<TARGET_FILE:GlitchKnight_VST3>"

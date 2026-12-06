@@ -13,7 +13,9 @@
 [![C++20 / JUCE 7](https://img.shields.io/badge/C%2B%2B20-JUCE%207.0.12-C9A24B?style=flat-square)](#engineering--dsp-highlights)
 [![License: GPLv3](https://img.shields.io/badge/license-GPLv3-D8C7A4?style=flat-square)](LICENSE)
 [![Zero-Latency Pre-Amp](https://img.shields.io/badge/latency-zero--latency%20pre--amp-9E2A2B?style=flat-square)](#engineering--dsp-highlights)
-[![Status](https://img.shields.io/badge/status-in%20development%20%C2%B7%20v1.0.0--rc-C9A24B?style=flat-square)](#project-status)
+[![Status](https://img.shields.io/badge/status-v1.0.0%20%C2%B7%20released-9E2A2B?style=flat-square)](#project-status)
+[![Parameters](https://img.shields.io/badge/parameters-53-C9A24B?style=flat-square)](#engineering--dsp-highlights)
+[![Presets](https://img.shields.io/badge/factory%20presets-14-0F1115?style=flat-square)](#project-status)
 
 **Philosophy** · [Why Pre-Amp?](#why-pre-amp) · [Sound Scenarios](#six-signature-scenarios) · [The Five Orders](#the-five-orders-mode--control-reference) · [Controls](#face-controls) · [Architecture](#engineering--dsp-highlights) · [Build & Install](#installation--building-from-source)
 
@@ -23,13 +25,19 @@
 
 ## Project status
 
-> **Glitch Knight is in active development toward `v1.0.0`.**
-> The DSP foundation — input conditioning, the DI-Brain detector, the `SIEGE`
-> temporal core and the `PURGE` amp-prep stage — is implemented and verified by
-> the headless test matrix. The five `MODE` archetypes (the *Harmonic Mutator*)
-> and the final Alchemical UI are in progress.
-> **Real plugin screenshots and audio demos will be published with `v1.0.0`.**
-> Nothing below should be read as a promise of a finished release.
+> **Glitch Knight `v1.0.0` — released (2026-12-06).**
+> The DSP foundation, the five `MODE` archetypes (*Harmonic Mutator*), the
+> Alchemical Advanced UI and the release toolchain are complete and verified by
+> the headless test matrix. The Windows x64 build ships as a VST3 + Standalone
+> pair with a signed-off NSIS installer and portable ZIP.
+>
+> - **53** automatable parameters, **14** factory presets, **5** Orders.
+> - **Zero-Idle Hibernation** cuts idle CPU to roughly **1/4** (`~3.97×`
+>   speed-up) with a zero-sample wake latency.
+> - Statically linked MinGW build: **0** `libstdc++` / `libgcc` /
+>   `libwinpthread` DLL dependencies.
+> - Full numerical QA: Null Test `0.0`, Silence Sweep `< −120 dBFS`,
+>   `125/125` multi-sample-rate fuzz runs, `14/14` preset peak audit.
 
 ---
 
@@ -90,18 +98,39 @@ instrument of transmutation.
 
 <p align="center"><sub><em>The alchemical signal scroll — the visual key to the five Orders.</em></sub></p>
 
-<!-- SLOT: Real Plugin UI & Alchemical Visualizer screenshots (Iter 4B/5B)
-     Replace this comment with the final front-panel and Advanced-drawer captures
-     once the UI iterations are approved. Suggested files:
-       docs/images/ui_front_panel.png
-       docs/images/ui_advanced_drawer.png
-       docs/images/ui_alchemical_visualizer.png
--->
+<!-- Released UI showcase -->
 
-> **Audio Demos — Coming with v1.0.0.**
-> Every demo will be rendered through the Amp-in-the-Loop proxy (DI → Glitch
-> Knight → high-gain waveshaper + reference 4×12 IR) so what you hear is the
-> pre-amp chain, not a post-FX mock-up.
+### The released instrument
+
+Three unretouched captures from the `v1.0.0` build at `150 %` (`1440 × 1080`):
+the closed front panel, the **III. MUTATOR** scroll and the **IV. AMP-PREP**
+scroll with a live `PURGE` link card.
+
+<img src="docs/images/ui_front_panel.webp" alt="Glitch Knight v1.0.0 front panel: preset 01 I. SCREAM +24 Lead, ENGAGE LED lit, input and output meters showing live signal" width="100%">
+
+<p align="center"><sub><em>The closed relic: preset <code>01 · I. SCREAM — +24 Lead</code>, <code>ENGAGE</code> lit, live <code>IN / OUT</code> meters.</em></sub></p>
+
+<img src="docs/images/ui_advanced_mutator.webp" alt="Glitch Knight Advanced drawer, III. MUTATOR tab, with circular spotlight cut-outs over the macro knobs and SCROLL III showing the SCREAM sigil" width="100%">
+
+<p align="center"><sub><em>Advanced · III. MUTATOR — circular spotlight cut-outs and <code>SCROLL III</code> (SCREAM sigil).</em></sub></p>
+
+<img src="docs/images/ui_advanced_ampprep.webp" alt="Glitch Knight Advanced drawer, IV. AMP-PREP tab, with the PURGE knob spotlit, SCROLL IV frequency response, Pre-Sat stage and a live PURGE LINK ACTIVE card" width="100%">
+
+<p align="center"><sub><em>Advanced · IV. AMP-PREP — spotlight on <code>PURGE</code>, <code>SCROLL IV</code> response + Pre-Sat and the live <code>PURGE LINK ACTIVE</code> card.</em></sub></p>
+
+> **Audio demos.** The six benchmark scenarios below are reproducible offline
+> through the Amp-in-the-Loop proxy (`DI → Glitch Knight → high-gain waveshaper
+> + reference 4×12 IR`). Render any scenario without a DAW:
+>
+> ```bash
+> ./build_linux/gk_cli --in data/test_inputs/di_chug_dropE.wav \
+>   --out data/iter_local/wet_di.wav --param CORE_ORDER=0 --param CORE_DISCORD=17
+> .venv/bin/python src/scripts/reamp_proxy.py \
+>   --in data/iter_local/wet_di.wav --out data/iter_local/reamped.wav
+> ```
+>
+> The repository intentionally keeps no heavy `.wav` files; every demo is one
+> command away and regenerated deterministically from the test inputs.
 
 ---
 
@@ -221,7 +250,6 @@ sand-shelf and 2.2 kHz mid-focus stages of `PURGE`.
 
 1. Download the latest **Windows x64 Setup** or **Portable ZIP** from
    **[GitHub Releases](https://github.com/maxikfedorov/vst_glitch_knight/releases)**.
-   *(Artifacts appear when `v1.0.0` ships; until then, build from source.)*
 2. Run `GlitchKnight_vX.Y.Z_Windows_x64_Setup.exe`. The installer copies the
    VST3 bundle to `C:\Program Files\Common Files\VST3\GlitchKnight.vst3`,
    installs the Standalone app, and registers an uninstaller.
@@ -263,8 +291,8 @@ cmake --build build_win --target GlitchKnight_VST3 GlitchKnight_Standalone -j"$(
 
 ```bash
 # Digital-null check, parameter sweeps and metrics
-./build_linux/gk_cli --input data/test_inputs/di_chug_dropE.wav \
-  --output data/iter_local/wet_di.wav --param CORE_ORDER=II.CYBER
+./build_linux/gk_cli --in data/test_inputs/di_chug_dropE.wav \
+  --out data/iter_local/wet_di.wav --param CORE_ORDER=1
 
 # Regenerate release media from user/media/ (idempotent)
 .venv/bin/python src/scripts/prepare_media_assets.py
@@ -290,5 +318,5 @@ architecture and sound design: **FEDOROV**.
 <div align="center">
   <img src="docs/images/brand_crest.png" alt="House FEDOROV crest" width="120">
   <br>
-  <sub>GLITCH KNIGHT · PRE-AMP DI SIGNAL MUTATOR · IN DEVELOPMENT TOWARD v1.0.0</sub>
+  <sub>GLITCH KNIGHT · PRE-AMP DI SIGNAL MUTATOR · v1.0.0 RELEASED</sub>
 </div>

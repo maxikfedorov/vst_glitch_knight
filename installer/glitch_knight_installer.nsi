@@ -24,6 +24,7 @@ BrandingText "Glitch Knight by FEDOROV"
 
 !include "MUI2.nsh"
 !include "LogicLib.nsh"
+!include "FileFunc.nsh"
 !include "x64.nsh"
 
 ; ---------------------------------------------------------------------------
@@ -38,7 +39,7 @@ BrandingText "Glitch Knight by FEDOROV"
 !endif
 
 !ifndef PUBLISHER
-  !define PUBLISHER "FEDOROV"
+  !define PUBLISHER "Fedorov Audio"
 !endif
 
 !ifndef PRODUCT_URL
@@ -63,7 +64,7 @@ BrandingText "Glitch Knight by FEDOROV"
 
 Name "${PRODUCT_NAME} ${VERSION}"
 OutFile "${OUTFILE}"
-InstallDir "$PROGRAMFILES64\GlitchKnight"
+InstallDir "$PROGRAMFILES64\Fedorov Audio\Glitch Knight"
 InstallDirRegKey HKLM "${REG_APP}" "InstallDir"
 RequestExecutionLevel admin
 ShowInstDetails show
@@ -139,9 +140,17 @@ FunctionEnd
 ; ---------------------------------------------------------------------------
 Section "VST3 plug-in (required)" SEC_VST3
   SectionIn RO
+  DetailPrint "Removing previous VST3 bundle (if any)..."
+  RMDir /r "${VST3_DIR}"
   DetailPrint "Installing VST3 bundle..."
   SetOutPath "${VST3_DIR}"
   File /r "${SRC_VST3}\*.*"
+  ; The build artefact keeps the display name "Glitch Knight.vst3"; the
+  ; installed bundle uses the canonical folder/file name without spaces.
+  ${If} ${FileExists} "${VST3_DIR}\Contents\x86_64-win\Glitch Knight.vst3"
+    Rename "${VST3_DIR}\Contents\x86_64-win\Glitch Knight.vst3" \
+           "${VST3_DIR}\Contents\x86_64-win\GlitchKnight.vst3"
+  ${EndIf}
 SectionEnd
 
 Section "Standalone application" SEC_STANDALONE
@@ -177,10 +186,12 @@ SectionEnd
 Section -Post
   WriteUninstaller "$INSTDIR\Uninstall.exe"
 
+  ${GetSize} "$INSTDIR" "/S=1" $0 $1 $2
+
   WriteRegStr HKLM "${REG_APP}" "InstallDir" "$INSTDIR"
   WriteRegStr HKLM "${REG_APP}" "Version"    "${VERSION}"
 
-  WriteRegStr HKLM "${REG_UNINSTALL}" "DisplayName"     "${PRODUCT_NAME} by ${PUBLISHER}"
+  WriteRegStr HKLM "${REG_UNINSTALL}" "DisplayName"     "${PRODUCT_NAME} by FEDOROV"
   WriteRegStr HKLM "${REG_UNINSTALL}" "DisplayVersion"  "${VERSION}"
   WriteRegStr HKLM "${REG_UNINSTALL}" "Publisher"       "${PUBLISHER}"
   WriteRegStr HKLM "${REG_UNINSTALL}" "URLInfoAbout"    "${PRODUCT_URL}"
@@ -188,6 +199,7 @@ Section -Post
   WriteRegStr HKLM "${REG_UNINSTALL}" "InstallLocation" "$INSTDIR"
   WriteRegStr HKLM "${REG_UNINSTALL}" "UninstallString" '"$INSTDIR\Uninstall.exe"'
   WriteRegStr HKLM "${REG_UNINSTALL}" "QuietUninstallString" '"$INSTDIR\Uninstall.exe" /S'
+  WriteRegDWORD HKLM "${REG_UNINSTALL}" "EstimatedSize" $0
   WriteRegDWORD HKLM "${REG_UNINSTALL}" "NoModify" 1
   WriteRegDWORD HKLM "${REG_UNINSTALL}" "NoRepair" 1
 

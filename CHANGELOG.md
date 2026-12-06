@@ -5,9 +5,58 @@ All notable changes to **Glitch Knight by FEDOROV** are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 and the project adheres to [Semantic Versioning](https://semver.org/).
 
-The first public release will be **`v1.0.0`**. Until then, changes are grouped
-under `[Unreleased]`, with an untagged milestone log for engineering
-transparency.
+The first public release is **`v1.0.0`** (2026-12-06). Earlier engineering
+milestones are kept below as an untagged log for transparency.
+
+## [1.0.0] - 2026-12-06
+
+### Added
+
+- **Five Harmonic Mutator Orders** — `I. SCREAM`, `II. CYBER`, `III. SHARD`,
+  `IV. FORGE`, `V. VEIL` — with a warmed two-slot engine and a linear 20 ms
+  crossfade, so Order changes never click inside a high-gain amp.
+- **BACF-SOLA** dual-head pitch shifter with adaptive 20–60 ms windows,
+  **Niemitalo Hilbert** quadrature frequency shifter, **Thiran**
+  Karplus–Strong loop-delay correction and a **4-envelope SPL-DET** DI-Brain
+  (`STRIKE` / `TAIL` / `ENVELOPE`), level-independent across pickups.
+- **`SIEGE` temporal core** — power-of-two ring buffer, 4-point Lagrange
+  interpolation, 3 ms Hann micro-crossfade, zero-crossing snap, four drift
+  shapes, thru/duck and loop feedback capped below unity.
+- **`PURGE` amp-prep** — sub cut, high-shelf sand cut, 2.2 kHz mid focus,
+  pick-transient return and 2× oversampled Pre-Sat under the Zero-Point Law.
+- **Zero-Idle Hibernation** — enters sleep after 2 s below `−96 dBFS` in and
+  `−100 dBFS` out, flushes state and wakes in 0 samples; idle CPU drops by
+  `~3.97×`.
+- **Advanced Drawer with five tabs** and the **Alchemical Signal Scroll**
+  visualiser; exact 150 % HiDPI capture path and discrete scale presets.
+- **MIDI CC Learn** with per-parameter routing, note range and pitch-bend range.
+- **14 factory presets** covering the six benchmark scenarios, all peaking at
+  or below `−1.5 dBFS`.
+- **Release toolchain:** `src/scripts/build_release_artifacts.sh`,
+  `release_ui_showcase_collage.png`, TrueColor README screenshots, NSIS
+  Modern UI 2 installer with embedded knight icon, Portable ZIP and
+  `SHA256SUMS.txt`.
+
+### Changed
+
+- UI spacing pass: Top System Bar rebalanced to `960×48`, card air
+  `13/11 px`, legibility `143` ROI with a minimum `5.76:1` active contrast.
+- Windows toolchain hardened: `-O3 -fno-math-errno -ffp-contract=fast`,
+  universal SSE2/SSE4.1, static MinGW runtime, 0 `libstdc++` / `libgcc` /
+  `libwinpthread` DLL dependencies, stripped exports verified.
+- Project, plug-in and About overlay versions raised to `1.0.0`.
+
+### Fixed
+
+- `SIGNAL ORDER` cell padding, `NOTE MIN/MAX` vertical drag and A>B copy-flash
+  alignment (`217…268` inside the `216…270` cluster).
+- Tooltip double-render and opaque corners; gate-off legibility raised to
+  `3.68:1` while linked-dim stays `5.18:1`.
+
+### Security
+
+- No iLok, no online activation, no telemetry. Safety Cage (`NaN`/`Inf` flush,
+  denormal guards, DC blockers, `−0.1 dBFS` master ceiling) remains always on.
 
 ## [Unreleased]
 
@@ -74,5 +123,5 @@ Source of truth: `docs/reports/iter_*_report.md`.
 
 ## Release links
 
-- **Latest:** not released yet — the project is preparing `v1.0.0`.
+- **Latest:** [`v1.0.0`](https://github.com/maxikfedorov/vst_glitch_knight/releases/tag/v1.0.0) — 2026-12-06.
 - **Repository:** <https://github.com/maxikfedorov/vst_glitch_knight>

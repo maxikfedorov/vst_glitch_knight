@@ -109,10 +109,13 @@ int main (int argc, char** argv)
     if (argc > 2 && juce::String (argv[2]) == "--presets-audit")
     {
         const auto base = outDir.getFileName();
+        const bool is6b = base.containsIgnoreCase ("6b");
         const bool is6a = base.containsIgnoreCase ("6a");
         const bool is5c = base.containsIgnoreCase ("5c");
         const bool ok = editor->runPresetsAudit (outDir.getChildFile (
-            is6a ? "presets_6a.json" : (is5c ? "presets_5c.json" : "presets_5b.json")));
+            is6b ? "presets_6b.json"
+                 : (is6a ? "presets_6a.json"
+                         : (is5c ? "presets_5c.json" : "presets_5b.json"))));
         return ok ? 0 : 4;
     }
 
@@ -261,6 +264,50 @@ int main (int argc, char** argv)
             return 2;
         editor->setUiScale (1.0f);
         editor->setAdvancedOpenForSnapshot (false);
+        return 0;
+    }
+
+    if (argc > 2 && juce::String (argv[2]) == "--iter-6b")
+    {
+        // Release showcase captures at the native 150 % editor size
+        // (1440 x 1080), plus an About overlay probe at 100 %.
+        resetDefaultState();
+
+        editor->setUiScale (1.5f);
+        editor->setForceReadoutsForSnapshot (false);
+        editor->updateIndicatorsForSnapshot();
+        editor->snapAnimationsForSnapshot();
+        if (! render (*editor, outDir.getChildFile ("ui_6b_front_150.png")))
+            return 2;
+
+        editor->setForceReadoutsForSnapshot (true);
+        editor->setAdvancedTelemetryForSnapshot (0.85f, 0.55f, 0.62f);
+
+        // III. MUTATOR - spotlight cut-outs + SCROLL III (SCREAM sigil).
+        editor->setAdvancedOpenForSnapshot (true);
+        editor->setAdvancedTabForSnapshot (2);
+        editor->setAdvancedLinkForSnapshot (true);
+        editor->updateIndicatorsForSnapshot();
+        editor->snapAnimationsForSnapshot();
+        if (! render (*editor, outDir.getChildFile ("ui_6b_mutator_150.png")))
+            return 2;
+
+        // IV. AMP-PREP - spotlight on PURGE + SCROLL IV (PURGE LINK ACTIVE).
+        editor->setAdvancedTabForSnapshot (3);
+        editor->setAdvancedTelemetryForSnapshot (0.75f, 0.4f, 0.5f);
+        editor->updateIndicatorsForSnapshot();
+        editor->snapAnimationsForSnapshot();
+        if (! render (*editor, outDir.getChildFile ("ui_6b_ampprep_150.png")))
+            return 2;
+
+        // About overlay at 100 %: confirms the v1.0.0 build string.
+        editor->setUiScale (1.0f);
+        editor->setAdvancedOpenForSnapshot (false);
+        editor->setAboutVisibleForSnapshot (true);
+        editor->updateIndicatorsForSnapshot();
+        if (! render (*editor, outDir.getChildFile ("ui_6b_about_100.png")))
+            return 2;
+        editor->setAboutVisibleForSnapshot (false);
         return 0;
     }
 
