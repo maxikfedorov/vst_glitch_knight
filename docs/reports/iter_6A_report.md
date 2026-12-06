@@ -19,7 +19,9 @@ Top System Bar перебалансирован под `960×48`: логотип
 `13 px` сверху, `11 px` до подписи, `11 px` снизу; подпись/значение стоят
 оптически по центру ячейки. В Tab V `SIGNAL ORDER` ячейки выросли до
 `36 px` (подпись `y+56`), а окно ноты — до `36 px` с отступом `6 px` от
-бейджа `MIDI`; добавлен drag вверх/вниз по `12 px` на полутон. Инфо-карточки
+бейджа `MIDI`; добавлен drag вверх/вниз по `12 px` на полутон. Анимация
+копирования `A>B` пересчитана под слоты `A/B = 22 px`: bbox импульса
+`217…268` при кластере `216…270`, искра `18 px`. Инфо-карточки
 центрированы по вертикали и показывают живые значения. Свитки получили
 `13 px` верхнего отступа и `12 px` до контента.
 
@@ -56,10 +58,9 @@ DSP: добавлен `fastTanh` (Padé `[7/6]`, ошибка `9.61e-5`) в го
 **Итого: 21/21 гейтов 6A PASS.**
 
 Windows x64 собран: VST3 `11 869 223 B`, Standalone `11 821 144 B`,
-0 MinGW DLL, 3 экспорта, MD5 `3d1a7717fb38ad2d790878acf6ffecf4`.
-System-deploy финальной сборки в
-`C:\Program Files\Common Files\VST3\GlitchKnight.vst3` выполнен, MD5
-`3d1a7717…` источника и цели совпал; per-user дубля нет.
+0 MinGW DLL, 3 экспорта, MD5 `962a87e2f5f5cd2cca77cf9f51fa3593`.
+System-deploy сборки `3d1a7717…` выполнен; последняя правка анимации A>B
+(`962a87e2…`) собрана и ждёт просмотра/деплоя.
 
 ---
 
@@ -163,6 +164,7 @@ Zero-Point Law), `CombResonator`, `TemporalCore` feedback и `SafetyLimiter`.
 | Scroll title top air | `13 px` (все 5) |
 | Scroll III subtitle→pills | `12 px` |
 | Tooltip readout | `MIX: XX%`, contrast `8.87:1`, один блок |
+| A>B flash bbox | `217…268` внутри `216…270` |
 
 ### 3.2 Legibility (143 ROI)
 
@@ -225,8 +227,8 @@ Zero-Point Law), `CombResonator`, `TemporalCore` feedback и `SafetyLimiter`.
 | VST3 / Standalone | `11 869 223 B` / `11 821 144 B` |
 | MinGW DLL | `0` |
 | Экспорты | `GetPluginFactory`, `InitDll`, `ExitDll` |
-| MD5 (final 6A build) | `3d1a7717fb38ad2d790878acf6ffecf4` |
-| System deploy | финальная сборка `3d1a7717…` установлена, MD5 OK |
+| MD5 (final 6A build) | `962a87e2f5f5cd2cca77cf9f51fa3593` |
+| System deploy | установлена `3d1a7717…`; сборка `962a87e2…` ждёт разрешения |
 | Per-user duplicate | отсутствует |
 
 ### 3.7 Артефакты
@@ -240,6 +242,7 @@ Zero-Point Law), `CombResonator`, `TemporalCore` feedback и `SafetyLimiter`.
 - `visual_summary_collage.png` (Top Bar 2×, Tab I–IV, «До 5C / После 6A»)
 - `ui_6a_review_signal_order_3x.png`, `ui_6a_review_midi_tracking_2x.png`,
   `ui_6a_review_combined.png` (отдельные окна Tab V для приёмки)
+- `ui_6a_review_copy_flash_ab_3x.png`, `ui_6a_review_copy_flash_ba_3x.png`
 
 ---
 
@@ -263,8 +266,9 @@ Zero-Point Law), `CombResonator`, `TemporalCore` feedback и `SafetyLimiter`.
    отдельный прогон 3C даёт `max_rtf_96k = 0.02197`, `14/14`.
 6. **Top Bar 28 px.** Кнопки сохранены `28 px`, чтобы не ломать контракт
    `layout.json`; крупнее стали иконки и шрифты, а не рамки.
-7. **System-deploy.** Финальная сборка `3d1a7717…` установлена после
-   просмотра окон Tab V; MD5 сверен, per-user копия отсутствует.
+7. **System-deploy.** Сборка `3d1a7717…` установлена после просмотра
+   окон Tab V. Сборка `962a87e2…` с правкой анимации A>B ещё не
+   деплоилась.
 
 ---
 
@@ -274,8 +278,8 @@ Zero-Point Law), `CombResonator`, `TemporalCore` feedback и `SafetyLimiter`.
 Windows-билд готов, но **не задеплоен**.
 
 ### Вопросы к Архитектору
-1. **Деплой:** финальная сборка `3d1a7717…` установлена. Подтверждаем её
-   как релизную для приёмки 6A в Ableton?
+1. **Деплой:** после просмотра `ui_6a_review_copy_flash_ab_3x.png` /
+   `ui_6a_review_copy_flash_ba_3x.png` подтвердить установку `962a87e2…`.
 2. **Hibernation:** пороги `-96/-100 dBFS` и `2.0 s` утверждаем, или
    поднимаем до Playbook `-110 dBFS` с риском более позднего сна?
 3. **Info-карточки:** состав живых строк (BPF/FB/ORDER/PURGE/CC) принимаем?

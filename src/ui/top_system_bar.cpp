@@ -877,8 +877,9 @@ void TopSystemBar::drawCopyFlash (juce::Graphics& g)
 
     const auto ab = scaled ("ab");
     const float s = designScale;
-    const float aW = 16.0f * s;
-    const float bW = ab.getWidth() - aW - 10.0f * s;
+    const float cW = 10.0f * s;
+    const float aW = (ab.getWidth() - cW) * 0.5f;
+    const float bW = aW;
     const float ax = ab.getX() + aW * 0.5f;
     const float bx = ab.getRight() - bW * 0.5f;
 
@@ -891,7 +892,7 @@ void TopSystemBar::drawCopyFlash (juce::Graphics& g)
                                x, ab.getCentreY(), juce::Colour (0xfff6d98e).withAlpha (0.0f),
                                x + 14.0f * s, ab.getCentreY(), true);
     g.setGradientFill (glow);
-    g.fillEllipse (juce::Rectangle<float> (28.0f * s, 28.0f * s)
+    g.fillEllipse (juce::Rectangle<float> (18.0f * s, 18.0f * s)
                        .withCentre ({ x, ab.getCentreY() }));
     g.setColour (juce::Colour (0xfff6d98e).withAlpha (0.45f * alpha));
     g.fillRect (juce::Rectangle<float> (1.0f * s, ab.getHeight() * 0.7f)

@@ -297,6 +297,41 @@
       "readout_present": true,
       "pass": true
     },
+    "ab_flash": {
+      "cluster": [
+        216,
+        10,
+        54,
+        28
+      ],
+      "rows": [
+        {
+          "dir": "ab",
+          "px": 1024,
+          "bbox": [
+            217,
+            11,
+            268,
+            36
+          ],
+          "inside_cluster": true,
+          "pass": true
+        },
+        {
+          "dir": "ba",
+          "px": 1025,
+          "bbox": [
+            217,
+            11,
+            268,
+            36
+          ],
+          "inside_cluster": true,
+          "pass": true
+        }
+      ],
+      "pass": true
+    },
     "pass": true
   },
   "legibility_audit": {
@@ -2091,9 +2126,9 @@
     "pass": true
   },
   "hibernation": {
-    "active_rtf": 0.01891,
-    "idle_rtf": 0.00444,
-    "speedup": 4.26,
+    "active_rtf": 0.02217,
+    "idle_rtf": 0.00543,
+    "speedup": 4.08,
     "hibernated_frames": 95744,
     "wake_latency_samples": 0,
     "max_abs_diff": 0.0,
@@ -2337,7 +2372,7 @@
     "pass": true
   },
   "cpu_benchmark": {
-    "rtf_96k": 0.01998,
+    "rtf_96k": 0.0189,
     "target_5c": 0.0196,
     "pass": true
   },

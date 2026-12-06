@@ -277,6 +277,14 @@ int main (int argc, char** argv)
             return 2;
         editor->setMixReadoutForSnapshot (false);
 
+        editor->setCopyFlashForSnapshot (0.25f, true);
+        if (! render (*editor, outDir.getChildFile ("ui_6a_copy_flash_ab_100.png")))
+            return 2;
+        editor->setCopyFlashForSnapshot (0.25f, false);
+        if (! render (*editor, outDir.getChildFile ("ui_6a_copy_flash_ba_100.png")))
+            return 2;
+        editor->setCopyFlashForSnapshot (0.0f, true);
+
         editor->setForceReadoutsForSnapshot (true);
         editor->setAdvancedTelemetryForSnapshot (0.85f, 0.55f, 0.62f);
         for (int tab = 0; tab < 5; ++tab)

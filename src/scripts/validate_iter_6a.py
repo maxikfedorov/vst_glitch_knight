@@ -257,6 +257,30 @@ def gate_tooltips() -> dict:
             "pass": bool(source_ok and readout_ok)}
 
 
+def gate_ab_flash() -> dict:
+    ab = next(e for e in LAYOUT["top_bar"]["elements"] if e["id"] == "ab")
+    base = load(PLOTS / "ui_6a_closed_100.png")
+    rows = []
+    ok = True
+    for tag in ("ab", "ba"):
+        img = load(PLOTS / f"ui_6a_copy_flash_{tag}_100.png")
+        d = np.abs(lum(img) - lum(base))
+        ys, xs = np.nonzero(d > 10.0)
+        if not xs.size:
+            rows.append({"dir": tag, "px": 0, "pass": False})
+            ok = False
+            continue
+        x0, x1 = int(xs.min()), int(xs.max())
+        y0, y1 = int(ys.min()), int(ys.max())
+        inside = (x0 >= ab["x"] - 1 and x1 <= ab["x"] + ab["w"]
+                  and y0 >= ab["y"] - 1 and y1 <= ab["y"] + ab["h"])
+        rows.append({"dir": tag, "px": int(xs.size), "bbox": [x0, y0, x1, y1],
+                     "inside_cluster": bool(inside), "pass": bool(inside)})
+        ok = ok and inside
+    return {"cluster": [ab["x"], ab["y"], ab["w"], ab["h"]], "rows": rows,
+            "pass": bool(ok)}
+
+
 def gate_air() -> dict:
     closed = load(PLOTS / "ui_6a_closed_100.png")
     parts = {
@@ -265,6 +289,7 @@ def gate_air() -> dict:
         "card_air": gate_card_air(),
         "scroll_air": gate_scroll_air(),
         "tooltips": gate_tooltips(),
+        "ab_flash": gate_ab_flash(),
     }
     return {**parts, "pass": all(p["pass"] for p in parts.values())}
 
@@ -837,12 +862,26 @@ def build_collage() -> None:
         .save(PLOTS / "ui_6a_review_signal_order_3x.png")
     mid.resize((mid.width * 2, mid.height * 2), Image.LANCZOS) \
         .save(PLOTS / "ui_6a_review_midi_tracking_2x.png")
+    flash_ab = Image.open(PLOTS / "ui_6a_copy_flash_ab_100.png").convert("RGB") \
+        .crop((210, 4, 276, 44))
+    flash_ba = Image.open(PLOTS / "ui_6a_copy_flash_ba_100.png").convert("RGB") \
+        .crop((210, 4, 276, 44))
+    flash_ab.resize((flash_ab.width * 3, flash_ab.height * 3), Image.LANCZOS) \
+        .save(PLOTS / "ui_6a_review_copy_flash_ab_3x.png")
+    flash_ba.resize((flash_ba.width * 3, flash_ba.height * 3), Image.LANCZOS) \
+        .save(PLOTS / "ui_6a_review_copy_flash_ba_3x.png")
     review = Image.new("RGB", (1920, 1100), (16, 14, 11))
     rd = ImageDraw.Draw(review)
     rd.text((18, 10), "6A FINAL UI REVIEW  ·  SIGNAL ORDER / MIDI TRACKING",
             font=title, fill=(232, 213, 170))
     review.paste(sig.resize((sig.width * 3, sig.height * 3), Image.LANCZOS), (18, 52))
     review.paste(mid.resize((mid.width * 2, mid.height * 2), Image.LANCZOS), (18, 340))
+    review.paste(flash_ab.resize((flash_ab.width * 3, flash_ab.height * 3),
+                                 Image.LANCZOS), (18, 700))
+    review.paste(flash_ba.resize((flash_ba.width * 3, flash_ba.height * 3),
+                                 Image.LANCZOS), (18 + flash_ab.width * 3 + 18, 700))
+    rd.text((18, 680), "A > B COPY FLASH  ·  A→B  |  B→A", font=bold,
+            fill=(232, 213, 170))
     review.save(PLOTS / "ui_6a_review_combined.png")
 
 
