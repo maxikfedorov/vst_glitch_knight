@@ -272,5 +272,5 @@ Windows-билд готов, но **не задеплоен**.
 
 ---
 
-**Коммит:** `perf(iter-6a): polish ui spacing, add zero-idle hibernation and fastTanh`
-(фиксируется отдельным git-коммитом).
+**Коммит:** `c0cece6` (`perf(iter-6a): polish ui spacing, add zero-idle
+hibernation and fastTanh`).

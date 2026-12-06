@@ -316,7 +316,8 @@
 - [x] 3C 14/14, 4C 7/7 остаются зелёными; ассеты `3.266 MB`, `0` новых растров.
 - [x] Windows x64 собран: 0 MinGW DLL, 3 экспорта, MD5
       `624c54190672669958c3d01c79b82efa`.
-- [x] Отчёт `docs/reports/iter_6A_report.md`, коллаж и метрики.
+- [x] Отчёт `docs/reports/iter_6A_report.md`, коллаж и метрики;
+      коммит `c0cece6`.
 - [ ] **System-deploy отложен по решению Заказчика**; выполнить
       `src/scripts/deploy_vst3.sh --system` после подтверждения.
 - [ ] Приёмка 6A в Ableton Live перед 6B (NSIS/README).
