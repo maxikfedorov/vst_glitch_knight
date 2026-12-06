@@ -57,8 +57,9 @@ DSP: добавлен `fastTanh` (Padé `[7/6]`, ошибка `9.61e-5`) в го
 
 Windows x64 собран: VST3 `11 869 223 B`, Standalone `11 821 144 B`,
 0 MinGW DLL, 3 экспорта, MD5 `3d1a7717fb38ad2d790878acf6ffecf4`.
-System-deploy предыдущей сборки (`80acc003…`) выполнен; финальная сборка
-`3d1a7717…` **ожидает просмотра и отдельного разрешения на деплой**.
+System-deploy финальной сборки в
+`C:\Program Files\Common Files\VST3\GlitchKnight.vst3` выполнен, MD5
+`3d1a7717…` источника и цели совпал; per-user дубля нет.
 
 ---
 
@@ -225,7 +226,7 @@ Zero-Point Law), `CombResonator`, `TemporalCore` feedback и `SafetyLimiter`.
 | MinGW DLL | `0` |
 | Экспорты | `GetPluginFactory`, `InitDll`, `ExitDll` |
 | MD5 (final 6A build) | `3d1a7717fb38ad2d790878acf6ffecf4` |
-| System deploy | предыдущая сборка `80acc003…` установлена; финальная `3d1a7717…` ждёт разрешения |
+| System deploy | финальная сборка `3d1a7717…` установлена, MD5 OK |
 | Per-user duplicate | отсутствует |
 
 ### 3.7 Артефакты
@@ -262,9 +263,8 @@ Zero-Point Law), `CombResonator`, `TemporalCore` feedback и `SafetyLimiter`.
    отдельный прогон 3C даёт `max_rtf_96k = 0.02197`, `14/14`.
 6. **Top Bar 28 px.** Кнопки сохранены `28 px`, чтобы не ломать контракт
    `layout.json`; крупнее стали иконки и шрифты, а не рамки.
-7. **System-deploy.** Предыдущая сборка установлена после подтверждения
-   (`80acc003…`). Финальная сборка `3d1a7717…` не деплоилась до просмотра
-   отдельных окон Tab V.
+7. **System-deploy.** Финальная сборка `3d1a7717…` установлена после
+   просмотра окон Tab V; MD5 сверен, per-user копия отсутствует.
 
 ---
 
@@ -274,9 +274,8 @@ Zero-Point Law), `CombResonator`, `TemporalCore` feedback и `SafetyLimiter`.
 Windows-билд готов, но **не задеплоен**.
 
 ### Вопросы к Архитектору
-1. **Деплой:** после просмотра `ui_6a_review_signal_order_3x.png` и
-   `ui_6a_review_midi_tracking_2x.png` подтвердить установку финальной
-   сборки `3d1a7717…`.
+1. **Деплой:** финальная сборка `3d1a7717…` установлена. Подтверждаем её
+   как релизную для приёмки 6A в Ableton?
 2. **Hibernation:** пороги `-96/-100 dBFS` и `2.0 s` утверждаем, или
    поднимаем до Playbook `-110 dBFS` с риском более позднего сна?
 3. **Info-карточки:** состав живых строк (BPF/FB/ORDER/PURGE/CC) принимаем?
