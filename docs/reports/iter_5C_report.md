@@ -235,4 +235,4 @@ per-user дубля нет.
 
 ---
 
-**Коммит:** `fix(iter-5c): ...` (фиксируется отдельным git-коммитом).
+**Коммит:** `2a41d0e` (`fix(iter-5c): harden ui legibility and make order strictly discrete`).

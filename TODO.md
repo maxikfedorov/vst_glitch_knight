@@ -289,8 +289,9 @@
       `0` новых растровых байт.
 - [x] Windows x64 VST3/Standalone, 0 MinGW DLL, 3 экспорта, system-deploy
       в `Program Files`, MD5 `cc4f159d9a8a43da7a982f5bdc52e366`.
-- [ ] Отчёт `docs/reports/iter_5C_report.md`, коллаж `visual_summary_collage.png`.
-- [ ] Коммит `fix(iter-5c): ...` и приёмка в Ableton.
+- [x] Отчёт `docs/reports/iter_5C_report.md`, коллаж `visual_summary_collage.png`;
+      коммит `2a41d0e`.
+- [ ] Приёмка 5C в Ableton (шторка, ORDER, 14 пресетов).
 
 ## Итерация 6 — Релиз и упаковка
 - [ ] NSIS installer (x64), Standalone + ярлык, uninstaller, per-user/system deploy.
