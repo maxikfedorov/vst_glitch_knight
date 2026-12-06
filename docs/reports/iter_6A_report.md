@@ -59,8 +59,9 @@ DSP: добавлен `fastTanh` (Padé `[7/6]`, ошибка `9.61e-5`) в го
 
 Windows x64 собран: VST3 `11 869 223 B`, Standalone `11 821 144 B`,
 0 MinGW DLL, 3 экспорта, MD5 `962a87e2f5f5cd2cca77cf9f51fa3593`.
-System-deploy сборки `3d1a7717…` выполнен; последняя правка анимации A>B
-(`962a87e2…`) собрана и ждёт просмотра/деплоя.
+System-deploy финальной сборки `962a87e2…` в
+`C:\Program Files\Common Files\VST3\GlitchKnight.vst3` выполнен, MD5
+источника и цели совпал; per-user дубля нет.
 
 ---
 
@@ -228,7 +229,7 @@ Zero-Point Law), `CombResonator`, `TemporalCore` feedback и `SafetyLimiter`.
 | MinGW DLL | `0` |
 | Экспорты | `GetPluginFactory`, `InitDll`, `ExitDll` |
 | MD5 (final 6A build) | `962a87e2f5f5cd2cca77cf9f51fa3593` |
-| System deploy | установлена `3d1a7717…`; сборка `962a87e2…` ждёт разрешения |
+| System deploy | финальная `962a87e2…` установлена, MD5 OK |
 | Per-user duplicate | отсутствует |
 
 ### 3.7 Артефакты
@@ -266,9 +267,8 @@ Zero-Point Law), `CombResonator`, `TemporalCore` feedback и `SafetyLimiter`.
    отдельный прогон 3C даёт `max_rtf_96k = 0.02197`, `14/14`.
 6. **Top Bar 28 px.** Кнопки сохранены `28 px`, чтобы не ломать контракт
    `layout.json`; крупнее стали иконки и шрифты, а не рамки.
-7. **System-deploy.** Сборка `3d1a7717…` установлена после просмотра
-   окон Tab V. Сборка `962a87e2…` с правкой анимации A>B ещё не
-   деплоилась.
+7. **System-deploy.** Финальная сборка `962a87e2…` установлена после
+   правки анимации A>B; MD5 сверен, per-user копия отсутствует.
 
 ---
 
@@ -278,8 +278,8 @@ Zero-Point Law), `CombResonator`, `TemporalCore` feedback и `SafetyLimiter`.
 Windows-билд готов, но **не задеплоен**.
 
 ### Вопросы к Архитектору
-1. **Деплой:** после просмотра `ui_6a_review_copy_flash_ab_3x.png` /
-   `ui_6a_review_copy_flash_ba_3x.png` подтвердить установку `962a87e2…`.
+1. **Деплой:** финальная сборка `962a87e2…` установлена. Подтверждаем её
+   как релизную для приёмки 6A в Ableton?
 2. **Hibernation:** пороги `-96/-100 dBFS` и `2.0 s` утверждаем, или
    поднимаем до Playbook `-110 dBFS` с риском более позднего сна?
 3. **Info-карточки:** состав живых строк (BPF/FB/ORDER/PURGE/CC) принимаем?
