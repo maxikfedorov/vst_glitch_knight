@@ -29,6 +29,11 @@ public:
     juce::Image get (const juce::String& assetName, float targetPx,
                      float pixelScale = 1.0f, float oversample = 1.0f) const;
 
+    /** Raw decoded source image (no mip level).  Used as a synchronous
+        first-frame fallback so a missing/short mip ladder can never blank a
+        sprite on the very first paint or at an unusual DPI. */
+    juce::Image getSource (const juce::String& assetName) const;
+
     bool contains (const juce::String& assetName) const;
     float sourceSize (const juce::String& assetName) const;
 

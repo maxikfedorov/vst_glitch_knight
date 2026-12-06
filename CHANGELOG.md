@@ -25,6 +25,16 @@ log for transparency.
 - The legacy `sw_center` / `sw_up` / `sw_down` asset trio is retired in favour
   of the four calibrated sprites (`assets/` stays inside `4.2 MB`).
 
+### Fixed
+
+- **INSTINCT base nut was rendered at ~24 % opacity** because the static
+  shadow's `black.withAlpha(0.24)` brush leaked into the following
+  `Graphics::drawImage` (JUCE multiplies image alpha by the current brush
+  alpha). Every toggle layer now uses `ScopedSaveState` with an explicit
+  white/1.0 reset; a new numeric gate keeps `rendered/source` in
+  `[0.92, 1.05]` and verifies the first paint at 85–150 % UI scale and
+  1.0–2.0 physical scale. This also fixes the “missing nut” in Ableton Live.
+
 ## [1.1.0] - 2026-12-06
 
 ### Added

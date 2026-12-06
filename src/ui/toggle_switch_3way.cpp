@@ -165,18 +165,17 @@ void ToggleSwitch3Way::paint (juce::Graphics& g)
     g.setImageResamplingQuality (juce::Graphics::highResamplingQuality);
 
     // ---- sprite-space canvas: 256 x 256, hinge at (128,128) -------------
-    g.saveState();
+    juce::Graphics::ScopedSaveState canvasState (g);
     g.addTransform (juce::AffineTransform::scale (side / kCanvas));
 
     auto base = mips.get ("sw_base.png", kCanvas, psf, 2.0f);
     if (! base.isValid())
-    {
-        g.restoreState();
-        return;
-    }
+        base = mips.getSource ("sw_base.png");   // synchronous first-frame fallback
+    jassert (base.isValid());
 
     // Layer 0: static nut shadow on the pedal body.
     {
+        juce::Graphics::ScopedSaveState layer (g);
         const float r = 80.0f;
         g.setColour (juce::Colours::black.withAlpha (0.24f));
         g.fillEllipse (kHinge + 2.5f * kPxInSprite - r,
@@ -184,64 +183,89 @@ void ToggleSwitch3Way::paint (juce::Graphics& g)
     }
 
     // Layer 1: metal base (nut, washer, threaded well).
-    g.drawImage (base, juce::Rectangle<float> (0.0f, 0.0f, kCanvas, kCanvas));
+    if (base.isValid())
+    {
+        juce::Graphics::ScopedSaveState layer (g);
+        // Critical: drawImage is multiplied by the current brush alpha.
+        g.setColour (juce::Colours::white);
+        g.setOpacity (1.0f);
+        g.drawImage (base, juce::Rectangle<float> (0.0f, 0.0f, kCanvas, kCanvas));
+    }
 
     if (! hideLever)
     {
         // ---- Layer 2: live dropping shadow, above the base, under the lever
-        float dx = 9.0f, dy = 10.0f, rx = 8.0f, ry = 5.0f, alpha = 0.38f;
-        if (animPos <= 0.0f)
         {
-            const float u = juce::jlimit (0.0f, 1.0f, -animPos);
-            dx = juce::jmap (u, 9.0f, 5.0f);
-            dy = juce::jmap (u, 10.0f, -4.0f);
-            rx = juce::jmap (u, 8.0f, 6.0f);
-            ry = juce::jmap (u, 5.0f, 3.5f);
-            alpha = juce::jmap (u, 0.38f, 0.30f);
-        }
-        else
-        {
-            const float d = juce::jlimit (0.0f, 1.0f, animPos);
-            dx = juce::jmap (d, 9.0f, 6.0f);
-            dy = juce::jmap (d, 10.0f, 14.0f);
-            rx = juce::jmap (d, 8.0f, 9.0f);
-            ry = juce::jmap (d, 5.0f, 6.5f);
-            alpha = juce::jmap (d, 0.38f, 0.42f);
-        }
+            juce::Graphics::ScopedSaveState layer (g);
+            g.setColour (juce::Colours::white);
+            g.setOpacity (1.0f);
 
-        const float cx = kHinge + dx * kPxInSprite;
-        const float cy = kHinge + dy * kPxInSprite;
-        for (int i = 3; i >= 0; --i)
-        {
-            const float grow = 1.0f + 0.17f * (float) i;
-            const float a = alpha * (i == 0 ? 0.52f : 0.16f);
-            g.setColour (juce::Colours::black.withAlpha (a));
-            g.fillEllipse (cx - rx * grow * kPxInSprite,
-                           cy - ry * grow * kPxInSprite,
-                           2.0f * rx * grow * kPxInSprite,
-                           2.0f * ry * grow * kPxInSprite);
+            float dx = 9.0f, dy = 10.0f, rx = 8.0f, ry = 5.0f, alpha = 0.38f;
+            if (animPos <= 0.0f)
+            {
+                const float u = juce::jlimit (0.0f, 1.0f, -animPos);
+                dx = juce::jmap (u, 9.0f, 5.0f);
+                dy = juce::jmap (u, 10.0f, -4.0f);
+                rx = juce::jmap (u, 8.0f, 6.0f);
+                ry = juce::jmap (u, 5.0f, 3.5f);
+                alpha = juce::jmap (u, 0.38f, 0.30f);
+            }
+            else
+            {
+                const float d = juce::jlimit (0.0f, 1.0f, animPos);
+                dx = juce::jmap (d, 9.0f, 6.0f);
+                dy = juce::jmap (d, 10.0f, 14.0f);
+                rx = juce::jmap (d, 8.0f, 9.0f);
+                ry = juce::jmap (d, 5.0f, 6.5f);
+                alpha = juce::jmap (d, 0.38f, 0.42f);
+            }
+
+            const float cx = kHinge + dx * kPxInSprite;
+            const float cy = kHinge + dy * kPxInSprite;
+            for (int i = 3; i >= 0; --i)
+            {
+                const float grow = 1.0f + 0.17f * (float) i;
+                // Cumulative source-over opacity stays <= 0.32.
+                const float a = alpha * (i == 0 ? 0.45f : 0.12f);
+                g.setColour (juce::Colours::black.withAlpha (a));
+                g.fillEllipse (cx - rx * grow * kPxInSprite,
+                               cy - ry * grow * kPxInSprite,
+                               2.0f * rx * grow * kPxInSprite,
+                               2.0f * ry * grow * kPxInSprite);
+            }
+            // Mandatory: never leak the shadow colour into the metal sprites.
+            g.setColour (juce::Colours::white);
+            g.setOpacity (1.0f);
         }
-        // Mandatory: never leak the shadow colour into the metal sprites.
-        g.setColour (juce::Colours::white);
 
         // ---- Layer 3: kinematic lever ---------------------------------
-        auto drawLever = [&] (const juce::String& asset, float scaleX,
-                              float scaleY, float angle, float opacity,
-                              float shiftY)
         {
-            if (opacity <= 0.002f)
-                return;
-            auto sprite = mips.get (asset, kCanvas, psf, 2.0f);
-            if (! sprite.isValid())
-                return;
-            const auto transform = juce::AffineTransform::scale (scaleX, scaleY,
-                                                                 kHinge, kHinge)
-                                       .rotated (angle, kHinge, kHinge)
-                                       .translated (0.0f, shiftY);
-            g.setOpacity (juce::jlimit (0.0f, 1.0f, opacity));
-            g.drawImageTransformed (sprite, transform, false);
+            juce::Graphics::ScopedSaveState layer (g);
+            g.setColour (juce::Colours::white);
             g.setOpacity (1.0f);
-        };
+
+            auto drawLever = [&] (const juce::String& asset, float scaleX,
+                                  float scaleY, float angle, float opacity,
+                                  float shiftY)
+            {
+                if (opacity <= 0.002f)
+                    return;
+                auto sprite = mips.get (asset, kCanvas, psf, 2.0f);
+                if (! sprite.isValid())
+                    sprite = mips.getSource (asset);
+                jassert (sprite.isValid());
+                if (! sprite.isValid())
+                    return;
+                // Always reset the brush before drawing sprite pixels.
+                g.setColour (juce::Colours::white);
+                const auto transform = juce::AffineTransform::scale (scaleX, scaleY,
+                                                                     kHinge, kHinge)
+                                           .rotated (angle, kHinge, kHinge)
+                                           .translated (0.0f, shiftY);
+                g.setOpacity (juce::jlimit (0.0f, 1.0f, opacity));
+                g.drawImageTransformed (sprite, transform, false);
+                g.setOpacity (1.0f);
+            };
 
         const float centreShift = animPos * 3.0f * kPxInSprite;
         if (animPos <= 0.0f)
@@ -283,9 +307,8 @@ void ToggleSwitch3Way::paint (juce::Graphics& g)
                         kHinge, tip, 2.0f);
             g.setColour (juce::Colours::white);
         }
+        }
     }
-
-    g.restoreState();
 }
 
 void ToggleSwitch3Way::setIndex (int newIndex, bool complete)

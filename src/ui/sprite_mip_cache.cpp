@@ -80,7 +80,7 @@ juce::Image SpriteMipCache::get (const juce::String& assetName, float targetPx,
 
     const auto& levels = it->second.levels;
     if (levels.empty())
-        return {};
+        return it->second.source;   // never return an empty image
 
     const float wanted = juce::jmax (1.0f, targetPx * juce::jmax (1.0f, pixelScale)
                                               * juce::jmax (1.0f, oversample));
@@ -89,6 +89,12 @@ juce::Image SpriteMipCache::get (const juce::String& assetName, float targetPx,
             return l.second;
 
     return levels.back().second;
+}
+
+juce::Image SpriteMipCache::getSource (const juce::String& assetName) const
+{
+    const auto it = entries.find (assetName);
+    return it == entries.end() ? juce::Image{} : it->second.source;
 }
 
 bool SpriteMipCache::contains (const juce::String& assetName) const

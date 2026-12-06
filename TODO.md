@@ -403,6 +403,17 @@
 - [x] Windows Release + system-deploy, `dist/` артефакты.
 - [x] Отчёт `docs/reports/iter_toggle_report.md`, коммит `feat(ui)`.
 
+### 8b — Hotfix `sw_base` (закрыта)
+- [x] Первопричина: alpha кисти `black.withAlpha(0.24)` из Слоя 0
+      наследовалась `Graphics::drawImage(sw_base)` (JUCE `renderImage`).
+- [x] Каждый слой → `ScopedSaveState`, явные `setColour(white)` /
+      `setOpacity(1.0)` перед базой и рычагом; тень ≤ `0.32`.
+- [x] `SpriteMipCache::getSource()` + fallback, `get()` без пустого Image.
+- [x] Гейты `base_luma_preservation` и
+      `base_presence_first_frame_all_scales` (20/20).
+- [x] Чистая Windows-сборка, system-deploy, `dist/`, отчёт
+      `iter_toggle_fix_report.md`, коммит `fix(ui)`.
+
 ---
 
 ## Сквозной бэклог (кандидаты после MVP)

@@ -188,7 +188,18 @@ int main (int argc, char** argv)
                 return 2;
         }
 
-        // Base-only reference for the numeric motion audit.
+        // Base-only reference for the numeric motion / brightness audit.
+        const float baseframes[3] = { -1.0f, 0.0f, 1.0f };
+        const char* baseName[3] = { "m1.00", "p0.00", "p1.00" };
+        for (int i = 0; i < 3; ++i)
+        {
+            editor->setInstinctAnimationForSnapshot (baseframes[i]);
+            editor->setInstinctLeverHiddenForSnapshot (true);
+            if (! editor->saveInstinctProbe (outDir.getChildFile (
+                    juce::String ("toggle_zoom_baseonly_") + baseName[i] + "_300.png"), 3.0f))
+                return 2;
+            editor->setInstinctLeverHiddenForSnapshot (false);
+        }
         editor->setInstinctAnimationForSnapshot (0.0f);
         editor->setInstinctLeverHiddenForSnapshot (true);
         if (! editor->saveInstinctProbe (
@@ -196,6 +207,33 @@ int main (int argc, char** argv)
             return 2;
         editor->setInstinctLeverHiddenForSnapshot (false);
         editor->setInstinctForSnapshot (1);
+        return 0;
+    }
+
+    if (argc > 2 && juce::String (argv[2]) == "--toggle-first-frame")
+    {
+        // A brand-new editor per UI scale: the first probe below is literally
+        // the first paint, before any timer/indicator update can warm a cache.
+        const float scales[5] = { 0.85f, 1.0f, 1.15f, 1.25f, 1.5f };
+        const float physicists[4] = { 1.0f, 1.25f, 1.5f, 2.0f };
+        for (const float s : scales)
+        {
+            std::unique_ptr<juce::AudioProcessorEditor> fresh (processor.createEditor());
+            auto* freshEditor = dynamic_cast<gk::GlitchKnightEditor*> (fresh.get());
+            if (freshEditor == nullptr)
+                return 1;
+            freshEditor->setUiScale (s);
+            for (const float p : physicists)
+            {
+                const juce::String tag = "toggle_ff_s"
+                    + juce::String (juce::roundToInt (s * 100.0f)).paddedLeft ('0', 3)
+                    + "_p"
+                    + juce::String (juce::roundToInt (p * 100.0f)).paddedLeft ('0', 3)
+                    + ".png";
+                if (! freshEditor->saveInstinctProbe (outDir.getChildFile (tag), p))
+                    return 2;
+            }
+        }
         return 0;
     }
 

@@ -7,6 +7,10 @@
 **Платформы:** Linux native (`gk_cli`, `gk_ui_snapshot`) + Windows x64 (VST3 / Standalone, MinGW-w64 posix)
 **Статус:** **PASS** (11/11 гейтов)
 
+> **Hotfix:** дефект потемнения/пропажи `sw_base` (alpha-leak кисти в JUCE)
+> исправлен в `docs/reports/iter_toggle_fix_report.md`; актуальный прогон —
+> 13/13 гейтов.
+
 ---
 
 ## 1. Executive Summary

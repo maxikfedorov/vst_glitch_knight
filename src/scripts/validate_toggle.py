@@ -300,6 +300,102 @@ def gate_artifacts() -> dict:
             "pass": bool(ok and checked.returncode == 0)}
 
 
+def _ring_stats(render: np.ndarray, src_rgba: np.ndarray, lo: float, hi: float,
+                left_half: bool = False) -> dict:
+    h, w = render.shape[:2]
+    k = w / 256.0
+    yy, xx = np.mgrid[0:h, 0:w]
+    rr = np.hypot(xx - w * 0.5, yy - h * 0.5) / k
+    mask = (rr >= lo) & (rr <= hi)
+    if left_half:
+        mask &= xx < (w * 0.5 - 2.0)
+    src_small = np.asarray(Image.fromarray(
+        np.clip(src_rgba, 0, 255).astype(np.uint8), "RGBA").resize(
+        (w, h), Image.Resampling.LANCZOS)).astype(np.float64)
+    alpha_ok = src_small[:, :, 3] > 200.0
+    m = mask & alpha_ok
+    rendered_luma = float(luma(render)[m].mean())
+    source_luma = float(luma(src_small[:, :, :3])[m].mean())
+    delta = float(np.abs(render - src_small[:, :, :3])[m].mean())
+    return {"pixels": int(m.sum()),
+            "rendered_luma": round(rendered_luma, 2),
+            "source_luma": round(source_luma, 2),
+            "ratio": round(rendered_luma / max(1e-9, source_luma), 4),
+            "rgb_delta": round(delta, 2)}
+
+
+def gate_base_luma() -> dict:
+    src = load_rgba(ASSETS / "sw_base.png")
+    rows, ok = [], True
+    checks = [
+        ("toggle_zoom_baseonly_m1.00_300.png", -1.0, False),
+        ("toggle_zoom_baseonly_p0.00_300.png", 0.0, False),
+        ("toggle_zoom_baseonly_p1.00_300.png", 1.0, False),
+        ("toggle_zoom_anim_m1.00_300.png", -1.0, True),
+        ("toggle_zoom_anim_p0.00_300.png", 0.0, True),
+        ("toggle_zoom_anim_p1.00_300.png", 1.0, True),
+    ]
+    for name, pos, left in checks:
+        p = PLOTS / name
+        if not p.exists():
+            rows.append({"file": name, "pass": False, "error": "missing"})
+            ok = False
+            continue
+        st = _ring_stats(load_rgb(p), src, 36.0, 70.0, left_half=left)
+        good = 0.92 <= st["ratio"] <= 1.05 and st["rgb_delta"] < 12.0
+        st.update({"file": name, "animPos": pos,
+                   "ring": "left" if left else "full", "pass": bool(good)})
+        ok &= good
+        rows.append(st)
+    return {"rows": rows, "ratio_min": min((r.get("ratio", 0) for r in rows), default=0),
+            "ratio_max": max((r.get("ratio", 9) for r in rows), default=9),
+            "pass": bool(ok)}
+
+
+def gate_first_frame() -> dict:
+    files = sorted(PLOTS.glob("toggle_ff_s*_p*.png"))
+    if not files:
+        return {"pass": False, "error": "no first-frame probes"}
+    rows, ok = [], True
+    for p in files:
+        name = p.stem
+        try:
+            s_tag, p_tag = name.split("_s")[1].split("_p")
+            ui_scale = int(s_tag) / 100.0
+            phys = int(p_tag) / 100.0
+        except Exception:
+            rows.append({"file": p.name, "pass": False, "error": "bad name"})
+            ok = False
+            continue
+        render = load_rgb(p)
+        h, w = render.shape[:2]
+        k = w / 256.0
+        yy, xx = np.mgrid[0:h, 0:w]
+        rr = np.hypot(xx - w * 0.5, yy - h * 0.5) / k
+        # Nut chrome ring: left half is free of lever and dropping shadow.
+        ring_m = (rr >= 36.0) & (rr <= 70.0) & (xx < w * 0.5 - 2.0)
+        hole_m = (rr >= 18.0) & (rr <= 28.0)
+        body_m = (rr >= 100.0) & (rr <= 125.0)
+        lm = luma(render)
+        ring = float(lm[ring_m].mean())
+        hole = float(lm[hole_m].mean())
+        body = float(lm[body_m].mean())
+        good = (ring >= 105.0 and (ring - hole) >= 65.0
+                and (ring - body) >= 25.0)
+        ok &= good
+        rows.append({"file": p.name, "ui_scale": ui_scale,
+                     "physical": phys, "crop": [w, h],
+                     "nut_luma": round(ring, 2), "hole_luma": round(hole, 2),
+                     "body_luma": round(body, 2),
+                     "delta_vs_hole": round(ring - hole, 2),
+                     "delta_vs_body": round(ring - body, 2),
+                     "pass": bool(good)})
+    return {"probes": len(rows), "rows": rows,
+            "min_nut_luma": min(r["nut_luma"] for r in rows),
+            "min_delta_hole": min(r["delta_vs_hole"] for r in rows),
+            "pass": bool(ok and len(rows) == 20)}
+
+
 def build_collage() -> None:
     title_f = ImageFont.truetype(str(ASSETS / "EBGaramond12-Bold.ttf"), 30)
     label_f = ImageFont.truetype(str(ASSETS / "UISans-Bold.ttf"), 15)
@@ -331,6 +427,33 @@ def build_collage() -> None:
         d.ellipse([px - 3, py - 3, px + 3, py + 3], fill=(220, 40, 40))
         d.rectangle([x - 1, y - 1, x + cell, y + cell], outline=(201, 162, 75))
         d.text((x, y + cell + 4), name.replace("sw_", "").replace(".png", ""),
+               font=small_f, fill=(216, 199, 164))
+
+    # --- source vs rendered base (direct brightness comparison) ---------
+    src_base = Image.open(ASSETS / "sw_base.png").convert("RGBA")
+    src_panel = src_base.resize((cell, cell), Image.Resampling.LANCZOS)
+    x = 920
+    y = 92
+    for cy0 in range(0, cell, 20):
+        for cx0 in range(0, cell, 20):
+            if ((cx0 // 20) + (cy0 // 20)) % 2 == 0:
+                d.rectangle([x + cx0, y + cy0, x + cx0 + 19,
+                             y + cy0 + 19], fill=(34, 31, 26))
+    c.paste(src_panel, (x, y), src_panel)
+    d.rectangle([x - 1, y - 1, x + cell, y + cell], outline=(201, 162, 75))
+    d.text((x, y + cell + 4), "source sw_base.png", font=small_f,
+           fill=(216, 199, 164))
+
+    rendered_p = PLOTS / "toggle_zoom_baseonly_p0.00_300.png"
+    if rendered_p.exists():
+        rendered = Image.open(rendered_p).convert("RGB").resize(
+            (cell, cell), Image.Resampling.LANCZOS)
+        x = 1140
+        c.paste(rendered, (x, y))
+        d.rectangle([x - 1, y - 1, x + cell, y + cell], outline=(201, 162, 75))
+        st = _ring_stats(load_rgb(rendered_p),
+                         load_rgba(ASSETS / "sw_base.png"), 36.0, 70.0)
+        d.text((x, y + cell + 4), f"rendered base · ratio {st['ratio']:.3f}",
                font=small_f, fill=(216, 199, 164))
 
     # --- 3x motion strip ------------------------------------------------
@@ -371,6 +494,8 @@ def build_collage() -> None:
         "spring 60 Hz: ~110 ms detent, ~150 ms full throw",
         "motion: 5 unique frames, centroid strictly descends",
         "base ring drift: 0.0 px",
+        "drawImage brush-alpha leak fixed (ScopedSaveState + white)",
+        "rendered/source base ring ratio 0.92..1.05 required",
     ]
     for i, line in enumerate(lines):
         d.text((1190, 690 + i * 22), line, font=small_f,
@@ -382,14 +507,20 @@ def build_collage() -> None:
 def main() -> int:
     PLOTS.mkdir(parents=True, exist_ok=True)
     TMP.mkdir(parents=True, exist_ok=True)
-    if not (PLOTS / "toggle_zoom_anim_p1.00_300.png").exists():
+    if not (PLOTS / "toggle_zoom_anim_p1.00_300.png").exists() \
+            or not (PLOTS / "toggle_zoom_baseonly_p1.00_300.png").exists():
         subprocess.run([str(SNAP), str(PLOTS), "--toggle-strip"], cwd=ROOT,
+                       capture_output=True, timeout=900)
+    if not list(PLOTS.glob("toggle_ff_s*_p*.png")):
+        subprocess.run([str(SNAP), str(PLOTS), "--toggle-first-frame"], cwd=ROOT,
                        capture_output=True, timeout=900)
 
     gates = {
         "sprite_extraction": gate_extraction(),
         "pivot_alignment": gate_pivot(),
         "motion_continuity": gate_motion(),
+        "base_luma_preservation": gate_base_luma(),
+        "base_presence_first_frame_all_scales": gate_first_frame(),
         "assets_budget": gate_assets(),
         "utf8_source_audit": V.gate_utf8(),
         "undo_transactions": V.gate_undo(),
