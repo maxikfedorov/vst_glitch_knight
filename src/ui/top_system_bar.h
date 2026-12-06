@@ -29,7 +29,8 @@ public:
     void mouseExit (const juce::MouseEvent&) override;
 
     void setDesignScale (float s) { designScale = s; repaint(); }
-    bool isActive() const noexcept { return hover || dragging; }
+    bool isActive() const noexcept { return hover || dragging || forceReadout; }
+    void setForceReadoutForSnapshot (bool on) { forceReadout = on; repaint(); }
     juce::String displayText() const;
 
 private:
@@ -48,6 +49,7 @@ private:
     bool dragging = false;
     bool fine = false;
     bool hover = false;
+    bool forceReadout = false;
     float designScale = 1.0f;
 
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (MiniKnob)
@@ -85,6 +87,11 @@ public:
     void setLogoHoverForSnapshot (bool on) { logoHover = on; repaint(); }
     void setPresetTextOverrideForSnapshot (const juce::String& text);
     void setCopyFlashForSnapshot (float progress, bool toB);
+    void setMixReadoutForSnapshot (bool on)
+    {
+        if (mixKnob) mixKnob->setForceReadoutForSnapshot (on);
+        repaint();
+    }
 
 private:
     class BarButton;

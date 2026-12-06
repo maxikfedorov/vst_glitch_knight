@@ -195,7 +195,11 @@ void GlitchKnightEditor::updateTooltipWindow()
     if (processor.areTooltipsEnabled())
     {
         if (tooltip == nullptr)
+        {
             tooltip = std::make_unique<juce::TooltipWindow> (this, 650);
+            // Non-opaque so the rounded LAF card never shows square black corners.
+            tooltip->setOpaque (false);
+        }
     }
     else
     {
@@ -573,6 +577,12 @@ void GlitchKnightEditor::setPresetTextOverrideForSnapshot (const juce::String& t
 void GlitchKnightEditor::setCopyFlashForSnapshot (float progress, bool toB)
 {
     bar.setCopyFlashForSnapshot (progress, toB);
+}
+
+void GlitchKnightEditor::setMixReadoutForSnapshot (bool on)
+{
+    bar.setMixReadoutForSnapshot (on);
+    repaint();
 }
 
 void GlitchKnightEditor::stepOrderForSnapshot (int delta)

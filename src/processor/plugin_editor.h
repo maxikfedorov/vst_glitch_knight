@@ -71,6 +71,7 @@ public:
     void setPresetDirtyForSnapshot (bool dirty);
     void setPresetTextOverrideForSnapshot (const juce::String& text);
     void setCopyFlashForSnapshot (float progress, bool toB);
+    void setMixReadoutForSnapshot (bool on);
     void stepOrderForSnapshot (int delta);
 
 private:

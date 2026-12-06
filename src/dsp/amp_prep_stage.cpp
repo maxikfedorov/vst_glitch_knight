@@ -1,4 +1,5 @@
 #include "amp_prep_stage.h"
+#include "dsp_utils.h"
 
 #include <cmath>
 #include <algorithm>
@@ -99,8 +100,8 @@ void AmpPrepStage::process (float* wet, const float* clean, const float* strike,
         {
             bias_ = biasCoeff_ * bias_ + (1.0f - biasCoeff_) * biasTarget;
             const float x = up.getSample (0, (size_t) i);
-            const float off = std::tanh (G * (0.25f * bias_) + bias_);
-            const float shaped = std::tanh (G * (x + 0.25f * bias_) + bias_) - off;
+            const float off = fastTanh (G * (0.25f * bias_) + bias_);
+            const float shaped = fastTanh (G * (x + 0.25f * bias_) + bias_) - off;
             const float y = t < 1.0f ? (1.0f - t) * x + t * shaped : shaped;
             up.setSample (0, (size_t) i, y);
         }

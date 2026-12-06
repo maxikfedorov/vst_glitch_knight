@@ -96,6 +96,40 @@ void GlitchKnightEngine::reset() noexcept
     pitchConfidence_.store (0.0f, std::memory_order_relaxed);
     pitchPeriodMs_.store (0.0f, std::memory_order_relaxed);
     pitchLatencyMs_.store (0.0f, std::memory_order_relaxed);
+
+    idleSeconds_ = 0.0;
+    hibernating_.store (false, std::memory_order_relaxed);
+    hibernatedFrames_.store (0, std::memory_order_relaxed);
+    hibernationWakes_.store (0, std::memory_order_relaxed);
+}
+
+void GlitchKnightEngine::flushDspStates() noexcept
+{
+    // Flush every recursive tail and delay line so waking never resumes with
+    // stale DC or residual loop energy.
+    input_.reset();
+    brain_.reset();
+    temporalA_.reset();
+    temporalB_.reset();
+    mutatorA_.reset();
+    mutatorB_.reset();
+    ampPrep_.reset();
+    spreader_.reset();
+    limiter_.reset();
+    std::fill (pathA_.begin(), pathA_.end(), 0.0f);
+    std::fill (pathB_.begin(), pathB_.end(), 0.0f);
+    std::fill (tempBuf_.begin(), tempBuf_.end(), 0.0f);
+    std::fill (wetFinal_.begin(), wetFinal_.end(), 0.0f);
+    std::fill (wetL_.begin(), wetL_.end(), 0.0f);
+    std::fill (wetR_.begin(), wetR_.end(), 0.0f);
+    std::fill (dryL_.begin(), dryL_.end(), 0.0f);
+    std::fill (dryR_.begin(), dryR_.end(), 0.0f);
+    std::fill (strike_.begin(), strike_.end(), 0.0f);
+    std::fill (tail_.begin(), tail_.end(), 0.0f);
+    std::fill (env_.begin(), env_.end(), 0.0f);
+    instGain_ = 0.0f;
+    orderPhase_ = OrderPhase::Idle;
+    orderCounter_ = 0;
 }
 
 void GlitchKnightEngine::setTelemetryForSnapshot (float strike, float tail, float env,
@@ -372,6 +406,8 @@ void GlitchKnightEngine::processBlock (const float* const* input,
         activeMode_.store (std::min (4, std::max (0, params.core_order)),
                            std::memory_order_relaxed);
         veilDropoutFrac_.store (0.0f, std::memory_order_relaxed);
+        hibernating_.store (false, std::memory_order_relaxed);
+        idleSeconds_ = 0.0;
         return;
     }
 
@@ -388,6 +424,40 @@ void GlitchKnightEngine::processBlock (const float* const* input,
             midiEvents[(size_t) numMidi].message = meta.getMessage();
             ++numMidi;
         }
+    }
+
+    const float silenceIn = dbToGain (-96.0f);
+    const float silenceOut = dbToGain (-100.0f);
+    const bool inputActive = inPeak > silenceIn;
+    const bool midiActive = numMidi > 0;
+    const bool siegeHeld = params.core_siege
+                           || siegeActive_.load (std::memory_order_relaxed);
+
+    if (hibernating_.load (std::memory_order_relaxed))
+    {
+        if (! inputActive && ! midiActive && ! siegeHeld)
+        {
+            for (int ch = 0; ch < numChannels; ++ch)
+                std::fill (output[ch], output[ch] + numSamples, 0.0f);
+            inPeakDb_.store (gainToDb (inPeak), std::memory_order_relaxed);
+            outPeakDb_.store (-200.0f, std::memory_order_relaxed);
+            rmsDb_.store (-200.0f, std::memory_order_relaxed);
+            brainStrike_.store (0.0f, std::memory_order_relaxed);
+            brainTail_.store (0.0f, std::memory_order_relaxed);
+            brainEnv_.store (0.0f, std::memory_order_relaxed);
+            siegeActive_.store (false, std::memory_order_relaxed);
+            engaged_.store (true, std::memory_order_relaxed);
+            inClip_.store (false, std::memory_order_relaxed);
+            channels_.store (numChannels, std::memory_order_relaxed);
+            hibernatedFrames_.fetch_add (numSamples, std::memory_order_relaxed);
+            return;
+        }
+
+        // Instant wake: no fade, no sample delay. The block containing the
+        // first transient is processed in full.
+        hibernating_.store (false, std::memory_order_relaxed);
+        hibernationWakes_.fetch_add (1, std::memory_order_relaxed);
+        idleSeconds_ = 0.0;
     }
 
     float strikeMax = 0.0f, tailMax = 0.0f, envMax = 0.0f;
@@ -421,6 +491,22 @@ void GlitchKnightEngine::processBlock (const float* const* input,
             outPeak = std::max (outPeak, std::abs (y));
             outSumSq += double (y) * double (y);
         }
+    }
+
+    if (hibernationEnabled_.load (std::memory_order_relaxed)
+        && ! siegeHeld && ! inputActive && ! midiActive
+        && outPeak <= silenceOut && ! params.core_siege)
+    {
+        idleSeconds_ += (double) numSamples / sampleRate_;
+        if (idleSeconds_ >= 2.0)
+        {
+            flushDspStates();
+            hibernating_.store (true, std::memory_order_relaxed);
+        }
+    }
+    else
+    {
+        idleSeconds_ = 0.0;
     }
 
     const TemporalCore& activeTemporal = activePath_ == 0 ? temporalA_ : temporalB_;

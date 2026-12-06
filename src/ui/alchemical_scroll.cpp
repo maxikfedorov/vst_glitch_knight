@@ -119,11 +119,11 @@ void AlchemicalScroll::drawFrame (juce::Graphics& g, juce::Rectangle<float> r)
 
     g.setFont (theme::displayFont (12.8f));
     g.setColour (kGold);
-    g.drawFittedText (title, 30, 8, baseWidth - 58, 15,
+    g.drawFittedText (title, 30, 12, baseWidth - 58, 15,
                       juce::Justification::centredLeft, 1, 0.86f);
     g.setFont (theme::uiFont (11.0f));
     g.setColour (juce::Colour (0xffcbb996));
-    g.drawFittedText (caption, 30, 24, baseWidth - 58, 13,
+    g.drawFittedText (caption, 30, 30, baseWidth - 58, 12,
                       juce::Justification::centredLeft, 1, 0.86f);
 }
 
@@ -131,8 +131,8 @@ void AlchemicalScroll::drawGrid (juce::Graphics& g)
 {
     g.setColour (kGrid.withAlpha (0.55f));
     for (float x = 14.0f; x < baseWidth - 12.0f; x += 18.0f)
-        g.drawLine (x, 38.0f, x, baseHeight - 12.0f, 0.45f);
-    for (float y = 52.0f; y < baseHeight - 12.0f; y += 18.0f)
+        g.drawLine (x, 46.0f, x, baseHeight - 12.0f, 0.45f);
+    for (float y = 58.0f; y < baseHeight - 12.0f; y += 18.0f)
         g.drawLine (14.0f, y, baseWidth - 14.0f, y, 0.45f);
 }
 
@@ -141,7 +141,7 @@ void AlchemicalScroll::drawVoxPrima (juce::Graphics& g)
     const float strike = juce::jlimit (0.0f, 1.0f, processor.getEngine().getBrainStrike());
     const float tail = juce::jlimit (0.0f, 1.0f, processor.getEngine().getBrainTail());
     const float env = juce::jlimit (0.0f, 1.0f, processor.getEngine().getBrainEnv());
-    const float baseY = 160.0f, gateY = 208.0f, left = 14.0f, right = baseWidth - 14.0f;
+    const float baseY = 182.0f, gateY = 226.0f, left = 14.0f, right = baseWidth - 14.0f;
 
     juce::Path wave, fill;
     bool first = true;
@@ -205,7 +205,7 @@ void AlchemicalScroll::drawVoxPrima (juce::Graphics& g)
     {
         return left + (right - left) * std::log10 (f / 20.0f) / 3.0f;
     };
-    const float xl = fx (150.0f), xh = fx (4000.0f), by = 48.0f;
+    const float xl = fx (150.0f), xh = fx (4000.0f), by = 68.0f;
     g.setColour (kGold.withAlpha (0.85f));
     juce::Path bracket;
     bracket.startNewSubPath (xl, by + 6.0f); bracket.lineTo (xl, by);
@@ -221,7 +221,7 @@ void AlchemicalScroll::drawVoxPrima (juce::Graphics& g)
 
 void AlchemicalScroll::drawFilumTemporis (juce::Graphics& g)
 {
-    const float y0 = 140.0f, left = 14.0f, right = baseWidth - 14.0f;
+    const float y0 = 148.0f, left = 14.0f, right = baseWidth - 14.0f;
     const float cleave = (float) juce::jlimit (5.0f, 250.0f,
         (float) (processor.getApvts().getRawParameterValue ("CORE_CLEAVE")->load()));
     const float spacing = juce::jlimit (24.0f, 62.0f, 14.0f + cleave * 0.18f);
@@ -294,12 +294,12 @@ void AlchemicalScroll::drawFilumTemporis (juce::Graphics& g)
     static const char* const shapes[] = { "TAPE-STOP", "PITCH-UP", "RANDOM-CHOP", "REVERSE" };
     g.setColour (kCinnabar);
     g.setFont (theme::uiBoldFont (11.0f));
-    g.drawText (shapes[juce::jlimit (0, 3, shape)], 16, 232, 150, 12,
+    g.drawText (shapes[juce::jlimit (0, 3, shape)], 16, 240, 150, 12,
                 juce::Justification::centredLeft, false);
     g.setFont (theme::uiFont (10.5f));
     g.setColour (kInk);
     g.drawText ("THRU / DUCK " + juce::String (duck * 100.0f, 0) + " %",
-                150, 232, 140, 12, juce::Justification::centredRight, false);
+                150, 240, 140, 12, juce::Justification::centredRight, false);
 }
 
 void AlchemicalScroll::drawOrderPills (juce::Graphics& g)
@@ -309,7 +309,7 @@ void AlchemicalScroll::drawOrderPills (juce::Graphics& g)
     static const char* const roman[] = { "I", "II", "III", "IV", "V" };
     for (int i = 0; i < 5; ++i)
     {
-        juce::Rectangle<float> pill (14.0f + (float) i * 56.0f, 36.0f, 48.0f, 20.0f);
+        juce::Rectangle<float> pill (14.0f + (float) i * 56.0f, 54.0f, 48.0f, 20.0f);
         const bool on = i == order;
         g.setColour (on ? kBright.withAlpha (0.2f) : juce::Colour (0xff1a1611));
         g.fillRoundedRectangle (pill, 3.0f);
@@ -445,22 +445,22 @@ void AlchemicalScroll::drawSigillum (juce::Graphics& g)
     drawOrderPills (g);
     const int order = juce::jlimit (0, 4, (int) processor.getApvts()
                                              .getRawParameterValue ("CORE_ORDER")->load());
-    drawSigil (g, order, { 152.0f, 166.0f }, 58.0f);
+    drawSigil (g, order, { 152.0f, 178.0f }, 58.0f);
 
     g.setFont (theme::uiBoldFont (11.0f));
     g.setColour (kCinnabar);
     g.drawText ("ORDER " + juce::String (order + 1) + " - " + orderTitle (order),
-                16, 250, baseWidth - 32, 12, juce::Justification::centred, false);
+                16, 258, baseWidth - 32, 12, juce::Justification::centred, false);
     g.setFont (theme::uiFont (10.5f));
     g.setColour (kInk);
     g.drawText ("CLICK A PILL TO CHANGE CORE_ORDER",
-                16, 270, baseWidth - 32, 12, juce::Justification::centred, false);
+                16, 278, baseWidth - 32, 12, juce::Justification::centred, false);
 }
 
 void AlchemicalScroll::drawClypeus (juce::Graphics& g)
 {
     const float left = 16.0f, right = baseWidth - 16.0f;
-    const float top = 56.0f, bottom = 208.0f;
+    const float top = 64.0f, bottom = 216.0f;
     auto fx = [left, right] (float f)
     {
         return left + (right - left) * std::log10 (f / 20.0f) / 3.0f;
@@ -529,7 +529,7 @@ void AlchemicalScroll::drawClypeus (juce::Graphics& g)
     }
 
     // Pre-sat inset, clear of the curve.
-    juce::Rectangle<float> inset (baseWidth - 98.0f, 236.0f, 82.0f, 62.0f);
+    juce::Rectangle<float> inset (baseWidth - 98.0f, 238.0f, 82.0f, 58.0f);
     g.setColour (juce::Colour (0xff19140f));
     g.fillRoundedRectangle (inset, 3.0f);
     g.setColour (kGold.withAlpha (0.4f));
@@ -561,7 +561,7 @@ void AlchemicalScroll::drawRosa (juce::Graphics& g)
     const auto pathText = reverse
         ? juce::String::fromUTF8 ("PATH B  \xc2\xb7  MUTATOR \xe2\x86\x92 TEMPORAL")
         : juce::String::fromUTF8 ("PATH A  \xc2\xb7  TEMPORAL \xe2\x86\x92 MUTATOR");
-    g.drawFittedText (pathText, 20, 38, baseWidth - 40, 12,
+    g.drawFittedText (pathText, 20, 56, baseWidth - 40, 12,
                       juce::Justification::centred, 1, 0.8f);
 
     auto chamber = [&g] (juce::Rectangle<float> r, const juce::String& label)
@@ -576,12 +576,12 @@ void AlchemicalScroll::drawRosa (juce::Graphics& g)
         g.setColour (kGold);
         g.drawText (label, r, juce::Justification::centred, false);
     };
-    chamber ({ 12.0f, 58.0f, 106.0f, 66.0f }, "TEMPORAL");
-    chamber ({ 186.0f, 58.0f, 106.0f, 66.0f }, "MUTATOR");
+    chamber ({ 12.0f, 66.0f, 106.0f, 66.0f }, "TEMPORAL");
+    chamber ({ 186.0f, 66.0f, 106.0f, 66.0f }, "MUTATOR");
 
     // Large clean arrow between the chambers, no clipped text.
     juce::Path arrow;
-    const float ay = 91.0f;
+    const float ay = 99.0f;
     arrow.startNewSubPath (reverse ? 178.0f : 126.0f, ay);
     arrow.lineTo (reverse ? 126.0f : 178.0f, ay);
     g.setColour (kBright);
@@ -595,7 +595,7 @@ void AlchemicalScroll::drawRosa (juce::Graphics& g)
     g.strokePath (head, juce::PathStrokeType (2.2f));
 
     // Compass: vertical needle at 0 %, ghost diamond for the full range.
-    const juce::Point<float> c { baseWidth * 0.5f, 188.0f };
+    const juce::Point<float> c { baseWidth * 0.5f, 198.0f };
     const float r = 36.0f;
     g.setColour (kGold.withAlpha (0.65f));
     g.drawEllipse (juce::Rectangle<float> (r * 2.0f, r * 2.0f).withCentre (c), 0.9f);
@@ -624,10 +624,10 @@ void AlchemicalScroll::drawRosa (juce::Graphics& g)
     g.setFont (theme::uiBoldFont (11.0f));
     g.setColour (kInk);
     g.drawText ("M/S COMPASS  -  SPREAD " + juce::String (spread) + " %",
-                20, 232, baseWidth - 40, 12, juce::Justification::centred, false);
+                20, 240, baseWidth - 40, 12, juce::Justification::centred, false);
 
     // Note tape C1..C7.
-    const float ty = 276.0f, xa = 18.0f, xb = baseWidth - 18.0f;
+    const float ty = 280.0f, xa = 18.0f, xb = baseWidth - 18.0f;
     g.setColour (kGold.withAlpha (0.55f));
     g.drawLine (xa, ty, xb, ty, 0.9f);
     g.setColour (kAmber.withAlpha (0.28f));
@@ -652,11 +652,11 @@ void AlchemicalScroll::mouseDown (const juce::MouseEvent& e)
     if (tab != 2)
         return;
     const auto p = e.position / juce::jmax (0.01f, scale);
-    if (p.y < 34.0f || p.y > 60.0f)
+    if (p.y < 52.0f || p.y > 76.0f)
         return;
     for (int i = 0; i < 5; ++i)
     {
-        juce::Rectangle<float> pill (14.0f + (float) i * 56.0f, 36.0f, 48.0f, 20.0f);
+        juce::Rectangle<float> pill (14.0f + (float) i * 56.0f, 54.0f, 48.0f, 20.0f);
         if (pill.contains (p))
         {
             if (auto* param = processor.getApvts().getParameter ("CORE_ORDER"))

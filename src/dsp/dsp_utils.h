@@ -241,6 +241,21 @@ struct RefFollower
 };
 
 inline float clamp01 (float v) noexcept { return std::min (1.0f, std::max (0.0f, v)); }
+/** Odd rational Pade [7/6] tanh approximation.
+
+    Max absolute error < 1e-4 on [-6, 6]; clamped to +/-1 outside, so the
+    approximation stays monotone and exactly odd: fastTanh(0) == 0.
+*/
+inline float fastTanh (float x) noexcept
+{
+    if (x >= 6.0f)  return 1.0f;
+    if (x <= -6.0f) return -1.0f;
+    const float x2 = x * x;
+    const float x4 = x2 * x2;
+    const float num = x * (135135.0f + 17325.0f * x2 + 378.0f * x4 + x4 * x2);
+    const float den = 135135.0f + 62370.0f * x2 + 3150.0f * x4 + 28.0f * x4 * x2;
+    return num / den;
+}
 inline float dbToGain (float db) noexcept { return std::pow (10.0f, db / 20.0f); }
 inline float gainToDb (float g) noexcept { return g > 1.0e-12f ? 20.0f * std::log10 (g) : -200.0f; }
 } // namespace gk

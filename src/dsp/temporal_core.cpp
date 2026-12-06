@@ -1,4 +1,5 @@
 #include "temporal_core.h"
+#include "dsp_utils.h"
 
 #include <cmath>
 #include <cstdlib>
@@ -361,7 +362,7 @@ void TemporalCore::process (const float* in, float* out, int numSamples,
             const float fbSig = fbBuf_[(size_t) fbRead];
             const float dc = fbDc_.process (fbSig);
             fbLp_ = dampCoeff * fbLp_ + (1.0f - dampCoeff) * dc;
-            wet += fb * std::tanh (fbLp_);
+            wet += fb * fastTanh (fbLp_);
             fbBuf_[(size_t) fbWrite_] = wet;
             fbWrite_ = (fbWrite_ + 1) % ringSize_;
 

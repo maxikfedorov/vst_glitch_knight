@@ -20,7 +20,7 @@ void drawChevron (juce::Graphics& g, juce::Rectangle<float> r, bool left, juce::
 {
     const float cx = r.getCentreX();
     const float cy = r.getCentreY();
-    const float w = r.getHeight() * 0.32f;
+    const float w = r.getHeight() * 0.21f;
     juce::Path p;
     if (left)
     {
@@ -35,7 +35,7 @@ void drawChevron (juce::Graphics& g, juce::Rectangle<float> r, bool left, juce::
         p.lineTo (cx - w * 0.55f, cy + w);
     }
     g.setColour (colour);
-    g.strokePath (p, juce::PathStrokeType (2.0f, juce::PathStrokeType::curved,
+    g.strokePath (p, juce::PathStrokeType (1.6f, juce::PathStrokeType::curved,
                                            juce::PathStrokeType::rounded));
 }
 
@@ -75,7 +75,6 @@ MiniKnob::MiniKnob (juce::AudioProcessorValueTreeState& state, const juce::Strin
 {
     param = state.getParameter (paramId);
     setMouseCursor (juce::MouseCursor::PointingHandCursor);
-    setTooltip (label);
     attachment.sendInitialUpdate();
 }
 
@@ -409,14 +408,14 @@ TopSystemBar::TopSystemBar (GlitchKnightProcessor& p, const LayoutData& l,
 
     undoBtn->setTooltip ("Undo  (Ctrl+Z)");
     redoBtn->setTooltip ("Redo  (Ctrl+Shift+Z)");
-    abA->setTooltip ("A / B compare: switch to slot A");
-    abB->setTooltip ("A / B compare: switch to slot B");
+    abA->setTooltip ("Switch to compare slot A");
+    abB->setTooltip ("Switch to compare slot B");
     copyAB->setTooltip ("Copy A to B");
     prevBtn->setTooltip ("Previous preset");
     nextBtn->setTooltip ("Next preset");
-    saveBtn->setTooltip ("Save preset  (Shift+Click = Save As)");
-    advBtn->setTooltip ("Advanced drawer (Iteration 5B)");
-    lockBtn->setTooltip ("Mix Lock: keep SYS_MIX across presets and A/B");
+    saveBtn->setTooltip ("Save preset (Shift+Click = Save As)");
+    advBtn->setTooltip ("Advanced drawer: input, temporal, mutator, amp-prep, routing");
+    lockBtn->setTooltip ("Lock Mix across presets and A/B");
     menuBtn->setTooltip ("Settings");
 
     presetBox.setTextWhenNothingSelected ("Preset");
@@ -592,7 +591,7 @@ void TopSystemBar::paint (juce::Graphics& g)
     drawBrand (g);
 
     g.setColour (theme::goldMuted());
-    g.setFont (theme::boldFont (juce::jmax (11.0f, 11.0f * designScale)));
+    g.setFont (theme::boldFont (juce::jmax (12.0f, 12.0f * designScale)));
     for (const auto& [id, text] : std::initializer_list<std::pair<const char*, const char*>> {
              { "mix_label", "MIX" }, { "out_label", "OUT" } })
         g.drawText (text, scaled (id), juce::Justification::centred, false);
@@ -657,14 +656,14 @@ void TopSystemBar::drawMeters (juce::Graphics& g)
     g.drawRoundedRectangle (r, 2.0f, 1.0f);
 
     const float s = designScale;
-    const float labelW = 18.0f * s;
-    const float pad = 3.0f * s;
+    const float labelW = 27.0f * s;
+    const float pad = 4.0f * s;
     const float rowH = 8.0f * s;
     const float gap = 3.0f * s;
     const float totalH = rowH * 2.0f + gap;
     const float y0 = r.getCentreY() - totalH * 0.5f;
     const float barX = r.getX() + labelW + pad;
-    const float barW = r.getRight() - pad - barX - 6.0f * s;
+    const float barW = r.getRight() - 5.0f * s - barX - 8.0f * s;
 
     g.setFont (theme::boldFont (juce::jmax (10.0f, 10.0f * s)));
 

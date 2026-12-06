@@ -41,7 +41,6 @@ CalibratedKnob::CalibratedKnob (juce::AudioProcessorValueTreeState& state,
                   state.undoManager)
 {
     param = apvts.getParameter (control.id);
-    setTooltip (control.label);
     setMouseCursor (juce::MouseCursor::PointingHandCursor);
     attachment.sendInitialUpdate();
 }

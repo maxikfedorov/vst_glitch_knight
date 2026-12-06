@@ -57,6 +57,10 @@ public:
     float getPitchPeriodMs() const noexcept { return pitchPeriodMs_.load (std::memory_order_relaxed); }
     float getPitchLatencyMs() const noexcept { return pitchLatencyMs_.load (std::memory_order_relaxed); }
     bool  isOrderSwitching() const noexcept { return orderPhase_ != OrderPhase::Idle; }
+    bool  isHibernating() const noexcept { return hibernating_.load (std::memory_order_relaxed); }
+    long long getHibernatedFrames() const noexcept { return hibernatedFrames_.load (std::memory_order_relaxed); }
+    int   getHibernationWakes() const noexcept { return hibernationWakes_.load (std::memory_order_relaxed); }
+    void  setHibernationEnabled (bool on) noexcept { hibernationEnabled_.store (on, std::memory_order_relaxed); }
 
     /** Message-thread helper used by gk_ui_snapshot for deterministic pixels. */
     void setTelemetryForSnapshot (float strike, float tail, float env,
@@ -74,6 +78,7 @@ private:
                       const MutatorMidiState& midi, double bpm) noexcept;
     void handleMidi (const juce::MidiMessage& msg, const ParameterSnapshot& p) noexcept;
     void resetPath (int path, int mode) noexcept;
+    void flushDspStates() noexcept;
 
     double sampleRate_ = 44100.0;
     int maxBlockSize_ = 512;
@@ -124,5 +129,11 @@ private:
     std::atomic<float> pitchConfidence_ { 0.0f };
     std::atomic<float> pitchPeriodMs_ { 0.0f };
     std::atomic<float> pitchLatencyMs_ { 0.0f };
+
+    double idleSeconds_ = 0.0;
+    std::atomic<bool> hibernating_ { false };
+    std::atomic<bool> hibernationEnabled_ { true };
+    std::atomic<long long> hibernatedFrames_ { 0 };
+    std::atomic<int> hibernationWakes_ { 0 };
 };
 } // namespace gk

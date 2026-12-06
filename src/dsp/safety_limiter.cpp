@@ -1,4 +1,5 @@
 #include "safety_limiter.h"
+#include "dsp_utils.h"
 
 #include <cmath>
 #include <algorithm>
@@ -23,7 +24,7 @@ void SafetyLimiter::process (float* buffer, int numSamples) noexcept
         const float a = std::abs (x);
         float y = a;
         if (a > knee_)
-            y = knee_ + (ceiling_ - knee_) * std::tanh ((a - knee_) / (ceiling_ - knee_));
+            y = knee_ + (ceiling_ - knee_) * fastTanh ((a - knee_) / (ceiling_ - knee_));
         y = std::min (y, ceiling_);
         buffer[i] = std::copysign (y, x);
         peak = std::max (peak, std::abs (buffer[i]));

@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "iteration": "5C",
+  "iteration": "6A",
   "canvas": [
     960,
     720
@@ -1478,11 +1478,21 @@
     "top_preset_px": 13.4,
     "top_ab_px": 12.5,
     "top_advanced_px": 12.2,
-    "top_mix_out_px": 11.0,
+    "top_mix_out_px": 12.0,
     "top_meter_px": 10.0,
     "top_readout_px": 12.5,
     "min_cap_height_px": 8.0,
     "min_contrast_active": "5.5:1",
-    "min_contrast_dimmed": "3.2:1"
+    "min_contrast_dimmed": "3.2:1",
+    "info_title_px": 12.5,
+    "info_body_px": 11.8,
+    "card_knob_diameter_px": 32,
+    "card_knob_arc_px": 2.6,
+    "min_card_top_air_px": 7,
+    "min_card_label_air_px": 5,
+    "min_card_bottom_air_px": 6,
+    "min_scroll_top_air_px": 11,
+    "min_scroll_content_gap_px": 10,
+    "dim_contrast": "4.8-5.5:1"
   }
 }

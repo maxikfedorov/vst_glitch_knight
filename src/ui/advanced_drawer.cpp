@@ -303,6 +303,14 @@ void AdvancedDrawer::drawInfoCards (juce::Graphics& g)
 {
     const auto& tab = layout.getTab (activeTab);
     const auto d = layout.getDrawerBounds();
+    auto& apvts = processor.getApvts();
+    auto raw = [&apvts] (const char* id) -> float
+    {
+        if (auto* p = apvts.getRawParameterValue (id))
+            return p->load();
+        return 0.0f;
+    };
+
     for (const auto& c : tab.controls)
     {
         if (c.type != "info")
@@ -310,28 +318,128 @@ void AdvancedDrawer::drawInfoCards (juce::Graphics& g)
         auto r = c.bounds.translated (-d.getX(), -d.getY());
         g.setColour (juce::Colour (0xff16120d));
         g.fillRoundedRectangle (r, 6.0f);
-        g.setColour (theme::gold().withAlpha (0.28f));
+        g.setColour (theme::gold().withAlpha (0.30f));
         g.drawRoundedRectangle (r, 6.0f, 0.8f);
         g.setColour (theme::gold());
         g.fillRect (r.getX(), r.getY() + 6.0f, 2.5f, r.getHeight() - 12.0f);
-        g.setFont (theme::uiBoldFont (11.5f));
-        g.setColour (theme::gold());
-        g.drawText (c.title, r.getX() + 10.0f, r.getY() + 6.0f,
-                    r.getWidth() - 20.0f, 14.0f,
+
+        const auto dot = juce::String::fromUTF8 (" \xc2\xb7 ");
+        const auto dash = juce::String::fromUTF8 ("\xe2\x80\x93");
+        const auto arrow = juce::String::fromUTF8 ("\xe2\x86\x92");
+        juce::String title = c.title;
+        juce::StringArray lines;
+
+        if (c.id == "info_bpf")
+        {
+            const float lo = raw ("ADV_BRAIN_BPF_LO");
+            const float hi = raw ("ADV_BRAIN_BPF_HI");
+            lines.add (juce::String (lo, 0) + " Hz " + dash + " "
+                       + juce::String (hi / 1000.0f, 1) + " kHz");
+            lines.add ("Brain Sens: " + juce::String (raw ("ADV_BRAIN_SENS"), 0)
+                       + "% " + dot + "Attack "
+                       + juce::String (raw ("ADV_BRAIN_ATTACK"), 0) + " ms / Rel "
+                       + juce::String (raw ("ADV_BRAIN_RELEASE"), 0) + " ms");
+        }
+        else if (c.id == "info_fb")
+        {
+            static const char* const shapes[] = { "Tape-Stop", "Pitch-Up",
+                                                  "Random-Chop", "Reverse" };
+            const int shape = juce::jlimit (0, 3,
+                (int) std::lround (raw ("ADV_DRIFT_SHAPE")));
+            lines.add ("Loop safety cap <= 0.96");
+            lines.add (juce::String ("Active drift: ") + shapes[shape] + dot
+                       + "Thru/Duck: " + juce::String (raw ("ADV_THRU_DUCK"), 0) + "%");
+        }
+        else if (c.id == "info_order")
+        {
+            static const char* const orders[] = { "I. SCREAM", "II. CYBER",
+                                                  "III. SHARD", "IV. FORGE",
+                                                  "V. VEIL" };
+            const int order = juce::jlimit (0, 4,
+                (int) std::lround (raw ("CORE_ORDER")));
+            lines.add (juce::String ("Active: ") + orders[order]);
+            lines.add ("Gold dot marks controls driving current Order");
+        }
+        else if (c.id == "info_link")
+        {
+            const bool linked = raw ("ADV_PURGE_LINK") > 0.5f;
+            const float purge = juce::jlimit (0.0f, 1.0f, raw ("CORE_PURGE"));
+            if (linked)
+            {
+                title = "PURGE LINK ACTIVE";
+                lines.add ("PURGE " + juce::String (purge * 100.0f, 0) + "% " + arrow
+                           + " HPF " + juce::String (30.0f + purge * 250.0f, 0) + " Hz");
+                lines.add ("LPF " + juce::String (18.0f - purge * 12.8f, 1)
+                           + " kHz" + dot + "Mid +"
+                           + juce::String (purge * 4.5f, 1) + " dB");
+            }
+            else
+            {
+                title = "MANUAL EQ ACTIVE";
+                lines.add ("HPF / LPF / Mid follow their own knobs");
+                lines.add ("Drag freely to shape the pick attack");
+            }
+        }
+        else if (c.id == "info_cc")
+        {
+            lines.add ("Bound: " + juce::String (router.getMappedCount())
+                       + " CC " + dot + "Right-click any control to Learn");
+            lines.add ("Shift + right-click clears a single CC binding");
+        }
+        else
+        {
+            lines.add (c.body);
+        }
+
+        const float lineH = 15.5f;
+        const float titleH = 16.0f;
+        const float gap = 4.0f;
+        const float contentW = r.getWidth() - 14.0f - 12.0f
+                               - (c.id == "info_cc" ? 112.0f : 0.0f);
+        auto titleFont = theme::uiBoldFont (12.5f);
+        auto bodyFont = theme::uiFont (11.8f);
+        juce::StringArray wrapped;
+        for (const auto& line : lines)
+        {
+            juce::String current;
+            for (const auto& word : juce::StringArray::fromTokens (line, " ", ""))
+            {
+                const auto candidate = current.isEmpty() ? word : current + " " + word;
+                if (bodyFont.getStringWidthFloat (candidate) > contentW
+                    && current.isNotEmpty())
+                {
+                    wrapped.add (current);
+                    current = word;
+                }
+                else
+                {
+                    current = candidate;
+                }
+            }
+            if (current.isNotEmpty())
+                wrapped.add (current);
+        }
+        const float bodyH = (float) wrapped.size() * lineH;
+        const float totalH = titleH + gap + bodyH;
+        float y = r.getY() + juce::jmax (7.0f, (r.getHeight() - totalH) * 0.5f);
+        const float x = r.getX() + 14.0f;
+
+        g.setFont (titleFont);
+        g.setColour (theme::activeText());
+        g.drawText (title, x, y, contentW, titleH,
                     juce::Justification::centredLeft, false);
+        y += titleH + gap;
+        g.setFont (bodyFont);
+        g.setColour (juce::Colour (0xffddd0b6));
+        for (const auto& line : wrapped)
+        {
+            g.drawText (line, x, y, contentW, lineH,
+                        juce::Justification::centredLeft, false);
+            y += lineH;
+        }
 
         if (c.id == "info_cc")
         {
-            g.setFont (theme::uiFont (11.0f));
-            g.setColour (juce::Colour (0xffd2c2a2));
-            g.drawText ("Right-click any control to Learn CC", r.getX() + 10.0f,
-                        r.getY() + 24.0f, r.getWidth() - 20.0f, 13.0f,
-                        juce::Justification::centredLeft, false);
-            g.setFont (theme::uiBoldFont (11.5f));
-            g.setColour (theme::activeText());
-            g.drawText (juce::String (router.getMappedCount()) + " CC MAPPED",
-                        r.getX() + 10.0f, r.getY() + 40.0f, 160.0f, 14.0f,
-                        juce::Justification::centredLeft, false);
             const auto btn = clearAllButton();
             g.setColour (juce::Colour (0xff2b1f13));
             g.fillRoundedRectangle (btn, 4.0f);
@@ -340,14 +448,6 @@ void AdvancedDrawer::drawInfoCards (juce::Graphics& g)
             g.setFont (theme::uiBoldFont (11.0f));
             g.setColour (theme::activeText());
             g.drawText ("CLEAR ALL CC", btn, juce::Justification::centred, false);
-        }
-        else
-        {
-            g.setFont (theme::uiFont (11.0f));
-            g.setColour (juce::Colour (0xffd2c2a2));
-            g.drawFittedText (c.body, (int) r.getX() + 10, (int) r.getY() + 24,
-                              (int) r.getWidth() - 20, (int) r.getHeight() - 31,
-                              juce::Justification::topLeft, 5, 0.92f);
         }
     }
 }
@@ -360,7 +460,7 @@ juce::Rectangle<float> AdvancedDrawer::clearAllButton() const
         if (c.id == "info_cc")
         {
             const auto r = c.bounds.translated (-d.getX(), -d.getY());
-            return { r.getRight() - 112.0f, r.getBottom() - 26.0f, 102.0f, 20.0f };
+            return { r.getRight() - 112.0f, r.getCentreY() - 10.0f, 102.0f, 20.0f };
         }
     return {};
 }

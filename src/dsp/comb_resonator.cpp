@@ -100,7 +100,7 @@ void CombResonator::process (const float* in, float* out, int numSamples,
         dcx_ = lp_;
         dcy_ = dc;
 
-        const float inject = std::tanh (drv * dc) / drv;
+        const float inject = fastTanh (drv * dc) / drv;
         ring_[(size_t) writePos_] = in[n] + fb * inject;
         writePos_ = (writePos_ + 1) % size_;
 
@@ -144,7 +144,7 @@ void CombResonator::processVariable (const float* in, float* out, int numSamples
         dcx_ = lp_;
         dcy_ = dc;
 
-        const float inject = std::tanh (drv * dc) / drv;
+        const float inject = fastTanh (drv * dc) / drv;
         ring_[(size_t) writePos_] = in[n] + fb * inject;
         writePos_ = (writePos_ + 1) % size_;
     }

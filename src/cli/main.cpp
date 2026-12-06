@@ -40,6 +40,7 @@ struct Options
     std::vector<Event> events;
     std::vector<MidiEv> midi;
     bool haveSweep = false;
+    bool hibernation = true;
     std::string sweepId;
     float sweepA = 0.0f, sweepB = 1.0f;
 };
@@ -255,6 +256,7 @@ bool parseArgs (int argc, char** argv, Options& o)
                 ch, juce::jlimit (0, 16383, tok[1].getIntValue()));
             o.midi.push_back (e);
         }
+        else if (a == "--no-hibernation") o.hibernation = false;
         else if (a == "--help" || a == "-h")
         {
             std::cout << "gk_cli --in in.wav --out out.wav [--json-metrics m.json]\n"
@@ -316,6 +318,7 @@ int main (int argc, char** argv)
 
     gk::GlitchKnightEngine engine;
     engine.prepare (sr, blockSize);
+    engine.setHibernationEnabled (o.hibernation);
 
     float strikeMax = 0.0f, tailMax = 0.0f, envMax = 0.0f;
     long long siegeFrames = 0;
@@ -474,6 +477,9 @@ int main (int argc, char** argv)
     m->setProperty ("brain_env_max", envMax);
     m->setProperty ("siege_active_frac", duration > 0.0
                     ? (double) siegeFrames / (double) (totalFrames) : 0.0);
+    m->setProperty ("hibernation_enabled", o.hibernation);
+    m->setProperty ("hibernated_frames", (double) engine.getHibernatedFrames());
+    m->setProperty ("hibernation_wakes", engine.getHibernationWakes());
 
     const auto json = juce::JSON::toString (juce::var (m.get()), true);
     if (o.jsonPath.isNotEmpty())
