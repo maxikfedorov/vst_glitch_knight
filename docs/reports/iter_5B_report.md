@@ -35,9 +35,9 @@ lock-free MIDI CC Learn и телеметрия DI-Brain. Закрытая па�
 Регрессии: **4C 7/7 PASS**, **3C 14/14 PASS** (включая Dead-Control `53/53`).
 
 Windows: VST3 `11 859 495 B`, Standalone `11 811 928 B`, 0 MinGW DLL,
-3 экспорта, MD5 `70922cc7d7f9ad4246e2fb9d850b178e`. Per-user deploy выполнен
-и сверен по MD5; system-deploy в `Program Files` заблокирован UAC
-(см. §4.7).
+3 экспорта, MD5 `70922cc7d7f9ad4246e2fb9d850b178e`. System-deploy в
+`C:\Program Files\Common Files\VST3\GlitchKnight.vst3` выполнен, MD5
+источника и цели совпал; per-user дубль удалён.
 
 ---
 
@@ -216,8 +216,8 @@ alpha `0.42`, `setInterceptsMouseClicks(false, false)`. Слой не блоки
 | MinGW DLL | `0` |
 | Экспорты | `GetPluginFactory`, `InitDll`, `ExitDll` |
 | MD5 | `70922cc7d7f9ad4246e2fb9d850b178e` |
-| Per-user deploy | `...\AppData\Local\Programs\Common\VST3\GlitchKnight.vst3`, MD5 OK |
-| System deploy | **заблокирован UAC** (см. §4.7) |
+| System deploy | `C:\Program Files\Common Files\VST3\GlitchKnight.vst3`, MD5 OK |
+| Per-user duplicate | удалён (0 дублей) |
 
 ---
 
@@ -240,11 +240,10 @@ alpha `0.42`, `setInterceptsMouseClicks(false, false)`. Слой не блоки
 6. **UTF-8 в новых пресетах.** Имена `07..13` используют `fromUTF8` в точке
    вызова; иначе аудит находил `\xc2/\xe2` без `fromUTF8`. Сейчас `0`
    нарушений.
-7. **System deploy в `Program Files`.** `Start-Process -Verb RunAs` возвращает
-   `InvalidOperationException` (UAC-подтверждение недоступно из текущей
-   неинтерактивной сессии). Per-user VST3 задеплоен и сверен по MD5. Для
-   обновления system-копии нужно подтвердить UAC вручную и повторить
-   `src/scripts/deploy_vst3.sh --system`.
+7. **System deploy в `Program Files`.** Первые попытки `Start-Process -Verb
+   RunAs` возвращали `InvalidOperationException` из-за недоступного
+   UAC-подтверждения. После подтверждения UAC system-deploy прошёл: MD5
+   источника и цели совпал, per-user копия удалена, дубля нет.
 
 ---
 
@@ -254,8 +253,8 @@ alpha `0.42`, `setInterceptsMouseClicks(false, false)`. Слой не блоки
 14 пресетов, Windows-сборка). `pluginVersion` поднят до `0.5.0`.
 
 ### Вопросы к Архитектору
-1. **System deploy:** подтвердить UAC и повторить `deploy_vst3.sh --system`,
-   или оставить per-user установку как основную?
+1. **System deploy:** выполнен в `Program Files`, MD5 сверен, per-user дубль
+   удалён. Подтверждаем system-путь как основной?
 2. **Scroll III:** оставляем 5 пилюль `I..V` всегда видимыми, или показывать
    только активный Орден с раскрытием по клику?
 3. **CC Learn:** right-click = Learn, Shift+right-click = Clear CC. Устраивает

@@ -259,7 +259,7 @@
       DSP, assets).
 - [x] `4C` 7/7 и `3C` 14/14 гейтов остаются зелёными.
 - [x] Windows x64 VST3/Standalone, 0 MinGW DLL, 3 экспорта; system-deploy
-      заблокирован UAC, per-user deploy выполнен и сверен по MD5.
+      выполнен в `Program Files`, MD5 сверен, per-user дубль удалён.
 - [x] Отчёт `docs/reports/iter_5B_report.md`, коллаж и метрики; коммит `1fa0b46`.
 
 ## Итерация 6 — Релиз и упаковка
