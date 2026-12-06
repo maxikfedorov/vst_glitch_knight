@@ -9,6 +9,9 @@
 #include "medieval_look_and_feel.h"
 #include "top_system_bar.h"
 #include "about_overlay.h"
+#include "advanced_layout.h"
+#include "spotlight_overlay.h"
+#include "advanced_drawer.h"
 
 namespace gk
 {
@@ -54,6 +57,14 @@ public:
     void setEngagePressedForSnapshot (bool pressed);
     void setLogoHoverForSnapshot (bool hovered);
     void setPresetListOpenForSnapshot (bool open);
+    void setAdvancedOpenForSnapshot (bool open);
+    void setAdvancedTabForSnapshot (int tab);
+    void setAdvancedLinkForSnapshot (bool linked);
+    void setAdvancedTelemetryForSnapshot (float strike, float tail, float env);
+    bool saveAdvScrollProbe (const juce::File& file, float scaleFactor);
+    bool runPurgeAutoUnlinkTest();
+    bool runCcLearnTest();
+    bool runPresetsAudit (const juce::File& jsonFile);
     bool saveControlProbe (const juce::File& file, const juce::String& controlId,
                            float scaleFactor);
     void setPresetDirtyForSnapshot (bool dirty);
@@ -88,6 +99,9 @@ private:
     juce::OwnedArray<GlowLed> leds;
 
     TopSystemBar bar;
+    AdvancedLayout advLayout;
+    std::unique_ptr<SpotlightOverlay> spotlight;
+    std::unique_ptr<AdvancedDrawer> advanced;
     AboutOverlay about;
     std::unique_ptr<PresetDropdownPreview> presetPreview;
 

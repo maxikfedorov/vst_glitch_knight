@@ -18,6 +18,9 @@ public:
     juce::String getCurrentName() const;
     juce::String getCurrentDisplayName() const;
 
+    /** Machine-readable factory dump for validate_iter_5b.py. */
+    juce::var exportFactoryPresets() const;
+
     void loadPreset (int index);
     void loadNext();
     void loadPrevious();

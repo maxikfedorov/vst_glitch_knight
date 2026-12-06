@@ -3,6 +3,7 @@
 #include <juce_audio_processors/juce_audio_processors.h>
 #include "glitch_knight_engine.h"
 #include "parameter_layout.h"
+#include "midi_cc_router.h"
 #include <memory>
 
 namespace gk
@@ -46,6 +47,8 @@ public:
     gk::GlitchKnightEngine& getEngine() noexcept { return engine; }
 
     juce::UndoManager& getUndoManager() noexcept { return undoManager; }
+    gk::MidiCcRouter& getMidiCcRouter() noexcept { return midiCcRouter; }
+    const gk::MidiCcRouter& getMidiCcRouter() const noexcept { return midiCcRouter; }
 
     bool isMixLocked() const noexcept { return mixLocked; }
     void setMixLocked (bool shouldLock) noexcept;
@@ -76,7 +79,7 @@ public:
     void setMeterOverrideForSnapshot (float inDb, float outDb);
     void clearMeterOverride() noexcept { meterOverride = false; }
 
-    static constexpr const char* pluginVersion = "0.4.5";
+    static constexpr const char* pluginVersion = "0.5.0";
     static constexpr const char* pluginCodename = "Glitch Knight";
 
 private:
@@ -84,6 +87,7 @@ private:
 
     juce::UndoManager undoManager;
     gk::GlitchKnightEngine engine;
+    gk::MidiCcRouter midiCcRouter;
     juce::AudioProcessorValueTreeState apvts;
     gk::ParameterSnapshot snapshot;
     std::unique_ptr<PresetManager> presets;

@@ -1,0 +1,628 @@
+{
+  "iteration": "5B",
+  "utf8_source_audit": {
+    "violations": [],
+    "count": 0,
+    "pass": true
+  },
+  "closed_regression": {
+    "max_abs_diff": 0.0,
+    "pass": true
+  },
+  "drawer_clearance": {
+    "top_bar_max_diff": 0.0,
+    "advanced_button_delta": 9.76,
+    "advanced_button_rgb": [
+      68.8,
+      53.0,
+      30.9
+    ],
+    "label_clearance_px": 14,
+    "pass": true
+  },
+  "spotlight_check": {
+    "per_tab": {
+      "1": {
+        "related": [
+          "CORE_CLEAVE",
+          "CORE_DECAY"
+        ],
+        "hole_delta": {
+          "CORE_WRATH": 83.68,
+          "CORE_DISCORD": 84.44,
+          "CORE_CLEAVE": 0.0,
+          "CORE_DECAY": 0.0,
+          "CORE_PURGE": 80.6
+        },
+        "veil_ratio": 0.661,
+        "pass": true
+      },
+      "2": {
+        "related": [
+          "CORE_WRATH",
+          "CORE_DISCORD",
+          "CORE_DECAY"
+        ],
+        "hole_delta": {
+          "CORE_WRATH": 0.0,
+          "CORE_DISCORD": 0.0,
+          "CORE_CLEAVE": 84.02,
+          "CORE_DECAY": 0.0,
+          "CORE_PURGE": 80.6
+        },
+        "veil_ratio": 0.661,
+        "pass": true
+      },
+      "3": {
+        "related": [
+          "CORE_PURGE"
+        ],
+        "hole_delta": {
+          "CORE_WRATH": 83.68,
+          "CORE_DISCORD": 84.44,
+          "CORE_CLEAVE": 84.02,
+          "CORE_DECAY": 84.03,
+          "CORE_PURGE": 0.0
+        },
+        "veil_ratio": 0.661,
+        "pass": true
+      }
+    },
+    "pass": true
+  },
+  "scroll_bracket_clearance": {
+    "tabs": {
+      "input": {
+        "left_gap_px": 13,
+        "right_gap_px": 137,
+        "clusters": [
+          [
+            0,
+            0
+          ],
+          [
+            7,
+            17
+          ],
+          [
+            30,
+            34
+          ],
+          [
+            36,
+            73
+          ],
+          [
+            75,
+            83
+          ],
+          [
+            86,
+            112
+          ],
+          [
+            114,
+            148
+          ],
+          [
+            285,
+            295
+          ],
+          [
+            303,
+            303
+          ]
+        ],
+        "pass": true
+      },
+      "temporal": {
+        "left_gap_px": 13,
+        "right_gap_px": 103,
+        "clusters": [
+          [
+            0,
+            0
+          ],
+          [
+            7,
+            17
+          ],
+          [
+            30,
+            34
+          ],
+          [
+            36,
+            65
+          ],
+          [
+            67,
+            84
+          ],
+          [
+            86,
+            88
+          ],
+          [
+            90,
+            125
+          ],
+          [
+            128,
+            151
+          ],
+          [
+            153,
+            157
+          ],
+          [
+            159,
+            165
+          ]
+        ],
+        "pass": true
+      },
+      "mutator": {
+        "left_gap_px": 13,
+        "right_gap_px": 65,
+        "clusters": [
+          [
+            0,
+            0
+          ],
+          [
+            7,
+            17
+          ],
+          [
+            30,
+            92
+          ],
+          [
+            94,
+            110
+          ],
+          [
+            112,
+            137
+          ],
+          [
+            139,
+            168
+          ],
+          [
+            170,
+            194
+          ],
+          [
+            196,
+            211
+          ],
+          [
+            213,
+            215
+          ],
+          [
+            217,
+            220
+          ]
+        ],
+        "pass": true
+      },
+      "ampprep": {
+        "left_gap_px": 13,
+        "right_gap_px": 66,
+        "clusters": [
+          [
+            0,
+            0
+          ],
+          [
+            7,
+            17
+          ],
+          [
+            30,
+            78
+          ],
+          [
+            80,
+            88
+          ],
+          [
+            90,
+            101
+          ],
+          [
+            103,
+            142
+          ],
+          [
+            144,
+            174
+          ],
+          [
+            176,
+            193
+          ],
+          [
+            195,
+            201
+          ],
+          [
+            203,
+            210
+          ]
+        ],
+        "pass": true
+      },
+      "routing": {
+        "left_gap_px": 13,
+        "right_gap_px": 121,
+        "clusters": [
+          [
+            0,
+            0
+          ],
+          [
+            7,
+            17
+          ],
+          [
+            30,
+            87
+          ],
+          [
+            91,
+            105
+          ],
+          [
+            107,
+            110
+          ],
+          [
+            112,
+            154
+          ],
+          [
+            156,
+            164
+          ],
+          [
+            285,
+            295
+          ],
+          [
+            303,
+            303
+          ]
+        ],
+        "pass": true
+      }
+    },
+    "pass": true
+  },
+  "scroll_5_distinctness": {
+    "tabs": {
+      "pairs": [
+        {
+          "a": 0,
+          "b": 1,
+          "mean_abs_diff": 11.0,
+          "corr": 0.597,
+          "ink_iou": 0.192
+        },
+        {
+          "a": 0,
+          "b": 2,
+          "mean_abs_diff": 10.16,
+          "corr": 0.647,
+          "ink_iou": 0.211
+        },
+        {
+          "a": 0,
+          "b": 3,
+          "mean_abs_diff": 10.52,
+          "corr": 0.597,
+          "ink_iou": 0.207
+        },
+        {
+          "a": 0,
+          "b": 4,
+          "mean_abs_diff": 12.66,
+          "corr": 0.543,
+          "ink_iou": 0.156
+        },
+        {
+          "a": 1,
+          "b": 2,
+          "mean_abs_diff": 6.63,
+          "corr": 0.722,
+          "ink_iou": 0.189
+        },
+        {
+          "a": 1,
+          "b": 3,
+          "mean_abs_diff": 6.62,
+          "corr": 0.689,
+          "ink_iou": 0.213
+        },
+        {
+          "a": 1,
+          "b": 4,
+          "mean_abs_diff": 9.17,
+          "corr": 0.636,
+          "ink_iou": 0.155
+        },
+        {
+          "a": 2,
+          "b": 3,
+          "mean_abs_diff": 6.31,
+          "corr": 0.712,
+          "ink_iou": 0.207
+        },
+        {
+          "a": 2,
+          "b": 4,
+          "mean_abs_diff": 7.26,
+          "corr": 0.719,
+          "ink_iou": 0.236
+        },
+        {
+          "a": 3,
+          "b": 4,
+          "mean_abs_diff": 7.48,
+          "corr": 0.711,
+          "ink_iou": 0.27
+        }
+      ],
+      "min_diff": 6.31,
+      "max_corr": 0.722,
+      "max_iou": 0.27
+    },
+    "orders": {
+      "pairs": [
+        {
+          "a": 0,
+          "b": 1,
+          "mean_abs_diff": 4.99,
+          "corr": 0.232,
+          "ink_iou": 0.109
+        },
+        {
+          "a": 0,
+          "b": 2,
+          "mean_abs_diff": 5.32,
+          "corr": 0.244,
+          "ink_iou": 0.099
+        },
+        {
+          "a": 0,
+          "b": 3,
+          "mean_abs_diff": 3.61,
+          "corr": 0.26,
+          "ink_iou": 0.136
+        },
+        {
+          "a": 0,
+          "b": 4,
+          "mean_abs_diff": 3.82,
+          "corr": 0.24,
+          "ink_iou": 0.134
+        },
+        {
+          "a": 1,
+          "b": 2,
+          "mean_abs_diff": 5.62,
+          "corr": 0.28,
+          "ink_iou": 0.142
+        },
+        {
+          "a": 1,
+          "b": 3,
+          "mean_abs_diff": 4.69,
+          "corr": 0.186,
+          "ink_iou": 0.143
+        },
+        {
+          "a": 1,
+          "b": 4,
+          "mean_abs_diff": 5.24,
+          "corr": 0.122,
+          "ink_iou": 0.085
+        },
+        {
+          "a": 2,
+          "b": 3,
+          "mean_abs_diff": 5.17,
+          "corr": 0.193,
+          "ink_iou": 0.139
+        },
+        {
+          "a": 2,
+          "b": 4,
+          "mean_abs_diff": 5.52,
+          "corr": 0.191,
+          "ink_iou": 0.09
+        },
+        {
+          "a": 3,
+          "b": 4,
+          "mean_abs_diff": 2.93,
+          "corr": 0.315,
+          "ink_iou": 0.198
+        }
+      ],
+      "min_diff": 2.93,
+      "max_corr": 0.315,
+      "max_iou": 0.198
+    },
+    "pass": true
+  },
+  "scale_150_check": {
+    "size": [
+      1440,
+      1080
+    ],
+    "std": 49.8,
+    "pass": true
+  },
+  "cc_learn": {
+    "output": "CC_LEARN_TEST learned=true survived_preset=true pass=true",
+    "pass": true
+  },
+  "presets_audit": {
+    "count": 14,
+    "auto_unlink": true,
+    "pass": true
+  },
+  "preset_audio_sanity": {
+    "rows": [
+      {
+        "index": 0,
+        "name": "00  ·  Init",
+        "peak_dbfs": -8.43,
+        "rms_dbfs": -31.75,
+        "non_finite": 0,
+        "pass": true
+      },
+      {
+        "index": 1,
+        "name": "01  ·  I. SCREAM — +24 Lead",
+        "peak_dbfs": -10.01,
+        "rms_dbfs": -32.76,
+        "non_finite": 0,
+        "pass": true
+      },
+      {
+        "index": 2,
+        "name": "02  ·  II. CYBER — Mirar Chug",
+        "peak_dbfs": -4.36,
+        "rms_dbfs": -31.48,
+        "non_finite": 0,
+        "pass": true
+      },
+      {
+        "index": 3,
+        "name": "03  ·  III. SHARD — Raptio Breakdown",
+        "peak_dbfs": -5.79,
+        "rms_dbfs": -30.49,
+        "non_finite": 0,
+        "pass": true
+      },
+      {
+        "index": 4,
+        "name": "04  ·  I. SCREAM — IMD Choking Drone",
+        "peak_dbfs": -5.82,
+        "rms_dbfs": -30.5,
+        "non_finite": 0,
+        "pass": true
+      },
+      {
+        "index": 5,
+        "name": "05  ·  IV. FORGE — Tuned Scrapes",
+        "peak_dbfs": -5.47,
+        "rms_dbfs": -29.75,
+        "non_finite": 0,
+        "pass": true
+      },
+      {
+        "index": 6,
+        "name": "06  ·  V. VEIL — Corrupted Clean",
+        "peak_dbfs": -3.78,
+        "rms_dbfs": -28.94,
+        "non_finite": 0,
+        "pass": true
+      },
+      {
+        "index": 7,
+        "name": "07  ·  HLB Thall Octave Scream",
+        "peak_dbfs": -2.37,
+        "rms_dbfs": -24.34,
+        "non_finite": 0,
+        "pass": true
+      },
+      {
+        "index": 8,
+        "name": "08  ·  Dynamic Tail Bloom",
+        "peak_dbfs": -5.3,
+        "rms_dbfs": -29.75,
+        "non_finite": 0,
+        "pass": true
+      },
+      {
+        "index": 9,
+        "name": "09  ·  Cyber-Pick Industrial",
+        "peak_dbfs": -0.1,
+        "rms_dbfs": -19.32,
+        "non_finite": 0,
+        "pass": true
+      },
+      {
+        "index": 10,
+        "name": "10  ·  Karplus Metallic Percussion",
+        "peak_dbfs": -5.5,
+        "rms_dbfs": -29.6,
+        "non_finite": 0,
+        "pass": true
+      },
+      {
+        "index": 11,
+        "name": "11  ·  Reverse Tape-Stop Ambience",
+        "peak_dbfs": -4.28,
+        "rms_dbfs": -29.34,
+        "non_finite": 0,
+        "pass": true
+      },
+      {
+        "index": 12,
+        "name": "12  ·  Lo-Fi Shoegaze Veil",
+        "peak_dbfs": -3.7,
+        "rms_dbfs": -28.79,
+        "non_finite": 0,
+        "pass": true
+      },
+      {
+        "index": 13,
+        "name": "13  ·  Stereo Synth Mutator",
+        "peak_dbfs": -2.93,
+        "rms_dbfs": -30.89,
+        "non_finite": 0,
+        "pass": true
+      }
+    ],
+    "min_peak_dbfs": -10.01,
+    "min_rms_dbfs": -32.76,
+    "pass": true
+  },
+  "dsp_regression": {
+    "rows": {
+      "null": {
+        "max_abs_diff": 0.0,
+        "pass": true
+      },
+      "silence_sweep": {
+        "peak_dbfs": -200.0,
+        "pass": true
+      },
+      "phase_comb": {
+        "ripple_db": 0.0035,
+        "pass": true
+      },
+      "cpu_rtf_96k": {
+        "rtf": 0.01908,
+        "pass": true
+      }
+    },
+    "pass": true
+  },
+  "assets_budget": {
+    "bytes": 3423360,
+    "mb": 3.265,
+    "raster_count": 14,
+    "raster_bytes": 3214713,
+    "raster_unchanged": true,
+    "pass": true
+  },
+  "overall": true
+}

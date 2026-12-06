@@ -58,6 +58,10 @@ public:
     float getPitchLatencyMs() const noexcept { return pitchLatencyMs_.load (std::memory_order_relaxed); }
     bool  isOrderSwitching() const noexcept { return orderPhase_ != OrderPhase::Idle; }
 
+    /** Message-thread helper used by gk_ui_snapshot for deterministic pixels. */
+    void setTelemetryForSnapshot (float strike, float tail, float env,
+                                  int midiNote = -1, bool haveNote = false) noexcept;
+
 private:
     enum class OrderPhase { Idle, Warm, Fade };
 
@@ -100,21 +104,21 @@ private:
     int lastMidiNoteValue_ = -1;
     float pitchBendNorm_ = 0.0f;
 
-    std::atomic<float> inPeakDb_ { -200.0f };
-    std::atomic<float> outPeakDb_ { -200.0f };
-    std::atomic<float> rmsDb_ { -200.0f };
-    std::atomic<float> brainStrike_ { 0.0f };
-    std::atomic<float> brainTail_ { 0.0f };
-    std::atomic<float> brainEnv_ { 0.0f };
-    std::atomic<bool>  siegeActive_ { false };
-    std::atomic<bool>  engaged_ { true };
-    std::atomic<bool>  inClip_ { false };
-    std::atomic<float> seamJump_ { 0.0f };
-    std::atomic<int>   seamCount_ { 0 };
-    std::atomic<int>   channels_ { 0 };
-    std::atomic<int>   activeMode_ { 0 };
-    std::atomic<int>   lastMidiNote_ { -1 };
-    std::atomic<bool>  haveMidiNoteAtomic_ { false };
+    alignas(64) std::atomic<float> inPeakDb_ { -200.0f };
+    alignas(64) std::atomic<float> outPeakDb_ { -200.0f };
+    alignas(64) std::atomic<float> rmsDb_ { -200.0f };
+    alignas(64) std::atomic<float> brainStrike_ { 0.0f };
+    alignas(64) std::atomic<float> brainTail_ { 0.0f };
+    alignas(64) std::atomic<float> brainEnv_ { 0.0f };
+    alignas(64) std::atomic<bool>  siegeActive_ { false };
+    alignas(64) std::atomic<bool>  engaged_ { true };
+    alignas(64) std::atomic<bool>  inClip_ { false };
+    alignas(64) std::atomic<float> seamJump_ { 0.0f };
+    alignas(64) std::atomic<int>   seamCount_ { 0 };
+    alignas(64) std::atomic<int>   channels_ { 0 };
+    alignas(64) std::atomic<int>   activeMode_ { 0 };
+    alignas(64) std::atomic<int>   lastMidiNote_ { -1 };
+    alignas(64) std::atomic<bool>  haveMidiNoteAtomic_ { false };
     std::atomic<float> pitchBendSemis_ { 0.0f };
     std::atomic<float> veilDropoutFrac_ { 0.0f };
     std::atomic<float> pitchConfidence_ { 0.0f };

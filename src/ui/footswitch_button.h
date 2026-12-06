@@ -6,6 +6,7 @@
 
 namespace gk
 {
+class MidiCcRouter;
 /** Physical footswitch with the approved 4A-rev2 press animation.
 
     4C geometry: visual base/button ratio ~0.662 (reference 0.6304 * 1.05),
@@ -22,7 +23,8 @@ public:
                       const ControlSpec&,
                       SpriteMipCache&,
                       bool alwaysLatch,
-                      const juce::String& latchParamId = {});
+                      const juce::String& latchParamId = {},
+                      MidiCcRouter* midiRouter = nullptr);
 
     ~FootswitchButton() override = default;
 
@@ -48,6 +50,7 @@ private:
     juce::RangedAudioParameter* latchParam = nullptr;
     juce::ParameterAttachment attachment;
     SpriteMipCache& mips;
+    MidiCcRouter* router = nullptr;
     ControlSpec control;
     bool alwaysLatch = false;
 

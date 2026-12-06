@@ -7,6 +7,7 @@
 namespace gk
 {
 class MedievalLookAndFeel;
+class MidiCcRouter;
 
 /** One of the five white panel knobs.
 
@@ -21,7 +22,8 @@ class CalibratedKnob : public juce::Component,
 public:
     CalibratedKnob (juce::AudioProcessorValueTreeState& state,
                     const ControlSpec& spec,
-                    SpriteMipCache& cache);
+                    SpriteMipCache& cache,
+                    MidiCcRouter* midiRouter = nullptr);
 
     ~CalibratedKnob() override = default;
 
@@ -53,6 +55,7 @@ private:
     juce::RangedAudioParameter* param = nullptr;
     juce::ParameterAttachment attachment;
     SpriteMipCache& mips;
+    MidiCcRouter* router = nullptr;
     ControlSpec control;
 
     float norm = 0.0f;      // 0..1 view of the parameter

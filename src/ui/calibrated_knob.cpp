@@ -1,4 +1,5 @@
 #include "calibrated_knob.h"
+#include "midi_cc_router.h"
 #include "ui_theme.h"
 #include "ui_drawing.h"
 #include <cmath>
@@ -23,9 +24,11 @@ juce::String formatDb (float db)
 
 CalibratedKnob::CalibratedKnob (juce::AudioProcessorValueTreeState& state,
                                 const ControlSpec& spec,
-                                SpriteMipCache& cache)
+                                SpriteMipCache& cache,
+                                MidiCcRouter* midiRouter)
     : apvts (state),
       mips (cache),
+      router (midiRouter),
       control (spec),
       attachment (*state.getParameter (spec.id),
                   [this] (float v)
@@ -187,6 +190,16 @@ void CalibratedKnob::setNorm (float newNorm, bool asGesturePart)
 
 void CalibratedKnob::mouseDown (const juce::MouseEvent& e)
 {
+    if (e.mods.isPopupMenu() && router != nullptr)
+    {
+        const int index = router->getParamIndexForId (control.id);
+        if (e.mods.isShiftDown())
+            router->clearParam (index);
+        else
+            router->armLearn (index);
+        repaint();
+        return;
+    }
     dragStart = norm;
     dragging = true;
     fineDrag = e.mods.isShiftDown();

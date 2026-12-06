@@ -25,6 +25,7 @@ GlitchKnightProcessor::GlitchKnightProcessor()
 {
     settings = std::make_unique<juce::PropertiesFile> (settingsOptions());
     mixLocked = (bool) settings->getBoolValue ("mixLock", mixLocked);
+    midiCcRouter.initialise (apvts, settings.get());
 
     presets = std::make_unique<PresetManager> (*this);
 
@@ -78,6 +79,9 @@ void GlitchKnightProcessor::processBlock (juce::AudioBuffer<float>& buffer,
         return;
 
     fillSnapshot (apvts, snapshot);
+    midiCcRouter.process (midi, snapshot.sys_midi_channel);
+    // A learned/mapped CC may have just changed a parameter; refresh the POD.
+    fillSnapshot (apvts, snapshot);
 
     double bpm = 120.0;
     if (auto* ph = getPlayHead())
@@ -114,6 +118,7 @@ void GlitchKnightProcessor::getStateInformation (juce::MemoryBlock& destData)
     state.setProperty ("mixLock", mixLocked, nullptr);
     state.setProperty ("showingB", showingB, nullptr);
     state.setProperty ("presetIndex", presets->getCurrentIndex(), nullptr);
+    state.appendChild (midiCcRouter.createState(), nullptr);
 
     if (auto xml = state.createXml())
         copyXmlToBinary (*xml, destData);
@@ -136,6 +141,9 @@ void GlitchKnightProcessor::setStateInformation (const void* data, int sizeInByt
         auto apvtsState = state.getChildWithName (apvts.state.getType());
         if (apvtsState.isValid())
             apvts.replaceState (apvtsState);
+
+        if (auto map = state.getChildWithName ("midiCcMap"); map.isValid())
+            midiCcRouter.restoreState (map);
 
         const int idx = (int) state.getProperty ("presetIndex", 0);
         presets->loadPreset (idx);

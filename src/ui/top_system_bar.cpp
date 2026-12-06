@@ -1,4 +1,5 @@
 #include "top_system_bar.h"
+#include "midi_cc_router.h"
 #include "plugin_processor.h"
 #include "preset_manager.h"
 #include "ui_theme.h"
@@ -58,8 +59,10 @@ void drawFloppy (juce::Graphics& g, juce::Rectangle<float> r, juce::Colour colou
 //==============================================================================
 MiniKnob::MiniKnob (juce::AudioProcessorValueTreeState& state, const juce::String& paramId,
                     const juce::String& labelText, int decimalsToShow,
-                    const juce::String& suffixText, bool sign)
-    : apvts (state), label (labelText), suffix (suffixText),
+                    const juce::String& suffixText, bool sign,
+                    MidiCcRouter* midiRouter)
+    : apvts (state), router (midiRouter), paramId (paramId),
+      label (labelText), suffix (suffixText),
       decimals (decimalsToShow), showSign (sign),
       attachment (*state.getParameter (paramId),
                   [this] (float v)
@@ -133,6 +136,13 @@ void MiniKnob::setNorm (float newNorm, bool partOfGesture)
 
 void MiniKnob::mouseDown (const juce::MouseEvent& e)
 {
+    if (e.mods.isPopupMenu() && router != nullptr)
+    {
+        const int idx = router->getParamIndexForId (paramId);
+        if (e.mods.isShiftDown()) router->clearParam (idx);
+        else router->armLearn (idx);
+        return;
+    }
     dragging = true;
     fine = e.mods.isShiftDown();
     dragStartNorm = norm;
@@ -392,7 +402,8 @@ TopSystemBar::TopSystemBar (GlitchKnightProcessor& p, const LayoutData& l,
         processor.getPresets().savePreset (juce::ModifierKeys::getCurrentModifiers().isShiftDown());
         refreshState();
     };
-    advBtn->onClick = [] {};   // hook for Iteration 5B
+    advancedBtn = advBtn;
+    advBtn->onClick = [this] { if (onAdvancedRequested) onAdvancedRequested(); };
     lockBtn->onClick = [this] { processor.setMixLocked (! processor.isMixLocked()); refreshState(); };
     menuBtn->onClick = [this] { showSettingsMenu(); };
 
@@ -422,8 +433,10 @@ TopSystemBar::TopSystemBar (GlitchKnightProcessor& p, const LayoutData& l,
     };
     addAndMakeVisible (presetBox);
 
-    mixKnob = std::make_unique<MiniKnob> (processor.getApvts(), "SYS_MIX", "MIX", 0, "%", false);
-    outKnob = std::make_unique<MiniKnob> (processor.getApvts(), "SYS_OUTPUT", "OUT", 1, " dB", true);
+    mixKnob = std::make_unique<MiniKnob> (processor.getApvts(), "SYS_MIX", "MIX", 0, "%", false,
+                                          &processor.getMidiCcRouter());
+    outKnob = std::make_unique<MiniKnob> (processor.getApvts(), "SYS_OUTPUT", "OUT", 1, " dB", true,
+                                          &processor.getMidiCcRouter());
     addAndMakeVisible (*mixKnob);
     addAndMakeVisible (*outKnob);
 
@@ -438,6 +451,14 @@ juce::Rectangle<float> TopSystemBar::scaled (const juce::String& id) const
     if (const auto* e = layout.findTopBar (id))
         return e->rect * designScale;
     return {};
+}
+
+void TopSystemBar::setAdvancedOpen (bool isOpen)
+{
+    advancedOpen = isOpen;
+    if (advancedBtn != nullptr)
+        advancedBtn->setActive (isOpen);
+    repaint();
 }
 
 void TopSystemBar::setDesignScale (float scale)
@@ -537,6 +558,7 @@ void TopSystemBar::refreshState()
     copyAB->setFlipLeft (showingB);
     copyAB->setTooltip (showingB ? "Copy B to A" : "Copy A to B");
     lockBtn->setActive (processor.isMixLocked());
+    if (advancedBtn != nullptr) advancedBtn->setActive (advancedOpen);
     repaint();
 }
 

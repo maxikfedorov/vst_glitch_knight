@@ -1,11 +1,13 @@
 #include "toggle_switch_3way.h"
+#include "midi_cc_router.h"
 #include "ui_theme.h"
 
 namespace gk
 {
 ToggleSwitch3Way::ToggleSwitch3Way (juce::AudioProcessorValueTreeState& state,
                                     const ControlSpec& spec,
-                                    SpriteMipCache& cache)
+                                    SpriteMipCache& cache,
+                                    MidiCcRouter* midiRouter)
     : apvts (state),
       attachment (*state.getParameter (spec.id),
                   [this] (float v)
@@ -16,6 +18,7 @@ ToggleSwitch3Way::ToggleSwitch3Way (juce::AudioProcessorValueTreeState& state,
                   },
                   state.undoManager),
       mips (cache),
+      router (midiRouter),
       control (spec)
 {
     setTooltip ("INSTINCT: CONSTANT / TAIL / STRIKE");
@@ -63,6 +66,13 @@ void ToggleSwitch3Way::setIndex (int newIndex, bool complete)
 
 void ToggleSwitch3Way::mouseDown (const juce::MouseEvent& e)
 {
+    if (e.mods.isPopupMenu() && router != nullptr)
+    {
+        const int idx = router->getParamIndexForId (control.id);
+        if (e.mods.isShiftDown()) router->clearParam (idx);
+        else router->armLearn (idx);
+        return;
+    }
     const float side = (float) getHeight();
     const float localX = e.position.x;
     const float localY = e.position.y;

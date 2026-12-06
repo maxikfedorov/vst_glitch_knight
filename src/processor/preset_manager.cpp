@@ -16,6 +16,36 @@ PresetManager::PresetManager (GlitchKnightProcessor& p) : processor (p)
     processor.markPresetClean();
 }
 
+namespace
+{
+std::vector<std::pair<juce::String, float>> advDefaults()
+{
+    return {
+        { "ADV_INPUT_TRIM", 0.0f }, { "ADV_GATE_ENABLE", 0.0f },
+        { "ADV_GATE_THRESHOLD", -60.0f }, { "ADV_GATE_RELEASE", 80.0f },
+        { "ADV_BRAIN_SENS", 50.0f }, { "ADV_BRAIN_ATTACK", 5.0f },
+        { "ADV_BRAIN_RELEASE", 100.0f }, { "ADV_BRAIN_BPF_LO", 150.0f },
+        { "ADV_BRAIN_BPF_HI", 4000.0f }, { "ADV_BRAIN_MIDI", 0.0f },
+        { "ADV_SIEGE_LATCH", 0.0f }, { "ADV_BPM_SYNC", 0.0f },
+        { "ADV_CLEAVE_DIV", 3.0f }, { "ADV_XFADE_MS", 3.0f },
+        { "ADV_ZC_SNAP", 0.0f }, { "ADV_DRIFT_SHAPE", 0.0f },
+        { "ADV_THRU_DUCK", 50.0f }, { "ADV_TEMPORAL_FB", 0.0f },
+        { "ADV_DRIFT_CENTS", 0.0f }, { "ADV_PITCH_MIX", 100.0f },
+        { "ADV_PITCH_SMOOTH", 1.0f }, { "ADV_PITCH_MICRO", 0.0f },
+        { "ADV_COMB_DELAY", 8.0f }, { "ADV_COMB_FEEDBACK", 40.0f },
+        { "ADV_RING_FS_MORPH", 50.0f }, { "ADV_BIT_DEPTH", 16.0f },
+        { "ADV_SR_REDUCE", 1.0f }, { "ADV_CRUSH_MIX", 0.0f },
+        { "ADV_MIDI_PITCH_FOLLOW", 0.0f }, { "ADV_HPF_MANUAL", 30.0f },
+        { "ADV_LPF_MANUAL", 20000.0f }, { "ADV_MID_FREQ", 2200.0f },
+        { "ADV_MID_GAIN", 0.0f }, { "ADV_PICK_BLEND", 50.0f },
+        { "ADV_PRE_SAT_DRIVE", 0.0f }, { "ADV_PURGE_LINK", 1.0f },
+        { "ADV_SIGNAL_ORDER", 0.0f }, { "ADV_STEREO_SPREAD", 0.0f },
+        { "ADV_MIDI_NOTE_MIN", 24.0f }, { "ADV_MIDI_NOTE_MAX", 96.0f },
+        { "ADV_PITCHBEND_RANGE", 12.0f }
+    };
+}
+} // namespace
+
 void PresetManager::buildFactoryPresets()
 {
     factory.clear();
@@ -83,6 +113,95 @@ void PresetManager::buildFactoryPresets()
         { "CORE_ENGAGE", 1.0f }, { "CORE_SIEGE", 0.0f },
     };
     factory.push_back (std::move (p6));
+
+    auto addFull = [this] (const juce::String& name, std::vector<std::pair<juce::String, float>> overrides)
+    {
+        FactoryPreset p;
+        p.name = name;
+        p.values = advDefaults();
+        p.values.insert (p.values.end(), overrides.begin(), overrides.end());
+        factory.push_back (std::move (p));
+    };
+
+    addFull (juce::String::fromUTF8 ("07  \xc2\xb7  HLB Thall Octave Scream"), {
+        { "CORE_ORDER", 0 }, { "CORE_INSTINCT", 0 }, { "CORE_WRATH", 0.62f },
+        { "CORE_DISCORD", 0.17f }, { "CORE_CLEAVE", 60.0f }, { "CORE_DECAY", 0.40f },
+        { "CORE_PURGE", 0.78f }, { "SYS_MIX", 100.0f }, { "SYS_OUTPUT", -1.0f },
+        { "CORE_ENGAGE", 1.0f }, { "CORE_SIEGE", 0.0f },
+        { "ADV_PITCH_MICRO", 7.0f }, { "ADV_COMB_DELAY", 6.5f },
+        { "ADV_COMB_FEEDBACK", 52.0f }, { "ADV_PRE_SAT_DRIVE", 25.0f },
+        { "ADV_PURGE_LINK", 0.0f }, { "ADV_HPF_MANUAL", 95.0f },
+        { "ADV_LPF_MANUAL", 9000.0f }, { "ADV_MID_GAIN", 1.5f }
+    });
+    addFull (juce::String::fromUTF8 ("08  \xc2\xb7  Dynamic Tail Bloom"), {
+        { "CORE_ORDER", 0 }, { "CORE_INSTINCT", 1 }, { "CORE_WRATH", 0.62f },
+        { "CORE_DISCORD", 0.33f }, { "CORE_CLEAVE", 80.0f }, { "CORE_DECAY", 0.55f },
+        { "CORE_PURGE", 0.50f }, { "SYS_MIX", 100.0f }, { "SYS_OUTPUT", 0.0f },
+        { "CORE_ENGAGE", 1.0f }, { "CORE_SIEGE", 0.0f },
+        { "ADV_THRU_DUCK", 68.0f }, { "ADV_TEMPORAL_FB", 24.0f },
+        { "ADV_XFADE_MS", 4.0f }, { "ADV_PITCH_MICRO", 3.0f }
+    });
+    addFull (juce::String::fromUTF8 ("09  \xc2\xb7  Cyber-Pick Industrial"), {
+        { "CORE_ORDER", 1 }, { "CORE_INSTINCT", 2 }, { "CORE_WRATH", 0.60f },
+        { "CORE_DISCORD", 0.55f }, { "CORE_CLEAVE", 60.0f }, { "CORE_DECAY", 0.42f },
+        { "CORE_PURGE", 0.82f }, { "SYS_MIX", 100.0f }, { "SYS_OUTPUT", 0.0f },
+        { "CORE_ENGAGE", 1.0f }, { "CORE_SIEGE", 0.0f },
+        { "ADV_RING_FS_MORPH", 72.0f }, { "ADV_SR_REDUCE", 8.0f },
+        { "ADV_BIT_DEPTH", 10.0f }, { "ADV_CRUSH_MIX", 38.0f },
+        { "ADV_PRE_SAT_DRIVE", 45.0f }, { "ADV_PURGE_LINK", 0.0f },
+        { "ADV_HPF_MANUAL", 110.0f }, { "ADV_LPF_MANUAL", 8000.0f }
+    });
+    addFull (juce::String::fromUTF8 ("10  \xc2\xb7  Karplus Metallic Percussion"), {
+        { "CORE_ORDER", 3 }, { "CORE_INSTINCT", 2 }, { "CORE_WRATH", 0.65f },
+        { "CORE_DISCORD", 0.50f }, { "CORE_CLEAVE", 60.0f }, { "CORE_DECAY", 0.50f },
+        { "CORE_PURGE", 0.45f }, { "SYS_MIX", 100.0f }, { "SYS_OUTPUT", 0.0f },
+        { "CORE_ENGAGE", 1.0f }, { "CORE_SIEGE", 0.0f },
+        { "ADV_PICK_BLEND", 85.0f }, { "ADV_COMB_FEEDBACK", 92.0f },
+        { "ADV_COMB_DELAY", 8.0f }, { "ADV_MIDI_PITCH_FOLLOW", 1.0f },
+        { "ADV_SR_REDUCE", 2.0f }, { "ADV_PURGE_LINK", 0.0f },
+        { "ADV_HPF_MANUAL", 70.0f }, { "ADV_LPF_MANUAL", 12000.0f }
+    });
+    addFull (juce::String::fromUTF8 ("11  \xc2\xb7  Reverse Tape-Stop Ambience"), {
+        { "CORE_ORDER", 2 }, { "CORE_INSTINCT", 1 }, { "CORE_WRATH", 0.55f },
+        { "CORE_DISCORD", 0.50f }, { "CORE_CLEAVE", 120.0f }, { "CORE_DECAY", 0.70f },
+        { "CORE_PURGE", 0.35f }, { "SYS_MIX", 55.0f }, { "SYS_OUTPUT", 0.0f },
+        { "CORE_ENGAGE", 1.0f }, { "CORE_SIEGE", 0.0f },
+        { "ADV_SIEGE_LATCH", 1.0f }, { "ADV_DRIFT_SHAPE", 3.0f },
+        { "ADV_TEMPORAL_FB", 18.0f }, { "ADV_XFADE_MS", 5.5f }
+    });
+    addFull (juce::String::fromUTF8 ("12  \xc2\xb7  Lo-Fi Shoegaze Veil"), {
+        { "CORE_ORDER", 4 }, { "CORE_INSTINCT", 1 }, { "CORE_WRATH", 0.30f },
+        { "CORE_DISCORD", 0.50f }, { "CORE_CLEAVE", 60.0f }, { "CORE_DECAY", 0.25f },
+        { "CORE_PURGE", 0.12f }, { "SYS_MIX", 38.0f }, { "SYS_OUTPUT", 0.0f },
+        { "CORE_ENGAGE", 1.0f }, { "CORE_SIEGE", 0.0f },
+        { "ADV_BIT_DEPTH", 12.0f }, { "ADV_LPF_MANUAL", 7500.0f },
+        { "ADV_TEMPORAL_FB", 18.0f }, { "ADV_PURGE_LINK", 0.0f },
+        { "ADV_DRIFT_CENTS", -8.0f }
+    });
+    addFull (juce::String::fromUTF8 ("13  \xc2\xb7  Stereo Synth Mutator"), {
+        { "CORE_ORDER", 1 }, { "CORE_INSTINCT", 0 }, { "CORE_WRATH", 0.50f },
+        { "CORE_DISCORD", 0.55f }, { "CORE_CLEAVE", 60.0f }, { "CORE_DECAY", 0.45f },
+        { "CORE_PURGE", 0.60f }, { "SYS_MIX", 100.0f }, { "SYS_OUTPUT", 0.0f },
+        { "CORE_ENGAGE", 1.0f }, { "CORE_SIEGE", 0.0f },
+        { "ADV_STEREO_SPREAD", 72.0f }, { "ADV_SIGNAL_ORDER", 1.0f },
+        { "ADV_PITCH_SMOOTH", 1.0f }, { "ADV_RING_FS_MORPH", 60.0f }
+    });
+}
+
+juce::var PresetManager::exportFactoryPresets() const
+{
+    juce::Array<juce::var> out;
+    for (const auto& preset : factory)
+    {
+        juce::DynamicObject::Ptr obj (new juce::DynamicObject());
+        obj->setProperty ("name", preset.name);
+        juce::DynamicObject::Ptr values (new juce::DynamicObject());
+        for (const auto& [id, value] : preset.values)
+            values->setProperty (juce::Identifier (id), value);
+        obj->setProperty ("values", juce::var (values.get()));
+        out.add (juce::var (obj.get()));
+    }
+    return juce::var (out);
 }
 
 juce::File PresetManager::getPresetDirectory() const

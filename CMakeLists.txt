@@ -60,6 +60,7 @@ juce_add_binary_data(GlitchKnightAssets
         assets/icon_undo.png
         assets/icon_redo.png
         assets/layout.json
+        assets/advanced_layout.json
         assets/EBGaramond12-Regular.ttf
         assets/EBGaramond12-Bold.ttf
         assets/UISans-Regular.ttf
@@ -77,6 +78,7 @@ add_library(gk_ui STATIC
     src/processor/parameter_layout.cpp
     src/processor/plugin_processor.cpp
     src/processor/preset_manager.cpp
+    src/processor/midi_cc_router.cpp
     src/processor/plugin_editor.cpp
     src/ui/ui_theme.cpp
     src/ui/ui_drawing.cpp
@@ -90,6 +92,11 @@ add_library(gk_ui STATIC
     src/ui/glow_led.cpp
     src/ui/top_system_bar.cpp
     src/ui/about_overlay.cpp
+    src/ui/advanced_layout.cpp
+    src/ui/adv_controls.cpp
+    src/ui/spotlight_overlay.cpp
+    src/ui/alchemical_scroll.cpp
+    src/ui/advanced_drawer.cpp
 )
 set_target_properties(gk_ui PROPERTIES POSITION_INDEPENDENT_CODE ON)
 target_include_directories(gk_ui PUBLIC

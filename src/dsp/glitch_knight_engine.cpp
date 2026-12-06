@@ -98,6 +98,16 @@ void GlitchKnightEngine::reset() noexcept
     pitchLatencyMs_.store (0.0f, std::memory_order_relaxed);
 }
 
+void GlitchKnightEngine::setTelemetryForSnapshot (float strike, float tail, float env,
+                                                  int midiNote, bool haveNote) noexcept
+{
+    brainStrike_.store (juce::jlimit (0.0f, 1.0f, strike), std::memory_order_relaxed);
+    brainTail_.store (juce::jlimit (0.0f, 1.0f, tail), std::memory_order_relaxed);
+    brainEnv_.store (juce::jlimit (0.0f, 1.0f, env), std::memory_order_relaxed);
+    lastMidiNote_.store (midiNote, std::memory_order_relaxed);
+    haveMidiNoteAtomic_.store (haveNote, std::memory_order_relaxed);
+}
+
 void GlitchKnightEngine::resetPath (int path, int mode) noexcept
 {
     if (path == 0)

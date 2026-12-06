@@ -6,6 +6,8 @@
 #include "toggle_switch_3way.h"
 #include "footswitch_button.h"
 #include "glow_led.h"
+#include "midi_cc_router.h"
+#include "alchemical_scroll.h"
 #include "ui_theme.h"
 #include "ui_drawing.h"
 #include "BinaryData.h"
@@ -122,6 +124,41 @@ GlitchKnightEditor::GlitchKnightEditor (GlitchKnightProcessor& p)
     }
 
     addAndMakeVisible (bar);
+
+    spotlight = std::make_unique<SpotlightOverlay> (advLayout, 0);
+    addChildComponent (*spotlight);
+    spotlight->setVisible (false);
+
+    advanced = std::make_unique<AdvancedDrawer> (processor, processor.getMidiCcRouter(), advLayout);
+    addChildComponent (*advanced);
+    advanced->onOpenStateChanged = [this]
+    {
+        const bool open = advanced->isOpen();
+        bar.setAdvancedOpen (open);
+        spotlight->setVisible (open);
+        if (open)
+        {
+            advanced->toFront (false);
+            spotlight->toFront (false);
+            advanced->toFront (false);
+        }
+    };
+
+    bar.onAdvancedRequested = [this]
+    {
+        advanced->toggle();
+        const bool open = advanced->isOpen();
+        bar.setAdvancedOpen (open);
+        spotlight->setVisible (open);
+        if (open)
+        {
+            advanced->toFront (false);
+            spotlight->toFront (false);
+            advanced->toFront (false);
+        }
+        repaint();
+    };
+
     addChildComponent (about);
 
     presetPreview = std::make_unique<PresetDropdownPreview>();
@@ -256,6 +293,14 @@ void GlitchKnightEditor::resized()
         leds[i]->setLensRadiusFraction (led.rLens / led.glowRadius);
     }
 
+    spotlight->setBounds (getLocalBounds());
+    spotlight->setDesignScale (s);
+    advanced->setDesignScale (s);
+    const auto d = advLayout.getDrawerBounds();
+    advanced->setBaseBounds (juce::Rectangle<int> (
+        juce::roundToInt (d.getX() * s), juce::roundToInt (d.getY() * s),
+        juce::roundToInt (d.getWidth() * s), juce::roundToInt (d.getHeight() * s)));
+
     about.setBounds (getLocalBounds());
 
     if (presetPreview->isVisible())
@@ -346,6 +391,11 @@ void GlitchKnightEditor::timerCallback()
 
     if (ticks % 6 == 0)
         bar.refreshState();
+    if (advanced != nullptr && advanced->isOpen() && ticks % 10 == 0)
+    {
+        advanced->refreshFromState();
+        spotlight->setActiveTab (advanced->getActiveTab());
+    }
 }
 
 void GlitchKnightEditor::updateIndicatorsForSnapshot()
@@ -356,6 +406,21 @@ void GlitchKnightEditor::updateIndicatorsForSnapshot()
 
 bool GlitchKnightEditor::keyPressed (const juce::KeyPress& key)
 {
+    if (key.getKeyCode() == juce::KeyPress::escapeKey)
+    {
+        if (advanced != nullptr && advanced->isOpen())
+        {
+            advanced->close (true);
+            bar.setAdvancedOpen (false);
+            spotlight->setVisible (false);
+            return true;
+        }
+        if (about.isVisible())
+        {
+            showAbout (false);
+            return true;
+        }
+    }
     if (key.getModifiers().isCommandDown())
     {
         if (key.getKeyCode() == 'Z' || key.getKeyCode() == 'z')
@@ -517,6 +582,126 @@ void GlitchKnightEditor::stepOrderForSnapshot (int delta)
         orderSwitch->snapAnimationToTarget();
     }
     bar.refreshState();
+}
+
+void GlitchKnightEditor::setAdvancedOpenForSnapshot (bool open)
+{
+    advanced->setOpenImmediate (open);
+    bar.setAdvancedOpen (open);
+    spotlight->setVisible (open);
+    if (open)
+    {
+        spotlight->setActiveTab (advanced->getActiveTab());
+        advanced->toFront (false);
+        spotlight->toFront (false);
+        advanced->toFront (false);
+    }
+    repaint();
+}
+
+void GlitchKnightEditor::setAdvancedTabForSnapshot (int tab)
+{
+    advanced->setActiveTab (juce::jlimit (0, 4, tab));
+    spotlight->setActiveTab (advanced->getActiveTab());
+    advanced->refreshFromState();
+    repaint();
+}
+
+void GlitchKnightEditor::setAdvancedLinkForSnapshot (bool linked)
+{
+    if (auto* p = processor.getApvts().getParameter ("ADV_PURGE_LINK"))
+        p->setValueNotifyingHost (linked ? 1.0f : 0.0f);
+    processor.getApvts().copyState();
+    advanced->refreshFromState();
+    repaint();
+}
+
+void GlitchKnightEditor::setAdvancedTelemetryForSnapshot (float strike, float tail, float env)
+{
+    processor.getEngine().setTelemetryForSnapshot (strike, tail, env);
+    advanced->refreshFromState();
+}
+
+bool GlitchKnightEditor::saveAdvScrollProbe (const juce::File& file, float scaleFactor)
+{
+    auto* scroll = advanced->getScroll();
+    if (scroll == nullptr)
+        return false;
+    auto img = scroll->createComponentSnapshot (scroll->getLocalBounds(), true, scaleFactor);
+    if (! img.isValid())
+        return false;
+    file.deleteFile();
+    std::unique_ptr<juce::FileOutputStream> stream (file.createOutputStream());
+    if (stream == nullptr)
+        return false;
+    juce::PNGImageFormat png;
+    return png.writeImageToStream (img, *stream);
+}
+
+bool GlitchKnightEditor::runPurgeAutoUnlinkTest()
+{
+    return advanced->runPurgeAutoUnlinkSelfTest();
+}
+
+bool GlitchKnightEditor::runCcLearnTest()
+{
+    auto& apvts = processor.getApvts();
+    auto& router = processor.getMidiCcRouter();
+    auto& um = processor.getUndoManager();
+
+    router.clearAll();
+    if (auto* p = apvts.getParameter ("CORE_WRATH"))
+        p->setValueNotifyingHost (0.5f);
+    um.clearUndoHistory();
+
+    const int paramIndex = router.getParamIndexForId ("CORE_WRATH");
+    router.armLearnForId ("CORE_WRATH");
+
+    juce::MidiBuffer midi;
+    midi.addEvent (juce::MidiMessage::controllerEvent (1, 20, 100), 0);
+    juce::AudioBuffer<float> buffer (2, 64);
+    buffer.clear();
+    processor.processBlock (buffer, midi);
+
+    auto* wrath = apvts.getParameter ("CORE_WRATH");
+    const bool learned = router.getParamForCc (20) == paramIndex
+                      && router.getCcForParam (paramIndex) == 20
+                      && std::abs (wrath->getValue() - 100.0f / 127.0f) < 0.01f;
+
+    processor.getPresets().loadPreset (2);
+    const bool survivedPreset = router.getParamForCc (20) == paramIndex;
+
+    const bool pass = learned && survivedPreset;
+    std::cout << "CC_LEARN_TEST learned=" << (learned ? "true" : "false")
+              << " survived_preset=" << (survivedPreset ? "true" : "false")
+              << " pass=" << (pass ? "true" : "false") << "\n";
+    return pass;
+}
+
+bool GlitchKnightEditor::runPresetsAudit (const juce::File& jsonFile)
+{
+    auto dump = processor.getPresets().exportFactoryPresets();
+    if (auto* arr = dump.getArray())
+    {
+        for (int i = 0; i < arr->size(); ++i)
+            processor.getPresets().loadPreset (i);
+    }
+
+    const bool autoUnlink = runPurgeAutoUnlinkTest();
+    const int count = dump.getArray() != nullptr ? dump.getArray()->size() : 0;
+    const bool pass = count == 14 && autoUnlink;
+
+    juce::DynamicObject::Ptr obj (new juce::DynamicObject());
+    obj->setProperty ("preset_count", count);
+    obj->setProperty ("auto_unlink", autoUnlink);
+    obj->setProperty ("pass", pass);
+    obj->setProperty ("presets", dump);
+    jsonFile.replaceWithText (juce::JSON::toString (juce::var (obj.get()), true));
+
+    std::cout << "PRESETS_AUDIT count=" << count
+              << " auto_unlink=" << (autoUnlink ? "true" : "false")
+              << " pass=" << (pass ? "true" : "false") << "\n";
+    return pass;
 }
 
 void GlitchKnightEditor::setPresetListOpenForSnapshot (bool open)

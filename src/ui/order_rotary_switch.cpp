@@ -1,4 +1,5 @@
 #include "order_rotary_switch.h"
+#include "midi_cc_router.h"
 #include "ui_theme.h"
 #include "ui_drawing.h"
 #include <cmath>
@@ -23,9 +24,11 @@ int clampPosition (int p)
 
 OrderRotarySwitch::OrderRotarySwitch (juce::AudioProcessorValueTreeState& state,
                                       const ControlSpec& spec,
-                                      SpriteMipCache& cache)
+                                      SpriteMipCache& cache,
+                                      MidiCcRouter* midiRouter)
     : apvts (state),
       mips (cache),
+      router (midiRouter),
       control (spec),
       attachment (*state.getParameter (spec.id),
                   [this] (float v)
@@ -159,6 +162,13 @@ void OrderRotarySwitch::timerCallback()
 
 void OrderRotarySwitch::mouseDown (const juce::MouseEvent& e)
 {
+    if (e.mods.isPopupMenu() && router != nullptr)
+    {
+        const int idx = router->getParamIndexForId (control.id);
+        if (e.mods.isShiftDown()) router->clearParam (idx);
+        else router->armLearn (idx);
+        return;
+    }
     const auto centre = getLocalBounds().toFloat().getCentre();
     const auto v = e.position - centre;
     const float dist = v.getDistanceFromOrigin();

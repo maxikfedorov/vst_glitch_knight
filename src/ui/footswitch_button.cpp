@@ -1,4 +1,5 @@
 #include "footswitch_button.h"
+#include "midi_cc_router.h"
 #include "ui_theme.h"
 #include "ui_drawing.h"
 
@@ -8,7 +9,8 @@ FootswitchButton::FootswitchButton (juce::AudioProcessorValueTreeState& state,
                                     const ControlSpec& spec,
                                     SpriteMipCache& cache,
                                     bool latchAlways,
-                                    const juce::String& latchParamId)
+                                    const juce::String& latchParamId,
+                                    MidiCcRouter* midiRouter)
     : apvts (state),
       attachment (*state.getParameter (spec.id),
                   [this] (float v)
@@ -19,6 +21,7 @@ FootswitchButton::FootswitchButton (juce::AudioProcessorValueTreeState& state,
                   },
                   state.undoManager),
       mips (cache),
+      router (midiRouter),
       control (spec),
       alwaysLatch (latchAlways)
 {
@@ -166,8 +169,15 @@ void FootswitchButton::setParam (bool on, bool complete)
         attachment.setValueAsPartOfGesture (v);
 }
 
-void FootswitchButton::mouseDown (const juce::MouseEvent&)
+void FootswitchButton::mouseDown (const juce::MouseEvent& e)
 {
+    if (e.mods.isPopupMenu() && router != nullptr)
+    {
+        const int idx = router->getParamIndexForId (control.id);
+        if (e.mods.isShiftDown()) router->clearParam (idx);
+        else router->armLearn (idx);
+        return;
+    }
     useSnapshotState = false;
     mouseHeld = true;
     if (! gestureOpen)

@@ -6,6 +6,7 @@
 
 namespace gk
 {
+class MidiCcRouter;
 /** Five-position ORDER rotary switch.
 
     APVTS indices keep their registry meaning (0 = I. SCREAM ... 4 = V. VEIL),
@@ -20,7 +21,7 @@ class OrderRotarySwitch : public juce::Component,
 {
 public:
     OrderRotarySwitch (juce::AudioProcessorValueTreeState&, const ControlSpec&,
-                       SpriteMipCache&);
+                       SpriteMipCache&, MidiCcRouter* midiRouter = nullptr);
 
     void paint (juce::Graphics&) override;
     bool hitTest (int x, int y) override;
@@ -51,6 +52,7 @@ private:
     juce::RangedAudioParameter* param = nullptr;
     juce::ParameterAttachment attachment;
     SpriteMipCache& mips;
+    MidiCcRouter* router = nullptr;
     ControlSpec control;
 
     int index = 0;          // APVTS choice index (0..4)

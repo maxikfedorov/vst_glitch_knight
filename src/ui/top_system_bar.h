@@ -8,6 +8,7 @@
 namespace gk
 {
 class GlitchKnightProcessor;
+class MidiCcRouter;
 
 /** 28 px gold-arc mini knob used for MIX / OUT with hover readout,
     double-click reset and Shift fine drag. */
@@ -17,7 +18,7 @@ class MiniKnob : public juce::Component,
 public:
     MiniKnob (juce::AudioProcessorValueTreeState&, const juce::String& paramId,
               const juce::String& label, int decimals, const juce::String& suffix,
-              bool showSign);
+              bool showSign, MidiCcRouter* midiRouter = nullptr);
 
     void paint (juce::Graphics&) override;
     void mouseDown (const juce::MouseEvent&) override;
@@ -37,7 +38,8 @@ private:
     juce::AudioProcessorValueTreeState& apvts;
     juce::RangedAudioParameter* param = nullptr;
     juce::ParameterAttachment attachment;
-    juce::String label, suffix;
+    MidiCcRouter* router = nullptr;
+    juce::String paramId, label, suffix;
     int decimals = 0;
     bool showSign = false;
     float norm = 0.0f;
@@ -74,10 +76,12 @@ public:
     void snapMetersForSnapshot (float inDb, float outDb);
 
     std::function<void()> onAboutRequested;
+    std::function<void()> onAdvancedRequested;
     std::function<void (int)> onScaleRequested;
     std::function<void (bool)> onTooltipsToggled;
 
     void setAboutOpen (bool isOpen) { aboutOpen = isOpen; repaint(); }
+    void setAdvancedOpen (bool isOpen);
     void setLogoHoverForSnapshot (bool on) { logoHover = on; repaint(); }
     void setPresetTextOverrideForSnapshot (const juce::String& text);
     void setCopyFlashForSnapshot (float progress, bool toB);
@@ -112,9 +116,11 @@ private:
     BarButton* abB = nullptr;
     BarButton* copyAB = nullptr;
     BarButton* lockBtn = nullptr;
+    BarButton* advancedBtn = nullptr;
 
     float designScale = 1.0f;
     bool aboutOpen = false;
+    bool advancedOpen = false;
     bool logoHover = false;
 
     float meterIn = -100.0f, meterOut = -100.0f;

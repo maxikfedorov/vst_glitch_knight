@@ -214,7 +214,7 @@
 ### 5A — RFC, layout и Python-мокапы (закрыта)
 - [x] `assets/advanced_layout.json`: 5 вкладок, **41/41** `ADV_*` +
       `SYS_MIDI_CHANNEL` = 42 отображаемых контрола, 0 дублей/пропусков.
-- [x] Геометрия: шторка `x=14, y=348, 932×360`; шапка `30 px`;
+- [x] Геометрия: шторка `x=14, y=348, 932×360`; шапка `34 px`;
       левая колонка `148 px`, центр `434 px`, правая `304 px`; нижний отступ `12 px`.
 - [x] Замер запечённых подписей: нижняя кромка `y=334`; зазор до шторки
       **`14 px`** (требование `>= 10`), Top Bar и все 5 ручек вне шторки.
@@ -236,38 +236,31 @@
 - [x] Отчёт `docs/reports/iter_5A_report.md`; коммиты `35f2597`, `2b1b07b`,
       `cf73d47` (выравнивание колонок и `6×` превью).
 
-### 5B — Боевая реализация Advanced + MIDI CC Learn
-- [ ] `AdvancedDrawer` (QWidget без QWidget в JUCE: `Component`):
-      выезд `220 ms` ease-out-cubic, `Esc`, повторный клик `ADVANCED`,
-      `Reset Tab`, `×`, clip по скруглённой панели, repaint только региона.
-- [ ] `SpotlightOverlay`: `Path` + `setUsingNonZeroWinding(false)`,
-      круги `addEllipse` `r=35` по `CORE_*`, прозрачность `0.42`, hit-test
-      верхних ручек сохраняется (`setInterceptsMouseClicks(false, false)`).
-- [ ] `AdvMiniKnob` `Ø36`: золотая дуга `−135…+135°`, live readout,
-      double-click reset, `Shift`-fine, wheel, `UndoManager` +
-      `apvts.copyState()` после `endGesture()`, right-click → `Learn CC`.
-- [ ] `AdvTogglePill`, `AdvDropdown`, `AdvSegmented`, `AdvInfoCard`:
-      linked/dim статусы для `ADV_PURGE_LINK` и `ADV_GATE_ENABLE`,
-      золотая дуга эффективного значения из `CORE_PURGE`.
-- [ ] `AlchemicalScroll` (5 режимов): `30–60 Hz` таймер, только
-      `std::atomic<float/bool/int>` (`brainStrike`, `brainTail`, `brainEnv`,
-      `siegeActive`, `midiNote`, `inPeak`), 0 аллокаций в `paint`,
-      предвычисленные `Path`, цель `< 0.5 %` CPU на открытой шторке.
-- [ ] `MidiCcRouter`: `std::array<std::atomic<int>, 128>` (индекс `0..52`
-      или `-1`), `armMidiLearn(paramIndex)`, фильтр `SYS_MIDI_CHANNEL`,
-      обработка CC в `processBlock` без блокировок, `AsyncUpdater` в GUI,
-      сериализация карты в `ValueTree` (`midiCcMap`) без ломки `.gkpreset`.
-- [ ] MIDI CC UI: статус-блок `V. ROUTING & MIDI` (счётчик, `Clear All CC`,
-      подсветка обученного контрола, отмена по `Esc`/правому клику).
-- [ ] Note Follow для FORGE: `ADV_MIDI_NOTE_MIN/MAX` как choice-степперы
-      с readout `C1…C7`, `ADV_PITCHBEND_RANGE 1..24 st`,
-      `ADV_MIDI_PITCH_FOLLOW` и `ADV_BRAIN_MIDI`.
-- [ ] Расширить пресет-пак до **14** заводских: сохранить `00..06`,
-      добавить `07..13` (см. отчёт 5A §2.6).
-- [ ] `validate_iter_5b.py`: 41 контрол живой (min/max влияет на звук),
-      drawer geometry, spotlight, CC learn/map persistence, scroll CPU,
-      `.gkpreset` совместимость, 0 аллокаций в `processBlock`.
-- [ ] Windows VST3/Standalone, `objdump`, system-deploy и отчёт `iter_5B`.
+### 5B — Боевая реализация Advanced + MIDI CC Learn (закрыта)
+- [x] `AdvancedDrawer`: выезд `220 ms` ease-out-cubic, `Esc`, повторный
+      `ADVANCED`, `RESET TAB`, `×`, clip по панели, 5 вкладок.
+- [x] `SpotlightOverlay`: even-odd `Path`, круги `r=35`, alpha `0.42`,
+      click-through для всех 5 верхних ручек.
+- [x] `AdvMiniKnob`, `AdvTogglePill`, `AdvDropdown`, `AdvNoteStepper`,
+      `AdvSegmented`, `AdvInfoCard`: `UndoManager`, `copyState`, live readout,
+      double-click/Shift-fine/wheel, `LEARN...`, `PURGE_LINK` auto-unlink.
+- [x] `AlchemicalScroll` 5 режимов; Scroll III: 5 кликабельных пилюль
+      `I..V` и 5 разных сигилов; 30 Hz lock-free телеметрия.
+- [x] `MidiCcRouter`: lock-free `array<atomic<int>,128>`, `armLearn`,
+      `SYS_MIDI_CHANNEL`, `PropertiesFile` + `ValueTree` персистентность,
+      карта не стирается пресетами; right-click на всех 53 параметрах.
+- [x] 14 заводских пресетов (`00..13`), 7 новых из RFC 5A; `PURGE_LINK`
+      auto-unlink входит в тот же Undo-жест.
+- [x] `TopSystemBar`: активный золотой стиль `ADVANCED`, пока шторка открыта.
+- [x] `gk_ui_snapshot --iter-5b`, `--cc-learn-test`, `--presets-audit`;
+      5 вкладок, 5 ORDER-состояний, unlinked AMP-PREP, масштаб 150%.
+- [x] `validate_iter_5b.py`: 12/12 гейтов PASS (UTF-8, closed regression,
+      drawer, spotlight, brackets, distinctness, scale, CC, presets, audio,
+      DSP, assets).
+- [x] `4C` 7/7 и `3C` 14/14 гейтов остаются зелёными.
+- [x] Windows x64 VST3/Standalone, 0 MinGW DLL, 3 экспорта; system-deploy
+      заблокирован UAC, per-user deploy выполнен и сверен по MD5.
+- [x] Отчёт `docs/reports/iter_5B_report.md`, коллаж и метрики.
 
 ## Итерация 6 — Релиз и упаковка
 - [ ] NSIS installer (x64), Standalone + ярлык, uninstaller, per-user/system deploy.

@@ -53,6 +53,16 @@ int main (int argc, char** argv)
     gk::GlitchKnightProcessor processor;
     processor.prepareToPlay (44100.0, 512);
 
+    if (argc > 2 && juce::String (argv[2]) == "--cc-learn-test")
+    {
+        auto* editor = dynamic_cast<gk::GlitchKnightEditor*> (processor.createEditor());
+        std::unique_ptr<juce::AudioProcessorEditor> holder (editor);
+        if (editor == nullptr)
+            return 1;
+        const bool ok = editor->runCcLearnTest();
+        return ok ? 0 : 5;
+    }
+
     if (argc > 2 && juce::String (argv[2]) == "--undo-test")
     {
         auto& apvts = processor.getApvts();
@@ -96,9 +106,18 @@ int main (int argc, char** argv)
         return 1;
     }
 
+    if (argc > 2 && juce::String (argv[2]) == "--presets-audit")
+    {
+        const bool ok = editor->runPresetsAudit (outDir.getChildFile ("presets_5b.json"));
+        return ok ? 0 : 4;
+    }
+
     auto resetDefaultState = [&]
     {
         editor->setUiScale (1.0f);
+        editor->setAdvancedOpenForSnapshot (false);
+        editor->setAdvancedTabForSnapshot (0);
+        editor->setAdvancedLinkForSnapshot (true);
         editor->setPresetListOpenForSnapshot (false);
         editor->setAboutVisibleForSnapshot (false);
         editor->setLogoHoverForSnapshot (false);
@@ -116,6 +135,64 @@ int main (int argc, char** argv)
         editor->setMetersForSnapshot (-10.0f, -6.0f);
         editor->snapAnimationsForSnapshot();
     };
+
+    if (argc > 2 && juce::String (argv[2]) == "--iter-5b")
+    {
+        resetDefaultState();
+        editor->setForceReadoutsForSnapshot (false);
+        editor->updateIndicatorsForSnapshot();
+        if (! render (*editor, outDir.getChildFile ("ui_5b_closed_100.png")))
+            return 2;
+
+        editor->setForceReadoutsForSnapshot (true);
+        editor->setAdvancedTelemetryForSnapshot (0.85f, 0.55f, 0.62f);
+        for (int tab = 0; tab < 5; ++tab)
+        {
+            editor->setAdvancedOpenForSnapshot (true);
+            editor->setAdvancedTabForSnapshot (tab);
+            editor->updateIndicatorsForSnapshot();
+            editor->snapAnimationsForSnapshot();
+            if (! render (*editor, outDir.getChildFile (
+                    "ui_5b_tab" + juce::String (tab + 1) + "_"
+                    + juce::StringArray { "input", "temporal", "mutator", "ampprep", "routing" }[tab]
+                    + "_100.png")))
+                return 2;
+        }
+
+        // Scroll III: five ORDER states, each a full tab snapshot + a probe.
+        editor->setAdvancedTabForSnapshot (2);
+        for (int order = 0; order < 5; ++order)
+        {
+            editor->setOrderForSnapshot (order);
+            editor->setAdvancedTelemetryForSnapshot (0.4f + 0.1f * (float) order, 0.5f, 0.7f);
+            if (! render (*editor, outDir.getChildFile (
+                    "ui_5b_tab3_order_" + juce::String (order) + ".png")))
+                return 2;
+            if (! editor->saveAdvScrollProbe (outDir.getChildFile (
+                    "probe_scroll3_order_" + juce::String (order) + ".png"), 2.0f))
+                return 2;
+        }
+        editor->setOrderForSnapshot (0);
+
+        // AMP-PREP unlinked state.
+        editor->setAdvancedTabForSnapshot (3);
+        editor->setAdvancedLinkForSnapshot (false);
+        editor->setAdvancedTelemetryForSnapshot (0.75f, 0.4f, 0.5f);
+        if (! render (*editor, outDir.getChildFile ("ui_5b_tab4_unlinked_100.png")))
+            return 2;
+        editor->setAdvancedLinkForSnapshot (true);
+
+        // 150 % drawer scaling.
+        editor->setUiScale (1.5f);
+        editor->setAdvancedTabForSnapshot (1);
+        editor->setAdvancedOpenForSnapshot (true);
+        editor->updateIndicatorsForSnapshot();
+        if (! render (*editor, outDir.getChildFile ("ui_5b_tab2_scale_150.png")))
+            return 2;
+        editor->setUiScale (1.0f);
+        editor->setAdvancedOpenForSnapshot (false);
+        return 0;
+    }
 
     // ---------------- default 100 % --------------------------------------
     resetDefaultState();

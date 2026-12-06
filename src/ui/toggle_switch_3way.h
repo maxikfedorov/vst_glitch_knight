@@ -6,6 +6,7 @@
 
 namespace gk
 {
+class MidiCcRouter;
 /** CORE_INSTINCT three-position lever: CONSTANT (up) / TAIL (centre) / STRIKE (down).
 
     Click-only by design (no rotary drag). A click on the upper / middle /
@@ -17,7 +18,8 @@ class ToggleSwitch3Way : public juce::Component,
                          public juce::SettableTooltipClient
 {
 public:
-    ToggleSwitch3Way (juce::AudioProcessorValueTreeState&, const ControlSpec&, SpriteMipCache&);
+    ToggleSwitch3Way (juce::AudioProcessorValueTreeState&, const ControlSpec&,
+                      SpriteMipCache&, MidiCcRouter* midiRouter = nullptr);
 
     void paint (juce::Graphics&) override;
     bool hitTest (int x, int y) override;
@@ -34,6 +36,7 @@ private:
     juce::AudioProcessorValueTreeState& apvts;
     juce::ParameterAttachment attachment;
     SpriteMipCache& mips;
+    MidiCcRouter* router = nullptr;
     ControlSpec control;
 
     int index = 1;
