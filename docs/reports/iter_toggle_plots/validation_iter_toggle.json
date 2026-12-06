@@ -64,17 +64,18 @@
           "holes": 0,
           "border_opaque_px": 0,
           "border_white_px": 0,
-          "top_luma": 131.48,
-          "bottom_luma": 129.29,
-          "top_lit": true,
-          "bytes": 22677,
-          "md5": "52ec4ae53f397dc4f17c140252547a6b",
+          "top_luma": 125.12,
+          "bottom_luma": 138.76,
+          "top_lit": false,
+          "bytes": 22385,
+          "md5": "8b04f1f18d765f13c3575b134be58bfe",
           "pass": true
         }
       ],
       "mirror_iou": 0.9438,
-      "mirror_luma_corr": 0.7911,
+      "mirror_luma_corr": 0.8228,
       "not_mirror": true,
+      "down_as_supplied": true,
       "legacy_absent": true,
       "pass": true
     },
@@ -173,8 +174,8 @@
         {
           "tag": "p0.55",
           "animPos": 0.55,
-          "diff_px": 3091,
-          "centroid_y": 140.75,
+          "diff_px": 3093,
+          "centroid_y": 142.28,
           "bbox": [
             91,
             99,
@@ -185,8 +186,8 @@
         {
           "tag": "p1.00",
           "animPos": 1.0,
-          "diff_px": 3662,
-          "centroid_y": 155.46,
+          "diff_px": 3664,
+          "centroid_y": 157.44,
           "bbox": [
             84,
             97,
@@ -199,8 +200,8 @@
         51.14,
         75.53,
         107.29,
-        140.75,
-        155.46
+        142.28,
+        157.44
       ],
       "monotonic_down": true,
       "base_drift_px": 0.0,
@@ -208,7 +209,7 @@
       "pass": true
     },
     "assets_budget": {
-      "bytes": 4378595,
+      "bytes": 4378359,
       "mb": 4.176,
       "raster_count": 24,
       "sprites_present": true,
@@ -230,28 +231,28 @@
       "pass": true
     },
     "cpu_benchmark": {
-      "rtf_96k": 0.0176,
+      "rtf_96k": 0.01943,
       "target_5c": 0.0196,
       "pass": true
     },
     "windows_binary": {
       "vst_bytes": 12817447,
-      "exe_bytes": 13143640,
+      "exe_bytes": 13143128,
       "mingw_dlls": [],
       "exports": 3,
       "icon_resource": true,
-      "vst_md5": "3c683077813a097b817b2da9f1f0db82",
+      "vst_md5": "d28788432f883bc9b323cfe2570fcfe4",
       "pass": true
     },
     "deployed_build": {
       "deployed": true,
-      "md5": "3c683077813a097b817b2da9f1f0db82",
-      "source_md5": "3c683077813a097b817b2da9f1f0db82",
+      "md5": "d28788432f883bc9b323cfe2570fcfe4",
+      "source_md5": "d28788432f883bc9b323cfe2570fcfe4",
       "pass": true
     },
     "release_artifacts": {
-      "setup_bytes": 8486435,
-      "portable_bytes": 15815490,
+      "setup_bytes": 8486757,
+      "portable_bytes": 15814978,
       "checksums_ok": true,
       "pass": true
     }

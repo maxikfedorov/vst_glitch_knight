@@ -90,9 +90,11 @@
     "center": 216.0,
     "down": 749.0
   },
-  "down_relight_gain": 0.12,
+  "down_relight_gain": 0.0,
+  "down_shading": "as-supplied",
   "up_down_mirror_iou": 0.9438,
-  "top_lit_consistency": true,
+  "up_top_lit": true,
+  "down_top_lit": false,
   "sprites": {
     "sw_base.png": {
       "size": [
@@ -137,17 +139,17 @@
       ],
       "holes": 0,
       "border_opaque_px": 0,
-      "top_luma": 130.74,
-      "bottom_luma": 128.67,
-      "top_lit": true,
-      "bytes": 22677
+      "top_luma": 124.41,
+      "bottom_luma": 138.1,
+      "top_lit": false,
+      "bytes": 22385
     }
   },
   "bytes": {
     "sw_base.png": 93020,
     "sw_lever_up.png": 22901,
     "sw_lever_center.png": 28835,
-    "sw_lever_down.png": 22677
+    "sw_lever_down.png": 22385
   },
   "pass": true
 }

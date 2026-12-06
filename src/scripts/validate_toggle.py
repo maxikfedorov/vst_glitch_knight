@@ -154,11 +154,16 @@ def gate_extraction() -> dict:
     not_mirror = bool(mirror_iou < 0.97 and corr < 0.95
                       and md5(ASSETS / "sw_lever_up.png")
                       != md5(ASSETS / "sw_lever_down.png"))
+    cal_path = PLOTS / "switch_calibration.json"
+    cal = json.loads(cal_path.read_text()) if cal_path.exists() else {}
+    down_as_supplied = (cal.get("down_relight_gain") == 0.0
+                        and cal.get("down_shading") == "as-supplied")
     return {"sprites": rows, "mirror_iou": round(mirror_iou, 4),
             "mirror_luma_corr": round(corr, 4),
             "not_mirror": not_mirror,
+            "down_as_supplied": bool(down_as_supplied),
             "legacy_absent": all(not (ASSETS / n).exists() for n in LEGACY),
-            "pass": bool(ok and not_mirror
+            "pass": bool(ok and not_mirror and down_as_supplied
                          and all(not (ASSETS / n).exists() for n in LEGACY))}
 
 
@@ -362,7 +367,7 @@ def build_collage() -> None:
         "base / lever_up / lever_center / lever_down",
         "border flood-fill + fill_holes -> 0 internal holes",
         "single lever scale 0.1549 keeps 12 px canvas margin",
-        "down lever re-lit from top-left (+12 % top / -12 % bottom)",
+        "all four sprites used exactly as supplied (no relighting)",
         "spring 60 Hz: ~110 ms detent, ~150 ms full throw",
         "motion: 5 unique frames, centroid strictly descends",
         "base ring drift: 0.0 px",

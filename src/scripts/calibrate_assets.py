@@ -486,7 +486,6 @@ SW_QUADRANTS = {
 }
 SW_PIVOT = (SW_OUT / 2.0, SW_OUT / 2.0)
 SW_MARGIN = 12.0
-SW_DOWN_RELIGHT = 0.12      # vertical gain: +12 % top, -12 % bottom
 
 
 def _find_sheet() -> Path:
@@ -597,18 +596,6 @@ def _affine_pivot(rgb: np.ndarray, alpha: np.ndarray, pivot, scale,
         np.dstack([np.asarray(rgb_img), np.asarray(a_img)]), "RGBA")
 
 
-def _relight_top(rgb: np.ndarray, fg: np.ndarray, gain: float) -> np.ndarray:
-    """Gentle vertical re-light so the top half reads brighter than the
-    bottom half (source BR quadrant was rendered with inverted vertical
-    shading, unlike the other three quadrants)."""
-    ys = np.nonzero(fg)[0]
-    y0, y1 = int(ys.min()), int(ys.max())
-    yy = np.arange(rgb.shape[0], dtype=np.float64)
-    t = np.clip((yy - y0) / max(1.0, float(y1 - y0)), 0.0, 1.0)
-    g = 1.0 + gain * (1.0 - 2.0 * t)
-    return np.clip(rgb * g[:, None, None], 0.0, 255.0)
-
-
 def _fit_circle(xs: np.ndarray, ys: np.ndarray):
     a = np.c_[2.0 * xs, 2.0 * ys, np.ones_like(xs)]
     b = xs * xs + ys * ys
@@ -713,15 +700,11 @@ def build_switches():
         a = _soft_alpha(masks[name])
         outputs[f"sw_lever_{name}.png"] = _polish_metal(
             _affine_pivot(rgb, a, pivots_src[name], scale_lever), blur=0.25)
-    # Down: geometry from BR, gentle top re-light applied after highlight polish
+    # Down: geometry from BR, used exactly as supplied (no relighting)
     rgbd = _inpaint_rgb(crops["down"], masks["down"])
     ad = _soft_alpha(masks["down"])
-    down_img = _polish_metal(
+    outputs["sw_lever_down.png"] = _polish_metal(
         _affine_pivot(rgbd, ad, pivots_src["down"], scale_lever), blur=0.25)
-    da = arr(down_img)
-    da[:, :, :3] = _relight_top(da[:, :, :3], da[:, :, 3] > 8.0,
-                                SW_DOWN_RELIGHT)
-    outputs["sw_lever_down.png"] = to_img(da)
 
     for legacy in SW_LEGACY:
         (OUT / legacy).unlink(missing_ok=True)
@@ -784,15 +767,17 @@ def build_switches():
         *[float(np.hypot(piv[k][0] - 128.0, piv[k][1] - 128.0))
           for k in ("up", "center", "down")])
 
-    # Not a mirror + both levers top-lit.
+    # Not a mirror; the up lever keeps its supplied top-light.  The down
+    # lever is deliberately used exactly as rendered in the sheet (its BR
+    # quadrant is bottom-lit), so no lighting gain is applied to it.
     up_ok = audit["sw_lever_up.png"]["top_lit"]
-    down_ok = audit["sw_lever_down.png"]["top_lit"]
+    down_top_lit = audit["sw_lever_down.png"]["top_lit"]
     up_mask = arr(outputs["sw_lever_up.png"])[:, :, 3] > 128
     dn_mask = arr(outputs["sw_lever_down.png"])[:, :, 3] > 128
     mirror_iou = float(
         (up_mask & np.flipud(dn_mask)).sum()
         / max(1, (up_mask | np.flipud(dn_mask)).sum()))
-    all_ok &= bool(pivot_err < 1.0 and up_ok and down_ok
+    all_ok &= bool(pivot_err < 1.0 and up_ok
                    and mirror_iou < 0.97 and len(outputs) == 4)
 
     meta = {
@@ -811,9 +796,11 @@ def build_switches():
         "pivots_out": piv,
         "pivot_error_px": round(pivot_err, 4),
         "lever_extents_src": {k: round(v, 2) for k, v in extents.items()},
-        "down_relight_gain": SW_DOWN_RELIGHT,
+        "down_relight_gain": 0.0,
+        "down_shading": "as-supplied",
         "up_down_mirror_iou": round(mirror_iou, 4),
-        "top_lit_consistency": bool(up_ok and down_ok),
+        "up_top_lit": bool(up_ok),
+        "down_top_lit": bool(down_top_lit),
         "sprites": audit,
         "bytes": {n: (OUT / n).stat().st_size for n in outputs},
         "pass": bool(all_ok),

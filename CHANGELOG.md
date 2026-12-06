@@ -17,8 +17,8 @@ log for transparency.
   a separately rendered metal base plus three individually lit levers
   (`sw_lever_up`, `sw_lever_center`, `sw_lever_down`). Border flood-fill keeps
   every specular highlight intact (`0` internal holes), all hinges are pinned
-  to `(128,128)` within `0.88 px`, and the down lever was re-lit from the
-  top-left because the source quadrant carried inverted vertical shading.
+  to `(128,128)` within `0.88 px`. All four sprites are used exactly as
+  supplied by the sheet, with no lighting gain or colour correction.
 - **Kinematic 60 Hz spring animation** with a `~110 ms` detent snap,
   `~150 ms` full throw, `~6 %` overshoot and a dynamic drop shadow; the timer
   stops completely at rest.
