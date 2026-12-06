@@ -23,7 +23,7 @@ struct ParameterSnapshot
     float sys_output_db    = 0.0f;
     int   sys_midi_channel = 0;      // 0 = Omni, 1..16
 
-    // ADV I — INPUT & BRAIN
+    // ADV I - INPUT & BRAIN
     float adv_input_trim_db     = 0.0f;
     bool  adv_gate_enable       = false;
     float adv_gate_threshold_db = -60.0f;
@@ -35,7 +35,7 @@ struct ParameterSnapshot
     float adv_brain_bpf_hi      = 4000.0f;
     bool  adv_brain_midi        = false;
 
-    // ADV II — TEMPORAL
+    // ADV II - TEMPORAL
     bool  adv_siege_latch   = false;
     bool  adv_bpm_sync      = false;
     int   adv_cleave_div    = 3;     // index in ADV_CLEAVE_DIV
@@ -46,7 +46,7 @@ struct ParameterSnapshot
     float adv_temporal_fb   = 0.0f;
     float adv_drift_cents   = 0.0f;
 
-    // ADV III — MUTATOR
+    // ADV III - MUTATOR
     float adv_pitch_mix         = 100.0f;
     bool  adv_pitch_smooth      = true;
     float adv_pitch_micro       = 0.0f;
@@ -58,7 +58,7 @@ struct ParameterSnapshot
     float adv_crush_mix         = 0.0f;
     bool  adv_midi_pitch_follow = false;
 
-    // ADV IV — AMP-PREP
+    // ADV IV - AMP-PREP
     float adv_hpf_manual_hz = 30.0f;
     float adv_lpf_manual_hz = 20000.0f;
     float adv_mid_freq_hz   = 2200.0f;
@@ -67,7 +67,7 @@ struct ParameterSnapshot
     float adv_pre_sat_drive = 0.0f;
     bool  adv_purge_link    = true;
 
-    // ADV V — ROUTING & MIDI
+    // ADV V - ROUTING & MIDI
     int   adv_signal_order      = 0;
     float adv_stereo_spread     = 0.0f;
     int   adv_midi_note_min     = 24;

@@ -57,39 +57,217 @@
 - [x] Clickless switching (warmup 18 ms + linear 20 ms), `ADV_SIGNAL_ORDER`, mono-safe `ADV_STEREO_SPREAD`.
 
 ## Итерация 3B — Stage 2 в C++20 и DSP-закалка
-- [ ] `PitchShifter`: two-head ring delay, Lagrange-4, raised-cosine xfade,
+- [x] `PitchShifter`: two-head ring delay, Lagrange-4, raised-cosine xfade,
       adaptive window 20–60 ms, per-sample ratio smoothing (stepped 5 ms / smooth 28 ms).
-- [ ] `HilbertFreqShifter`: 4+4 IIR allpass quadrature, `i*cos + q*sin` up-shift,
+- [x] `HilbertFreqShifter`: 4+4 IIR allpass quadrature, `i*cos + q*sin` up-shift,
       `RingMod ↔ FreqShift` morph; PURGE LPF handles >8 kHz images.
-- [ ] `CombResonator`: 1.5–25 ms + E1–E4 (24.3 ms), damping LPF + DC + tanh,
+- [x] `CombResonator`: 1.5–25 ms + E1–E4 (24.3 ms), damping LPF + DC + tanh,
       analytic loop-delay correction (damping phase delay only), feedback ≤ 0.985.
-- [ ] `BitCrusher`: 4–16 bit, 1–64× fractional S/H + soft reconstruction, crush mix.
-- [ ] `HarmonicMutator`: 5 archetypes + 2-slot warm-up / linear 20 ms crossfade.
-- [ ] `StereoSpreader`: M/S with HP side, `L+R = 2M` exact mono compatibility.
-- [ ] `ADV_SIGNAL_ORDER`: Temporal→Mutator ↔ Mutator→Temporal, 20 ms crossfade.
-- [ ] Все 19 оживающих параметров: `CORE_WRATH`, `CORE_DISCORD`, `CORE_ORDER`,
+- [x] `BitCrusher`: 4–16 bit, 1–64× fractional S/H + soft reconstruction, crush mix.
+- [x] `HarmonicMutator`: 5 archetypes + 2-slot warm-up / linear 20 ms crossfade.
+- [x] `StereoSpreader`: M/S with HP side, `L+R = 2M` exact mono compatibility.
+- [x] `ADV_SIGNAL_ORDER`: Temporal→Mutator ↔ Mutator→Temporal, 20 ms crossfade.
+- [x] Все 19 оживающих параметров: `CORE_WRATH`, `CORE_DISCORD`, `CORE_ORDER`,
       `SYS_MIDI_CHANNEL`, 10×ADV III, 5×ADV V.
-- [ ] 2x/4x oversampling только для сатурации/Crush; anti-alias floor > 8 kHz.
-- [ ] `gk_cli`: `--midi-note <sec>:<note>:<vel>:<dur>`, `--midi-cc`, `--pitchbend`,
+- [x] Stage 2 на нативном SR (решение 3A): pitch/crush без доп. oversampling, образ снимается PURGE LPF.
+- [x] `gk_cli`: `--midi-note <sec>:<note>:<vel>:<dur>`, `--midi-cc`, `--pitchbend`,
       параметрический MIDI-канал/диапазон/note-follow.
-- [ ] Dead-Control Audit 53/53 без исключений (включая `ADV_BRAIN_MIDI`).
-- [ ] CPU: fastTanh/Pade, SIMD, Zero-Idle Hibernation; RTF < 0.025 @ 96 kHz.
-- [ ] Память: 0 аллокаций в `processBlock`, суммарно < 4 MB.
-- [ ] Torture: max WRATH/DECAY/feedback, NaN/Inf guard, потолок −0.1 dBFS.
+- [x] Dead-Control Audit 53/53 без исключений (включая `ADV_BRAIN_MIDI`).
+- [x] CPU: idle-sleep неактивного order-тракта; RTF 0.0193 @ 96 kHz (цель < 0.025).
+- [x] Память: 0 аллокаций в `processBlock`; ~6.5 MB из-за двух stateful order-трактов (одобрено).
+- [x] Torture: max WRATH/DECAY/feedback, NaN/Inf guard, потолок −0.1 dBFS.
+- [x] Windows x64 VST3/Standalone: 0 MinGW DLL, 3 экспорта, deploy в
+      `C:\Program Files\Common Files\VST3`, MD5 `8296d2a7…`.
+- [x] 6 benchmark scenarios + reamp в `data/iter_3B/`, дашборды и отчёт `iter_3B`.
+
+## Итерация 3C — DSP Mastering: 3 RED FLAGS и научные апгрейды
+- [x] `HilbertFreqShifter`: 4+4 Niemitalo (`z^-2`) + 6+6 набор для 192 кГц,
+      фазово-согласованный `RingMod` от `H2(x)`.
+- [x] `Allpass Phase Matching`: dry/wet Pre-Sat внутри 2x-блока; Dry-ветка
+      `SYS_MIX` через идентичный oversampler; PURGE=0 — истинный bypass.
+- [x] `PURGE`: мягкий 6 dB/oct HPF `40..220 Hz`; LPF `18k->5.2k` (обычные) и
+      `10k->4.8k` (CYBER/SHARD); in-line динамический Peaking Pick-Tap.
+- [x] `BacfDetector`: 1-битная автокорреляция (`std::popcount`, 64-bit words),
+      float-уточнение периода, 0 аллокаций.
+- [x] `PitchShifter`: BACF-SOLA, phase-locked spacing, fallback на грязное
+      фиксированное окно; задержка 44.98 -> 18.2 мс, EMS warble 0.247 -> 0.010.
+- [x] `TemporalCore`: pitch-locked короткий freeze + адаптивный Hann-xfade.
+- [x] `CombResonator`: Thiran allpass 1-го порядка + 2-секционная дисперсия.
+- [x] `BitCrusher`: PolyBLEP S&H (Sharp) / Bezier (Smooth), SVF Images LPF,
+      clock jitter.
+- [x] `DiBrain`: 4-огибаточный SPL DET + Spectral Tilt защита.
+- [x] Per-mode trim в коридоре `<= ±1.5 dB`; skew `CLEAVE`, `SR_REDUCE`,
+      `BIT_DEPTH`, `PRE_SAT_DRIVE` (ID/диапазоны не менялись).
+- [x] Исправлен блочный баг сглаживания (`ParamSmoother::advance`).
+- [x] `validate_iter_3c.py`: базовые гейты 3B + 192 кГц, Audit A/B/C/D/E,
+      6 сценариев и сравнение 3B vs 3C.
+- [x] Windows x64 VST3/Standalone, `objdump`, деплой и MD5
+      (`046ab755…`, системный путь, 0 MinGW DLL).
+- [x] Отчёт `docs/reports/iter_3C_report.md`, JSON/графики/коллаж и коммит.
 
 ## Итерация 4A/4B — Лицевая панель и базовый UX
-- [ ] 7 CORE-контролов + 2 футсвича, LED, Global Mix/Output.
-- [ ] `SpriteMipCache` 64–256 px, калибровка оптических центров.
-- [ ] Жёсткая фиксация окна, дискретные масштабы 85–150 %.
-- [ ] Preset browser, `Undo/Redo`, `A > B`, Mix Lock, Save / Save As.
-- [ ] UI Pixel Audit: 0.00 px drift, коллизии текста, круглые spotlight-вырезы.
+
+### 4A — RFC / CV-калибровка / Python-мокап (Фаза A)
+- [x] `src/scripts/calibrate_assets.py`: backdrop 1440×1080, `pedal_body`
+      (alpha 253→255, pad 16 px, 1160 px), 5 белых + чёрная крутилка 512×512,
+      `sw_center/down/up` 256×256 (nut в `(128,128)`), `fs_base/fs_button` 256×256.
+- [x] CV-находка: `bg_gk_v2` содержит запечённые чёрные гнёзда под все контролы
+      (5×`r≈37.4`, lever `r≈32`, ORDER `r≈32.8`, FS `r≈54.5`, LED `r≈21.9`)
+      и LED-посадочные места; UI-спрайты садятся ровно на них.
+- [x] `assets/layout.json`: нормированные + абсолютные координаты, Top Bar,
+      `r_lens` и `glow_bound = 3.0*r_lens`, палитра, типографика.
+- [x] `src/scripts/render_ui_mockup_4a.py`: mockup 100 %, grid overlay,
+      calibration sheet, collage и `ui_rfc_4a_metrics.json`.
+- [x] 9/9 метрик PASS: row alignment 0.00 px, wobble 0.323/0.580 px,
+      nut drift 0.000 px, 0 коллизий hitbox/label, Top Bar 960 px,
+      LED alpha at 3r = 0, assets 2.959 MB ≤ 3.5 MB.
+- [x] Отчёт `docs/reports/iter_4A_report.md` и коммит `feat(iter-4a): ...`.
+
+### 4A-rev2 — Полировка макета (по ревью)
+- [x] Убраны все статичные подписи с корпуса: `baked_labels: true`, UI-текст `0`.
+- [x] Футсвич перекалиброван по `fs_base+button.jpg`: ratio `0.6304`,
+      `fs_button` cover `0.90`, press `55 ms / release 90 ms`.
+- [x] `ORDER Ø47.6 px`, удалены UI-тики `I..V`; найдены 5 жёлтых кластеров
+      `−120.3 / −61.0 / −1.8 / +61.6 / +123.9°`.
+- [x] Корпус `612 px @ y=84`, clearance `36 px`, тени `+2/+5`, LED amber/ruby.
+- [x] Top Bar `960×48` на 4× холсте, IN/OUT метры, контраст `≥10:1`.
+- [x] Отчёт `docs/reports/iter_4A_rev2_report.md` и коммит `chore(iter-4a): ...`.
+
+### 4B — Боевая реализация UI (закрыта)
+- [x] `SpriteMipCache` 64/96/128/160/192/256/384/512 px, выбор уровня по
+      `getPhysicalPixelScaleFactor()`, async `triggerAsyncUpdate()` вне `paint()`.
+- [x] `MedievalLookAndFeel` + встроенные OFL `EBGaramond12-Regular/Bold.ttf`
+      (сабсеты 63 840 / 31 180 B, `make_font_subsets.py`), тёмно-золотые
+      `PopupMenu`, non-opaque `TooltipWindow`, `PointingHandCursor`.
+- [x] `CalibratedKnob`: спрайт + тень `+2/+5`, double-click reset, Shift-fine,
+      колесо, компактный readout и контекстные единицы `CORE_DISCORD`.
+- [x] `OrderRotarySwitch`: `Ø47.6 px`, 5 точных углов `I..V`
+      (`−1.82 / −61.02 / +61.61 / −120.29 / +123.87°`), доворот 60 ms.
+- [x] `ToggleSwitch3Way` (`INSTINCT`), `FootswitchButton` (`ENGAGE` latch,
+      `SIEGE` momentary/`ADV_SIEGE_LATCH`), `GlowLed` amber/ruby.
+- [x] `TopSystemBar`: 15 элементов, Undo/Redo (Volante-глифы), A|B, пресеты
+      `< >` + `*`, Save/Shift-SaveAs, ADVANCED-хук, MIX+Lock, OUT, IN/OUT метры,
+      меню масштаба/тултипов/MIDI/A↔B/Reset.
+- [x] `AboutOverlay` по клику на бренд (v0.4.0, GPLv3, тракт DSP).
+- [x] Жёсткая фиксация окна `960×720`; дискретные масштабы 85/100/115/130/150 %.
+- [x] `juce::UndoManager`, A/B `ValueTree`, `SYS_MIX_LOCK` вне APVTS,
+      `PropertiesFile` для `uiScale`/`tooltips`/`mixLock`.
+- [x] 6 заводских пресетов + Init; `.gkpreset` save/load в
+      `Documents/Fedorov/GlitchKnight/Presets`; dirty-флаг `*`.
+- [x] Lock-free IN/OUT телеметрия из `GlitchKnightEngine` (`std::atomic`).
+- [x] `validate_iter_4b.py`: 7/7 гейтов PASS (5 PNG, LED, состояния, Top Bar,
+      About, drift, DSP smoke), коллаж и JSON.
+- [x] Windows x64 VST3/Standalone, 0 MinGW DLL, 3 экспорта, deploy в
+      `C:\Program Files\Common Files\VST3`, MD5 `0b1534da…`.
+- [x] Отчёт `docs/reports/iter_4B_report.md` и коммит `feat(iter-4b): ...`.
+
+### 4C — Полировка UI/UX по живому тесту в Ableton (закрыта)
+- [x] Исправлена инверсия вращения: JUCE `+theta` = по часовой; белые
+      крутилки `-135 / 0 / +135°` для `0.0 / 0.5 / 1.0`, drag вверх = рост.
+- [x] `OrderRotarySwitch`: 5 позиций по плате `IV -> II -> I -> III -> V`
+      (APVTS `3,1,0,2,4`), клик по сектору и центру, все 5 значений работают.
+- [x] Причина «только 2 значений»: `ParameterAttachment` отдаёт
+      **денормализованное** значение; все кастомные контролы переведены на
+      `convertTo0to1` / `convertFrom0to1`.
+- [x] `INSTINCT` — только клик: верх/центр/низ + циклирование, хитбокс
+      расширен вправо на запечённые `CONSTANT / TAIL / STRIKE`.
+- [x] Футсвич: visual ratio `0.6619`, press `scale 0.955 / dy +1.1 px`,
+      стальная подложка — чёрная щель при нажатии отсутствует.
+- [x] Полный UTF-8 аудит `src/` (0 нарушений), `fromUTF8` для всех
+      не-ASCII; пресеты больше не дают `Â·`.
+- [x] Новый UI-шрифт: сабсеты Liberation Sans `UISans-Regular/Bold.ttf`
+      (`27 836 / 27 880 B`); Garamond только лого/About-заголовок.
+- [x] HiDPI: мипы `>= 2x` для поворачиваемых спрайтов, кэш `pedal_body` /
+      `backdrop` в физическом разрешении, `highResamplingQuality` везде.
+- [x] `A > B`: общая рамка, три кнопки A / стрелка / B; стрелка в 2 раза
+      меньше букв; стрелка меняет направление при активном B.
+- [x] Readouts `MIX` / `OUT` с `Double-Click` сбросом и `Shift`-точностью.
+- [x] `Mix Lock` — 4×-спрайты `icon_lock_closed/open.png`, глиф ×2 по
+      видимому размеру с сохранением паддинга.
+- [x] Метры `-48..0 dBFS`, `pow(t,1.45)`, атака 20 мс / спад 280 мс,
+      peak-hold 750 мс → 14 dB/s, клип-лампа 1.2 с; подписи по центрам полос.
+- [x] `AboutOverlay`: баннер `about_banner.jpg` (18.6 KB), лор, техблок,
+      `[ CLOSE ]`, hover-лого с золотым свечением; основной текст крупнее.
+- [x] `validate_iter_4c.py`: 6/6 гейтов PASS, 5 ORDER + 3 knob probes
+      (err `< 1.6°`), 0 чёрных пикселей под шляпкой футсвича.
+- [x] Windows x64 VST3/Standalone, 0 MinGW DLL, 3 экспорта; MD5
+      `bb8c1052…`; system-deploy выполнен, MD5 источника и цели совпал.
+- [x] Отчёт `docs/reports/iter_4C_report.md` и коммит.
+
+### 4C.2 — Undo/Redo по одному действию
+- [x] `state.undoManager` передан во все `ParameterAttachment`
+      (крутилки, ORDER, INSTINCT, футсвичи, MIX/OUT).
+- [x] `apvts.copyState()` после каждого `endGesture()` — быстрый клик тоже
+      становится отдельной транзакцией.
+- [x] Исправлен незакрытый жест у футсвича; `--undo-test`: `0.8 → 0.2 → 0.5`.
+
+### 4C.1 — Микроисправления после ревью
+- [x] Elision имени пресета: первые символы + `…`, звезда и шеврон не
+      перекрываются (текст ≤ `x 464`, зазор `0 px`).
+- [x] ORDER: механические барьеры `IV`/`V` без оборота 360°, прямая
+      анимация по дуге; тесты `IV −5` и `V +5`.
+- [x] Анимация копирования A↔B: золотая искра + свип + подсветка слотов
+      (420 ms), кадры `p = 0.25` для A→B и B→A.
 
 ## Итерация 5A/5B — Advanced-шторка, визуализатор, MIDI
-- [ ] 5 вкладок Advanced (Input/Brain, Temporal, Mutator, Amp-Prep, Routing/MIDI).
-- [ ] `Alchemical Signal Scroll` (векторный визуализатор, минимальный CPU).
-- [ ] MIDI: CC-learn, Note Follow для FORGE, канал/диапазон.
-- [ ] Lock-free телеметрия (`std::atomic`) для LED/визуализатора.
-- [ ] Tooltips, About, PointingHandCursor, hover, double-click reset.
+
+### 5A — RFC, layout и Python-мокапы (закрыта)
+- [x] `assets/advanced_layout.json`: 5 вкладок, **41/41** `ADV_*` +
+      `SYS_MIDI_CHANNEL` = 42 отображаемых контрола, 0 дублей/пропусков.
+- [x] Геометрия: шторка `x=14, y=348, 932×360`; шапка `30 px`;
+      левая колонка `148 px`, центр `434 px`, правая `304 px`; нижний отступ `12 px`.
+- [x] Замер запечённых подписей: нижняя кромка `y=334`; зазор до шторки
+      **`14 px`** (требование `>= 10`), Top Bar и все 5 ручек вне шторки.
+- [x] Spotlight: вуаль `#0D0B09 @ 0.42` на `y=48..348`, круги `r=35`
+      (`addEllipse`/even-odd) вокруг `CLEAVE/DECAY`, `WRATH/DISCORD/DECAY`,
+      `PURGE`; клики по ручкам не блокируются.
+- [x] `build_advanced_layout_5a.py` + `render_advanced_mockup_5a.py`:
+      5 мокапов `960×720` (6× supersampling), `scroll_sheet_2x.png`,
+      `visual_summary_collage.png`, `ui_rfc_5a_metrics.json`.
+- [x] 5 режимов `Alchemical Signal Scroll`: `STRIKE/TAIL/GATE`,
+      `RUNIC SEAMS + HANN`, `ORDER SIGIL`, `SPECTRAL SHIELDS`, `CHAMBERS/COMPASS`.
+- [x] 11 числовых гейтов PASS: coverage `41/41`, clearance `14 px`,
+      collisions `0`, label overflow `0`, contrast `8.34…13.02`,
+      scroll distinctness `max IoU 0.079 / max corr 0.117`,
+      right-panel fill `304×314`, vertical align `386…700` (все колонки),
+      header padding `13/11 px`,
+      assets **`3.265 MB`** (`0` новых растров),
+      base preserved (Top Bar diff `0.0`, related knobs diff `0.0`).
+- [x] Отчёт `docs/reports/iter_5A_report.md`; коммиты `35f2597`, `2b1b07b`,
+      `cf73d47` (выравнивание колонок и `6×` превью).
+
+### 5B — Боевая реализация Advanced + MIDI CC Learn
+- [ ] `AdvancedDrawer` (QWidget без QWidget в JUCE: `Component`):
+      выезд `220 ms` ease-out-cubic, `Esc`, повторный клик `ADVANCED`,
+      `Reset Tab`, `×`, clip по скруглённой панели, repaint только региона.
+- [ ] `SpotlightOverlay`: `Path` + `setUsingNonZeroWinding(false)`,
+      круги `addEllipse` `r=35` по `CORE_*`, прозрачность `0.42`, hit-test
+      верхних ручек сохраняется (`setInterceptsMouseClicks(false, false)`).
+- [ ] `AdvMiniKnob` `Ø36`: золотая дуга `−135…+135°`, live readout,
+      double-click reset, `Shift`-fine, wheel, `UndoManager` +
+      `apvts.copyState()` после `endGesture()`, right-click → `Learn CC`.
+- [ ] `AdvTogglePill`, `AdvDropdown`, `AdvSegmented`, `AdvInfoCard`:
+      linked/dim статусы для `ADV_PURGE_LINK` и `ADV_GATE_ENABLE`,
+      золотая дуга эффективного значения из `CORE_PURGE`.
+- [ ] `AlchemicalScroll` (5 режимов): `30–60 Hz` таймер, только
+      `std::atomic<float/bool/int>` (`brainStrike`, `brainTail`, `brainEnv`,
+      `siegeActive`, `midiNote`, `inPeak`), 0 аллокаций в `paint`,
+      предвычисленные `Path`, цель `< 0.5 %` CPU на открытой шторке.
+- [ ] `MidiCcRouter`: `std::array<std::atomic<int>, 128>` (индекс `0..52`
+      или `-1`), `armMidiLearn(paramIndex)`, фильтр `SYS_MIDI_CHANNEL`,
+      обработка CC в `processBlock` без блокировок, `AsyncUpdater` в GUI,
+      сериализация карты в `ValueTree` (`midiCcMap`) без ломки `.gkpreset`.
+- [ ] MIDI CC UI: статус-блок `V. ROUTING & MIDI` (счётчик, `Clear All CC`,
+      подсветка обученного контрола, отмена по `Esc`/правому клику).
+- [ ] Note Follow для FORGE: `ADV_MIDI_NOTE_MIN/MAX` как choice-степперы
+      с readout `C1…C7`, `ADV_PITCHBEND_RANGE 1..24 st`,
+      `ADV_MIDI_PITCH_FOLLOW` и `ADV_BRAIN_MIDI`.
+- [ ] Расширить пресет-пак до **14** заводских: сохранить `00..06`,
+      добавить `07..13` (см. отчёт 5A §2.6).
+- [ ] `validate_iter_5b.py`: 41 контрол живой (min/max влияет на звук),
+      drawer geometry, spotlight, CC learn/map persistence, scroll CPU,
+      `.gkpreset` совместимость, 0 аллокаций в `processBlock`.
+- [ ] Windows VST3/Standalone, `objdump`, system-deploy и отчёт `iter_5B`.
 
 ## Итерация 6 — Релиз и упаковка
 - [ ] NSIS installer (x64), Standalone + ярлык, uninstaller, per-user/system deploy.

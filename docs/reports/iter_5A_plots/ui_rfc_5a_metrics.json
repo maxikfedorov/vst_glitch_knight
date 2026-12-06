@@ -1,0 +1,468 @@
+{
+  "iteration": "5A",
+  "canvas": [
+    960,
+    720
+  ],
+  "drawer": {
+    "x": 14,
+    "y": 348,
+    "w": 932,
+    "h": 360,
+    "radius": 10,
+    "header_y": 348,
+    "header_h": 34,
+    "content_y": 386,
+    "content_bottom": 700,
+    "left": {
+      "x": 22,
+      "y": 386,
+      "w": 148,
+      "tab_h": 60,
+      "gap": 3.5
+    },
+    "center": {
+      "x": 184,
+      "y": 386,
+      "w": 434
+    },
+    "right": {
+      "x": 634,
+      "y": 386,
+      "w": 304,
+      "h": 314
+    },
+    "padding_bottom": 12
+  },
+  "measurements": {
+    "baked_label_bottom_y": 334,
+    "per_knob_column_bottoms": [
+      334,
+      334,
+      334,
+      334,
+      334
+    ],
+    "drawer_top_y": 348
+  },
+  "param_coverage_41": {
+    "registry_count": 41,
+    "layout_count": 41,
+    "unique": 41,
+    "duplicates": [],
+    "missing": [],
+    "extra": [],
+    "pass": true
+  },
+  "knob_label_clearance_px": {
+    "clearance_px": 14,
+    "required_px": 10,
+    "pass": true
+  },
+  "zero_collisions": {
+    "total": 0,
+    "per_tab": {
+      "input_brain": {
+        "hits": [],
+        "out_of_drawer": 0
+      },
+      "temporal": {
+        "hits": [],
+        "out_of_drawer": 0
+      },
+      "mutator": {
+        "hits": [],
+        "out_of_drawer": 0
+      },
+      "ampprep": {
+        "hits": [],
+        "out_of_drawer": 0
+      },
+      "routing_midi": {
+        "hits": [],
+        "out_of_drawer": 0
+      }
+    },
+    "pass": true
+  },
+  "label_containment": {
+    "max_overflow_px": 0.0,
+    "worst": "",
+    "pass": true
+  },
+  "contrast_wcag": {
+    "pairs": [
+      {
+        "role": "drawer header title",
+        "ratio": 13.02,
+        "fg": "#E8D5AA",
+        "bg": "#14110D"
+      },
+      {
+        "role": "drawer header subtitle",
+        "ratio": 9.26,
+        "fg": "#C4B498",
+        "bg": "#14110D"
+      },
+      {
+        "role": "active tab",
+        "ratio": 10.2,
+        "fg": "#F0C76E",
+        "bg": "#241F18"
+      },
+      {
+        "role": "inactive tab",
+        "ratio": 8.85,
+        "fg": "#C4B498",
+        "bg": "#1A1611"
+      },
+      {
+        "role": "control label",
+        "ratio": 10.92,
+        "fg": "#D8C8A8",
+        "bg": "#1A1611"
+      },
+      {
+        "role": "control value",
+        "ratio": 12.45,
+        "fg": "#E8D5AA",
+        "bg": "#1A1611"
+      },
+      {
+        "role": "scroll title",
+        "ratio": 12.92,
+        "fg": "#E8D5AA",
+        "bg": "#15120E"
+      },
+      {
+        "role": "info hint",
+        "ratio": 8.34,
+        "fg": "#C4B498",
+        "bg": "#201C16"
+      }
+    ],
+    "min": 8.34,
+    "pass": true
+  },
+  "scroll_distinctness": {
+    "pairs": [
+      {
+        "a": "input_brain",
+        "b": "temporal",
+        "mean_abs_diff": 6.58,
+        "ink_iou": 0.057,
+        "ink_xor_fraction": 0.943,
+        "corr": 0.088
+      },
+      {
+        "a": "input_brain",
+        "b": "mutator",
+        "mean_abs_diff": 7.0,
+        "ink_iou": 0.051,
+        "ink_xor_fraction": 0.949,
+        "corr": 0.087
+      },
+      {
+        "a": "input_brain",
+        "b": "ampprep",
+        "mean_abs_diff": 7.73,
+        "ink_iou": 0.037,
+        "ink_xor_fraction": 0.963,
+        "corr": 0.096
+      },
+      {
+        "a": "input_brain",
+        "b": "routing_midi",
+        "mean_abs_diff": 9.85,
+        "ink_iou": 0.039,
+        "ink_xor_fraction": 0.961,
+        "corr": 0.013
+      },
+      {
+        "a": "temporal",
+        "b": "mutator",
+        "mean_abs_diff": 5.7,
+        "ink_iou": 0.079,
+        "ink_xor_fraction": 0.921,
+        "corr": 0.117
+      },
+      {
+        "a": "temporal",
+        "b": "ampprep",
+        "mean_abs_diff": 6.99,
+        "ink_iou": 0.008,
+        "ink_xor_fraction": 0.992,
+        "corr": 0.027
+      },
+      {
+        "a": "temporal",
+        "b": "routing_midi",
+        "mean_abs_diff": 9.14,
+        "ink_iou": 0.038,
+        "ink_xor_fraction": 0.962,
+        "corr": -0.019
+      },
+      {
+        "a": "mutator",
+        "b": "ampprep",
+        "mean_abs_diff": 7.13,
+        "ink_iou": 0.025,
+        "ink_xor_fraction": 0.975,
+        "corr": 0.065
+      },
+      {
+        "a": "mutator",
+        "b": "routing_midi",
+        "mean_abs_diff": 9.23,
+        "ink_iou": 0.042,
+        "ink_xor_fraction": 0.958,
+        "corr": 0.009
+      },
+      {
+        "a": "ampprep",
+        "b": "routing_midi",
+        "mean_abs_diff": 9.13,
+        "ink_iou": 0.018,
+        "ink_xor_fraction": 0.982,
+        "corr": 0.095
+      }
+    ],
+    "min_mean_abs_diff": 5.7,
+    "max_corr": 0.117,
+    "max_ink_iou": 0.079,
+    "min_ink_xor_fraction": 0.921,
+    "pass": true
+  },
+  "assets_budget": {
+    "bytes": 3423360,
+    "mb": 3.265,
+    "budget_mb": 3.5,
+    "raster_count": 14,
+    "raster_bytes": 3214713,
+    "new_raster_bytes": 0,
+    "pass": true
+  },
+  "right_panel_fill": {
+    "per_tab": {
+      "input_brain": {
+        "ink_w": 304,
+        "ink_h": 314,
+        "panel": [
+          304,
+          314
+        ]
+      },
+      "temporal": {
+        "ink_w": 304,
+        "ink_h": 314,
+        "panel": [
+          304,
+          314
+        ]
+      },
+      "mutator": {
+        "ink_w": 304,
+        "ink_h": 314,
+        "panel": [
+          304,
+          314
+        ]
+      },
+      "ampprep": {
+        "ink_w": 304,
+        "ink_h": 314,
+        "panel": [
+          304,
+          314
+        ]
+      },
+      "routing_midi": {
+        "ink_w": 304,
+        "ink_h": 314,
+        "panel": [
+          304,
+          314
+        ]
+      }
+    },
+    "min_ink_w": 304,
+    "min_ink_h": 314,
+    "required_w": 296,
+    "required_h": 306,
+    "pass": true
+  },
+  "header_padding": {
+    "per_tab": {
+      "input_brain": {
+        "top_pad": 13,
+        "bottom_pad": 11
+      },
+      "temporal": {
+        "top_pad": 13,
+        "bottom_pad": 11
+      },
+      "mutator": {
+        "top_pad": 13,
+        "bottom_pad": 11
+      },
+      "ampprep": {
+        "top_pad": 13,
+        "bottom_pad": 11
+      },
+      "routing_midi": {
+        "top_pad": 13,
+        "bottom_pad": 11
+      }
+    },
+    "min_top_pad": 13,
+    "min_bottom_pad": 11,
+    "required_px": 6,
+    "pass": true
+  },
+  "column_alignment": {
+    "left": [
+      386,
+      700.0
+    ],
+    "center": [
+      386,
+      700
+    ],
+    "right": [
+      386,
+      700
+    ],
+    "per_tab": {
+      "input_brain": {
+        "top": 386,
+        "bottom": 700,
+        "pass": true
+      },
+      "temporal": {
+        "top": 386,
+        "bottom": 700,
+        "pass": true
+      },
+      "mutator": {
+        "top": 386,
+        "bottom": 700,
+        "pass": true
+      },
+      "ampprep": {
+        "top": 386,
+        "bottom": 700,
+        "pass": true
+      },
+      "routing_midi": {
+        "top": 386,
+        "bottom": 700,
+        "pass": true
+      }
+    },
+    "pass": true
+  },
+  "base_preserved": {
+    "top_bar_max_abs_diff": 0.0,
+    "related_knob_max_delta": 0.0,
+    "veil_ratio_min": 0.678,
+    "veil_ratio_max": 0.678,
+    "per_tab": {
+      "input_brain": {
+        "related": [],
+        "knob_delta": {
+          "CORE_WRATH": 86.12,
+          "CORE_DISCORD": 86.81,
+          "CORE_CLEAVE": 86.35,
+          "CORE_DECAY": 86.26,
+          "CORE_PURGE": 82.89
+        },
+        "related_max_delta": 0.0
+      },
+      "temporal": {
+        "related": [
+          "CORE_CLEAVE",
+          "CORE_DECAY"
+        ],
+        "knob_delta": {
+          "CORE_WRATH": 86.12,
+          "CORE_DISCORD": 86.81,
+          "CORE_CLEAVE": 0.0,
+          "CORE_DECAY": 0.0,
+          "CORE_PURGE": 82.89
+        },
+        "related_max_delta": 0.0
+      },
+      "mutator": {
+        "related": [
+          "CORE_WRATH",
+          "CORE_DISCORD",
+          "CORE_DECAY"
+        ],
+        "knob_delta": {
+          "CORE_WRATH": 0.0,
+          "CORE_DISCORD": 0.0,
+          "CORE_CLEAVE": 86.35,
+          "CORE_DECAY": 0.0,
+          "CORE_PURGE": 82.89
+        },
+        "related_max_delta": 0.0
+      },
+      "ampprep": {
+        "related": [
+          "CORE_PURGE"
+        ],
+        "knob_delta": {
+          "CORE_WRATH": 86.12,
+          "CORE_DISCORD": 86.81,
+          "CORE_CLEAVE": 86.35,
+          "CORE_DECAY": 86.26,
+          "CORE_PURGE": 0.0
+        },
+        "related_max_delta": 0.0
+      },
+      "routing_midi": {
+        "related": [],
+        "knob_delta": {
+          "CORE_WRATH": 86.12,
+          "CORE_DISCORD": 86.81,
+          "CORE_CLEAVE": 86.35,
+          "CORE_DECAY": 86.26,
+          "CORE_PURGE": 82.89
+        },
+        "related_max_delta": 0.0
+      }
+    },
+    "veil_probe_ratio": {
+      "input_brain": 0.678,
+      "temporal": 0.678,
+      "mutator": 0.678,
+      "ampprep": 0.678,
+      "routing_midi": 0.678
+    },
+    "pass": true
+  },
+  "spotlight": {
+    "veil": [
+      48,
+      348
+    ],
+    "alpha": 0.42,
+    "holes_per_tab": {
+      "input_brain": [],
+      "temporal": [
+        "CORE_CLEAVE",
+        "CORE_DECAY"
+      ],
+      "mutator": [
+        "CORE_WRATH",
+        "CORE_DISCORD",
+        "CORE_DECAY"
+      ],
+      "ampprep": [
+        "CORE_PURGE"
+      ],
+      "routing_midi": []
+    }
+  },
+  "overall": true
+}

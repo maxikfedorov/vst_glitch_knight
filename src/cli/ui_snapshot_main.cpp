@@ -4,6 +4,7 @@
 
 #include "plugin_editor.h"
 #include "plugin_processor.h"
+#include "preset_manager.h"
 
 namespace
 {
@@ -21,6 +22,24 @@ bool savePng (juce::Component& c, const juce::File& file)
     juce::PNGImageFormat png;
     return png.writeImageToStream (img, *stream);
 }
+
+void setParam (gk::GlitchKnightProcessor& p, const juce::String& id, float value)
+{
+    if (auto* param = p.getApvts().getParameter (id))
+        param->setValueNotifyingHost (param->convertTo0to1 (value));
+}
+
+bool render (gk::GlitchKnightEditor& editor, const juce::File& file)
+{
+    if (! savePng (editor, file))
+    {
+        std::cerr << "failed to save " << file.getFullPathName() << "\n";
+        return false;
+    }
+    std::cout << "saved " << file.getFullPathName()
+              << " (" << editor.getWidth() << "x" << editor.getHeight() << ")\n";
+    return true;
+}
 } // namespace
 
 int main (int argc, char** argv)
@@ -28,38 +47,207 @@ int main (int argc, char** argv)
     juce::ScopedJuceInitialiser_GUI init;
 
     auto outDir = juce::File::getCurrentWorkingDirectory().getChildFile (
-        argc > 1 ? juce::String (argv[1]) : juce::String ("docs/reports/iter_1B_plots"));
+        argc > 1 ? juce::String (argv[1]) : juce::String ("docs/reports/iter_4C_plots"));
     outDir.createDirectory();
 
     gk::GlitchKnightProcessor processor;
     processor.prepareToPlay (44100.0, 512);
 
-    std::unique_ptr<juce::AudioProcessorEditor> editor (processor.createEditor());
+    if (argc > 2 && juce::String (argv[2]) == "--undo-test")
+    {
+        auto& apvts = processor.getApvts();
+        auto& um = processor.getUndoManager();
+        auto* wrath = apvts.getParameter ("CORE_WRATH");
+        um.clearUndoHistory();
+
+        juce::ParameterAttachment attachment (*wrath, [] (float) {}, &um);
+        const float start = wrath->convertFrom0to1 (wrath->getValue());
+
+        attachment.beginGesture();
+        attachment.setValueAsPartOfGesture (0.20f);
+        attachment.endGesture();
+        apvts.copyState();
+
+        attachment.beginGesture();
+        attachment.setValueAsPartOfGesture (0.80f);
+        attachment.endGesture();
+        apvts.copyState();
+
+        um.undo();
+        const float afterOne = wrath->convertFrom0to1 (wrath->getValue());
+        um.undo();
+        const float afterTwo = wrath->convertFrom0to1 (wrath->getValue());
+
+        const bool pass = std::abs (afterOne - 0.20f) < 1e-3f
+                          && std::abs (afterTwo - start) < 1e-3f;
+        std::cout << "UNDO_TEST steps=" << 2
+                  << " start=" << start
+                  << " after_one=" << afterOne
+                  << " after_two=" << afterTwo
+                  << " pass=" << (pass ? "true" : "false") << "\n";
+        return pass ? 0 : 3;
+    }
+
+    std::unique_ptr<juce::AudioProcessorEditor> base (processor.createEditor());
+    auto* editor = dynamic_cast<gk::GlitchKnightEditor*> (base.get());
     if (editor == nullptr)
     {
-        std::cerr << "failed to create editor\n";
+        std::cerr << "failed to create GlitchKnightEditor\n";
         return 1;
     }
 
-    struct Scale { float factor; const char* name; };
-    const Scale scales[] = { { 1.00f, "ui_skeleton_100.png" },
-                             { 1.25f, "ui_skeleton_125.png" },
-                             { 1.50f, "ui_skeleton_150.png" } };
-
-    for (const auto& s : scales)
+    auto resetDefaultState = [&]
     {
-        if (auto* gkEditor = dynamic_cast<gk::GlitchKnightEditor*> (editor.get()))
-            gkEditor->setUiScale (s.factor);
+        editor->setUiScale (1.0f);
+        editor->setPresetListOpenForSnapshot (false);
+        editor->setAboutVisibleForSnapshot (false);
+        editor->setLogoHoverForSnapshot (false);
+        editor->setForceReadoutsForSnapshot (false);
+        editor->setPresetForSnapshot (1);
+        setParam (processor, "CORE_ENGAGE", 1.0f);
+        setParam (processor, "CORE_SIEGE", 0.0f);
+        setParam (processor, "CORE_INSTINCT", 0.0f);
+        setParam (processor, "CORE_ORDER", 0.0f);
+        setParam (processor, "CORE_WRATH", 0.55f);
+        processor.setMixLocked (false);
+        editor->setAbShowingBForSnapshot (false);
+        editor->setSiegePressedForSnapshot (false);
+        editor->setEngagePressedForSnapshot (false);
+        editor->setMetersForSnapshot (-10.0f, -6.0f);
+        editor->snapAnimationsForSnapshot();
+    };
 
-        const auto file = outDir.getChildFile (s.name);
-        if (! savePng (*editor, file))
-        {
-            std::cerr << "failed to save " << file.getFullPathName() << "\n";
+    // ---------------- default 100 % --------------------------------------
+    resetDefaultState();
+    editor->updateIndicatorsForSnapshot();
+    if (! render (*editor, outDir.getChildFile ("ui_4c_default_100.png")))
+        return 2;
+
+    // ---------------- ORDER: all five APVTS positions ---------------------
+    for (int i = 0; i < 5; ++i)
+    {
+        editor->setOrderForSnapshot (i);
+        if (! render (*editor, outDir.getChildFile ("ui_4c_order_" + juce::String (i) + ".png")))
             return 2;
-        }
-        std::cout << "saved " << file.getFullPathName()
-                  << " (" << editor->getWidth() << "x" << editor->getHeight() << ")\n";
+        if (! editor->saveControlProbe (outDir.getChildFile ("probe_order_" + juce::String (i) + ".png"),
+                                       "CORE_ORDER", 6.0f))
+            return 2;
     }
+    // ORDER barriers: stepping past the ends must not wrap 360 degrees.
+    editor->setOrderForSnapshot (3);
+    editor->stepOrderForSnapshot (-5);
+    if (! render (*editor, outDir.getChildFile ("ui_4c_order_barrier_lo.png")))
+        return 2;
+    if (! editor->saveControlProbe (outDir.getChildFile ("probe_order_barrier_lo.png"),
+                                   "CORE_ORDER", 6.0f))
+        return 2;
+    editor->setOrderForSnapshot (4);
+    editor->stepOrderForSnapshot (5);
+    if (! render (*editor, outDir.getChildFile ("ui_4c_order_barrier_hi.png")))
+        return 2;
+    if (! editor->saveControlProbe (outDir.getChildFile ("probe_order_barrier_hi.png"),
+                                   "CORE_ORDER", 6.0f))
+        return 2;
+    editor->setOrderForSnapshot (0);
+
+    // ---------------- white knob: 0.0 / 0.5 / 1.0 -------------------------
+    for (const float norm : { 0.0f, 0.5f, 1.0f })
+    {
+        editor->setKnobNormForSnapshot ("CORE_WRATH", norm);
+        editor->snapAnimationsForSnapshot();
+        const int pct = juce::roundToInt (norm * 100.0f);
+        if (! render (*editor, outDir.getChildFile ("ui_4c_knob_" + juce::String (pct) + ".png")))
+            return 2;
+        if (! editor->saveControlProbe (outDir.getChildFile ("probe_knob_" + juce::String (pct) + ".png"),
+                                       "CORE_WRATH", 6.0f))
+            return 2;
+    }
+    editor->setKnobNormForSnapshot ("CORE_WRATH", 0.55f);
+
+    // ---------------- footswitch RELEASED / PRESSED -----------------------
+    setParam (processor, "CORE_SIEGE", 0.0f);
+    editor->setSiegePressedForSnapshot (false);
+    editor->snapAnimationsForSnapshot();
+    if (! render (*editor, outDir.getChildFile ("ui_4c_footswitch_released.png")))
+        return 2;
+
+    editor->setSiegePressedForSnapshot (true);
+    editor->snapAnimationsForSnapshot();
+    editor->updateIndicatorsForSnapshot();
+    if (! render (*editor, outDir.getChildFile ("ui_4c_footswitch_pressed.png")))
+        return 2;
+    editor->setSiegePressedForSnapshot (false);
+
+    // ---------------- active state (ORDER IV, SIEGE, B, lock) -------------
+    resetDefaultState();
+    editor->setOrderForSnapshot (3);
+    editor->setInstinctForSnapshot (2);
+    setParam (processor, "CORE_SIEGE", 1.0f);
+    processor.setMixLocked (true);
+    editor->setAbShowingBForSnapshot (true);
+    editor->setSiegePressedForSnapshot (true);
+    editor->setMetersForSnapshot (-6.0f, -2.0f);
+    editor->updateIndicatorsForSnapshot();
+    editor->snapAnimationsForSnapshot();
+    if (! render (*editor, outDir.getChildFile ("ui_4c_active_100.png")))
+        return 2;
+    editor->setSiegePressedForSnapshot (false);
+
+    // ---------------- A>B copy direction: A active and B active -----------
+    resetDefaultState();
+    editor->setAbShowingBForSnapshot (false);
+    editor->updateIndicatorsForSnapshot();
+    if (! render (*editor, outDir.getChildFile ("ui_4c_ab_a.png")))
+        return 2;
+    editor->setAbShowingBForSnapshot (true);
+    editor->updateIndicatorsForSnapshot();
+    if (! render (*editor, outDir.getChildFile ("ui_4c_ab_b.png")))
+        return 2;
+
+    // ---------------- preset elision + dirty star -------------------------
+    resetDefaultState();
+    editor->setPresetTextOverrideForSnapshot (juce::String::fromUTF8 ("03  \xc2\xb7  III. SHARD \xe2\x80\x94 Raptio Kinetic Breakdown (Live Version)"));
+    editor->setPresetDirtyForSnapshot (true);
+    editor->updateIndicatorsForSnapshot();
+    if (! render (*editor, outDir.getChildFile ("ui_4c_preset_elide.png")))
+        return 2;
+    editor->setPresetTextOverrideForSnapshot ({});
+    editor->setPresetDirtyForSnapshot (false);
+
+    // ---------------- A->B copy flash animation ---------------------------
+    resetDefaultState();
+    editor->setCopyFlashForSnapshot (0.25f, true);
+    editor->updateIndicatorsForSnapshot();
+    if (! render (*editor, outDir.getChildFile ("ui_4c_copy_flash_ab.png")))
+        return 2;
+    editor->setCopyFlashForSnapshot (0.25f, false);
+    if (! render (*editor, outDir.getChildFile ("ui_4c_copy_flash_ba.png")))
+        return 2;
+    editor->setCopyFlashForSnapshot (0.0f, true);
+
+    // ---------------- top bar: logo hover + preset list open --------------
+    resetDefaultState();
+    editor->setLogoHoverForSnapshot (true);
+    editor->setPresetListOpenForSnapshot (true);
+    editor->updateIndicatorsForSnapshot();
+    if (! render (*editor, outDir.getChildFile ("ui_4c_topbar_open_100.png")))
+        return 2;
+    editor->setPresetListOpenForSnapshot (false);
+    editor->setLogoHoverForSnapshot (false);
+
+    // ---------------- About overlay ---------------------------------------
+    editor->setAboutVisibleForSnapshot (true);
+    if (! render (*editor, outDir.getChildFile ("ui_4c_about_100.png")))
+        return 2;
+    editor->setAboutVisibleForSnapshot (false);
+
+    // ---------------- discrete scale 85 / 150 -----------------------------
+    editor->setUiScale (0.85f);
+    if (! render (*editor, outDir.getChildFile ("ui_4c_scale_85.png")))
+        return 2;
+    editor->setUiScale (1.50f);
+    if (! render (*editor, outDir.getChildFile ("ui_4c_scale_150.png")))
+        return 2;
 
     return 0;
 }

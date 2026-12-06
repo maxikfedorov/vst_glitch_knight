@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/images/hero_banner.png" alt="Glitch Knight — pre-amp DI signal mutator by FEDOROV" width="100%">
+<img src="docs/images/hero_banner.webp" alt="Glitch Knight — pre-amp DI signal mutator by FEDOROV" width="100%">
 
 # GLITCH KNIGHT
 
@@ -58,30 +58,37 @@ That position changes the physics of the result:
 The output is deliberately **mono-in → mono-out** by default, so a mutated signal
 never collapses into a phase-hole at the input of a mono guitar amp or amp sim.
 
-```mermaid
-flowchart LR
-    DI["Guitar DI<br/>(or Whammy +12 / +24)"] --> GK
+<img src="docs/images/plate_2_preamp_alchemy.webp" alt="Medieval plate: Alchemy of Pre-Amp Mutation — intermodulation distortion and IMD choking inside the amplifier" width="100%">
 
-    subgraph GK["GLITCH KNIGHT — pre-amp"]
-        direction LR
-        S0["Stage 0<br/>Input conditioning"] --> S1["Stage 1<br/>Temporal Core · SIEGE"]
-        S1 --> S2["Stage 2<br/>Harmonic Mutator · 5 Orders"]
-        S2 --> S3["Stage 3<br/>Amp-Prep · PURGE"]
-        BRAIN["DI-Brain<br/>150 Hz – 4 kHz<br/>level-independent"] -. modulates .-> S1
-        BRAIN -. modulates .-> S2
-        BRAIN -. modulates .-> S3
-    end
+<p align="center"><sub><em>Plate II — Alchemy of Pre-Amp Mutation: IMD &amp; Choking.</em></sub></p>
 
-    GK --> AMP["High-Gain Amp<br/>+ Cab IR"] --> POST["Post FX<br/>reverb / shimmer"]
-```
+### Plate I — Full Pre-Amp Signal Flow
 
-<img src="docs/images/promo_studio_rig.png" alt="Glitch Knight in a pre-amp studio signal chain" width="100%">
+The whole chain, drawn as a single medieval schematic: input conditioning, the
+`SIEGE` temporal core, the five-Order harmonic mutator and the `PURGE` amp-prep
+stage, with the level-independent DI-Brain modulating all three.
+
+<img src="docs/images/plate_1_signal_flow.webp" alt="Medieval schematic plate: complete Glitch Knight pre-amp DSP signal flow from DI input through SIEGE, the five-Order mutator and PURGE to the high-gain amp" width="100%">
+
+<p align="center"><sub><em>Plate I — Full Pre-Amp DSP Signal Flow.</em></sub></p>
+
+<img src="docs/images/promo_studio_rig.webp" alt="Glitch Knight in a pre-amp studio signal chain" width="100%">
+
+<p align="center"><sub><em>Where it lives: between the guitar DI and the high-gain amplifier, before the gain stage sees the performance.</em></sub></p>
 
 ---
 
 ## Pedal Showcase
 
-<img src="docs/images/pedal_showcase.png" alt="Glitch Knight pedal — medieval fresco enclosure" width="100%">
+<img src="docs/images/pedal_showcase.webp" alt="Glitch Knight pedal — medieval fresco enclosure" width="100%">
+
+The enclosure and the artwork speak one visual language: an illuminated alchemical
+scroll where signal paths are drawn as pilgrimage routes and every control is an
+instrument of transmutation.
+
+<img src="docs/images/promo_alchemical_signal.webp" alt="Alchemical signal scroll — the five Orders rendered as a medieval manuscript" width="100%">
+
+<p align="center"><sub><em>The alchemical signal scroll — the visual key to the five Orders.</em></sub></p>
 
 <!-- SLOT: Real Plugin UI & Alchemical Visualizer screenshots (Iter 4B/5B)
      Replace this comment with the final front-panel and Advanced-drawer captures
@@ -116,11 +123,13 @@ drawer. Values are starting points, not presets set in stone.
 
 ## The Five Orders (`MODE`) & Control Reference
 
-<img src="docs/images/promo_alchemical_signal.png" alt="Alchemical signal scroll — the five Orders" width="100%">
-
 `ORDER` is a five-position rotary. Changing it warms the incoming slot and
 crossfades linearly over 15–20 ms, so switching Orders never clicks in a
 high-gain amp.
+
+<img src="docs/images/plate_3_five_orders.webp" alt="Medieval codex plate: the five Orders — SCREAM, CYBER, SHARD, FORGE and VEIL — drawn as alchemical figures" width="100%">
+
+<p align="center"><sub><em>Plate III — Codex of the Five Orders.</em></sub></p>
 
 | Position | Order | Character | Mutator engine |
 | :--- | :--- | :--- | :--- |
@@ -131,6 +140,10 @@ high-gain amp.
 | **V** | **VEIL** | Corrupted clean, lo-fi | Detuned tape-comb, soft degradation, sparse micro-dropouts |
 
 ### Face Controls
+
+<img src="docs/images/plate_4_anatomy_relic.webp" alt="Medieval anatomical plate: the relic's face panel — WRATH, DISCORD, CLEAVE, DECAY, PURGE, INSTINCT, ORDER, ENGAGE and SIEGE" width="100%">
+
+<p align="center"><sub><em>Plate IV — Anatomy of the Relic.</em></sub></p>
 
 | Control | Range | Function |
 | :--- | :--- | :--- |
@@ -182,6 +195,22 @@ Five tabs sit behind the front panel and never block the six core scenarios:
   high-gain waveshaper and reference IR. Null, silence-sweep, click,
   feedback-torture, multi-sample-rate and CPU-RTF gates run without a DAW.
 
+<details>
+<summary><strong>Deep Dive Diagram: DI-Brain, SIEGE Kinetics &amp; PURGE Hygiene (Plate V)</strong></summary>
+
+<br>
+
+<img src="docs/images/plate_5_dynamics_kinetics.webp" alt="Medieval engineering plate: DI-Brain transient split, SIEGE kinetic drift and PURGE spectral hygiene" width="100%">
+
+<p align="center"><sub><em>Plate V — DI-Brain Transient Split, SIEGE Kinetic Drift &amp; PURGE Hygiene.</em></sub></p>
+
+The plate traces the three systems that make the pre-amp position work: the
+level-independent `STRIKE`/`TAIL` split of the DI-Brain, the four drift shapes
+and loop-feedback damping of the `SIEGE` temporal core, and the sub-cut,
+sand-shelf and 2.2 kHz mid-focus stages of `PURGE`.
+
+</details>
+
 ---
 
 <a id="installation--building-from-source"></a>
@@ -191,7 +220,7 @@ Five tabs sit behind the front panel and never block the six core scenarios:
 ### For musicians (Windows x64)
 
 1. Download the latest **Windows x64 Setup** or **Portable ZIP** from
-   **[GitHub Releases](https://github.com/FEDOROV/GlitchKnight/releases)**.
+   **[GitHub Releases](https://github.com/maxikfedorov/vst_glitch_knight/releases)**.
    *(Artifacts appear when `v1.0.0` ships; until then, build from source.)*
 2. Run `GlitchKnight_vX.Y.Z_Windows_x64_Setup.exe`. The installer copies the
    VST3 bundle to `C:\Program Files\Common Files\VST3\GlitchKnight.vst3`,
@@ -211,7 +240,7 @@ Linux stands, MinGW-w64 with the POSIX thread model, Python 3.10+.
 
 ```bash
 # 1. Clone with the pinned JUCE 7.0.12 dependency
-git clone --recursive https://github.com/FEDOROV/GlitchKnight.git
+git clone --recursive https://github.com/maxikfedorov/vst_glitch_knight.git
 cd GlitchKnight
 git submodule update --init --recursive
 

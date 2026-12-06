@@ -19,6 +19,12 @@ struct Event
     float value = 0.0f;
 };
 
+struct MidiEv
+{
+    double seconds = 0.0;
+    juce::MidiMessage message;
+};
+
 struct Options
 {
     juce::String inPath;
@@ -32,10 +38,42 @@ struct Options
     bool haveSr = false;
     std::map<std::string, float> params;
     std::vector<Event> events;
+    std::vector<MidiEv> midi;
     bool haveSweep = false;
     std::string sweepId;
     float sweepA = 0.0f, sweepB = 1.0f;
 };
+
+int parseNoteValue (juce::String s)
+{
+    s = s.trim();
+    if (s.containsOnly ("0123456789"))
+        return juce::jlimit (0, 127, s.getIntValue());
+
+    if (s.isEmpty())
+        return 60;
+    const juce::juce_wchar c = juce::CharacterFunctions::toUpperCase (s[0]);
+    int semis = 0;
+    switch (c)
+    {
+        case 'C': semis = 0; break;
+        case 'D': semis = 2; break;
+        case 'E': semis = 4; break;
+        case 'F': semis = 5; break;
+        case 'G': semis = 7; break;
+        case 'A': semis = 9; break;
+        case 'B': semis = 11; break;
+        default: return juce::jlimit (0, 127, s.getIntValue());
+    }
+    int pos = 1;
+    if (pos < s.length() && (s[pos] == '#' || s[pos] == 'b'))
+    {
+        semis += s[pos] == '#' ? 1 : -1;
+        ++pos;
+    }
+    const int octave = s.substring (pos).getIntValue();
+    return juce::jlimit (0, 127, (octave + 1) * 12 + semis);
+}
 
 float peakOf (const juce::AudioBuffer<float>& b, int start, int num)
 {
@@ -173,12 +211,59 @@ bool parseArgs (int argc, char** argv, Options& o)
             o.sweepB = spec.substring (colon + 1).getFloatValue();
             o.haveSweep = true;
         }
+        else if (a == "--midi-note")
+        {
+            auto spec = next ("--midi-note");
+            auto tok = juce::StringArray::fromTokens (spec, ":", "");
+            if (tok.size() < 4) { std::cerr << "bad --midi-note\n"; return false; }
+            const double sec = tok[0].getDoubleValue();
+            const int note = parseNoteValue (tok[1]);
+            const int vel = juce::jlimit (1, 127, tok[2].getIntValue());
+            double dur = tok[3].getDoubleValue();
+            if (dur <= 0.0) dur = 0.5;
+            const int ch = tok.size() > 4 ? juce::jlimit (1, 16, tok[4].getIntValue()) : 1;
+            MidiEv on, off;
+            on.seconds = sec;
+            on.message = juce::MidiMessage::noteOn (ch, note, (juce::uint8) vel);
+            off.seconds = sec + dur;
+            off.message = juce::MidiMessage::noteOff (ch, note, (juce::uint8) 0);
+            o.midi.push_back (on);
+            o.midi.push_back (off);
+        }
+        else if (a == "--midi-cc")
+        {
+            auto spec = next ("--midi-cc");
+            auto tok = juce::StringArray::fromTokens (spec, ":", "");
+            if (tok.size() < 3) { std::cerr << "bad --midi-cc\n"; return false; }
+            const int ch = tok.size() > 3 ? juce::jlimit (1, 16, tok[3].getIntValue()) : 1;
+            MidiEv e;
+            e.seconds = tok[0].getDoubleValue();
+            e.message = juce::MidiMessage::controllerEvent (
+                ch, juce::jlimit (0, 127, tok[1].getIntValue()),
+                juce::jlimit (0, 127, tok[2].getIntValue()));
+            o.midi.push_back (e);
+        }
+        else if (a == "--pitchbend")
+        {
+            auto spec = next ("--pitchbend");
+            auto tok = juce::StringArray::fromTokens (spec, ":", "");
+            if (tok.size() < 2) { std::cerr << "bad --pitchbend\n"; return false; }
+            const int ch = tok.size() > 2 ? juce::jlimit (1, 16, tok[2].getIntValue()) : 1;
+            MidiEv e;
+            e.seconds = tok[0].getDoubleValue();
+            e.message = juce::MidiMessage::pitchWheel (
+                ch, juce::jlimit (0, 16383, tok[1].getIntValue()));
+            o.midi.push_back (e);
+        }
         else if (a == "--help" || a == "-h")
         {
             std::cout << "gk_cli --in in.wav --out out.wav [--json-metrics m.json]\n"
                          "       [--sr Hz] [--bpm BPM] [--block-size N] [--tail sec]\n"
                          "       [--param ID=VAL ...] [--sweep ID=A:B]\n"
-                         "       [--event sec:ID=VAL ...] [--dump-telemetry t.json]\n";
+                         "       [--event sec:ID=VAL ...] [--dump-telemetry t.json]\n"
+                         "       [--midi-note sec:note:vel:dur[:ch] ...]\n"
+                         "       [--midi-cc sec:cc:value[:ch] ...]\n"
+                         "       [--pitchbend sec:value[:ch] ...]\n";
             return false;
         }
         else
@@ -199,6 +284,8 @@ int main (int argc, char** argv)
 
     std::stable_sort (o.events.begin(), o.events.end(),
                       [] (const Event& a, const Event& b) { return a.seconds < b.seconds; });
+    std::stable_sort (o.midi.begin(), o.midi.end(),
+                      [] (const MidiEv& a, const MidiEv& b) { return a.seconds < b.seconds; });
 
     juce::AudioFormatManager formats;
     formats.registerBasicFormats();
@@ -243,6 +330,8 @@ int main (int argc, char** argv)
     const auto t0 = std::chrono::steady_clock::now();
     int pos = 0;
     size_t ev = 0;
+    size_t me = 0;
+    juce::MidiBuffer blockMidi;
     while (pos < totalFrames)
     {
         auto sampleOf = [&] (const Event& e)
@@ -270,11 +359,24 @@ int main (int argc, char** argv)
             setSnapshotValue (snapshot, o.sweepId, o.sweepA + (o.sweepB - o.sweepA) * t);
         }
 
+        blockMidi.clear();
+        while (me < o.midi.size())
+        {
+            const int ms = juce::jlimit (0, totalFrames,
+                (int) std::lround (o.midi[me].seconds * sr));
+            if (ms < pos) { ++me; continue; }
+            if (ms >= next) break;
+            blockMidi.addEvent (o.midi[me].message,
+                                juce::jlimit (0, juce::jmax (0, n - 1), ms - pos));
+            ++me;
+        }
+
         float* ptrs[2] = { buffer.getWritePointer (0, pos),
                            channels > 1 ? buffer.getWritePointer (1, pos) : nullptr };
         const float* cptrs[2] = { buffer.getReadPointer (0, pos),
                                   channels > 1 ? buffer.getReadPointer (1, pos) : nullptr };
-        engine.processBlock (cptrs, ptrs, juce::jmin (channels, 2), n, snapshot, o.bpm, nullptr);
+        engine.processBlock (cptrs, ptrs, juce::jmin (channels, 2), n, snapshot,
+                             o.bpm, &blockMidi);
 
         strikeMax = juce::jmax (strikeMax, engine.getBrainStrike());
         tailMax = juce::jmax (tailMax, engine.getBrainTail());
@@ -357,6 +459,16 @@ int main (int argc, char** argv)
     m->setProperty ("tail_seconds", o.tailSeconds);
     m->setProperty ("sweep_applied", o.haveSweep);
     m->setProperty ("events_applied", eventsApplied);
+    m->setProperty ("midi_events", (int) o.midi.size());
+    m->setProperty ("active_mode", engine.getActiveMode());
+    m->setProperty ("midi_note", engine.getLastMidiNote());
+    m->setProperty ("midi_have_note", engine.getHaveMidiNote());
+    m->setProperty ("pitchbend_semis", engine.getPitchBendSemis());
+    m->setProperty ("veil_dropout_frac", engine.getVeilDropoutFraction());
+    m->setProperty ("pitch_confidence", engine.getPitchConfidence());
+    m->setProperty ("pitch_period_ms", engine.getPitchPeriodMs());
+    m->setProperty ("pitch_latency_ms", engine.getPitchLatencyMs());
+    m->setProperty ("order_switching", engine.isOrderSwitching());
     m->setProperty ("brain_strike_max", strikeMax);
     m->setProperty ("brain_tail_max", tailMax);
     m->setProperty ("brain_env_max", envMax);

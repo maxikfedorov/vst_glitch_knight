@@ -1,6 +1,7 @@
 #include "temporal_core.h"
 
 #include <cmath>
+#include <cstdlib>
 
 namespace gk
 {
@@ -87,8 +88,30 @@ void TemporalCore::capture (float cleaveMs, int div, bool bpmSync, double bpm,
         start = best;
     }
 
+    // Copy the candidate loop first, then estimate its period from the
+    // captured audio (one-shot, no per-sample detector in the temporal path).
     for (int j = 0; j < loopLen_; ++j)
         loop_[(size_t) j] = history_[(size_t) ((start + j) % ringSize_)];
+
+    bool pitchLocked = false;
+    if (loopLen_ <= int (0.040 * sr_) && loopLen_ > 128)
+    {
+        float conf = 0.0f;
+        const float lopt = estimatePeriod (loop_.data(), loopLen_, conf);
+        if (conf > 0.55f && lopt > 2.0f)
+        {
+            int k = std::max (1, int (std::lround (float (loopLen_) / lopt)));
+            const float cand = float (k) * lopt;
+            if (std::abs (cand - float (loopLen_)) <= 0.25f * float (loopLen_))
+            {
+                loopLen_ = std::max (64, int (std::lround (cand)));
+                start = (writePos_ - loopLen_ + ringSize_) % ringSize_;
+                for (int j = 0; j < loopLen_; ++j)
+                    loop_[(size_t) j] = history_[(size_t) ((start + j) % ringSize_)];
+                pitchLocked = true;
+            }
+        }
+    }
 
     headA_ = 0.0f;
     headB_ = 0.0f;
@@ -102,6 +125,10 @@ void TemporalCore::capture (float cleaveMs, int div, bool bpmSync, double bpm,
     fbDc_.reset();
     fbLp_ = 0.0f;
     xfade_ = xfadeS_.current();
+    if (! pitchLocked)
+        xfade_ = std::max (xfade_, std::min (0.25f * float (loopLen_),
+                                              0.008f * float (sr_)));
+    xfade_ = std::min (xfade_, 0.24f * float (loopLen_));
 }
 
 float TemporalCore::wrapPos (float pos) const noexcept
@@ -141,6 +168,65 @@ float TemporalCore::readHead (float pos) const noexcept
     return a;
 }
 
+float TemporalCore::estimatePeriod (const float* buf, int n, float& confidence) const noexcept
+{
+    const int minLag = std::max (4, int (std::lround (sr_ / 2500.0)));
+    const int maxLag = std::min (n / 2, std::max (minLag + 4, n - 8));
+    const int window = std::min (512, n - maxLag - 2);
+    if (window < 64 || maxLag <= minLag)
+    {
+        confidence = 0.0f;
+        return 0.0f;
+    }
+
+    std::vector<float> corr ((size_t) (maxLag - minLag + 1), 0.0f);
+    for (int lag = minLag; lag <= maxLag; ++lag)
+    {
+        double ab = 0.0, aa = 0.0, bb = 0.0;
+        for (int i = 0; i < window; ++i)
+        {
+            const float a = buf[i];
+            const float b = buf[(size_t) (i + lag)];
+            ab += double (a) * double (b);
+            aa += double (a) * double (a);
+            bb += double (b) * double (b);
+        }
+        corr[(size_t) (lag - minLag)] = float (ab / (std::sqrt (aa * bb) + 1.0e-12));
+    }
+
+    bool seenDip = false;
+    int best = 0;
+    float bestC = -1.0f;
+    for (int i = 0; i < int (corr.size()); ++i)
+        if (corr[(size_t) i] > bestC)
+        {
+            bestC = corr[(size_t) i];
+            best = i;
+        }
+    for (int i = 1; i + 1 < int (corr.size()); ++i)
+    {
+        if (corr[(size_t) i] < 0.25f) seenDip = true;
+        if (seenDip && corr[(size_t) i] > corr[(size_t) (i - 1)]
+            && corr[(size_t) i] >= corr[(size_t) (i + 1)]
+            && corr[(size_t) i] > 0.55f)
+        {
+            best = i;
+            break;
+        }
+    }
+
+    const float cm = corr[(size_t) std::max (0, best - 1)];
+    const float c0 = corr[(size_t) best];
+    const float cp = corr[(size_t) std::min (int (corr.size()) - 1, best + 1)];
+    float delta = 0.0f;
+    const float den = cm - 2.0f * c0 + cp;
+    if (std::abs (den) > 1.0e-6f)
+        delta = 0.5f * (cm - cp) / den;
+    delta = std::min (0.5f, std::max (-0.5f, delta));
+    confidence = std::max (0.0f, std::min (1.0f, c0));
+    return float (minLag + best) + delta;
+}
+
 void TemporalCore::process (const float* in, float* out, int numSamples,
                             const ParameterSnapshot& p, const float* envelope,
                             double bpm) noexcept
@@ -151,8 +237,8 @@ void TemporalCore::process (const float* in, float* out, int numSamples,
     centsS_.setTarget (p.adv_drift_cents);
     duckS_.setTarget (p.adv_thru_duck / 100.0f);
     fbS_.setTarget (p.adv_temporal_fb / 100.0f);
-    xfade_ = xfadeS_.next();
-    const float cleaveNow = cleaveS_.next();
+    xfade_ = xfadeS_.advance (numSamples);
+    const float cleaveNow = cleaveS_.advance (numSamples);
 
     bool target;
     if (p.adv_siege_latch)
@@ -179,11 +265,11 @@ void TemporalCore::process (const float* in, float* out, int numSamples,
 
     const float fadeStep = float (1.0 / (0.004 * sr_));
     const int drift = std::min (3, std::max (0, p.adv_drift_shape));
-    const float d = clamp01 (decayS_.next());
+    const float d = clamp01 (decayS_.advance (numSamples));
     const float tau = std::max (0.2f, 2.2f - 1.85f * d);
-    const float cents = std::pow (2.0f, centsS_.next() / 1200.0f);
-    const float duck = clamp01 (duckS_.next());
-    const float fb = std::min (0.96f, std::max (0.0f, fbS_.next()));
+    const float cents = std::pow (2.0f, centsS_.advance (numSamples) / 1200.0f);
+    const float duck = clamp01 (duckS_.advance (numSamples));
+    const float fb = std::min (0.96f, std::max (0.0f, fbS_.advance (numSamples)));
     const float dampCoeff = float (std::exp (-2.0 * 3.141592653589793 * 3000.0 / sr_));
     const int grainLen = std::max (1, int (0.0025 * sr_));
     maxSeamJump_ = 0.0f;

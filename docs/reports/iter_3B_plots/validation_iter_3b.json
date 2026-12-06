@@ -1,0 +1,1858 @@
+{
+  "iteration": "3B",
+  "gates": {
+    "null": true,
+    "silence": true,
+    "primitives": true,
+    "switching": true,
+    "stereo": true,
+    "feedback": true,
+    "dead_control": true,
+    "multi_sr": true,
+    "reamp": true
+  },
+  "overall_pass": true,
+  "null": [
+    {
+      "name": "null_di_chug_dropE",
+      "returncode": 0,
+      "input": "/home/maxim/projects/sandbox/vst_glitch_knight/data/test_inputs/di_chug_dropE.wav",
+      "output": "/home/maxim/projects/sandbox/vst_glitch_knight/.temp/iter_3B/null_di_chug_dropE.wav",
+      "sample_rate": 44100.0,
+      "bpm": 120.0,
+      "channels": 2,
+      "frames": 970200,
+      "input_frames": 970200,
+      "block_size": 512,
+      "duration_s": 22.0,
+      "input_peak_dbfs": -3.21554160118103,
+      "input_rms_dbfs": -28.53562355041504,
+      "output_peak_dbfs": -3.21554160118103,
+      "output_rms_dbfs": -28.53562355041504,
+      "max_abs_diff": 0.0,
+      "null_test_pass": true,
+      "non_finite_samples": 0,
+      "input_clip": false,
+      "elapsed_s": 0.004020776,
+      "rtf": 0.0001827625454545455,
+      "tail_seconds": 0.0,
+      "sweep_applied": false,
+      "events_applied": 0,
+      "midi_events": 0,
+      "active_mode": 0,
+      "midi_note": -1,
+      "midi_have_note": false,
+      "pitchbend_semis": 0.0,
+      "veil_dropout_frac": 0.0,
+      "order_switching": false,
+      "brain_strike_max": 0.0,
+      "brain_tail_max": 0.0,
+      "brain_env_max": 0.0,
+      "siege_active_frac": 0.0,
+      "output_file": "/home/maxim/projects/sandbox/vst_glitch_knight/.temp/iter_3B/null_di_chug_dropE.wav",
+      "pass": true
+    },
+    {
+      "name": "null_di_lead_plus24",
+      "returncode": 0,
+      "input": "/home/maxim/projects/sandbox/vst_glitch_knight/data/test_inputs/di_lead_plus24.wav",
+      "output": "/home/maxim/projects/sandbox/vst_glitch_knight/.temp/iter_3B/null_di_lead_plus24.wav",
+      "sample_rate": 44100.0,
+      "bpm": 120.0,
+      "channels": 2,
+      "frames": 970200,
+      "input_frames": 970200,
+      "block_size": 512,
+      "duration_s": 22.0,
+      "input_peak_dbfs": -5.709226131439209,
+      "input_rms_dbfs": -29.08346557617188,
+      "output_peak_dbfs": -5.709226131439209,
+      "output_rms_dbfs": -29.08346557617188,
+      "max_abs_diff": 0.0,
+      "null_test_pass": true,
+      "non_finite_samples": 0,
+      "input_clip": false,
+      "elapsed_s": 0.004061165,
+      "rtf": 0.0001845984090909091,
+      "tail_seconds": 0.0,
+      "sweep_applied": false,
+      "events_applied": 0,
+      "midi_events": 0,
+      "active_mode": 0,
+      "midi_note": -1,
+      "midi_have_note": false,
+      "pitchbend_semis": 0.0,
+      "veil_dropout_frac": 0.0,
+      "order_switching": false,
+      "brain_strike_max": 0.0,
+      "brain_tail_max": 0.0,
+      "brain_env_max": 0.0,
+      "siege_active_frac": 0.0,
+      "output_file": "/home/maxim/projects/sandbox/vst_glitch_knight/.temp/iter_3B/null_di_lead_plus24.wav",
+      "pass": true
+    },
+    {
+      "name": "null_di_scrapes_dead",
+      "returncode": 0,
+      "input": "/home/maxim/projects/sandbox/vst_glitch_knight/data/test_inputs/di_scrapes_dead.wav",
+      "output": "/home/maxim/projects/sandbox/vst_glitch_knight/.temp/iter_3B/null_di_scrapes_dead.wav",
+      "sample_rate": 44100.0,
+      "bpm": 120.0,
+      "channels": 2,
+      "frames": 970200,
+      "input_frames": 970200,
+      "block_size": 512,
+      "duration_s": 22.0,
+      "input_peak_dbfs": -6.604004859924316,
+      "input_rms_dbfs": -36.71034240722656,
+      "output_peak_dbfs": -6.604004859924316,
+      "output_rms_dbfs": -36.71034240722656,
+      "max_abs_diff": 0.0,
+      "null_test_pass": true,
+      "non_finite_samples": 0,
+      "input_clip": false,
+      "elapsed_s": 0.003968309,
+      "rtf": 0.0001803776818181818,
+      "tail_seconds": 0.0,
+      "sweep_applied": false,
+      "events_applied": 0,
+      "midi_events": 0,
+      "active_mode": 0,
+      "midi_note": -1,
+      "midi_have_note": false,
+      "pitchbend_semis": 0.0,
+      "veil_dropout_frac": 0.0,
+      "order_switching": false,
+      "brain_strike_max": 0.0,
+      "brain_tail_max": 0.0,
+      "brain_env_max": 0.0,
+      "siege_active_frac": 0.0,
+      "output_file": "/home/maxim/projects/sandbox/vst_glitch_knight/.temp/iter_3B/null_di_scrapes_dead.wav",
+      "pass": true
+    },
+    {
+      "name": "null_di_clean_arpeggio",
+      "returncode": 0,
+      "input": "/home/maxim/projects/sandbox/vst_glitch_knight/data/test_inputs/di_clean_arpeggio.wav",
+      "output": "/home/maxim/projects/sandbox/vst_glitch_knight/.temp/iter_3B/null_di_clean_arpeggio.wav",
+      "sample_rate": 44100.0,
+      "bpm": 120.0,
+      "channels": 2,
+      "frames": 970200,
+      "input_frames": 970200,
+      "block_size": 512,
+      "duration_s": 22.0,
+      "input_peak_dbfs": -7.146596908569336,
+      "input_rms_dbfs": -22.9212760925293,
+      "output_peak_dbfs": -7.146596908569336,
+      "output_rms_dbfs": -22.9212760925293,
+      "max_abs_diff": 0.0,
+      "null_test_pass": true,
+      "non_finite_samples": 0,
+      "input_clip": false,
+      "elapsed_s": 0.003990049,
+      "rtf": 0.0001813658636363636,
+      "tail_seconds": 0.0,
+      "sweep_applied": false,
+      "events_applied": 0,
+      "midi_events": 0,
+      "active_mode": 0,
+      "midi_note": -1,
+      "midi_have_note": false,
+      "pitchbend_semis": 0.0,
+      "veil_dropout_frac": 0.0,
+      "order_switching": false,
+      "brain_strike_max": 0.0,
+      "brain_tail_max": 0.0,
+      "brain_env_max": 0.0,
+      "siege_active_frac": 0.0,
+      "output_file": "/home/maxim/projects/sandbox/vst_glitch_knight/.temp/iter_3B/null_di_clean_arpeggio.wav",
+      "pass": true
+    },
+    {
+      "name": "null_probe_delta",
+      "returncode": 0,
+      "input": "/home/maxim/projects/sandbox/vst_glitch_knight/data/test_inputs/probe_delta.wav",
+      "output": "/home/maxim/projects/sandbox/vst_glitch_knight/.temp/iter_3B/null_probe_delta.wav",
+      "sample_rate": 44100.0,
+      "bpm": 120.0,
+      "channels": 1,
+      "frames": 88200,
+      "input_frames": 88200,
+      "block_size": 512,
+      "duration_s": 2.0,
+      "input_peak_dbfs": -6.020600318908691,
+      "input_rms_dbfs": -55.47528839111328,
+      "output_peak_dbfs": -6.020600318908691,
+      "output_rms_dbfs": -55.47528839111328,
+      "max_abs_diff": 0.0,
+      "null_test_pass": true,
+      "non_finite_samples": 0,
+      "input_clip": false,
+      "elapsed_s": 0.000195087,
+      "rtf": 9.75435e-05,
+      "tail_seconds": 0.0,
+      "sweep_applied": false,
+      "events_applied": 0,
+      "midi_events": 0,
+      "active_mode": 0,
+      "midi_note": -1,
+      "midi_have_note": false,
+      "pitchbend_semis": 0.0,
+      "veil_dropout_frac": 0.0,
+      "order_switching": false,
+      "brain_strike_max": 0.0,
+      "brain_tail_max": 0.0,
+      "brain_env_max": 0.0,
+      "siege_active_frac": 0.0,
+      "output_file": "/home/maxim/projects/sandbox/vst_glitch_knight/.temp/iter_3B/null_probe_delta.wav",
+      "pass": true
+    },
+    {
+      "name": "null_probe_sine_110",
+      "returncode": 0,
+      "input": "/home/maxim/projects/sandbox/vst_glitch_knight/data/test_inputs/probe_sine_110.wav",
+      "output": "/home/maxim/projects/sandbox/vst_glitch_knight/.temp/iter_3B/null_probe_sine_110.wav",
+      "sample_rate": 44100.0,
+      "bpm": 120.0,
+      "channels": 1,
+      "frames": 88200,
+      "input_frames": 88200,
+      "block_size": 512,
+      "duration_s": 2.0,
+      "input_peak_dbfs": -6.020602226257324,
+      "input_rms_dbfs": -9.030900001525879,
+      "output_peak_dbfs": -6.020602226257324,
+      "output_rms_dbfs": -9.030900001525879,
+      "max_abs_diff": 0.0,
+      "null_test_pass": true,
+      "non_finite_samples": 0,
+      "input_clip": false,
+      "elapsed_s": 0.000183202,
+      "rtf": 9.1601e-05,
+      "tail_seconds": 0.0,
+      "sweep_applied": false,
+      "events_applied": 0,
+      "midi_events": 0,
+      "active_mode": 0,
+      "midi_note": -1,
+      "midi_have_note": false,
+      "pitchbend_semis": 0.0,
+      "veil_dropout_frac": 0.0,
+      "order_switching": false,
+      "brain_strike_max": 0.0,
+      "brain_tail_max": 0.0,
+      "brain_env_max": 0.0,
+      "siege_active_frac": 0.0,
+      "output_file": "/home/maxim/projects/sandbox/vst_glitch_knight/.temp/iter_3B/null_probe_sine_110.wav",
+      "pass": true
+    },
+    {
+      "name": "null_probe_sine_440",
+      "returncode": 0,
+      "input": "/home/maxim/projects/sandbox/vst_glitch_knight/data/test_inputs/probe_sine_440.wav",
+      "output": "/home/maxim/projects/sandbox/vst_glitch_knight/.temp/iter_3B/null_probe_sine_440.wav",
+      "sample_rate": 44100.0,
+      "bpm": 120.0,
+      "channels": 1,
+      "frames": 88200,
+      "input_frames": 88200,
+      "block_size": 512,
+      "duration_s": 2.0,
+      "input_peak_dbfs": -6.020602226257324,
+      "input_rms_dbfs": -9.030900001525879,
+      "output_peak_dbfs": -6.020602226257324,
+      "output_rms_dbfs": -9.030900001525879,
+      "max_abs_diff": 0.0,
+      "null_test_pass": true,
+      "non_finite_samples": 0,
+      "input_clip": false,
+      "elapsed_s": 0.000182912,
+      "rtf": 9.1456e-05,
+      "tail_seconds": 0.0,
+      "sweep_applied": false,
+      "events_applied": 0,
+      "midi_events": 0,
+      "active_mode": 0,
+      "midi_note": -1,
+      "midi_have_note": false,
+      "pitchbend_semis": 0.0,
+      "veil_dropout_frac": 0.0,
+      "order_switching": false,
+      "brain_strike_max": 0.0,
+      "brain_tail_max": 0.0,
+      "brain_env_max": 0.0,
+      "siege_active_frac": 0.0,
+      "output_file": "/home/maxim/projects/sandbox/vst_glitch_knight/.temp/iter_3B/null_probe_sine_440.wav",
+      "pass": true
+    },
+    {
+      "name": "null_probe_sine_7000",
+      "returncode": 0,
+      "input": "/home/maxim/projects/sandbox/vst_glitch_knight/data/test_inputs/probe_sine_7000.wav",
+      "output": "/home/maxim/projects/sandbox/vst_glitch_knight/.temp/iter_3B/null_probe_sine_7000.wav",
+      "sample_rate": 44100.0,
+      "bpm": 120.0,
+      "channels": 1,
+      "frames": 88200,
+      "input_frames": 88200,
+      "block_size": 512,
+      "duration_s": 2.0,
+      "input_peak_dbfs": -6.023298263549805,
+      "input_rms_dbfs": -9.030900001525879,
+      "output_peak_dbfs": -6.023298263549805,
+      "output_rms_dbfs": -9.030900001525879,
+      "max_abs_diff": 0.0,
+      "null_test_pass": true,
+      "non_finite_samples": 0,
+      "input_clip": false,
+      "elapsed_s": 0.000182043,
+      "rtf": 9.10215e-05,
+      "tail_seconds": 0.0,
+      "sweep_applied": false,
+      "events_applied": 0,
+      "midi_events": 0,
+      "active_mode": 0,
+      "midi_note": -1,
+      "midi_have_note": false,
+      "pitchbend_semis": 0.0,
+      "veil_dropout_frac": 0.0,
+      "order_switching": false,
+      "brain_strike_max": 0.0,
+      "brain_tail_max": 0.0,
+      "brain_env_max": 0.0,
+      "siege_active_frac": 0.0,
+      "output_file": "/home/maxim/projects/sandbox/vst_glitch_knight/.temp/iter_3B/null_probe_sine_7000.wav",
+      "pass": true
+    },
+    {
+      "name": "null_probe_sweep_20_20k",
+      "returncode": 0,
+      "input": "/home/maxim/projects/sandbox/vst_glitch_knight/data/test_inputs/probe_sweep_20_20k.wav",
+      "output": "/home/maxim/projects/sandbox/vst_glitch_knight/.temp/iter_3B/null_probe_sweep_20_20k.wav",
+      "sample_rate": 44100.0,
+      "bpm": 120.0,
+      "channels": 1,
+      "frames": 220500,
+      "input_frames": 220500,
+      "block_size": 512,
+      "duration_s": 5.0,
+      "input_peak_dbfs": -6.020600318908691,
+      "input_rms_dbfs": -9.030916213989258,
+      "output_peak_dbfs": -6.020600318908691,
+      "output_rms_dbfs": -9.030916213989258,
+      "max_abs_diff": 0.0,
+      "null_test_pass": true,
+      "non_finite_samples": 0,
+      "input_clip": false,
+      "elapsed_s": 0.000462835,
+      "rtf": 9.2567e-05,
+      "tail_seconds": 0.0,
+      "sweep_applied": false,
+      "events_applied": 0,
+      "midi_events": 0,
+      "active_mode": 0,
+      "midi_note": -1,
+      "midi_have_note": false,
+      "pitchbend_semis": 0.0,
+      "veil_dropout_frac": 0.0,
+      "order_switching": false,
+      "brain_strike_max": 0.0,
+      "brain_tail_max": 0.0,
+      "brain_env_max": 0.0,
+      "siege_active_frac": 0.0,
+      "output_file": "/home/maxim/projects/sandbox/vst_glitch_knight/.temp/iter_3B/null_probe_sweep_20_20k.wav",
+      "pass": true
+    },
+    {
+      "name": "null_probe_stereo_decorrelated",
+      "returncode": 0,
+      "input": "/home/maxim/projects/sandbox/vst_glitch_knight/data/test_inputs/probe_stereo_decorrelated.wav",
+      "output": "/home/maxim/projects/sandbox/vst_glitch_knight/.temp/iter_3B/null_probe_stereo_decorrelated.wav",
+      "sample_rate": 44100.0,
+      "bpm": 120.0,
+      "channels": 2,
+      "frames": 132300,
+      "input_frames": 132300,
+      "block_size": 512,
+      "duration_s": 3.0,
+      "input_peak_dbfs": -4.629441261291504,
+      "input_rms_dbfs": -10.0,
+      "output_peak_dbfs": -4.629441261291504,
+      "output_rms_dbfs": -10.0,
+      "max_abs_diff": 0.0,
+      "null_test_pass": true,
+      "non_finite_samples": 0,
+      "input_clip": false,
+      "elapsed_s": 0.000562553,
+      "rtf": 0.0001875176666666667,
+      "tail_seconds": 0.0,
+      "sweep_applied": false,
+      "events_applied": 0,
+      "midi_events": 0,
+      "active_mode": 0,
+      "midi_note": -1,
+      "midi_have_note": false,
+      "pitchbend_semis": 0.0,
+      "veil_dropout_frac": 0.0,
+      "order_switching": false,
+      "brain_strike_max": 0.0,
+      "brain_tail_max": 0.0,
+      "brain_env_max": 0.0,
+      "siege_active_frac": 0.0,
+      "output_file": "/home/maxim/projects/sandbox/vst_glitch_knight/.temp/iter_3B/null_probe_stereo_decorrelated.wav",
+      "pass": true
+    }
+  ],
+  "silence": [
+    {
+      "name": "sil_CORE_WRATH",
+      "returncode": 0,
+      "input": "/home/maxim/projects/sandbox/vst_glitch_knight/data/test_inputs/probe_silence_2s.wav",
+      "output": "/home/maxim/projects/sandbox/vst_glitch_knight/.temp/iter_3B/sil_CORE_WRATH.wav",
+      "sample_rate": 44100.0,
+      "bpm": 120.0,
+      "channels": 1,
+      "frames": 88200,
+      "input_frames": 88200,
+      "block_size": 512,
+      "duration_s": 2.0,
+      "input_peak_dbfs": -200.0,
+      "input_rms_dbfs": -200.0,
+      "output_peak_dbfs": -200.0,
+      "output_rms_dbfs": -200.0,
+      "max_abs_diff": 0.0,
+      "null_test_pass": true,
+      "non_finite_samples": 0,
+      "input_clip": false,
+      "elapsed_s": 0.013832987,
+      "rtf": 0.0069164935,
+      "tail_seconds": 0.0,
+      "sweep_applied": true,
+      "events_applied": 0,
+      "midi_events": 0,
+      "active_mode": 4,
+      "midi_note": -1,
+      "midi_have_note": false,
+      "pitchbend_semis": 0.0,
+      "veil_dropout_frac": 0.01577444560825825,
+      "order_switching": false,
+      "brain_strike_max": 0.0,
+      "brain_tail_max": 0.0,
+      "brain_env_max": 0.0,
+      "siege_active_frac": 0.0,
+      "output_file": "/home/maxim/projects/sandbox/vst_glitch_knight/.temp/iter_3B/sil_CORE_WRATH.wav",
+      "pass": true
+    },
+    {
+      "name": "sil_CORE_DISCORD",
+      "returncode": 0,
+      "input": "/home/maxim/projects/sandbox/vst_glitch_knight/data/test_inputs/probe_silence_2s.wav",
+      "output": "/home/maxim/projects/sandbox/vst_glitch_knight/.temp/iter_3B/sil_CORE_DISCORD.wav",
+      "sample_rate": 44100.0,
+      "bpm": 120.0,
+      "channels": 1,
+      "frames": 88200,
+      "input_frames": 88200,
+      "block_size": 512,
+      "duration_s": 2.0,
+      "input_peak_dbfs": -200.0,
+      "input_rms_dbfs": -200.0,
+      "output_peak_dbfs": -200.0,
+      "output_rms_dbfs": -200.0,
+      "max_abs_diff": 0.0,
+      "null_test_pass": true,
+      "non_finite_samples": 0,
+      "input_clip": false,
+      "elapsed_s": 0.008552893,
+      "rtf": 0.0042764465,
+      "tail_seconds": 0.0,
+      "sweep_applied": true,
+      "events_applied": 0,
+      "midi_events": 0,
+      "active_mode": 4,
+      "midi_note": -1,
+      "midi_have_note": false,
+      "pitchbend_semis": 0.0,
+      "veil_dropout_frac": 0.01577444560825825,
+      "order_switching": false,
+      "brain_strike_max": 0.0,
+      "brain_tail_max": 0.0,
+      "brain_env_max": 0.0,
+      "siege_active_frac": 0.0,
+      "output_file": "/home/maxim/projects/sandbox/vst_glitch_knight/.temp/iter_3B/sil_CORE_DISCORD.wav",
+      "pass": true
+    },
+    {
+      "name": "sil_CORE_DECAY",
+      "returncode": 0,
+      "input": "/home/maxim/projects/sandbox/vst_glitch_knight/data/test_inputs/probe_silence_2s.wav",
+      "output": "/home/maxim/projects/sandbox/vst_glitch_knight/.temp/iter_3B/sil_CORE_DECAY.wav",
+      "sample_rate": 44100.0,
+      "bpm": 120.0,
+      "channels": 1,
+      "frames": 88200,
+      "input_frames": 88200,
+      "block_size": 512,
+      "duration_s": 2.0,
+      "input_peak_dbfs": -200.0,
+      "input_rms_dbfs": -200.0,
+      "output_peak_dbfs": -200.0,
+      "output_rms_dbfs": -200.0,
+      "max_abs_diff": 0.0,
+      "null_test_pass": true,
+      "non_finite_samples": 0,
+      "input_clip": false,
+      "elapsed_s": 0.008184364,
+      "rtf": 0.004092182,
+      "tail_seconds": 0.0,
+      "sweep_applied": true,
+      "events_applied": 0,
+      "midi_events": 0,
+      "active_mode": 4,
+      "midi_note": -1,
+      "midi_have_note": false,
+      "pitchbend_semis": 0.0,
+      "veil_dropout_frac": 0.0,
+      "order_switching": false,
+      "brain_strike_max": 0.0,
+      "brain_tail_max": 0.0,
+      "brain_env_max": 0.0,
+      "siege_active_frac": 0.0,
+      "output_file": "/home/maxim/projects/sandbox/vst_glitch_knight/.temp/iter_3B/sil_CORE_DECAY.wav",
+      "pass": true
+    },
+    {
+      "name": "sil_CORE_PURGE",
+      "returncode": 0,
+      "input": "/home/maxim/projects/sandbox/vst_glitch_knight/data/test_inputs/probe_silence_2s.wav",
+      "output": "/home/maxim/projects/sandbox/vst_glitch_knight/.temp/iter_3B/sil_CORE_PURGE.wav",
+      "sample_rate": 44100.0,
+      "bpm": 120.0,
+      "channels": 1,
+      "frames": 88200,
+      "input_frames": 88200,
+      "block_size": 512,
+      "duration_s": 2.0,
+      "input_peak_dbfs": -200.0,
+      "input_rms_dbfs": -200.0,
+      "output_peak_dbfs": -200.0,
+      "output_rms_dbfs": -200.0,
+      "max_abs_diff": 0.0,
+      "null_test_pass": true,
+      "non_finite_samples": 0,
+      "input_clip": false,
+      "elapsed_s": 0.009035924,
+      "rtf": 0.004517962,
+      "tail_seconds": 0.0,
+      "sweep_applied": true,
+      "events_applied": 0,
+      "midi_events": 0,
+      "active_mode": 4,
+      "midi_note": -1,
+      "midi_have_note": false,
+      "pitchbend_semis": 0.0,
+      "veil_dropout_frac": 0.01577444560825825,
+      "order_switching": false,
+      "brain_strike_max": 0.0,
+      "brain_tail_max": 0.0,
+      "brain_env_max": 0.0,
+      "siege_active_frac": 0.0,
+      "output_file": "/home/maxim/projects/sandbox/vst_glitch_knight/.temp/iter_3B/sil_CORE_PURGE.wav",
+      "pass": true
+    },
+    {
+      "name": "sil_ADV_COMB_FEEDBACK",
+      "returncode": 0,
+      "input": "/home/maxim/projects/sandbox/vst_glitch_knight/data/test_inputs/probe_silence_2s.wav",
+      "output": "/home/maxim/projects/sandbox/vst_glitch_knight/.temp/iter_3B/sil_ADV_COMB_FEEDBACK.wav",
+      "sample_rate": 44100.0,
+      "bpm": 120.0,
+      "channels": 1,
+      "frames": 88200,
+      "input_frames": 88200,
+      "block_size": 512,
+      "duration_s": 2.0,
+      "input_peak_dbfs": -200.0,
+      "input_rms_dbfs": -200.0,
+      "output_peak_dbfs": -200.0,
+      "output_rms_dbfs": -200.0,
+      "max_abs_diff": 0.0,
+      "null_test_pass": true,
+      "non_finite_samples": 0,
+      "input_clip": false,
+      "elapsed_s": 0.008008216,
+      "rtf": 0.004004108,
+      "tail_seconds": 0.0,
+      "sweep_applied": true,
+      "events_applied": 0,
+      "midi_events": 0,
+      "active_mode": 4,
+      "midi_note": -1,
+      "midi_have_note": false,
+      "pitchbend_semis": 0.0,
+      "veil_dropout_frac": 0.01577444560825825,
+      "order_switching": false,
+      "brain_strike_max": 0.0,
+      "brain_tail_max": 0.0,
+      "brain_env_max": 0.0,
+      "siege_active_frac": 0.0,
+      "output_file": "/home/maxim/projects/sandbox/vst_glitch_knight/.temp/iter_3B/sil_ADV_COMB_FEEDBACK.wav",
+      "pass": true
+    },
+    {
+      "name": "sil_ADV_BIT_DEPTH",
+      "returncode": 0,
+      "input": "/home/maxim/projects/sandbox/vst_glitch_knight/data/test_inputs/probe_silence_2s.wav",
+      "output": "/home/maxim/projects/sandbox/vst_glitch_knight/.temp/iter_3B/sil_ADV_BIT_DEPTH.wav",
+      "sample_rate": 44100.0,
+      "bpm": 120.0,
+      "channels": 1,
+      "frames": 88200,
+      "input_frames": 88200,
+      "block_size": 512,
+      "duration_s": 2.0,
+      "input_peak_dbfs": -200.0,
+      "input_rms_dbfs": -200.0,
+      "output_peak_dbfs": -200.0,
+      "output_rms_dbfs": -200.0,
+      "max_abs_diff": 0.0,
+      "null_test_pass": true,
+      "non_finite_samples": 0,
+      "input_clip": false,
+      "elapsed_s": 0.007946569,
+      "rtf": 0.0039732845,
+      "tail_seconds": 0.0,
+      "sweep_applied": true,
+      "events_applied": 0,
+      "midi_events": 0,
+      "active_mode": 4,
+      "midi_note": -1,
+      "midi_have_note": false,
+      "pitchbend_semis": 0.0,
+      "veil_dropout_frac": 0.01577444560825825,
+      "order_switching": false,
+      "brain_strike_max": 0.0,
+      "brain_tail_max": 0.0,
+      "brain_env_max": 0.0,
+      "siege_active_frac": 0.0,
+      "output_file": "/home/maxim/projects/sandbox/vst_glitch_knight/.temp/iter_3B/sil_ADV_BIT_DEPTH.wav",
+      "pass": true
+    },
+    {
+      "name": "sil_ADV_SR_REDUCE",
+      "returncode": 0,
+      "input": "/home/maxim/projects/sandbox/vst_glitch_knight/data/test_inputs/probe_silence_2s.wav",
+      "output": "/home/maxim/projects/sandbox/vst_glitch_knight/.temp/iter_3B/sil_ADV_SR_REDUCE.wav",
+      "sample_rate": 44100.0,
+      "bpm": 120.0,
+      "channels": 1,
+      "frames": 88200,
+      "input_frames": 88200,
+      "block_size": 512,
+      "duration_s": 2.0,
+      "input_peak_dbfs": -200.0,
+      "input_rms_dbfs": -200.0,
+      "output_peak_dbfs": -200.0,
+      "output_rms_dbfs": -200.0,
+      "max_abs_diff": 0.0,
+      "null_test_pass": true,
+      "non_finite_samples": 0,
+      "input_clip": false,
+      "elapsed_s": 0.00847424,
+      "rtf": 0.00423712,
+      "tail_seconds": 0.0,
+      "sweep_applied": true,
+      "events_applied": 0,
+      "midi_events": 0,
+      "active_mode": 4,
+      "midi_note": -1,
+      "midi_have_note": false,
+      "pitchbend_semis": 0.0,
+      "veil_dropout_frac": 0.01577444560825825,
+      "order_switching": false,
+      "brain_strike_max": 0.0,
+      "brain_tail_max": 0.0,
+      "brain_env_max": 0.0,
+      "siege_active_frac": 0.0,
+      "output_file": "/home/maxim/projects/sandbox/vst_glitch_knight/.temp/iter_3B/sil_ADV_SR_REDUCE.wav",
+      "pass": true
+    },
+    {
+      "name": "sil_ADV_STEREO_SPREAD",
+      "returncode": 0,
+      "input": "/home/maxim/projects/sandbox/vst_glitch_knight/data/test_inputs/probe_silence_2s.wav",
+      "output": "/home/maxim/projects/sandbox/vst_glitch_knight/.temp/iter_3B/sil_ADV_STEREO_SPREAD.wav",
+      "sample_rate": 44100.0,
+      "bpm": 120.0,
+      "channels": 1,
+      "frames": 88200,
+      "input_frames": 88200,
+      "block_size": 512,
+      "duration_s": 2.0,
+      "input_peak_dbfs": -200.0,
+      "input_rms_dbfs": -200.0,
+      "output_peak_dbfs": -200.0,
+      "output_rms_dbfs": -200.0,
+      "max_abs_diff": 0.0,
+      "null_test_pass": true,
+      "non_finite_samples": 0,
+      "input_clip": false,
+      "elapsed_s": 0.009241446,
+      "rtf": 0.004620723,
+      "tail_seconds": 0.0,
+      "sweep_applied": true,
+      "events_applied": 0,
+      "midi_events": 0,
+      "active_mode": 4,
+      "midi_note": -1,
+      "midi_have_note": false,
+      "pitchbend_semis": 0.0,
+      "veil_dropout_frac": 0.01577444560825825,
+      "order_switching": false,
+      "brain_strike_max": 0.0,
+      "brain_tail_max": 0.0,
+      "brain_env_max": 0.0,
+      "siege_active_frac": 0.0,
+      "output_file": "/home/maxim/projects/sandbox/vst_glitch_knight/.temp/iter_3B/sil_ADV_STEREO_SPREAD.wav",
+      "pass": true
+    },
+    {
+      "name": "sil_ADV_SIGNAL_ORDER",
+      "returncode": 0,
+      "input": "/home/maxim/projects/sandbox/vst_glitch_knight/data/test_inputs/probe_silence_2s.wav",
+      "output": "/home/maxim/projects/sandbox/vst_glitch_knight/.temp/iter_3B/sil_ADV_SIGNAL_ORDER.wav",
+      "sample_rate": 44100.0,
+      "bpm": 120.0,
+      "channels": 1,
+      "frames": 88200,
+      "input_frames": 88200,
+      "block_size": 512,
+      "duration_s": 2.0,
+      "input_peak_dbfs": -200.0,
+      "input_rms_dbfs": -200.0,
+      "output_peak_dbfs": -200.0,
+      "output_rms_dbfs": -200.0,
+      "max_abs_diff": 0.0,
+      "null_test_pass": true,
+      "non_finite_samples": 0,
+      "input_clip": false,
+      "elapsed_s": 0.00804445,
+      "rtf": 0.004022225,
+      "tail_seconds": 0.0,
+      "sweep_applied": true,
+      "events_applied": 0,
+      "midi_events": 0,
+      "active_mode": 4,
+      "midi_note": -1,
+      "midi_have_note": false,
+      "pitchbend_semis": 0.0,
+      "veil_dropout_frac": 0.01807311736047268,
+      "order_switching": false,
+      "brain_strike_max": 0.0,
+      "brain_tail_max": 0.0,
+      "brain_env_max": 0.0,
+      "siege_active_frac": 0.0,
+      "output_file": "/home/maxim/projects/sandbox/vst_glitch_knight/.temp/iter_3B/sil_ADV_SIGNAL_ORDER.wav",
+      "pass": true
+    },
+    {
+      "name": "sil_CORE_ORDER",
+      "returncode": 0,
+      "input": "/home/maxim/projects/sandbox/vst_glitch_knight/data/test_inputs/probe_silence_2s.wav",
+      "output": "/home/maxim/projects/sandbox/vst_glitch_knight/.temp/iter_3B/sil_CORE_ORDER.wav",
+      "sample_rate": 44100.0,
+      "bpm": 120.0,
+      "channels": 1,
+      "frames": 88200,
+      "input_frames": 88200,
+      "block_size": 512,
+      "duration_s": 2.0,
+      "input_peak_dbfs": -200.0,
+      "input_rms_dbfs": -200.0,
+      "output_peak_dbfs": -200.0,
+      "output_rms_dbfs": -200.0,
+      "max_abs_diff": 0.0,
+      "null_test_pass": true,
+      "non_finite_samples": 0,
+      "input_clip": false,
+      "elapsed_s": 0.007699014,
+      "rtf": 0.003849507,
+      "tail_seconds": 0.0,
+      "sweep_applied": true,
+      "events_applied": 0,
+      "midi_events": 0,
+      "active_mode": 4,
+      "midi_note": -1,
+      "midi_have_note": false,
+      "pitchbend_semis": 0.0,
+      "veil_dropout_frac": 0.0,
+      "order_switching": false,
+      "brain_strike_max": 0.0,
+      "brain_tail_max": 0.0,
+      "brain_env_max": 0.0,
+      "siege_active_frac": 0.0,
+      "output_file": "/home/maxim/projects/sandbox/vst_glitch_knight/.temp/iter_3B/sil_CORE_ORDER.wav",
+      "pass": true
+    },
+    {
+      "name": "sil_events",
+      "returncode": 0,
+      "input": "/home/maxim/projects/sandbox/vst_glitch_knight/data/test_inputs/probe_silence_2s.wav",
+      "output": "/home/maxim/projects/sandbox/vst_glitch_knight/.temp/iter_3B/sil_events.wav",
+      "sample_rate": 44100.0,
+      "bpm": 120.0,
+      "channels": 1,
+      "frames": 88200,
+      "input_frames": 88200,
+      "block_size": 512,
+      "duration_s": 2.0,
+      "input_peak_dbfs": -200.0,
+      "input_rms_dbfs": -200.0,
+      "output_peak_dbfs": -200.0,
+      "output_rms_dbfs": -200.0,
+      "max_abs_diff": 0.0,
+      "null_test_pass": true,
+      "non_finite_samples": 0,
+      "input_clip": false,
+      "elapsed_s": 0.008530283,
+      "rtf": 0.0042651415,
+      "tail_seconds": 0.0,
+      "sweep_applied": false,
+      "events_applied": 5,
+      "midi_events": 0,
+      "active_mode": 4,
+      "midi_note": -1,
+      "midi_have_note": false,
+      "pitchbend_semis": 0.0,
+      "veil_dropout_frac": 0.0,
+      "order_switching": false,
+      "brain_strike_max": 0.0,
+      "brain_tail_max": 0.0,
+      "brain_env_max": 0.0,
+      "siege_active_frac": 0.5558049886621316,
+      "output_file": "/home/maxim/projects/sandbox/vst_glitch_knight/.temp/iter_3B/sil_events.wav",
+      "pass": true
+    }
+  ],
+  "primitives": {
+    "pitch": {
+      "sine": {
+        "-12": {
+          "target_hz": 220.0,
+          "measured_hz": 223.38,
+          "error_cents": 26.42,
+          "max_slope_ratio": 1.0,
+          "pass": true
+        },
+        "-1": {
+          "target_hz": 415.3,
+          "measured_hz": 416.69,
+          "error_cents": 5.74,
+          "max_slope_ratio": 1.0,
+          "pass": true
+        },
+        "1": {
+          "target_hz": 466.16,
+          "measured_hz": 464.81,
+          "error_cents": -5.04,
+          "max_slope_ratio": 1.011,
+          "pass": true
+        },
+        "12": {
+          "target_hz": 880.0,
+          "measured_hz": 873.52,
+          "error_cents": -12.79,
+          "max_slope_ratio": 1.0,
+          "pass": true
+        }
+      },
+      "lead": {
+        "-12": {
+          "dry_hz": 1762.09,
+          "wet_hz": 878.88,
+          "ratio_error_pct": -0.25
+        },
+        "-1": {
+          "dry_hz": 1762.09,
+          "wet_hz": 1663.88,
+          "ratio_error_pct": 0.04
+        },
+        "1": {
+          "dry_hz": 1762.09,
+          "wet_hz": 1866.87,
+          "ratio_error_pct": -0.0
+        },
+        "12": {
+          "dry_hz": 1762.09,
+          "wet_hz": 3529.07,
+          "ratio_error_pct": 0.14
+        }
+      },
+      "sweep": {
+        "max_block_rms_jump_db": 9.13,
+        "max_slope_ratio": 2.349,
+        "non_finite": 0,
+        "pass": true
+      },
+      "pass": true
+    },
+    "hilbert": {
+      "wanted_hz": 635.0,
+      "image_hz": 245.0,
+      "suppression_db": 32.8,
+      "pass": true
+    },
+    "karplus": {
+      "notes": {
+        "E1": {
+          "target_hz": 41.203,
+          "measured_hz": 41.218,
+          "error_cents": 0.61,
+          "pass": true
+        },
+        "E2": {
+          "target_hz": 82.407,
+          "measured_hz": 82.443,
+          "error_cents": 0.75,
+          "pass": true
+        },
+        "E3": {
+          "target_hz": 164.814,
+          "measured_hz": 164.929,
+          "error_cents": 1.21,
+          "pass": true
+        },
+        "E4": {
+          "target_hz": 329.628,
+          "measured_hz": 330.137,
+          "error_cents": 2.67,
+          "pass": true
+        }
+      },
+      "scrapes": {
+        "midi_note": 40,
+        "midi_have_note": true,
+        "e2_prominence_db": 33.3,
+        "discord_e3_prominence_db": 31.7
+      },
+      "pass": true
+    },
+    "veil": {
+      "duty": {
+        "0.0": {
+          "dropout_frac": 0.0,
+          "non_finite": 0,
+          "peak_dbfs": -6.04
+        },
+        "0.5": {
+          "dropout_frac": 0.0267,
+          "non_finite": 0,
+          "peak_dbfs": -6.04
+        },
+        "1.0": {
+          "dropout_frac": 0.1062,
+          "non_finite": 0,
+          "peak_dbfs": -6.04
+        }
+      },
+      "pass": true
+    },
+    "pass": true
+  },
+  "switching": {
+    "balance": {
+      "SCREAM": -31.4,
+      "CYBER": -31.67,
+      "SHARD": -31.32,
+      "FORGE": -30.13,
+      "VEIL": -28.56
+    },
+    "balance_spread_db": 3.11,
+    "balance_max_dev_db": 2.06,
+    "balance_pass": true,
+    "switching": {
+      "chug": {
+        "click_ratio": 1.0,
+        "max_fade_bump_db": -28.5,
+        "non_finite": 0,
+        "pass": true
+      },
+      "sine": {
+        "click_ratio": 0.343,
+        "max_fade_bump_db": 0.0,
+        "non_finite": 0,
+        "pass": true
+      }
+    },
+    "signal_order": {
+      "difference_db": -11.97,
+      "crossfade_click_ratio": 0.964,
+      "non_finite": 0,
+      "pass": true
+    },
+    "pass": true
+  },
+  "stereo": {
+    "spread0_lr_max_diff": 0.0,
+    "mono_max_error": 1.1920928955078125e-07,
+    "width_db": 3.12,
+    "non_finite": 0,
+    "pass": true
+  },
+  "feedback": {
+    "modes": {
+      "SCREAM": {
+        "peak_dbfs": -0.1,
+        "non_finite": 0,
+        "tail_rms_db": -99.22,
+        "pass": true
+      },
+      "CYBER": {
+        "peak_dbfs": -0.1,
+        "non_finite": 0,
+        "tail_rms_db": -120.0,
+        "pass": true
+      },
+      "SHARD": {
+        "peak_dbfs": -0.1,
+        "non_finite": 0,
+        "tail_rms_db": -120.0,
+        "pass": true
+      },
+      "FORGE": {
+        "peak_dbfs": -0.1,
+        "non_finite": 0,
+        "tail_rms_db": -119.53,
+        "pass": true
+      },
+      "VEIL": {
+        "peak_dbfs": -0.1,
+        "non_finite": 0,
+        "tail_rms_db": -120.0,
+        "pass": true
+      }
+    },
+    "pass": true
+  },
+  "dead_control": {
+    "tests": {
+      "CORE_WRATH": {
+        "delta_rms_db": -29.001,
+        "pass": true
+      },
+      "CORE_DISCORD": {
+        "delta_rms_db": -33.858,
+        "pass": true
+      },
+      "CORE_CLEAVE": {
+        "delta_rms_db": -51.992,
+        "pass": true
+      },
+      "CORE_DECAY": {
+        "delta_rms_db": -48.587,
+        "pass": true
+      },
+      "CORE_PURGE": {
+        "delta_rms_db": -48.909,
+        "pass": true
+      },
+      "CORE_INSTINCT": {
+        "delta_rms_db": -34.055,
+        "pass": true
+      },
+      "CORE_ORDER": {
+        "delta_rms_db": -36.426,
+        "pass": true
+      },
+      "CORE_ENGAGE": {
+        "delta_rms_db": -32.085,
+        "pass": true
+      },
+      "CORE_SIEGE": {
+        "delta_rms_db": -38.665,
+        "pass": true
+      },
+      "SYS_MIX": {
+        "delta_rms_db": -32.111,
+        "pass": true
+      },
+      "SYS_OUTPUT": {
+        "delta_rms_db": -21.115,
+        "pass": true
+      },
+      "SYS_MIDI_CHANNEL": {
+        "delta_rms_db": -21.579,
+        "pass": true
+      },
+      "ADV_INPUT_TRIM": {
+        "delta_rms_db": -21.426,
+        "pass": true
+      },
+      "ADV_GATE_ENABLE": {
+        "delta_rms_db": -49.91,
+        "pass": true
+      },
+      "ADV_GATE_THRESHOLD": {
+        "delta_rms_db": -43.486,
+        "pass": true
+      },
+      "ADV_GATE_RELEASE": {
+        "delta_rms_db": -58.777,
+        "pass": true
+      },
+      "ADV_BRAIN_SENS": {
+        "delta_rms_db": -59.645,
+        "pass": true
+      },
+      "ADV_BRAIN_ATTACK": {
+        "delta_rms_db": -52.46,
+        "pass": true
+      },
+      "ADV_BRAIN_RELEASE": {
+        "delta_rms_db": -56.735,
+        "pass": true
+      },
+      "ADV_BRAIN_BPF_LO": {
+        "delta_rms_db": -88.701,
+        "pass": true
+      },
+      "ADV_BRAIN_BPF_HI": {
+        "delta_rms_db": -91.428,
+        "pass": true
+      },
+      "ADV_BRAIN_MIDI": {
+        "delta_rms_db": -59.895,
+        "pass": true
+      },
+      "ADV_SIEGE_LATCH": {
+        "delta_rms_db": -39.749,
+        "pass": true
+      },
+      "ADV_BPM_SYNC": {
+        "delta_rms_db": -40.121,
+        "pass": true
+      },
+      "ADV_CLEAVE_DIV": {
+        "delta_rms_db": -34.43,
+        "pass": true
+      },
+      "ADV_XFADE_MS": {
+        "delta_rms_db": -57.577,
+        "pass": true
+      },
+      "ADV_ZC_SNAP": {
+        "delta_rms_db": -72.466,
+        "pass": true
+      },
+      "ADV_DRIFT_SHAPE": {
+        "delta_rms_db": -51.891,
+        "pass": true
+      },
+      "ADV_THRU_DUCK": {
+        "delta_rms_db": -41.958,
+        "pass": true
+      },
+      "ADV_TEMPORAL_FB": {
+        "delta_rms_db": -64.183,
+        "pass": true
+      },
+      "ADV_DRIFT_CENTS": {
+        "delta_rms_db": -52.662,
+        "pass": true
+      },
+      "ADV_PITCH_MIX": {
+        "delta_rms_db": -33.405,
+        "pass": true
+      },
+      "ADV_PITCH_SMOOTH": {
+        "delta_rms_db": -32.958,
+        "pass": true
+      },
+      "ADV_PITCH_MICRO": {
+        "delta_rms_db": -33.4,
+        "pass": true
+      },
+      "ADV_COMB_DELAY": {
+        "delta_rms_db": -42.676,
+        "pass": true
+      },
+      "ADV_COMB_FEEDBACK": {
+        "delta_rms_db": -40.947,
+        "pass": true
+      },
+      "ADV_RING_FS_MORPH": {
+        "delta_rms_db": -31.191,
+        "pass": true
+      },
+      "ADV_BIT_DEPTH": {
+        "delta_rms_db": -41.339,
+        "pass": true
+      },
+      "ADV_SR_REDUCE": {
+        "delta_rms_db": -35.015,
+        "pass": true
+      },
+      "ADV_CRUSH_MIX": {
+        "delta_rms_db": -37.529,
+        "pass": true
+      },
+      "ADV_MIDI_PITCH_FOLLOW": {
+        "delta_rms_db": -21.579,
+        "pass": true
+      },
+      "ADV_HPF_MANUAL": {
+        "delta_rms_db": -40.787,
+        "pass": true
+      },
+      "ADV_LPF_MANUAL": {
+        "delta_rms_db": -77.59,
+        "pass": true
+      },
+      "ADV_MID_FREQ": {
+        "delta_rms_db": -78.212,
+        "pass": true
+      },
+      "ADV_MID_GAIN": {
+        "delta_rms_db": -69.794,
+        "pass": true
+      },
+      "ADV_PICK_BLEND": {
+        "delta_rms_db": -66.483,
+        "pass": true
+      },
+      "ADV_PRE_SAT_DRIVE": {
+        "delta_rms_db": -25.512,
+        "pass": true
+      },
+      "ADV_PURGE_LINK": {
+        "delta_rms_db": -42.773,
+        "pass": true
+      },
+      "ADV_SIGNAL_ORDER": {
+        "delta_rms_db": -41.31,
+        "pass": true
+      },
+      "ADV_STEREO_SPREAD": {
+        "delta_rms_db": -34.3,
+        "pass": true
+      },
+      "ADV_MIDI_NOTE_MIN": {
+        "delta_rms_db": -21.579,
+        "pass": true
+      },
+      "ADV_MIDI_NOTE_MAX": {
+        "delta_rms_db": -21.579,
+        "pass": true
+      },
+      "ADV_PITCHBEND_RANGE": {
+        "delta_rms_db": -21.925,
+        "pass": true
+      }
+    },
+    "passed": 53,
+    "total": 53,
+    "pass": true
+  },
+  "multi_sr": {
+    "rows": [
+      {
+        "sr": 44100,
+        "block": 16,
+        "mode": "SCREAM",
+        "rtf": 0.00933178,
+        "non_finite": 0,
+        "pass": true
+      },
+      {
+        "sr": 44100,
+        "block": 16,
+        "mode": "CYBER",
+        "rtf": 0.006594467,
+        "non_finite": 0,
+        "pass": true
+      },
+      {
+        "sr": 44100,
+        "block": 16,
+        "mode": "SHARD",
+        "rtf": 0.0076055625,
+        "non_finite": 0,
+        "pass": true
+      },
+      {
+        "sr": 44100,
+        "block": 16,
+        "mode": "FORGE",
+        "rtf": 0.0076743425,
+        "non_finite": 0,
+        "pass": true
+      },
+      {
+        "sr": 44100,
+        "block": 16,
+        "mode": "VEIL",
+        "rtf": 0.0077803365,
+        "non_finite": 0,
+        "pass": true
+      },
+      {
+        "sr": 44100,
+        "block": 64,
+        "mode": "SCREAM",
+        "rtf": 0.00713858,
+        "non_finite": 0,
+        "pass": true
+      },
+      {
+        "sr": 44100,
+        "block": 64,
+        "mode": "CYBER",
+        "rtf": 0.005707659,
+        "non_finite": 0,
+        "pass": true
+      },
+      {
+        "sr": 44100,
+        "block": 64,
+        "mode": "SHARD",
+        "rtf": 0.0058524115,
+        "non_finite": 0,
+        "pass": true
+      },
+      {
+        "sr": 44100,
+        "block": 64,
+        "mode": "FORGE",
+        "rtf": 0.005468593,
+        "non_finite": 0,
+        "pass": true
+      },
+      {
+        "sr": 44100,
+        "block": 64,
+        "mode": "VEIL",
+        "rtf": 0.006499285,
+        "non_finite": 0,
+        "pass": true
+      },
+      {
+        "sr": 44100,
+        "block": 512,
+        "mode": "SCREAM",
+        "rtf": 0.006772186,
+        "non_finite": 0,
+        "pass": true
+      },
+      {
+        "sr": 44100,
+        "block": 512,
+        "mode": "CYBER",
+        "rtf": 0.005731937,
+        "non_finite": 0,
+        "pass": true
+      },
+      {
+        "sr": 44100,
+        "block": 512,
+        "mode": "SHARD",
+        "rtf": 0.0054565745,
+        "non_finite": 0,
+        "pass": true
+      },
+      {
+        "sr": 44100,
+        "block": 512,
+        "mode": "FORGE",
+        "rtf": 0.0050646955,
+        "non_finite": 0,
+        "pass": true
+      },
+      {
+        "sr": 44100,
+        "block": 512,
+        "mode": "VEIL",
+        "rtf": 0.0057670755,
+        "non_finite": 0,
+        "pass": true
+      },
+      {
+        "sr": 44100,
+        "block": 2048,
+        "mode": "SCREAM",
+        "rtf": 0.0066769065,
+        "non_finite": 0,
+        "pass": true
+      },
+      {
+        "sr": 44100,
+        "block": 2048,
+        "mode": "CYBER",
+        "rtf": 0.0046493585,
+        "non_finite": 0,
+        "pass": true
+      },
+      {
+        "sr": 44100,
+        "block": 2048,
+        "mode": "SHARD",
+        "rtf": 0.0055092335,
+        "non_finite": 0,
+        "pass": true
+      },
+      {
+        "sr": 44100,
+        "block": 2048,
+        "mode": "FORGE",
+        "rtf": 0.005021014,
+        "non_finite": 0,
+        "pass": true
+      },
+      {
+        "sr": 44100,
+        "block": 2048,
+        "mode": "VEIL",
+        "rtf": 0.0055920595,
+        "non_finite": 0,
+        "pass": true
+      },
+      {
+        "sr": 48000,
+        "block": 16,
+        "mode": "SCREAM",
+        "rtf": 0.009610039,
+        "non_finite": 0,
+        "pass": true
+      },
+      {
+        "sr": 48000,
+        "block": 16,
+        "mode": "CYBER",
+        "rtf": 0.0077905695,
+        "non_finite": 0,
+        "pass": true
+      },
+      {
+        "sr": 48000,
+        "block": 16,
+        "mode": "SHARD",
+        "rtf": 0.0081780075,
+        "non_finite": 0,
+        "pass": true
+      },
+      {
+        "sr": 48000,
+        "block": 16,
+        "mode": "FORGE",
+        "rtf": 0.008316341,
+        "non_finite": 0,
+        "pass": true
+      },
+      {
+        "sr": 48000,
+        "block": 16,
+        "mode": "VEIL",
+        "rtf": 0.0081397805,
+        "non_finite": 0,
+        "pass": true
+      },
+      {
+        "sr": 48000,
+        "block": 64,
+        "mode": "SCREAM",
+        "rtf": 0.008479242,
+        "non_finite": 0,
+        "pass": true
+      },
+      {
+        "sr": 48000,
+        "block": 64,
+        "mode": "CYBER",
+        "rtf": 0.007322139,
+        "non_finite": 0,
+        "pass": true
+      },
+      {
+        "sr": 48000,
+        "block": 64,
+        "mode": "SHARD",
+        "rtf": 0.009482566,
+        "non_finite": 0,
+        "pass": true
+      },
+      {
+        "sr": 48000,
+        "block": 64,
+        "mode": "FORGE",
+        "rtf": 0.008275314,
+        "non_finite": 0,
+        "pass": true
+      },
+      {
+        "sr": 48000,
+        "block": 64,
+        "mode": "VEIL",
+        "rtf": 0.0069619715,
+        "non_finite": 0,
+        "pass": true
+      },
+      {
+        "sr": 48000,
+        "block": 512,
+        "mode": "SCREAM",
+        "rtf": 0.007955835,
+        "non_finite": 0,
+        "pass": true
+      },
+      {
+        "sr": 48000,
+        "block": 512,
+        "mode": "CYBER",
+        "rtf": 0.0054902165,
+        "non_finite": 0,
+        "pass": true
+      },
+      {
+        "sr": 48000,
+        "block": 512,
+        "mode": "SHARD",
+        "rtf": 0.0060061415,
+        "non_finite": 0,
+        "pass": true
+      },
+      {
+        "sr": 48000,
+        "block": 512,
+        "mode": "FORGE",
+        "rtf": 0.0064558925,
+        "non_finite": 0,
+        "pass": true
+      },
+      {
+        "sr": 48000,
+        "block": 512,
+        "mode": "VEIL",
+        "rtf": 0.0059894895,
+        "non_finite": 0,
+        "pass": true
+      },
+      {
+        "sr": 48000,
+        "block": 2048,
+        "mode": "SCREAM",
+        "rtf": 0.007245636,
+        "non_finite": 0,
+        "pass": true
+      },
+      {
+        "sr": 48000,
+        "block": 2048,
+        "mode": "CYBER",
+        "rtf": 0.005278518,
+        "non_finite": 0,
+        "pass": true
+      },
+      {
+        "sr": 48000,
+        "block": 2048,
+        "mode": "SHARD",
+        "rtf": 0.005816018,
+        "non_finite": 0,
+        "pass": true
+      },
+      {
+        "sr": 48000,
+        "block": 2048,
+        "mode": "FORGE",
+        "rtf": 0.005993689,
+        "non_finite": 0,
+        "pass": true
+      },
+      {
+        "sr": 48000,
+        "block": 2048,
+        "mode": "VEIL",
+        "rtf": 0.005857914,
+        "non_finite": 0,
+        "pass": true
+      },
+      {
+        "sr": 96000,
+        "block": 16,
+        "mode": "SCREAM",
+        "rtf": 0.0190572255,
+        "non_finite": 0,
+        "pass": true
+      },
+      {
+        "sr": 96000,
+        "block": 16,
+        "mode": "CYBER",
+        "rtf": 0.014488183,
+        "non_finite": 0,
+        "pass": true
+      },
+      {
+        "sr": 96000,
+        "block": 16,
+        "mode": "SHARD",
+        "rtf": 0.016519706,
+        "non_finite": 0,
+        "pass": true
+      },
+      {
+        "sr": 96000,
+        "block": 16,
+        "mode": "FORGE",
+        "rtf": 0.0159090675,
+        "non_finite": 0,
+        "pass": true
+      },
+      {
+        "sr": 96000,
+        "block": 16,
+        "mode": "VEIL",
+        "rtf": 0.0168985955,
+        "non_finite": 0,
+        "pass": true
+      },
+      {
+        "sr": 96000,
+        "block": 64,
+        "mode": "SCREAM",
+        "rtf": 0.0163674255,
+        "non_finite": 0,
+        "pass": true
+      },
+      {
+        "sr": 96000,
+        "block": 64,
+        "mode": "CYBER",
+        "rtf": 0.0116564265,
+        "non_finite": 0,
+        "pass": true
+      },
+      {
+        "sr": 96000,
+        "block": 64,
+        "mode": "SHARD",
+        "rtf": 0.0135119715,
+        "non_finite": 0,
+        "pass": true
+      },
+      {
+        "sr": 96000,
+        "block": 64,
+        "mode": "FORGE",
+        "rtf": 0.0119254635,
+        "non_finite": 0,
+        "pass": true
+      },
+      {
+        "sr": 96000,
+        "block": 64,
+        "mode": "VEIL",
+        "rtf": 0.012738804,
+        "non_finite": 0,
+        "pass": true
+      },
+      {
+        "sr": 96000,
+        "block": 512,
+        "mode": "SCREAM",
+        "rtf": 0.015098528,
+        "non_finite": 0,
+        "pass": true
+      },
+      {
+        "sr": 96000,
+        "block": 512,
+        "mode": "CYBER",
+        "rtf": 0.010457347,
+        "non_finite": 0,
+        "pass": true
+      },
+      {
+        "sr": 96000,
+        "block": 512,
+        "mode": "SHARD",
+        "rtf": 0.012061527,
+        "non_finite": 0,
+        "pass": true
+      },
+      {
+        "sr": 96000,
+        "block": 512,
+        "mode": "FORGE",
+        "rtf": 0.0109972565,
+        "non_finite": 0,
+        "pass": true
+      },
+      {
+        "sr": 96000,
+        "block": 512,
+        "mode": "VEIL",
+        "rtf": 0.01216413,
+        "non_finite": 0,
+        "pass": true
+      },
+      {
+        "sr": 96000,
+        "block": 2048,
+        "mode": "SCREAM",
+        "rtf": 0.0150490855,
+        "non_finite": 0,
+        "pass": true
+      },
+      {
+        "sr": 96000,
+        "block": 2048,
+        "mode": "CYBER",
+        "rtf": 0.010211969,
+        "non_finite": 0,
+        "pass": true
+      },
+      {
+        "sr": 96000,
+        "block": 2048,
+        "mode": "SHARD",
+        "rtf": 0.011622869,
+        "non_finite": 0,
+        "pass": true
+      },
+      {
+        "sr": 96000,
+        "block": 2048,
+        "mode": "FORGE",
+        "rtf": 0.0111957505,
+        "non_finite": 0,
+        "pass": true
+      },
+      {
+        "sr": 96000,
+        "block": 2048,
+        "mode": "VEIL",
+        "rtf": 0.012257656,
+        "non_finite": 0,
+        "pass": true
+      }
+    ],
+    "max_rtf": 0.01906,
+    "steady_rtf_96k": 0.01477,
+    "transition_rtf_96k": 0.01383,
+    "pass": true
+  },
+  "reamp": {
+    "scenes": {
+      "01_northlane_scream_plus24": {
+        "wet": {
+          "peak_dbfs": -10.27,
+          "rms_dbfs": -31.71,
+          "non_finite": 0,
+          "active_mode": 0,
+          "midi_note": -1
+        },
+        "reamped": {
+          "peak_dbfs": -1.002,
+          "rms_dbfs": -16.864,
+          "crest_factor_db": 15.861,
+          "sub_mud_lt120_ratio": 0.055916,
+          "alias_gt8k_ratio": 6.3e-05,
+          "spectral_centroid_hz": 1166.26
+        },
+        "pass": true
+      },
+      "02_mirar_cyber_chug": {
+        "wet": {
+          "peak_dbfs": -6.72,
+          "rms_dbfs": -31.77,
+          "non_finite": 0,
+          "active_mode": 1,
+          "midi_note": -1
+        },
+        "reamped": {
+          "peak_dbfs": -1.002,
+          "rms_dbfs": -17.169,
+          "crest_factor_db": 16.167,
+          "sub_mud_lt120_ratio": 0.024704,
+          "alias_gt8k_ratio": 6e-06,
+          "spectral_centroid_hz": 694.07
+        },
+        "pass": true
+      },
+      "03_raptio_kinetic_breakdown": {
+        "wet": {
+          "peak_dbfs": -9.59,
+          "rms_dbfs": -32.17,
+          "non_finite": 0,
+          "active_mode": 2,
+          "midi_note": -1
+        },
+        "reamped": {
+          "peak_dbfs": -1.002,
+          "rms_dbfs": -19.887,
+          "crest_factor_db": 18.884,
+          "sub_mud_lt120_ratio": 0.013354,
+          "alias_gt8k_ratio": 1e-06,
+          "spectral_centroid_hz": 396.7
+        },
+        "pass": true
+      },
+      "04_imd_choking_drone": {
+        "wet": {
+          "peak_dbfs": -9.82,
+          "rms_dbfs": -34.15,
+          "non_finite": 0,
+          "active_mode": 0,
+          "midi_note": -1
+        },
+        "reamped": {
+          "peak_dbfs": -1.002,
+          "rms_dbfs": -18.055,
+          "crest_factor_db": 17.052,
+          "sub_mud_lt120_ratio": 0.015125,
+          "alias_gt8k_ratio": 5e-06,
+          "spectral_centroid_hz": 512.74
+        },
+        "pass": true
+      },
+      "05_forge_tuned_scrapes_midi": {
+        "wet": {
+          "peak_dbfs": -4.03,
+          "rms_dbfs": -23.45,
+          "non_finite": 0,
+          "active_mode": 3,
+          "midi_note": 47
+        },
+        "reamped": {
+          "peak_dbfs": -1.002,
+          "rms_dbfs": -18.198,
+          "crest_factor_db": 17.195,
+          "sub_mud_lt120_ratio": 0.071942,
+          "alias_gt8k_ratio": 7e-06,
+          "spectral_centroid_hz": 536.76
+        },
+        "pass": true
+      },
+      "06_veil_corrupted_clean": {
+        "wet": {
+          "peak_dbfs": -11.09,
+          "rms_dbfs": -26.65,
+          "non_finite": 0,
+          "active_mode": 4,
+          "midi_note": -1
+        },
+        "reamped": {
+          "peak_dbfs": -1.013,
+          "rms_dbfs": -18.041,
+          "crest_factor_db": 17.028,
+          "sub_mud_lt120_ratio": 0.012901,
+          "alias_gt8k_ratio": 0.0,
+          "spectral_centroid_hz": 476.82
+        },
+        "pass": true
+      }
+    },
+    "pass": true
+  }
+}
