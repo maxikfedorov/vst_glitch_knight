@@ -319,8 +319,8 @@
       `80acc0032229b50334c391d03437d5c4`.
 - [x] Отчёт `docs/reports/iter_6A_report.md`, коллаж и метрики;
       коммиты `c0cece6`, `8da2031`.
-- [ ] **System-deploy отложен по решению Заказчика**; выполнить
-      `src/scripts/deploy_vst3.sh --system` после подтверждения.
+- [x] System-deploy выполнен в `Program Files`, MD5
+      `80acc0032229b50334c391d03437d5c4` сверен, per-user дубля нет.
 - [ ] Приёмка 6A в Ableton Live перед 6B (NSIS/README).
 
 ## Итерация 6 — Релиз и упаковка

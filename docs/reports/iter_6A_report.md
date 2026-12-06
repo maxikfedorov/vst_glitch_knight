@@ -55,7 +55,8 @@ DSP: добавлен `fastTanh` (Padé `[7/6]`, ошибка `9.61e-5`) в го
 
 Windows x64 собран: VST3 `11 868 711 B`, Standalone `11 820 632 B`,
 0 MinGW DLL, 3 экспорта, MD5 `80acc0032229b50334c391d03437d5c4`.
-**System-deploy отложен по решению Заказчика** и не выполнялся.
+System-deploy в `C:\Program Files\Common Files\VST3\GlitchKnight.vst3`
+выполнен, MD5 источника и цели совпал; per-user дубля нет.
 
 ---
 
@@ -222,7 +223,8 @@ Zero-Point Law), `CombResonator`, `TemporalCore` feedback и `SafetyLimiter`.
 | MinGW DLL | `0` |
 | Экспорты | `GetPluginFactory`, `InitDll`, `ExitDll` |
 | MD5 | `80acc0032229b50334c391d03437d5c4` |
-| System deploy | **не выполнялся (ожидает разрешения)** |
+| System deploy | `C:\Program Files\Common Files\VST3\GlitchKnight.vst3`, MD5 OK |
+| Per-user duplicate | отсутствует |
 
 ### 3.7 Артефакты
 
@@ -256,8 +258,8 @@ Zero-Point Law), `CombResonator`, `TemporalCore` feedback и `SafetyLimiter`.
    отдельный прогон 3C даёт `max_rtf_96k = 0.02197`, `14/14`.
 6. **Top Bar 28 px.** Кнопки сохранены `28 px`, чтобы не ломать контракт
    `layout.json`; крупнее стали иконки и шрифты, а не рамки.
-7. **System-deploy.** По решению Заказчика установка в `Program Files`
-   отложена; per-user копия также не создавалась.
+7. **System-deploy.** Выполнен после подтверждения Заказчика: MD5
+   `80acc0032229b50334c391d03437d5c4` совпал, per-user копия отсутствует.
 
 ---
 
@@ -267,8 +269,8 @@ Zero-Point Law), `CombResonator`, `TemporalCore` feedback и `SafetyLimiter`.
 Windows-билд готов, но **не задеплоен**.
 
 ### Вопросы к Архитектору
-1. **Деплой:** подтвердить `deploy_vst3.sh --system` (Ableton закрыт,
-   MD5 `624c5419…`) или оставить билд до приёмки в Ableton?
+1. **Деплой:** выполнен в `Program Files`, MD5 `80acc003…` сверен.
+   Подтверждаем установку как финальную для приёмки 6A в Ableton?
 2. **Hibernation:** пороги `-96/-100 dBFS` и `2.0 s` утверждаем, или
    поднимаем до Playbook `-110 dBFS` с риском более позднего сна?
 3. **Info-карточки:** состав живых строк (BPF/FB/ORDER/PURGE/CC) принимаем?
