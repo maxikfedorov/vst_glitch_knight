@@ -268,4 +268,5 @@ alpha `0.42`, `setInterceptsMouseClicks(false, false)`. Слой не блоки
 
 ---
 
-**Коммит:** `feat(iter-5b): ...` (фиксируется отдельным git-коммитом).
+**Коммит:** `1fa0b46` (`feat(iter-5b): implement advanced drawer, alchemical
+scroll and midi cc learn`).
